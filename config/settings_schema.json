@@ -44,6 +44,51 @@
       },
       {
         "type": "header",
+        "content": "Venta cruzada automática"
+      },
+      {
+        "type": "paragraph",
+        "content": "Si un producto no tiene complementos propios (metacampo «Complementos recomendados»), la ficha y el carrito sugieren productos de los pasos que siguen, disponibles y para el mismo tipo de piel."
+      },
+      {
+        "type": "collection",
+        "id": "sl_cruzada_coleccion",
+        "label": "Colección de donde salen",
+        "info": "Si está vacío se usan todos los productos."
+      },
+      {
+        "type": "text",
+        "id": "sl_cruzada_tras_limpieza",
+        "label": "Después de un limpiador",
+        "info": "Pasos en orden de prioridad: limpieza, serum, crema, spf, tratamiento-local.",
+        "default": "serum,crema,spf"
+      },
+      {
+        "type": "text",
+        "id": "sl_cruzada_tras_serum",
+        "label": "Después de un sérum",
+        "default": "crema,spf,limpieza"
+      },
+      {
+        "type": "text",
+        "id": "sl_cruzada_tras_crema",
+        "label": "Después de una crema",
+        "default": "spf,serum,limpieza"
+      },
+      {
+        "type": "text",
+        "id": "sl_cruzada_tras_spf",
+        "label": "Después de un protector solar",
+        "default": "limpieza,crema,serum"
+      },
+      {
+        "type": "text",
+        "id": "sl_cruzada_tras_local",
+        "label": "Después de un tratamiento puntual",
+        "default": "limpieza,crema,spf"
+      },
+      {
+        "type": "header",
         "content": "Promesa de entrega"
       },
       {

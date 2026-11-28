@@ -1,0 +1,86 @@
+{%- comment -%}
+  Complementos de un producto suelto para la venta cruzada (ficha y carrito).
+  Parámetros: producto, maximo (por defecto 3), excluir (texto con ids entre barras, p. ej. "|123|456|").
+  Imprime los handles separados por "|".
+  Orden: 1) los de custom.complementos_recomendados del producto, si los tiene; 2) si no, los calcula con las reglas
+  de los ajustes (paso de la rutina → pasos que lo siguen), de productos disponibles, que comparten algún tipo de piel,
+  uno por paso, rotando entre los candidatos para variar, y sin productos de intensidad alta (esos se curan a mano). Fuente: la colección de los ajustes o, si no hay, todos los productos.
+{%- endcomment -%}
+{%- liquid
+  assign limite = maximo | default: 3
+  assign elegidos = ''
+  assign n = 0
+  assign manuales = producto.metafields.custom.complementos_recomendados.value
+  if manuales != blank
+    for c in manuales
+      if n < limite and c.available and c.id != producto.id
+        assign marca = '|' | append: c.id | append: '|'
+        unless excluir contains marca
+          assign n = n | plus: 1
+          assign elegidos = elegidos | append: c.handle | append: '|'
+        endunless
+      endif
+    endfor
+  elsif producto.metafields.custom.routine_products.value == blank
+    assign orden = ''
+    if producto.tags contains 'paso-limpieza'
+      assign orden = settings.sl_cruzada_tras_limpieza
+    elsif producto.tags contains 'paso-serum'
+      assign orden = settings.sl_cruzada_tras_serum
+    elsif producto.tags contains 'paso-crema'
+      assign orden = settings.sl_cruzada_tras_crema
+    elsif producto.tags contains 'paso-spf' or producto.tags contains 'paso-proteccion-solar'
+      assign orden = settings.sl_cruzada_tras_spf
+    elsif producto.tags contains 'paso-tratamiento-local'
+      assign orden = settings.sl_cruzada_tras_local
+    endif
+    assign fuente = settings.sl_cruzada_coleccion | default: collections.all
+    assign pasos = orden | split: ','
+    for paso in pasos
+      assign etiqueta = paso | strip | prepend: 'paso-'
+      assign candidatos = ''
+      for c in fuente.products
+        assign apto = false
+        if c.id != producto.id and c.available and c.tags contains 'producto-individual'
+          assign apto = true
+          if c.tags contains 'intensidad-alta'
+            assign apto = false
+          endif
+        endif
+        if apto
+          assign es_paso = false
+          if c.tags contains etiqueta
+            assign es_paso = true
+          elsif etiqueta == 'paso-spf' and c.tags contains 'paso-proteccion-solar'
+            assign es_paso = true
+          endif
+          if es_paso
+            assign marca = '|' | append: c.id | append: '|'
+            unless excluir contains marca or elegidos contains c.handle
+              assign tiene_piel = false
+              assign comparte = false
+              for t in producto.tags
+                if t contains 'tipo-piel-'
+                  assign tiene_piel = true
+                  if c.tags contains t
+                    assign comparte = true
+                  endif
+                endif
+              endfor
+              if tiene_piel == false or comparte
+                assign candidatos = candidatos | append: c.handle | append: '|'
+              endif
+            endunless
+          endif
+        endif
+      endfor
+      assign lista_c = candidatos | split: '|'
+      if lista_c.size > 0 and n < limite
+        assign k = producto.id | modulo: lista_c.size
+        assign n = n | plus: 1
+        assign elegidos = elegidos | append: lista_c[k] | append: '|'
+      endif
+    endfor
+  endif
+  echo elegidos
+-%}

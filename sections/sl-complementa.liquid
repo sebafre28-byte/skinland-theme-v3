@@ -2,12 +2,14 @@
 {{ 'sl-tarjeta.css' | asset_url | stylesheet_tag }}
 
 {%- liquid
-  assign complementos = product.metafields.custom.complementos_recomendados.value
   assign mostradas = 0
 -%}
+{%- capture handles_raw -%}{% render 'sl-complementos', producto: product, maximo: section.settings.maximo, excluir: '|' %}{%- endcapture -%}
+{%- assign handles = handles_raw | strip | split: '|' -%}
 
 {%- capture tarjetas -%}
-  {%- for c in complementos -%}
+  {%- for h in handles -%}
+    {%- assign c = all_products[h] -%}
     {%- if c.id != product.id and c.available and mostradas < section.settings.maximo -%}
       {%- assign mostradas = mostradas | plus: 1 -%}
       {%- assign form_id = 'sl-complementa-' | append: section.id | append: '-' | append: c.id -%}

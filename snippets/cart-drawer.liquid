@@ -392,26 +392,33 @@
             </div>
           {%- endif -%}
 
-          {%- comment -%} Venta cruzada: hasta 2 complementos de los productos del carrito (custom.complementos_recomendados), disponibles y que aún no estén en el carrito. {%- endcomment -%}
+          {%- comment -%} Venta cruzada: hasta 2 complementos de los productos del carrito (los propios o los automáticos de sl-complementos), disponibles y que aún no estén en el carrito. {%- endcomment -%}
           {%- liquid
             assign xs_n = 0
             assign xs_ids = '|'
+            assign en_carrito = '|'
+            for item in cart.items
+              assign en_carrito = en_carrito | append: item.product.id | append: '|'
+              for rc in item.product.metafields.custom.routine_products.value
+                assign en_carrito = en_carrito | append: rc.id | append: '|'
+              endfor
+            endfor
           -%}
           {%- capture xs_tarjetas -%}
             {%- unless mostrar_comp -%}
               {%- for item in cart.items -%}
-                {%- for c in item.product.metafields.custom.complementos_recomendados.value -%}
+                {%- if xs_n < 2 -%}
+                  {%- assign xs_excluir = en_carrito | append: xs_ids -%}
+                  {%- capture xs_handles -%}{% render 'sl-complementos', producto: item.product, maximo: 2, excluir: xs_excluir %}{%- endcapture -%}
+                  {%- assign xs_lista = xs_handles | strip | split: '|' -%}
+                {%- else -%}
+                  {%- assign xs_lista = '' | split: '|' -%}
+                {%- endif -%}
+                {%- for xs_h in xs_lista -%}
+                  {%- assign c = all_products[xs_h] -%}
                   {%- if xs_n < 2 and c.available -%}
                     {%- assign xs_marca = '|' | append: c.id | append: '|' -%}
-                    {%- assign xs_ya = false -%}
-                    {%- if xs_ids contains xs_marca -%}{%- assign xs_ya = true -%}{%- endif -%}
-                    {%- for otro in cart.items -%}
-                      {%- if otro.product.id == c.id -%}{%- assign xs_ya = true -%}{%- endif -%}
-                      {%- for rc in otro.product.metafields.custom.routine_products.value -%}
-                        {%- if rc.id == c.id -%}{%- assign xs_ya = true -%}{%- endif -%}
-                      {%- endfor -%}
-                    {%- endfor -%}
-                    {%- unless xs_ya -%}
+                    {%- unless xs_ids contains xs_marca -%}
                       {%- assign xs_n = xs_n | plus: 1 -%}
                       {%- assign xs_ids = xs_ids | append: c.id | append: '|' -%}
                       {%- assign xs_var = c.selected_or_first_available_variant -%}
