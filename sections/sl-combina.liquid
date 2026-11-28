@@ -1,4 +1,5 @@
 {{ 'sl-combina.css' | asset_url | stylesheet_tag }}
+{%- assign nombre = product.metafields.custom.nombre_corto.value | default: product.title | escape -%}
 
 {%- liquid
   assign maximo = section.settings.maximo
@@ -49,8 +50,8 @@
     <div class="sl-container">
       <div class="sl-combina__intro">
         {%- if section.settings.eyebrow != blank -%}<span class="sl-combina__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
-        <h2 class="sl-h2" id="sl-combina-{{ section.id }}">{{ section.settings.titulo }}</h2>
-        {%- if section.settings.bajada != blank -%}<p class="sl-combina__bajada">{{ section.settings.bajada }}</p>{%- endif -%}
+        <h2 class="sl-h2" id="sl-combina-{{ section.id }}">{{ section.settings.titulo | replace: '[producto]', nombre }}</h2>
+        {%- if section.settings.bajada != blank -%}<p class="sl-combina__bajada">{{ section.settings.bajada | replace: '[producto]', nombre }}</p>{%- endif -%}
       </div>
       <div class="sl-combina__grid">{{ tarjetas }}</div>
     </div>

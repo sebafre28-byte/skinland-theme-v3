@@ -1,3 +1,4 @@
+{%- assign nombre = product.metafields.custom.nombre_corto.value | default: product.title | escape -%}
 {%- liquid
   capture rs_raw
     render 'sl-resenas-datos', product: product
@@ -24,7 +25,7 @@
   {{ 'sl-resenas.css' | asset_url | stylesheet_tag }}
   <section class="sl-resenas sl-scope" id="sl-resenas" aria-labelledby="sl-resenas-{{ section.id }}">
     <div class="sl-par__inner">
-      <h2 class="sl-h2" id="sl-resenas-{{ section.id }}">{{ section.settings.titulo }}</h2>
+      <h2 class="sl-h2" id="sl-resenas-{{ section.id }}">{{ section.settings.titulo | replace: '[producto]', nombre }}</h2>
 
       {%- if modo == 'app' -%}
         <div class="sl-resenas__app">

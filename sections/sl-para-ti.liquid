@@ -1,4 +1,5 @@
 {{ 'sl-para-ti.css' | asset_url | stylesheet_tag }}
+{%- assign nombre = product.metafields.custom.nombre_corto.value | default: product.title | escape -%}
 
 {%- liquid
   assign mf = product.metafields.custom
@@ -22,7 +23,7 @@
 {%- if si_lista.size > 0 or n_alt > 0 or no_lista.size > 0 -%}
   <section class="sl-parati sl-scope" data-sl-color="{{ color_necesidad }}" aria-labelledby="sl-parati-{{ section.id }}">
     <div class="sl-par__inner">
-      <h2 class="sl-h2" id="sl-parati-{{ section.id }}">{{ section.settings.titulo }}</h2>
+      <h2 class="sl-h2" id="sl-parati-{{ section.id }}">{{ section.settings.titulo | replace: '[producto]', nombre }}</h2>
 
       <div class="sl-parati__tarjetas">
         {%- if si_lista.size > 0 -%}

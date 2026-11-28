@@ -99,8 +99,8 @@
         "coleccion_kits": "kits",
         "maximo": 2,
         "eyebrow": "Funciona mejor en rutina",
-        "titulo": "Combínalo con estos productos",
-        "bajada": "Está pensado para usarse junto a otros pasos. Mira en qué rutinas y kits va y cuánto te ahorras llevándolos juntos.",
+        "titulo": "[producto] va en estas rutinas",
+        "bajada": "Mira en qué rutinas y kits va y cuánto te ahorras llevándolos juntos.",
         "texto_incluye": "Productos incluidos",
         "texto_este": "Este producto",
         "texto_por_separado": "Si compras los productos por separado pagarías",
@@ -116,8 +116,8 @@
       "settings": {
         "maximo": 3,
         "eyebrow": "Para sacarle más partido",
-        "titulo": "Completa tu rutina",
-        "bajada": "Productos que se llevan bien con este paso.",
+        "titulo": "Completa tu rutina con [producto]",
+        "bajada": "Productos de otros pasos que se llevan bien con [producto].",
         "texto_agregar": "Agregar",
         "texto_ver": "Ver opciones",
         "texto_agotado": "Agotado",
@@ -127,7 +127,7 @@
     "uso": {
       "type": "sl-uso",
       "settings": {
-        "titulo": "Cómo se usa",
+        "titulo": "Cómo se usa [producto]",
         "manana": "Mañana",
         "noche": "Noche",
         "manana_noche": "Mañana y noche",
@@ -138,7 +138,7 @@
     "para_ti": {
       "type": "sl-para-ti",
       "settings": {
-        "titulo": "¿Es para ti?",
+        "titulo": "¿[producto] es para ti?",
         "titulo_si": "Sí, si…",
         "titulo_otra": "Mejor otra opción, si…",
         "aviso_prefijo": "Importante:"
@@ -147,7 +147,7 @@
     "ingredientes": {
       "type": "sl-ingredientes",
       "settings": {
-        "titulo": "Ingredientes clave",
+        "titulo": "Ingredientes de [producto]",
         "texto_inci": "Ver ingredientes completos (INCI)",
         "titulo_inci": "Ingredientes completos (INCI)",
         "cerrar_aria": "Cerrar"
@@ -177,7 +177,7 @@
     "resenas": {
       "type": "sl-resenas",
       "settings": {
-        "titulo": "Lo que dicen quienes la usan",
+        "titulo": "Lo que dicen de [producto]",
         "maximo": 6,
         "chip_verificada": "Compra verificada",
         "estrellas_aria": "[n] de 5 estrellas",
@@ -188,7 +188,7 @@
     "faq": {
       "type": "sl-faq",
       "settings": {
-        "titulo": "Preguntas frecuentes",
+        "titulo": "Preguntas sobre [producto]",
         "globales": [],
         "texto_aly": "¿Otra duda? Pregúntale a Aly →",
         "texto_whatsapp": "¿Otra duda? Escríbenos por WhatsApp →"

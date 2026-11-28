@@ -1,4 +1,5 @@
 {{ 'sl-ingredientes.css' | asset_url | stylesheet_tag }}
+{%- assign nombre = product.metafields.custom.nombre_corto.value | default: product.title | escape -%}
 
 {%- capture color_nec -%}{% render 'sl-color-necesidad', product: product %}{%- endcapture -%}
 {%- assign color_nec = color_nec | strip -%}
@@ -78,7 +79,7 @@
 {%- if total > 0 -%}
   <section class="sl-ingredientes sl-scope" data-sl-color="{{ color_nec }}" aria-labelledby="sl-ingredientes-{{ section.id }}" data-sl-ingredientes data-sl-omitidos="{{ omitidos }}">
     <div class="sl-par__inner">
-      <h2 class="sl-h2" id="sl-ingredientes-{{ section.id }}">{{ section.settings.titulo }}</h2>
+      <h2 class="sl-h2" id="sl-ingredientes-{{ section.id }}">{{ section.settings.titulo | replace: '[producto]', nombre }}</h2>
       <ul class="sl-ingredientes__lista" role="list">
         {%- for item in items -%}
           {%- assign partes = item | split: '::' -%}
@@ -97,7 +98,7 @@
         <dialog class="sl-inci" data-sl-inci aria-labelledby="sl-inci-titulo-{{ section.id }}">
           <div class="sl-inci__panel">
             <div class="sl-inci__cabecera">
-              <h3 class="sl-inci__titulo" id="sl-inci-titulo-{{ section.id }}">{{ section.settings.titulo_inci }}</h3>
+              <h3 class="sl-inci__titulo" id="sl-inci-titulo-{{ section.id }}">{{ section.settings.titulo_inci | replace: '[producto]', nombre }}</h3>
               <button type="button" class="sl-inci__cerrar" data-sl-inci-cerrar autofocus aria-label="{{ section.settings.cerrar_aria }}">
                 {% render 'sl-icon', name: 'close', size: 20 %}
               </button>

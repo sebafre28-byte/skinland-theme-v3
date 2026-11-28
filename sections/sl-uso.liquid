@@ -1,5 +1,6 @@
 {{ 'sl-uso.css' | asset_url | stylesheet_tag }}
 
+{%- assign nombre = product.metafields.custom.nombre_corto.value | default: product.title | escape -%}
 {%- liquid
   assign componentes = product.metafields.custom.routine_products.value
   assign modo_uso = product.metafields.custom.modo_uso.value
@@ -17,7 +18,7 @@
 {%- if hay_uso or modo_uso != blank -%}
   <section class="sl-uso sl-scope" aria-labelledby="sl-uso-{{ section.id }}">
     <div class="sl-par__inner">
-      <h2 class="sl-h2" id="sl-uso-{{ section.id }}">{{ section.settings.titulo }}</h2>
+      <h2 class="sl-h2" id="sl-uso-{{ section.id }}">{{ section.settings.titulo | replace: '[producto]', nombre }}</h2>
 
       {%- if hay_uso -%}
         <div class="sl-uso__tarjetas">
@@ -108,7 +109,7 @@
               {%- for linea in lineas -%}
                 {%- assign linea = linea | strip -%}
                 {%- if linea != '' -%}
-                  <li class="sl-uso__item">{{ linea }}</li>
+                  <li class="sl-uso__item">{{ linea | replace: '[producto]', nombre }}</li>
                 {%- endif -%}
               {%- endfor -%}
             </ol>

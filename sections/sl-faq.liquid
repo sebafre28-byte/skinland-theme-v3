@@ -1,4 +1,5 @@
 {{ 'sl-faq.css' | asset_url | stylesheet_tag }}
+{%- assign nombre = product.metafields.custom.nombre_corto.value | default: product.title | escape -%}
 
 {%- liquid
   assign mf = product.metafields.custom
@@ -110,7 +111,7 @@
 {%- if items.size > 0 -%}
   <section class="sl-faq sl-scope" aria-labelledby="sl-faq-{{ section.id }}" data-sl-faq data-sl-omitidas="{{ omitidas }}">
     <div class="sl-par__inner">
-      <h2 class="sl-h2 sl-faq__titulo" id="sl-faq-{{ section.id }}">{{ section.settings.titulo }}</h2>
+      <h2 class="sl-h2 sl-faq__titulo" id="sl-faq-{{ section.id }}">{{ section.settings.titulo | replace: '[producto]', nombre }}</h2>
       <div class="sl-faq__lista">
         {%- for item in items -%}
           {%- assign qa = item | split: '####' -%}
