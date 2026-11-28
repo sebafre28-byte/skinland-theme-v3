@@ -139,3 +139,12 @@
   .sl-cart .cart__checkout-button { min-height: 48px; font-size: 16px; }
   .sl-cart__pie { padding: 0 16px 8px; font-size: 11px; line-height: 1.25; }
 }
+
+/* Franja fija sobre el total: la primera recomendación siempre se ve */
+.sl-cart__strip { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 10px; border: var(--sl-borde); border-radius: var(--sl-radio-l); background: var(--sl-lima); }
+.sl-cart__strip-foto { width: 44px; height: 44px; object-fit: contain; padding: 3px; border: var(--sl-borde); border-radius: 10px; background: var(--sl-blanco); }
+.sl-cart__strip-info { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.sl-cart__strip-titulo { font-size: 12px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; line-height: 1.2; }
+.sl-cart__strip-prod { font-size: 12px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sl-cart__strip-boton .form { margin: 0; }
+.sl-cart__strip-boton .sl-btn, a.sl-cart__strip-boton { min-height: 40px; padding-inline: 14px; font-size: 14px; }

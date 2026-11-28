@@ -364,6 +364,12 @@
       },
       {
         "type": "text",
+        "id": "sl_cart_cross_titulo_mas",
+        "label": "Venta cruzada: título del carrusel (las demás recomendaciones)",
+        "default": "Más para tu rutina"
+      },
+      {
+        "type": "text",
         "id": "sl_cart_cross_bajada",
         "label": "Venta cruzada: bajada",
         "info": "Opcional.",

@@ -385,7 +385,9 @@
               endfor
             endfor
           -%}
-          {%- capture xs_tarjetas -%}
+          {%- assign xs_tarjetas = '' -%}
+          {%- assign xs_strip = '' -%}
+          {%- comment -%} La primera recomendación va en una franja fija sobre el total (siempre visible); las demás, en el carrusel bajo los productos. {%- endcomment -%}
             {%- unless mostrar_comp -%}
               {%- for item in cart.items -%}
                 {%- if xs_n < xs_max -%}
@@ -411,6 +413,7 @@
                         {%- assign xs_k = kv[0] | strip -%}
                         {%- if xs_etq == blank and c.tags contains xs_k -%}{%- assign xs_etq = kv[1] | strip -%}{%- endif -%}
                       {%- endfor -%}
+                      {%- capture xs_card -%}
                       <div class="sl-cart__cross-card">
                         {%- if c.featured_image -%}
                           <img class="sl-cart__cross-foto" src="{{ c.featured_image | image_url: width: 160 }}" alt="" width="64" height="64" loading="lazy">
@@ -433,19 +436,48 @@
                           </product-form>
                         {%- endif -%}
                       </div>
+                      {%- endcapture -%}
+                      {%- capture xs_mini -%}
+                        <div class="sl-cart__strip">
+                          {%- if c.featured_image -%}
+                            <img class="sl-cart__strip-foto" src="{{ c.featured_image | image_url: width: 120 }}" alt="" width="44" height="44" loading="lazy">
+                          {%- endif -%}
+                          <div class="sl-cart__strip-info">
+                            <span class="sl-cart__strip-titulo">{{ settings.sl_cart_cross_titulo }}{% if xs_etq != blank %} · {{ xs_etq }}{% endif %}</span>
+                            <span class="sl-cart__strip-prod"><strong>{{ xs_precio_t }}</strong> · {{ c.title }}</span>
+                          </div>
+                          {%- if c.variants.size > 1 -%}
+                            <a class="sl-btn sl-btn--sm sl-cart__strip-boton" href="{{ c.url }}">{{ settings.sl_cart_cross_ver }}</a>
+                          {%- else -%}
+                            <product-form class="sl-cart__form sl-cart__strip-boton" data-hide-errors="true">
+                              {%- form 'product', c, id: xs_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                                <input type="hidden" name="id" value="{{ xs_var.id }}" class="product-variant-id">
+                                <button type="submit" name="add" class="sl-btn sl-btn--sm">
+                                  <span>{{ settings.sl_cart_agregar }}</span>
+                                  {%- render 'loading-spinner' -%}
+                                </button>
+                              {%- endform -%}
+                            </product-form>
+                          {%- endif -%}
+                        </div>
+                      {%- endcapture -%}
+                      {%- if xs_n == 1 -%}
+                        {%- assign xs_strip = xs_mini -%}
+                      {%- else -%}
+                        {%- assign xs_tarjetas = xs_tarjetas | append: xs_card -%}
+                      {%- endif -%}
                     {%- endunless -%}
                   {%- endif -%}
                 {%- endfor -%}
               {%- endfor -%}
             {%- endunless -%}
-          {%- endcapture -%}
-          {%- if xs_n > 0 -%}
+          {%- if xs_tarjetas != blank -%}
             <div class="sl-cart__cross">
               <div class="sl-cart__cross-cab">
-                <p class="sl-cart__cross-titulo">{{ settings.sl_cart_cross_titulo }}</p>
+                <p class="sl-cart__cross-titulo">{{ settings.sl_cart_cross_titulo_mas }}</p>
                 {%- if settings.sl_cart_cross_bajada != blank -%}<p class="sl-cart__cross-bajada">{{ settings.sl_cart_cross_bajada }}</p>{%- endif -%}
               </div>
-              <div class="sl-cart__cross-lista" tabindex="0" role="region" aria-label="{{ settings.sl_cart_cross_titulo | escape }}">{{ xs_tarjetas }}</div>
+              <div class="sl-cart__cross-lista" tabindex="0" role="region" aria-label="{{ settings.sl_cart_cross_titulo_mas | escape }}">{{ xs_tarjetas }}</div>
             </div>
           {%- endif -%}
         {%- endif -%}
@@ -454,6 +486,7 @@
       <div class="drawer__footer">
         <div class="cart-drawer__footer">
         {%- if cart != empty -%}
+          {{ xs_strip }}
 
           {%- if mostrar_comp -%}
             {%- assign comp_precio_t = comp_var.price | money_without_trailing_zeros -%}
