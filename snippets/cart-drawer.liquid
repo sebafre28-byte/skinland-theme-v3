@@ -375,6 +375,7 @@
           {%- liquid
             assign xs_n = 0
             assign xs_max = settings.sl_cart_cross_max | default: 4
+            assign xs_pares = settings.sl_cart_cross_etiquetas | split: ','
             assign xs_ids = '|'
             assign en_carrito = '|'
             for item in cart.items
@@ -404,11 +405,20 @@
                       {%- assign xs_var = c.selected_or_first_available_variant -%}
                       {%- assign xs_precio_t = xs_var.price | money_without_trailing_zeros -%}
                       {%- assign xs_form_id = 'sl-cart-cross-' | append: c.id -%}
+                      {%- assign xs_etq = '' -%}
+                      {%- for par in xs_pares -%}
+                        {%- assign kv = par | split: '=' -%}
+                        {%- assign xs_k = kv[0] | strip -%}
+                        {%- if xs_etq == blank and c.tags contains xs_k -%}{%- assign xs_etq = kv[1] | strip -%}{%- endif -%}
+                      {%- endfor -%}
                       <div class="sl-cart__cross-card">
                         {%- if c.featured_image -%}
                           <img class="sl-cart__cross-foto" src="{{ c.featured_image | image_url: width: 160 }}" alt="" width="64" height="64" loading="lazy">
                         {%- endif -%}
-                        <p class="sl-cart__cross-texto">{{ settings.sl_cart_cross_texto | replace: '[producto]', c.title | replace: '[precio]', xs_precio_t }}</p>
+                        <div class="sl-cart__cross-info">
+                          {%- if xs_etq != blank -%}<span class="sl-cart__cross-etiqueta">{{ xs_etq }}</span>{%- endif -%}
+                          <p class="sl-cart__cross-texto">{{ settings.sl_cart_cross_texto | replace: '[producto]', c.title | replace: '[precio]', xs_precio_t }}</p>
+                        </div>
                         {%- if c.variants.size > 1 -%}
                           <a class="sl-btn sl-btn--sm sl-cart__cross-boton" href="{{ c.url }}">{{ settings.sl_cart_cross_ver }}</a>
                         {%- else -%}
@@ -431,7 +441,10 @@
           {%- endcapture -%}
           {%- if xs_n > 0 -%}
             <div class="sl-cart__cross">
-              <p class="sl-cart__cross-titulo">{{ settings.sl_cart_cross_titulo }}</p>
+              <div class="sl-cart__cross-cab">
+                <p class="sl-cart__cross-titulo">{{ settings.sl_cart_cross_titulo }}</p>
+                {%- if settings.sl_cart_cross_bajada != blank -%}<p class="sl-cart__cross-bajada">{{ settings.sl_cart_cross_bajada }}</p>{%- endif -%}
+              </div>
               <div class="sl-cart__cross-lista" tabindex="0" role="region" aria-label="{{ settings.sl_cart_cross_titulo | escape }}">{{ xs_tarjetas }}</div>
             </div>
           {%- endif -%}

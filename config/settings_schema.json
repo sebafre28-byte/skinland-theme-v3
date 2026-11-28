@@ -351,7 +351,7 @@
         "type": "text",
         "id": "sl_cart_cross_titulo",
         "label": "Venta cruzada: título",
-        "default": "Completa tu pedido"
+        "default": "Completa tu rutina"
       },
       {
         "type": "range",
@@ -361,6 +361,20 @@
         "max": 6,
         "step": 1,
         "default": 4
+      },
+      {
+        "type": "text",
+        "id": "sl_cart_cross_bajada",
+        "label": "Venta cruzada: bajada",
+        "info": "Opcional.",
+        "default": "Combinan con lo que ya llevas"
+      },
+      {
+        "type": "textarea",
+        "id": "sl_cart_cross_etiquetas",
+        "label": "Venta cruzada: etiqueta de cada producto",
+        "info": "Formato: etiqueta=Nombre, separado por comas. Se usa la primera que coincida.",
+        "default": "categoria-limpiador=Limpiador, categoria-serum=Sérum, categoria-crema=Crema, categoria-hidratante=Crema, categoria-protector-solar=Protector solar, categoria-spf=Protector solar, categoria-spot-patch=Parche"
       },
       {
         "type": "text",
