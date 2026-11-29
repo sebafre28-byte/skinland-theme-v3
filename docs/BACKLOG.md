@@ -101,3 +101,10 @@ Portadas = escena base de la IA (sin productos ni texto) + envases reales recort
 - Pendiente (necesita OK): logo que se vea bien en modo nocturno. Hay que subir la imagen desde una URL pública (no por texto copiado). `assets/sl-logo-email.png` quedó en el tema como fuente; imágenes en Klaviyo sin uso: 387856451 y 388160221 (la 387856451 está corrupta).
 - Pendiente: los 20 correos del flujo checkout tienen "skinland." como texto en Cormorant Garamond (fuente vieja de Sense), no el logo. Proponer igualarlos al encabezado con imagen (necesita OK).
 - Aviso: la conexión de Shopify de la sesión apuntaba a otra tienda (Ecoms); no se usó.
+
+## 29-nov · Cambios de datos en los productos a anunciar (con OK de Sebastián)
+- **Dr.Althea 345 (8468503396543)** · `custom.modo_uso`: ahora nombra el producto con `[producto]`. Antes: "Lava el rostro con un limpiador suave antes de aplicar la crema.\nAplica primero productos más ligeros como tónico, sérum o ampoule.\nUsa una cantidad adecuada como último o penúltimo paso de la rutina.\nAplica también en zonas con rojeces o brotes como apoyo localizado."
+- **345** · `custom.faq`: en la primera respuesta, "porque es ligera, no comedogénica y ayuda a calmar la piel" → "porque su textura es ligera y ayuda a calmar la piel". El campo antiguo `custom.beneficios` (no usado por V3) aún dice "No comedogénico".
+- **345** · `custom.complementos_recomendados` (antes vacío): Relief Sun Rice + Probiotics y Round Lab Pine Calming Cica Ampoule.
+- **Madeca (8468548878527)** · `custom.complementos_recomendados` (antes vacío): Relief Sun Rice + Probiotics y HaruHaru Wonder Black Rice Soft Cleansing Gel (se eligió en vez de MIXSOON por tipo de piel y stock).
+- Deshacer: dejar vacío `complementos_recomendados` (vuelven los automáticos) y restaurar los textos anteriores de arriba.
