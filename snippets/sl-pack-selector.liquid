@@ -1,0 +1,67 @@
+{%- comment -%}
+  Selector "1 unidad / Pack x2" para la ficha de producto suelto.
+  Parámetros: producto, variante, form_id (formulario nativo de la ficha), ajustes (section.settings del hero), color.
+  Solo muestra el precio del pack y cambia la cantidad del formulario nativo (assets/sl-pack.js). Sin JS queda "1 unidad".
+{%- endcomment -%}
+{%- capture pack_raw -%}{% render 'sl-pack-datos', producto: producto, variante: variante %}{%- endcapture -%}
+{%- assign pk = pack_raw | strip | split: '|' -%}
+{%- if pk.size == 3 -%}
+  {{ 'sl-pack.css' | asset_url | stylesheet_tag }}
+  {%- liquid
+    assign precio = variante.price
+    assign pack_c = pk[0] | plus: 0
+    assign ahorro_c = pk[1] | plus: 0
+    assign stock_ok = pk[2]
+    assign umbral = settings.sl_envio_gratis_umbral | times: 100
+    assign por_unidad = pack_c | divided_by: 2
+    assign precio_t = precio | money_without_trailing_zeros
+    assign pack_t = pack_c | money_without_trailing_zeros
+    assign dos_t = precio | times: 2 | money_without_trailing_zeros
+    assign ahorro_t = ahorro_c | money_without_trailing_zeros
+    assign por_unidad_t = por_unidad | money_without_trailing_zeros
+    assign sub_pack = ajustes.pack_cu | replace: '[precio]', por_unidad_t
+    assign acumulado = pack_c | plus: cart.total_price
+    if umbral > 0 and acumulado >= umbral
+      assign sub_pack = sub_pack | append: ' ' | append: ajustes.pack_envio
+    endif
+    assign titulo_id = 'sl-pack-titulo-' | append: producto.id
+  -%}
+  <div
+    class="sl-pack"
+    data-sl-pack
+    data-form="{{ form_id }}"
+    data-default="{{ ajustes.sl_pack_default | default: '2' }}"
+    data-pack-ok="{{ stock_ok }}"
+    data-sl-color="{{ color }}"
+  >
+    <div class="sl-pack__cab">
+      <h2 class="sl-pack__titulo" id="{{ titulo_id }}">{{ ajustes.pack_titulo }}</h2>
+      <span class="sl-pack__nota">{{ ajustes.pack_nota }}</span>
+    </div>
+    <div class="sl-pack__opciones" role="group" aria-labelledby="{{ titulo_id }}">
+      <button type="button" class="sl-pack__op" data-sl-pack-op="1" aria-pressed="true">
+        <span class="sl-pack__marca" aria-hidden="true">{% render 'sl-icon', name: 'check', size: 14 %}</span>
+        <span class="sl-pack__texto">
+          <strong class="sl-pack__nombre">{{ ajustes.pack_una }}</strong>
+          <span class="sl-pack__sub">{{ ajustes.pack_una_nota }}</span>
+        </span>
+        <span class="sl-pack__precio">{{ precio_t }}</span>
+      </button>
+      <button type="button" class="sl-pack__op" data-sl-pack-op="2" aria-pressed="false" {% unless stock_ok == 'true' %}disabled{% endunless %}>
+        {%- if stock_ok == 'true' -%}
+          <span class="sl-sticker sl-pack__ahorro">−{{ ahorro_t }}</span>
+        {%- endif -%}
+        <span class="sl-pack__marca" aria-hidden="true">{% render 'sl-icon', name: 'check', size: 14 %}</span>
+        <span class="sl-pack__texto">
+          <span class="sl-pack__linea"><strong class="sl-pack__nombre">{{ ajustes.pack_dos }}</strong>{% if stock_ok == 'true' %}<span class="sl-pack__chip">{{ ajustes.pack_chip }}</span>{% endif %}</span>
+          <span class="sl-pack__sub">{% if stock_ok == 'true' %}{{ sub_pack }}{% else %}{{ ajustes.pack_sin_stock }}{% endif %}</span>
+        </span>
+        <span class="sl-pack__precios">
+          <span class="sl-pack__precio">{{ pack_t }}</span>
+          {%- if stock_ok == 'true' -%}<s class="sl-pack__tachado">{{ dos_t }}</s>{%- endif -%}
+        </span>
+      </button>
+    </div>
+  </div>
+  <script src="{{ 'sl-pack.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}

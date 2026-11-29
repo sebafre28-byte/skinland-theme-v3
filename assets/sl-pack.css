@@ -1,0 +1,22 @@
+/* sl-pack · selector "1 unidad / Pack x2" (SPECS §1: tarjetas blancas, borde 2px tinta, radio 18, la elegida con el color de la necesidad) */
+.sl-pack { display: flex; flex-direction: column; gap: 10px; }
+.sl-pack__cab { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.sl-pack__titulo { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.sl-pack__nota { font-size: 13px; opacity: .8; text-align: right; }
+.sl-pack__opciones { display: flex; flex-direction: column; gap: 12px; }
+.sl-pack__op { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 76px; padding: 14px 14px 14px 12px; border: var(--sl-borde); border-radius: 18px; background: var(--sl-blanco); color: var(--sl-tinta); font: inherit; text-align: left; cursor: pointer; }
+.sl-pack__op[aria-pressed='true'] { background: var(--sl-necesidad, var(--sl-menta)); box-shadow: 4px 4px 0 var(--sl-tinta); }
+.sl-pack__op:disabled { opacity: .55; cursor: not-allowed; }
+.sl-pack__marca { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: var(--sl-borde); border-radius: 50%; background: var(--sl-blanco); color: var(--sl-blanco); }
+.sl-pack__marca svg { display: none; }
+.sl-pack__op[aria-pressed='true'] .sl-pack__marca { background: var(--sl-tinta); }
+.sl-pack__op[aria-pressed='true'] .sl-pack__marca svg { display: block; }
+.sl-pack__texto { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sl-pack__linea { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.sl-pack__nombre { font-family: var(--sl-font-display); font-size: 18px; font-weight: 700; letter-spacing: -.02em; }
+.sl-pack__sub { font-size: 13px; line-height: 1.3; opacity: .85; }
+.sl-pack__chip { padding: 1px 8px; border-radius: 999px; background: var(--sl-tinta); color: var(--sl-blanco); font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.sl-pack__precios { display: flex; flex-direction: column; align-items: flex-end; }
+.sl-pack__precio { font-family: var(--sl-font-display); font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+.sl-pack__tachado { font-size: 12px; opacity: .8; }
+.sl-pack__ahorro { position: absolute; top: -13px; right: 16px; transform: rotate(-4deg); }

@@ -7,6 +7,18 @@
   assign disponible = variante.available
   assign form_id = 'sl-form-' | append: product.id
   assign comp_form_id = 'sl-form-comp-' | append: product.id
+  assign comp_form_pack_id = 'sl-form-comp-pack-' | append: product.id
+
+  capture pack_raw
+    render 'sl-pack-datos', producto: product, variante: variante
+  endcapture
+  assign pk = pack_raw | strip | split: '|'
+  assign hay_pack = false
+  if section.settings.pack_activo and pk.size == 3
+    assign hay_pack = true
+    assign pack_c = pk[0] | plus: 0
+    assign pack_t = pack_c | money_without_trailing_zeros
+  endif
 
   capture bs_raw
     render 'sl-bundle-sum', product: product
@@ -294,12 +306,17 @@
             </dl>
           {%- endif -%}
 
+          {%- if hay_pack -%}
+            {% render 'sl-pack-selector', producto: product, variante: variante, form_id: form_id, ajustes: section.settings, color: color_necesidad %}
+          {%- endif -%}
+
           <product-form class="sl-form" data-section-id="{{ section.id }}">
             <div class="product-form__error-message-wrapper sl-form__error" role="alert" hidden>
               <span class="product-form__error-message"></span>
             </div>
             {%- form 'product', product, id: form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
               <input type="hidden" name="id" value="{{ variante.id }}" class="product-variant-id" {% unless disponible %}disabled{% endunless %}>
+              {%- if hay_pack -%}<input type="hidden" name="quantity" value="1">{%- endif -%}
               <button
                 id="ProductSubmitButton-{{ section.id }}"
                 type="submit"
@@ -307,7 +324,7 @@
                 class="sl-btn sl-btn--compra sl-btn--block product-form__submit"
                 {% unless disponible %}disabled{% endunless %}
               >
-                <span>
+                <span{% if hay_pack %} data-sl-pack-texto data-texto1="{{ cta | append: ' · ' | append: precio_texto | escape }}" data-texto2="{{ settings.sl_pack_boton | replace: '[precio]', pack_t | escape }}"{% endif %}>
                   {%- if disponible -%}
                     {{ cta }} · {{ precio_texto }}
                   {%- else -%}
@@ -333,6 +350,30 @@
             </p>
           {%- endif -%}
 
+          {%- if hay_pack -%}
+            <div data-sl-pack-envio="1">
+              {% render 'sl-envio-gratis',
+                product: product,
+                precio: precio,
+                texto_incluido: section.settings.envio_incluido,
+                texto_falta: section.settings.envio_falta,
+                texto_complemento: section.settings.envio_complemento,
+                texto_agregar: section.settings.envio_agregar,
+                comp_form_id: comp_form_id
+              %}
+            </div>
+            <div data-sl-pack-envio="2" hidden>
+              {% render 'sl-envio-gratis',
+                product: product,
+                precio: pack_c,
+                texto_incluido: section.settings.envio_incluido,
+                texto_falta: section.settings.envio_falta,
+                texto_complemento: section.settings.envio_complemento,
+                texto_agregar: section.settings.envio_agregar,
+                comp_form_id: comp_form_pack_id
+              %}
+            </div>
+          {%- else -%}
           {% render 'sl-envio-gratis',
             product: product,
             precio: precio,
@@ -342,6 +383,7 @@
             texto_agregar: section.settings.envio_agregar,
             comp_form_id: comp_form_id
           %}
+          {%- endif -%}
 
           {%- if product.available -%}
             {% render 'sl-entrega' %}
@@ -481,6 +523,18 @@
       "info": "Se usa si el producto no tiene routine_cta_text.",
       "default": "Comenzar mi rutina"
     },
+    { "type": "header", "content": "Selector 1 unidad / Pack x2" },
+    { "type": "checkbox", "id": "pack_activo", "label": "Mostrar el selector de pack", "default": false, "info": "Solo aparece en productos con el metacampo «Pack x2 · precio» y un ahorro real. El descuento lo aplica Shopify con un descuento automático; el tema solo muestra el precio y agrega 2 unidades." },
+    { "type": "select", "id": "sl_pack_default", "label": "Opción preseleccionada", "default": "2", "options": [{ "value": "2", "label": "Pack x2" }, { "value": "1", "label": "1 unidad" }] },
+    { "type": "text", "id": "pack_titulo", "label": "Pack: título", "default": "Elige cuántas" },
+    { "type": "text", "id": "pack_nota", "label": "Pack: nota", "default": "Precio pack aplicado en el carrito" },
+    { "type": "text", "id": "pack_una", "label": "Pack: 1 unidad", "default": "1 unidad" },
+    { "type": "text", "id": "pack_una_nota", "label": "Pack: bajada de 1 unidad", "default": "Para probarla" },
+    { "type": "text", "id": "pack_dos", "label": "Pack: nombre del pack", "default": "Pack x2" },
+    { "type": "text", "id": "pack_chip", "label": "Pack: etiqueta", "default": "Mejor precio" },
+    { "type": "text", "id": "pack_cu", "label": "Pack: bajada", "info": "Usa [precio] (por unidad).", "default": "[precio] c/u · una para ti y otra de repuesto" },
+    { "type": "text", "id": "pack_envio", "label": "Pack: texto si llega al envío gratis", "default": "· envío gratis" },
+    { "type": "text", "id": "pack_sin_stock", "label": "Pack: sin stock", "default": "Sin stock para pack" },
     {
       "type": "text",
       "id": "agotado_texto",

@@ -261,7 +261,7 @@
                         <p class="sl-cart-item__incluye"><span>{{ settings.sl_cart_incluye }}</span> {{ nombres }}</p>
                       {%- endif -%}
                       {%- for discount in item.line_level_discount_allocations -%}
-                        <p class="sl-cart-item__descuento">{{ discount.discount_application.title }}</p>
+                        <p class="sl-cart-item__descuento">{{ discount.discount_application.title }} · −{{ discount.amount | money_without_trailing_zeros }}</p>
                       {%- endfor -%}
                       {%- if ahorro_linea > 0 -%}
                         {%- assign ahorro_monto = ahorro_linea | money_without_trailing_zeros -%}

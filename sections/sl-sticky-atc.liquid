@@ -18,6 +18,17 @@
   assign bs_ahorro = bs[1] | plus: 0
 
   assign foto = product.featured_image
+
+  capture pack_raw
+    render 'sl-pack-datos', producto: product, variante: variante
+  endcapture
+  assign pk = pack_raw | strip | split: '|'
+  assign hay_pack = false
+  if pk.size == 3
+    assign hay_pack = true
+    assign pack_t = pk[0] | plus: 0 | money_without_trailing_zeros
+  endif
+  assign precio_t = precio | money_without_trailing_zeros
 -%}
 
 <div class="sl-sticky sl-scope" data-sl-sticky role="region" aria-label="{{ section.settings.etiqueta_aria | escape }}">
@@ -32,7 +43,7 @@
     {%- endif -%}
     <div class="sl-sticky__texto">
       <span class="sl-sticky__titulo">{{ product.metafields.custom.nombre_corto.value | default: product.title }}</span>
-      <span class="sl-sticky__precio">{{ precio | money_without_trailing_zeros }}</span>
+      <span class="sl-sticky__precio"{% if hay_pack %} data-sl-pack-texto data-texto1="{{ precio_t | escape }}" data-texto2="{{ pack_t | escape }}"{% endif %}>{{ precio_t }}</span>
     </div>
     <button
       type="submit"
@@ -42,7 +53,7 @@
       data-texto-agotado="{{ section.settings.agotado_texto | escape }}"
       {% unless disponible %}disabled{% endunless %}
     >
-      <span>{% if disponible %}{{ cta }}{% else %}{{ section.settings.agotado_texto }}{% endif %}</span>
+      <span{% if hay_pack %} data-sl-pack-texto data-texto1="{{ cta | escape }}" data-texto2="{{ settings.sl_pack_boton | replace: '[precio]', pack_t | escape }}"{% endif %}>{% if disponible %}{{ cta }}{% else %}{{ section.settings.agotado_texto }}{% endif %}</span>
       {%- render 'loading-spinner' -%}
     </button>
   </div>

@@ -12,6 +12,8 @@
     "hero": {
       "type": "sl-pdp-hero",
       "settings": {
+        "pack_activo": true,
+        "sl_pack_default": "2",
         "imagen_ajuste": "contain",
         "mostrar_migas": false,
         "texto_pasos": "[pasos] pasos",

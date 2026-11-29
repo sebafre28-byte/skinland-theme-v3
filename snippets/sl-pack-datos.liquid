@@ -1,0 +1,19 @@
+{%- comment -%}
+  Datos del pack x2 de un producto suelto. Parámetros: producto, variante.
+  Imprime "pack|ahorro|stock_ok" (montos en centavos, como product.price) o nada si no hay pack válido.
+  El pack viene de custom.pack_x2_precio (CLP, número entero). El descuento real lo aplica Shopify con un descuento automático:
+  aquí solo se muestra el precio y el ahorro de referencia (2 × precio − pack). Nunca se usa compare_at_price.
+{%- endcomment -%}
+{%- liquid
+  assign pack_clp = producto.metafields.custom.pack_x2_precio.value | plus: 0
+  assign precio = variante.price
+  assign pack_c = pack_clp | times: 100
+  assign ahorro_c = precio | times: 2 | minus: pack_c
+  if pack_clp > 0 and ahorro_c > 0 and variante.available
+    assign stock_ok = true
+    if variante.inventory_management == 'shopify' and variante.inventory_policy == 'deny' and variante.inventory_quantity < 2
+      assign stock_ok = false
+    endif
+    echo pack_c | append: '|' | append: ahorro_c | append: '|' | append: stock_ok
+  endif
+-%}
