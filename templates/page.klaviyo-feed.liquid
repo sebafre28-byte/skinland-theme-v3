@@ -61,7 +61,9 @@
   endfor
 
   comment
-    Productos sueltos: los que son componente de alguna rutina o kit
+    Productos sueltos: los que son componente de alguna rutina o kit,
+    y los productos individuales (tag producto-individual) aunque no estén en ninguna.
+    Sin rutina, sl-feed-componente omite "rutina" y "paso_n".
   endcomment
   for p in collections.all.products
     assign n_rp = p.metafields.custom.routine_products.value.size | default: 0
@@ -76,7 +78,7 @@
           endfor
         endif
       endfor
-      if es_componente
+      if es_componente or p.tags contains 'producto-individual'
         capture entrada
           render 'sl-feed-componente', p: p, todos: collections.all.products, umbral: umbral
         endcapture
