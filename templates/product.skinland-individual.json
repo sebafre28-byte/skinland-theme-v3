@@ -12,8 +12,6 @@
     "hero": {
       "type": "sl-pdp-hero",
       "settings": {
-        "pack_activo": true,
-        "sl_pack_default": "2",
         "imagen_ajuste": "contain",
         "mostrar_migas": false,
         "texto_pasos": "[pasos] pasos",
@@ -28,6 +26,17 @@
         "texto_resena_una": "[n] reseña",
         "resenas_minimo_promedio": 3,
         "cta_texto_defecto": "Comenzar mi rutina",
+        "pack_activo": true,
+        "sl_pack_default": "2",
+        "pack_titulo": "Elige cuántas",
+        "pack_nota": "Precio pack aplicado en el carrito",
+        "pack_una": "1 unidad",
+        "pack_una_nota": "Para probarla",
+        "pack_dos": "Pack x2",
+        "pack_chip": "Mejor precio",
+        "pack_cu": "[precio] c/u · una para ti y otra de repuesto",
+        "pack_envio": "· envío gratis",
+        "pack_sin_stock": "Sin stock para pack",
         "agotado_texto": "Agotado",
         "ayuda_intro": "¿No sabes si es para ti?",
         "ayuda_test": "Test de 1 min",
@@ -94,6 +103,17 @@
         "sentido": "inverso"
       }
     },
+    "uso": {
+      "type": "sl-uso",
+      "settings": {
+        "titulo": "Cómo se usa [producto]",
+        "manana": "Mañana",
+        "noche": "Noche",
+        "manana_noche": "Mañana y noche",
+        "etiqueta_local": "Parche",
+        "texto_local": "solo si aparece un granito"
+      }
+    },
     "combina": {
       "type": "sl-combina",
       "settings": {
@@ -124,17 +144,6 @@
         "texto_ver": "Ver opciones",
         "texto_agotado": "Agotado",
         "aviso_editor": "Esta sección se oculta: el producto no tiene complementos recomendados disponibles."
-      }
-    },
-    "uso": {
-      "type": "sl-uso",
-      "settings": {
-        "titulo": "Cómo se usa [producto]",
-        "manana": "Mañana",
-        "noche": "Noche",
-        "manana_noche": "Mañana y noche",
-        "etiqueta_local": "Parche",
-        "texto_local": "solo si aparece un granito"
       }
     },
     "para_ti": {
@@ -279,11 +288,11 @@
   "order": [
     "hero",
     "cinta",
+    "uso",
+    "ingredientes",
+    "para_ti",
     "combina",
     "complementa",
-    "uso",
-    "para_ti",
-    "ingredientes",
     "videos",
     "resenas",
     "faq",
