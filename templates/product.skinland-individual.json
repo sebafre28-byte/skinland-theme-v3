@@ -24,6 +24,9 @@
         "texto_costo_dia": "≈ [precio] al día",
         "texto_resenas": "[n] reseñas",
         "texto_resena_una": "[n] reseña",
+        "texto_resenas_int": "[n] reseñas",
+        "texto_antes": "Antes",
+        "texto_descuento": "−[pct]%",
         "resenas_minimo_promedio": 3,
         "cta_texto_defecto": "Comenzar mi rutina",
         "pack_activo": true,
@@ -42,6 +45,9 @@
         "ayuda_test": "Test de 1 min",
         "ayuda_aly": "Pregúntale a Aly",
         "envio_incluido": "Envío gratis incluido",
+        "envio_pack": "Envío gratis llevando 2",
+        "envio_pack_sub": "Elige «Pack x2» arriba",
+        "envio_incluido_sub": "Se aplica solo al pagar · no incluye Magallanes",
         "envio_falta": "Con este producto te faltan [falta] para envío gratis",
         "envio_complemento": "Suma [producto] ([precio]) y tu envío queda gratis.",
         "envio_agregar": "+ Agregar",
@@ -101,6 +107,21 @@
         "etiqueta_aria": "Lo que hace Skinland",
         "color": "menta",
         "sentido": "inverso"
+      }
+    },
+    "resenas": {
+      "type": "sl-resenas",
+      "settings": {
+        "titulo": "Lo que dicen de [producto]",
+        "maximo": 12,
+        "texto_int_cantidad": "[n] reseñas internacionales",
+        "texto_traducida": "Traducida · ver original",
+        "autora_anonima": "Reseña internacional",
+        "nota_int": "Calificación y reseñas de compradores de este producto en tiendas de otros países, traducidas al español. No son compras hechas en Skinland.",
+        "chip_verificada": "Compra verificada",
+        "estrellas_aria": "[n] de 5 estrellas",
+        "foto_alt": "Foto de [autora]",
+        "aviso_editor": "Reseñas ocultas: se muestran con reseñas manuales válidas de este producto (metaobjeto Skinland · Reseña) o con una app de reseñas y su bloque agregado aquí."
       }
     },
     "uso": {
@@ -183,17 +204,6 @@
         "aviso_editor": "Videos ocultos: se muestran los videos con permiso de uso (metaobjeto Skinland · Video). Hoy no hay ninguno cargado.",
         "reproducir_aria": "Reproducir video: [titulo]",
         "cerrar_aria": "Cerrar video"
-      }
-    },
-    "resenas": {
-      "type": "sl-resenas",
-      "settings": {
-        "titulo": "Lo que dicen de [producto]",
-        "maximo": 12,
-        "chip_verificada": "Compra verificada",
-        "estrellas_aria": "[n] de 5 estrellas",
-        "foto_alt": "Foto de [autora]",
-        "aviso_editor": "Reseñas ocultas: se muestran con reseñas manuales válidas de este producto (metaobjeto Skinland · Reseña) o con una app de reseñas y su bloque agregado aquí."
       }
     },
     "faq": {
