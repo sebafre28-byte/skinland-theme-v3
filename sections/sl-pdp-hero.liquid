@@ -283,7 +283,10 @@
               {%- comment -%} Tachado solo con un precio anterior real cargado en Shopify (compare_at_price). El % se redondea hacia abajo. {%- endcomment -%}
               {%- if variante.compare_at_price > precio -%}
                 {%- assign dcto_pct = variante.compare_at_price | minus: precio | times: 100 | divided_by: variante.compare_at_price | floor -%}
-                <s class="sl-precio-antes">{{ variante.compare_at_price | money_without_trailing_zeros }}</s>
+                <span class="sl-precio-antes">
+                  {%- if section.settings.texto_antes != blank -%}<span class="sl-precio-antes__label">{{ section.settings.texto_antes }}</span>{%- endif -%}
+                  <s>{{ variante.compare_at_price | money_without_trailing_zeros }}</s>
+                </span>
                 {%- if dcto_pct >= 1 -%}
                   <span class="sl-sticker sl-sticker--dcto">{{ section.settings.texto_descuento | replace: '[pct]', dcto_pct }}</span>
                 {%- endif -%}
@@ -542,6 +545,13 @@
       "label": "Texto de reseñas de tiendas de otros países",
       "info": "Usa [n]. Se usa con la calificación internacional (custom.resenas_int_*). Debe dejar claro que no son compras en Skinland.",
       "default": "[n] reseñas internacionales"
+    },
+    {
+      "type": "text",
+      "id": "texto_antes",
+      "label": "Etiqueta del precio anterior",
+      "info": "Va sobre el precio anterior tachado (compare-at real de Shopify).",
+      "default": "Antes"
     },
     {
       "type": "text",

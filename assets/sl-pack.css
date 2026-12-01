@@ -18,5 +18,6 @@
 .sl-pack__chip { padding: 1px 8px; border-radius: 999px; background: var(--sl-tinta); color: var(--sl-blanco); font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
 .sl-pack__precios { display: flex; flex-direction: column; align-items: flex-end; }
 .sl-pack__precio { font-family: var(--sl-font-display); font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
-.sl-pack__tachado { font-size: 12px; opacity: .8; }
+/* Precio anterior tachado con línea visible (anula la cajita punteada de .sl-scope s) */
+.sl-scope .sl-pack__tachado { display: inline; padding: 0; border: 0; background: none; color: var(--sl-texto-2); font-size: 14px; font-weight: 700; text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--sl-tinta); white-space: nowrap; }
 .sl-pack__ahorro { position: absolute; top: -13px; right: 16px; transform: rotate(-4deg); }

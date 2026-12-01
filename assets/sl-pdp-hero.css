@@ -178,7 +178,10 @@
 }
 
 /* Precio anterior real (compare-at) y sticker de descuento */
-.sl-precio-antes { font-size: 18px; font-weight: 600; opacity: .7; }
+/* Precio anterior: etiqueta "Antes" arriba y el monto tachado con línea gruesa (anula la cajita punteada de .sl-scope s, que es para "por separado") */
+.sl-precio-antes { display: inline-flex; flex-direction: column; flex: none; line-height: 1.1; color: var(--sl-texto-2); }
+.sl-precio-antes__label { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.sl-scope .sl-precio-antes s { display: inline; padding: 0; border: 0; background: none; color: var(--sl-texto-2); font-size: 20px; font-weight: 700; text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--sl-tinta); }
 .sl-sticker--dcto { background: var(--sl-lima); }
 .sl-resenas-link--int { border-style: solid; background: var(--sl-blanco); }
 
