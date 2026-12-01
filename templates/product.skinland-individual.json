@@ -189,7 +189,7 @@
       "type": "sl-resenas",
       "settings": {
         "titulo": "Lo que dicen de [producto]",
-        "maximo": 6,
+        "maximo": 12,
         "chip_verificada": "Compra verificada",
         "estrellas_aria": "[n] de 5 estrellas",
         "foto_alt": "Foto de [autora]",
@@ -288,13 +288,13 @@
   "order": [
     "hero",
     "cinta",
+    "resenas",
     "uso",
     "para_ti",
     "ingredientes",
     "combina",
     "complementa",
     "videos",
-    "resenas",
     "faq",
     "cta_final",
     "rutinas",

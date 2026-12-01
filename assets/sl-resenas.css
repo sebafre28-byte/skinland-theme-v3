@@ -14,3 +14,22 @@
 @media screen and (min-width: 990px) {
   .sl-resenas { padding: 64px 0; }
 }
+
+/* Calificación internacional (tiendas de otros países). Siempre rotulada como tal y con link a la reseña original. */
+.sl-resenas__resumen { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: var(--sl-borde); border-radius: var(--sl-radio-l); background: var(--sl-lima); box-shadow: 4px 4px 0 var(--sl-tinta); }
+.sl-resenas__nota { font-family: var(--sl-font-display); font-size: 46px; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+.sl-resenas__resumen-txt { display: flex; flex-direction: column; gap: 2px; }
+.sl-resenas__resumen .sl-resenas__estrellas { font-size: 22px; letter-spacing: 2px; line-height: 1; }
+.sl-resenas__cantidad { font-size: 14px; font-weight: 600; }
+.sl-resenas__carrusel { display: flex; gap: 12px; margin: 4px -16px 0; padding: 6px 16px 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; list-style: none; -webkit-overflow-scrolling: touch; }
+.sl-resenas__carrusel > .sl-resena { flex: 0 0 82%; scroll-snap-align: start; box-shadow: 4px 4px 0 var(--sl-tinta); }
+.sl-resena--ext .sl-resena__texto { font-size: 16px; }
+.sl-resena__fuente { margin-top: 2px; font-size: 12px; color: var(--sl-texto-2); text-decoration: underline; }
+.sl-resenas__legal { margin: 0; font-size: 12px; line-height: 1.4; color: var(--sl-texto-2); }
+@media screen and (min-width: 750px) {
+  .sl-resenas__carrusel > .sl-resena { flex-basis: 46%; }
+}
+@media screen and (min-width: 990px) {
+  .sl-resenas__carrusel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 4px 0 0; padding: 0 6px 6px 0; overflow: visible; }
+  .sl-resenas__resumen { align-self: flex-start; }
+}

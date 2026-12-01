@@ -18,6 +18,8 @@
     assign modo = 'app'
   elsif origen == 'manual'
     assign modo = 'manual'
+  elsif origen == 'int'
+    assign modo = 'int'
   endif
 -%}
 
@@ -27,7 +29,59 @@
     <div class="sl-par__inner">
       <h2 class="sl-h2" id="sl-resenas-{{ section.id }}">{{ section.settings.titulo | replace: '[producto]', nombre }}</h2>
 
-      {%- if modo == 'app' -%}
+      {%- if modo == 'int' -%}
+        {%- comment -%}
+          Calificación y reseñas de compradores en tiendas de otros países (no son compras en Skinland).
+          Nota y cantidad: custom.resenas_int_nota / custom.resenas_int_cantidad. Reseñas: metaobjeto skinland_resena_ext
+          (producto, autora, texto, url de la reseña original; país, estrellas y fecha opcionales). Siempre con link a la original.
+        {%- endcomment -%}
+        {%- liquid
+          capture n_txt
+            render 'sl-miles', numero: rs[0]
+          endcapture
+          assign n_txt = n_txt | strip
+          assign nota = rs[1] | times: 1.0
+          assign nota_txt = rs[1] | replace: '.', ','
+          assign llenas = nota | round
+        -%}
+        <div class="sl-resenas__resumen">
+          <span class="sl-resenas__nota">{{ nota_txt }}</span>
+          <span class="sl-resenas__resumen-txt">
+            <span class="sl-resenas__estrellas" role="img" aria-label="{{ section.settings.estrellas_aria | replace: '[n]', nota_txt }}">
+              {%- for i in (1..5) -%}{% if i <= llenas %}★{% else %}☆{% endif %}{%- endfor -%}
+            </span>
+            <span class="sl-resenas__cantidad">{{ section.settings.texto_int_cantidad | replace: '[n]', n_txt }}</span>
+          </span>
+        </div>
+        <ul class="sl-resenas__carrusel" role="list">
+          {%- assign mostradas = 0 -%}
+          {%- for r in shop.metaobjects.skinland_resena_ext.values -%}
+            {%- if r.producto.value.id == product.id and r.texto.value != blank and r.url.value != blank and mostradas < section.settings.maximo -%}
+              {%- liquid
+                assign mostradas = mostradas | plus: 1
+                assign e = r.estrellas.value | default: 0 | plus: 0
+                assign pie = r.autora.value | default: section.settings.autora_anonima
+                if r.pais.value != blank
+                  assign pie = pie | append: ' · ' | append: r.pais.value
+                endif
+              -%}
+              <li class="sl-resena sl-resena--ext">
+                {%- if e >= 1 and e <= 5 -%}
+                  <span class="sl-resena__estrellas" role="img" aria-label="{{ section.settings.estrellas_aria | replace: '[n]', e }}">
+                    {%- for i in (1..5) -%}{% if i <= e %}★{% else %}☆{% endif %}{%- endfor -%}
+                  </span>
+                {%- endif -%}
+                <p class="sl-resena__texto">“{{ r.texto.value | escape }}”</p>
+                <p class="sl-resena__autora">{{ pie | escape }}</p>
+                <a class="sl-resena__fuente" href="{{ r.url.value }}" target="_blank" rel="nofollow noopener">{{ section.settings.texto_traducida }}</a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+        {%- if section.settings.nota_int != blank -%}
+          <p class="sl-resenas__legal">{{ section.settings.nota_int }}</p>
+        {%- endif -%}
+      {%- elsif modo == 'app' -%}
         <div class="sl-resenas__app">
           {%- for block in section.blocks -%}
             {%- case block.type -%}
@@ -97,9 +151,34 @@
       "id": "maximo",
       "label": "Máximo de reseñas a mostrar",
       "min": 3,
-      "max": 12,
+      "max": 20,
       "step": 1,
       "default": 6
+    },
+    {
+      "type": "text",
+      "id": "texto_int_cantidad",
+      "label": "Cantidad de reseñas internacionales",
+      "info": "Usa [n]. Debe dejar claro que no son compras en Skinland.",
+      "default": "[n] reseñas internacionales"
+    },
+    {
+      "type": "text",
+      "id": "texto_traducida",
+      "label": "Link a la reseña original",
+      "default": "Traducida · ver original"
+    },
+    {
+      "type": "text",
+      "id": "autora_anonima",
+      "label": "Autora cuando no hay nombre",
+      "default": "Reseña internacional"
+    },
+    {
+      "type": "textarea",
+      "id": "nota_int",
+      "label": "Aclaración de reseñas internacionales",
+      "default": "Calificación y reseñas de compradores de este producto en tiendas de otros países, traducidas al español. No son compras hechas en Skinland."
     },
     {
       "type": "text",
@@ -126,7 +205,7 @@
       "id": "aviso_editor",
       "label": "Aviso en el editor",
       "info": "Solo se ve dentro del editor del tema, no en la tienda.",
-      "default": "Reseñas ocultas: se muestran con reseñas manuales válidas de este producto (metaobjeto Skinland · Reseña) o con una app de reseñas y su bloque agregado aquí."
+      "default": "Reseñas ocultas: se muestran con una app de reseñas, con reseñas manuales válidas (Skinland · Reseña) o con la calificación internacional del producto (custom.resenas_int_*)."
     }
   ],
   "blocks": [

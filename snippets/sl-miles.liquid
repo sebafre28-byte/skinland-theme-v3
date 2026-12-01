@@ -1,0 +1,13 @@
+{%- comment -%}
+  Entero con punto de miles (4302 → 4.302). Parámetro: numero. Hasta 999.999.
+{%- endcomment -%}
+{%- liquid
+  assign n = numero | plus: 0
+  if n >= 1000
+    assign miles = n | divided_by: 1000
+    assign resto = n | modulo: 1000 | prepend: '00' | slice: -3, 3
+    echo miles | append: '.' | append: resto
+  else
+    echo n
+  endif
+-%}
