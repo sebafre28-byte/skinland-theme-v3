@@ -2,6 +2,8 @@
   Envío gratis: chip si el precio más lo que ya hay en el carrito llega al umbral; si no, barra de progreso + complemento sugerido.
   Parámetros: product, precio (centavos), texto_incluido, texto_falta ("[falta]"),
   texto_complemento ("[producto]", "[precio]"), texto_agregar, comp_form_id.
+  Opcionales: pack_precio (centavos) y texto_pack. Si 1 unidad no llega al umbral pero el pack sí,
+  se muestra texto_pack ("Envío gratis llevando 2") en vez de la barra.
   El complemento se agrega con un <product-form> nativo (otro formulario de Dawn), sin fetch propio.
 {%- endcomment -%}
 {%- liquid
@@ -16,10 +18,19 @@
       assign falta = umbral | minus: acumulado
     endif
   endif
+  assign pack_llega = false
+  if falta > 0 and texto_pack != blank and pack_precio > 0
+    assign acumulado_pack = pack_precio | plus: cart.total_price
+    if acumulado_pack >= umbral
+      assign pack_llega = true
+    endif
+  endif
 -%}
 {%- if mostrar -%}
   {%- if falta == 0 -%}
     <p class="sl-envio sl-envio--incluido"><span class="sl-chip sl-chip--ok">{% render 'sl-icon', name: 'check', size: 14 %}{{ texto_incluido }}</span></p>
+  {%- elsif pack_llega -%}
+    <p class="sl-envio sl-envio--incluido"><span class="sl-chip">{% render 'sl-icon', name: 'truck', size: 14 %}{{ texto_pack }}</span></p>
   {%- else -%}
     {%- liquid
       assign progreso = acumulado | times: 100 | divided_by: umbral

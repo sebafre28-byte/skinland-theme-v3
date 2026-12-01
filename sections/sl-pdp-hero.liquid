@@ -14,10 +14,14 @@
   endcapture
   assign pk = pack_raw | strip | split: '|'
   assign hay_pack = false
+  assign pack_envio_c = 0
   if section.settings.pack_activo and pk.size == 3
     assign hay_pack = true
     assign pack_c = pk[0] | plus: 0
     assign pack_t = pack_c | money_without_trailing_zeros
+    if pk[2] == 'true'
+      assign pack_envio_c = pack_c
+    endif
   endif
 
   capture bs_raw
@@ -355,6 +359,8 @@
               {% render 'sl-envio-gratis',
                 product: product,
                 precio: precio,
+                pack_precio: pack_envio_c,
+                texto_pack: section.settings.envio_pack,
                 texto_incluido: section.settings.envio_incluido,
                 texto_falta: section.settings.envio_falta,
                 texto_complemento: section.settings.envio_complemento,
@@ -568,6 +574,12 @@
       "id": "envio_incluido",
       "label": "Chip cuando ya llega",
       "default": "Envío gratis incluido"
+    },
+    {
+      "type": "text",
+      "id": "envio_pack",
+      "label": "Chip en 1 unidad cuando el pack llega al envío gratis",
+      "default": "Envío gratis llevando 2"
     },
     {
       "type": "text",
