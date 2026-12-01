@@ -199,18 +199,27 @@
           <h1 class="sl-h1 sl-buybox__titulo{% if pasos == 0 %} sl-buybox__titulo--suelto{% endif %}">{{ product.title }}</h1>
 
           {%- if rating_n >= 1 -%}
-            {%- if rating_n == 1 -%}
-              {%- assign resenas_texto = section.settings.texto_resena_una | replace: '[n]', rating_n -%}
-            {%- else -%}
-              {%- assign resenas_texto = section.settings.texto_resenas | replace: '[n]', rating_n -%}
-            {%- endif -%}
-            <a class="sl-resenas-link" href="#sl-resenas">
+            {%- liquid
+              capture n_txt
+                render 'sl-miles', numero: rating_n
+              endcapture
+              assign n_txt = n_txt | strip
+              if rs[2] == 'int'
+                assign resenas_texto = section.settings.texto_resenas_int | replace: '[n]', n_txt
+              elsif rating_n == 1
+                assign resenas_texto = section.settings.texto_resena_una | replace: '[n]', n_txt
+              else
+                assign resenas_texto = section.settings.texto_resenas | replace: '[n]', n_txt
+              endif
+              assign nota_txt = rs[1] | replace: '.', ','
+            -%}
+            <a class="sl-resenas-link{% if rs[2] == 'int' %} sl-resenas-link--int{% endif %}" href="#sl-resenas">
               {%- if rating_n >= section.settings.resenas_minimo_promedio -%}
                 <span aria-hidden="true" class="sl-resenas-link__estrellas">
                   {%- assign llenas = rating_prom | round -%}
                   {%- for i in (1..5) -%}{% if i <= llenas %}★{% else %}☆{% endif %}{%- endfor -%}
                 </span>
-                <strong>{{ rs[1] }}</strong> · {{ resenas_texto }}
+                <strong>{{ nota_txt }}</strong> · {{ resenas_texto }}
               {%- else -%}
                 {{ resenas_texto }}
               {%- endif -%}
@@ -271,6 +280,14 @@
           <div class="sl-buybox__precio">
             <div class="sl-buybox__precio-fila">
               <span class="sl-precio">{{ precio_texto }}</span>
+              {%- comment -%} Tachado solo con un precio anterior real cargado en Shopify (compare_at_price). El % se redondea hacia abajo. {%- endcomment -%}
+              {%- if variante.compare_at_price > precio -%}
+                {%- assign dcto_pct = variante.compare_at_price | minus: precio | times: 100 | divided_by: variante.compare_at_price | floor -%}
+                <s class="sl-precio-antes">{{ variante.compare_at_price | money_without_trailing_zeros }}</s>
+                {%- if dcto_pct >= 1 -%}
+                  <span class="sl-sticker sl-sticker--dcto">{{ section.settings.texto_descuento | replace: '[pct]', dcto_pct }}</span>
+                {%- endif -%}
+              {%- endif -%}
               {%- if bs_ahorro > 0 -%}
                 {%- assign ahorro_monto = bs_ahorro | money_without_trailing_zeros -%}
                 {%- assign ahorro_menos = '−' | append: ahorro_monto -%}
@@ -354,48 +371,55 @@
             </p>
           {%- endif -%}
 
-          {%- if hay_pack -%}
-            <div data-sl-pack-envio="1">
+          {%- comment -%} Despacho: envío gratis (cabecera) + promesa de entrega en una sola tarjeta. {%- endcomment -%}
+          <div class="sl-despacho">
+            {%- if hay_pack -%}
+              <div data-sl-pack-envio="1">
+                {% render 'sl-envio-gratis',
+                  product: product,
+                  precio: precio,
+                  pack_precio: pack_envio_c,
+                  texto_pack: section.settings.envio_pack,
+                  texto_pack_sub: section.settings.envio_pack_sub,
+                  texto_incluido: section.settings.envio_incluido,
+                  texto_sub: section.settings.envio_incluido_sub,
+                  texto_falta: section.settings.envio_falta,
+                  texto_complemento: section.settings.envio_complemento,
+                  texto_agregar: section.settings.envio_agregar,
+                  comp_form_id: comp_form_id
+                %}
+              </div>
+              <div data-sl-pack-envio="2" hidden>
+                {% render 'sl-envio-gratis',
+                  product: product,
+                  precio: pack_c,
+                  texto_incluido: section.settings.envio_incluido,
+                  texto_sub: section.settings.envio_incluido_sub,
+                  texto_falta: section.settings.envio_falta,
+                  texto_complemento: section.settings.envio_complemento,
+                  texto_agregar: section.settings.envio_agregar,
+                  comp_form_id: comp_form_pack_id
+                %}
+              </div>
+            {%- else -%}
               {% render 'sl-envio-gratis',
                 product: product,
                 precio: precio,
-                pack_precio: pack_envio_c,
-                texto_pack: section.settings.envio_pack,
                 texto_incluido: section.settings.envio_incluido,
+                texto_sub: section.settings.envio_incluido_sub,
                 texto_falta: section.settings.envio_falta,
                 texto_complemento: section.settings.envio_complemento,
                 texto_agregar: section.settings.envio_agregar,
                 comp_form_id: comp_form_id
               %}
-            </div>
-            <div data-sl-pack-envio="2" hidden>
-              {% render 'sl-envio-gratis',
-                product: product,
-                precio: pack_c,
-                texto_incluido: section.settings.envio_incluido,
-                texto_falta: section.settings.envio_falta,
-                texto_complemento: section.settings.envio_complemento,
-                texto_agregar: section.settings.envio_agregar,
-                comp_form_id: comp_form_pack_id
-              %}
-            </div>
-          {%- else -%}
-          {% render 'sl-envio-gratis',
-            product: product,
-            precio: precio,
-            texto_incluido: section.settings.envio_incluido,
-            texto_falta: section.settings.envio_falta,
-            texto_complemento: section.settings.envio_complemento,
-            texto_agregar: section.settings.envio_agregar,
-            comp_form_id: comp_form_id
-          %}
-          {%- endif -%}
+            {%- endif -%}
 
-          {%- if product.available -%}
-            {% render 'sl-entrega' %}
-          {%- endif -%}
+            {%- if product.available -%}
+              {% render 'sl-entrega' %}
+            {%- endif -%}
+          </div>
 
-          {% render 'sl-confianza' %}
+          {% render 'sl-confianza', sin_envio: true %}
         </div>
       </div>
     </div>
@@ -513,6 +537,20 @@
       "default": "[n] reseña"
     },
     {
+      "type": "text",
+      "id": "texto_resenas_int",
+      "label": "Texto de reseñas de tiendas de otros países",
+      "info": "Usa [n]. Se usa con la calificación internacional (custom.resenas_int_*). Debe dejar claro que no son compras en Skinland.",
+      "default": "[n] reseñas internacionales"
+    },
+    {
+      "type": "text",
+      "id": "texto_descuento",
+      "label": "Sticker de descuento",
+      "info": "Usa [pct]. Solo aparece si la variante tiene un precio anterior real (compare-at) cargado en Shopify.",
+      "default": "−[pct]%"
+    },
+    {
       "type": "range",
       "id": "resenas_minimo_promedio",
       "label": "Mostrar estrellas y promedio desde",
@@ -580,6 +618,19 @@
       "id": "envio_pack",
       "label": "Chip en 1 unidad cuando el pack llega al envío gratis",
       "default": "Envío gratis llevando 2"
+    },
+    {
+      "type": "text",
+      "id": "envio_pack_sub",
+      "label": "Bajada cuando el pack llega al envío gratis",
+      "default": "Elige «Pack x2» arriba"
+    },
+    {
+      "type": "text",
+      "id": "envio_incluido_sub",
+      "label": "Bajada del envío gratis",
+      "info": "Condiciones del envío gratis, por ejemplo zonas que no aplican.",
+      "default": "Se aplica solo al pagar · no incluye Magallanes"
     },
     {
       "type": "text",

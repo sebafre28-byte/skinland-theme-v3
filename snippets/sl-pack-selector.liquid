@@ -11,12 +11,24 @@
     assign precio = variante.price
     assign pack_c = pk[0] | plus: 0
     assign ahorro_c = pk[1] | plus: 0
+    comment
+      Si la unidad tiene un precio anterior real (compare-at), el pack se compara contra 2 × ese precio.
+    endcomment
+    assign base = precio
+    if variante.compare_at_price > precio
+      assign base = variante.compare_at_price
+      assign ahorro_c = base | times: 2 | minus: pack_c
+    endif
+    assign antes_t = ''
+    if base > precio
+      assign antes_t = base | money_without_trailing_zeros
+    endif
     assign stock_ok = pk[2]
     assign umbral = settings.sl_envio_gratis_umbral | times: 100
     assign por_unidad = pack_c | divided_by: 2
     assign precio_t = precio | money_without_trailing_zeros
     assign pack_t = pack_c | money_without_trailing_zeros
-    assign dos_t = precio | times: 2 | money_without_trailing_zeros
+    assign dos_t = base | times: 2 | money_without_trailing_zeros
     assign ahorro_t = ahorro_c | money_without_trailing_zeros
     assign por_unidad_t = por_unidad | money_without_trailing_zeros
     assign sub_pack = ajustes.pack_cu | replace: '[precio]', por_unidad_t
@@ -45,7 +57,10 @@
           <strong class="sl-pack__nombre">{{ ajustes.pack_una }}</strong>
           <span class="sl-pack__sub">{{ ajustes.pack_una_nota }}</span>
         </span>
-        <span class="sl-pack__precio">{{ precio_t }}</span>
+        <span class="sl-pack__precios">
+          <span class="sl-pack__precio">{{ precio_t }}</span>
+          {%- if antes_t != '' -%}<s class="sl-pack__tachado">{{ antes_t }}</s>{%- endif -%}
+        </span>
       </button>
       <button type="button" class="sl-pack__op" data-sl-pack-op="2" aria-pressed="false" {% unless stock_ok == 'true' %}disabled{% endunless %}>
         {%- if stock_ok == 'true' -%}

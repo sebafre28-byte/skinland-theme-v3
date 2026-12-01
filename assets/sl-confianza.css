@@ -19,3 +19,6 @@
   .sl-home-hero .sl-confianza__texto strong { font-size: 14px; }
   .sl-home-hero .sl-confianza__texto small { font-size: 13px; }
 }
+
+/* Sin el punto de envío (la ficha ya lo muestra arriba): el último punto ocupa el ancho completo */
+.sl-confianza--sin-envio .sl-confianza__item:last-child:nth-child(odd) { grid-column: 1 / -1; }

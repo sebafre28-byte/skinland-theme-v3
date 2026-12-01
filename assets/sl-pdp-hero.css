@@ -107,7 +107,6 @@
 
 /* Envío gratis */
 .sl-envio { display: flex; flex-direction: column; gap: 10px; padding: 14px; border: var(--sl-borde); border-radius: var(--sl-radio-l); background: var(--sl-blanco); }
-.sl-envio--incluido { padding: 0; border: 0; background: none; margin: 0; }
 .sl-chip--ok { background: var(--sl-lima); }
 .sl-envio__cabecera { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; }
 .sl-envio__barra { height: 12px; border: var(--sl-borde); border-radius: 999px; background: var(--sl-crema); overflow: hidden; }
@@ -177,3 +176,22 @@
 @media screen and (min-width: 990px) {
   .sl-buybox__titulo--suelto { font-size: 38px; }
 }
+
+/* Precio anterior real (compare-at) y sticker de descuento */
+.sl-precio-antes { font-size: 18px; font-weight: 600; opacity: .7; }
+.sl-sticker--dcto { background: var(--sl-lima); }
+.sl-resenas-link--int { border-style: solid; background: var(--sl-blanco); }
+
+/* Despacho: envío gratis como cabecera de la promesa de entrega, en una sola tarjeta */
+.sl-despacho { display: flex; flex-direction: column; border: var(--sl-borde); border-radius: var(--sl-radio-l); background: var(--sl-blanco); overflow: hidden; }
+.sl-despacho > [data-sl-pack-envio][hidden] { display: none; }
+.sl-despacho .sl-envio { border: 0; border-radius: 0; }
+.sl-despacho .sl-entrega { margin: 0; border: 0; border-top: var(--sl-borde); border-radius: 0; }
+.sl-envio--incluido { flex-direction: row; align-items: center; gap: 12px; padding: 12px 14px; background: var(--sl-lima); }
+.sl-despacho .sl-envio--incluido { padding: 12px 14px; background: var(--sl-lima); }
+.sl-envio--pack, .sl-despacho .sl-envio--pack { background: var(--sl-crema); }
+.sl-envio__icono { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: var(--sl-borde); border-radius: 50%; background: var(--sl-blanco); }
+.sl-envio__textos { flex: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.sl-envio__textos strong { font-family: var(--sl-font-display); font-size: 17px; line-height: 1.15; letter-spacing: -.01em; }
+.sl-envio__textos small { font-size: 12px; line-height: 1.3; opacity: .8; }
+.sl-envio__ok { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--sl-tinta); color: var(--sl-lima); }

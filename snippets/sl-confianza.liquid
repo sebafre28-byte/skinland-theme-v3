@@ -2,7 +2,8 @@
   Por qué confiar: 4 puntos con ícono (originales, envío gratis, asesoría, pago seguro) y los medios de pago.
   Textos en Ajustes del tema → Skinland · Sistema. El monto de envío gratis sale del mismo ajuste que la barra de envío;
   la asesoría solo aparece si hay WhatsApp; los íconos de pago son los medios activos de Shopify.
-  Parámetro: pagos (false para ocultar la franja de medios de pago).
+  Parámetros: pagos (false para ocultar la franja de medios de pago), sin_envio (true para no repetir el envío gratis
+  cuando la página ya lo muestra, como la ficha).
 {%- endcomment -%}
 {%- liquid
   capture wa_raw
@@ -12,11 +13,11 @@
   assign umbral = settings.sl_envio_gratis_umbral | times: 100 | money_without_trailing_zeros
   assign envio_titulo = settings.sl_conf_2_titulo | replace: '[umbral]', umbral
   assign mostrar_envio = false
-  if settings.sl_envio_gratis_umbral > 0
+  if settings.sl_envio_gratis_umbral > 0 and sin_envio != true
     assign mostrar_envio = true
   endif
 -%}
-<div class="sl-confianza">
+<div class="sl-confianza{% unless mostrar_envio %} sl-confianza--sin-envio{% endunless %}">
   <ul class="sl-confianza__lista" role="list">
     {%- if settings.sl_conf_1_titulo != blank -%}
       <li class="sl-confianza__item" data-sl-color="menta">
