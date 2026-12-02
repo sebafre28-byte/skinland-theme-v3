@@ -165,13 +165,13 @@
   },
   "order": [
     "hero",
+    "ingredientes",
     "resenas",
+    "videos",
     "uso",
     "para_ti",
-    "ingredientes",
-    "videos",
-    "faq",
     "cta_final",
+    "faq",
     "sticky"
   ]
 }
