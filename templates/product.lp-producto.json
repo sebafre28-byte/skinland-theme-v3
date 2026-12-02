@@ -1,0 +1,177 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "landing",
+  "sections": {
+    "hero": {
+      "type": "sl-pdp-hero",
+      "settings": {
+        "imagen_ajuste": "contain",
+        "mostrar_migas": false,
+        "texto_pasos": "[pasos] pasos",
+        "texto_dura": "dura ~[dias] días",
+        "sticker_ahorro": "Ahorras",
+        "texto_versiones": "Elige tu versión",
+        "texto_version_pasos": "[nombre] · [pasos] pasos",
+        "texto_por_separado": "Si compras los productos por separado pagarías",
+        "texto_ahorras": "Ahorras [ahorro]",
+        "texto_costo_dia": "≈ [precio] al día",
+        "texto_resenas": "[n] reseñas",
+        "texto_resena_una": "[n] reseña",
+        "texto_resenas_int": "[n] reseñas",
+        "texto_antes": "Antes",
+        "texto_descuento": "−[pct]%",
+        "resenas_minimo_promedio": 3,
+        "cta_texto_defecto": "Comenzar mi rutina",
+        "pack_activo": true,
+        "sl_pack_default": "2",
+        "pack_titulo": "Elige cuántas",
+        "pack_nota": "Precio pack aplicado en el carrito",
+        "pack_una": "1 unidad",
+        "pack_una_nota": "Para probarla",
+        "pack_dos": "Pack x2",
+        "pack_chip": "Mejor precio",
+        "pack_cu": "[precio] c/u · una para ti y otra de repuesto",
+        "pack_envio": "· envío gratis",
+        "pack_sin_stock": "Sin stock para pack",
+        "agotado_texto": "Agotado",
+        "ayuda_intro": "¿No sabes si es para ti?",
+        "ayuda_test": "Test de 1 min",
+        "ayuda_aly": "Pregúntale a Aly",
+        "envio_incluido": "Envío gratis incluido",
+        "envio_pack": "Envío gratis llevando 2",
+        "envio_pack_sub": "Elige «Pack x2» arriba",
+        "envio_incluido_sub": "Se aplica solo al pagar · no incluye Magallanes",
+        "envio_falta": "Con este producto te faltan [falta] para envío gratis",
+        "envio_complemento": "Suma [producto] ([precio]) y tu envío queda gratis.",
+        "envio_agregar": "+ Agregar",
+        "migas_aria": "Ruta",
+        "migas_inicio": "Inicio",
+        "foto_aria": "Ver foto [n]",
+        "video_aria": "Ver video",
+        "video_etiqueta": "Video",
+        "ficha_paso": "Es un/a",
+        "ficha_cuando": "Úsalo",
+        "ficha_rinde": "Rinde",
+        "ficha_am": "En la mañana",
+        "ficha_pm": "En la noche",
+        "ficha_ampm": "Mañana y noche",
+        "ficha_dias": "~[dias] días"
+      }
+    },
+    "resenas": {
+      "type": "sl-resenas",
+      "settings": {
+        "titulo": "Lo que dicen de [producto]",
+        "maximo": 12,
+        "texto_int_cantidad": "[n] reseñas",
+        "texto_traducida": "Traducida · ver original",
+        "autora_anonima": "Reseña internacional",
+        "nota_int": "Calificación y reseñas de compradores de este producto en tiendas del mundo.",
+        "chip_verificada": "Compra verificada",
+        "estrellas_aria": "[n] de 5 estrellas",
+        "foto_alt": "Foto de [autora]",
+        "aviso_editor": "Reseñas ocultas: se muestran con reseñas manuales válidas de este producto (metaobjeto Skinland · Reseña) o con una app de reseñas y su bloque agregado aquí."
+      }
+    },
+    "uso": {
+      "type": "sl-uso",
+      "settings": {
+        "titulo": "Cómo se usa [producto]",
+        "manana": "Mañana",
+        "noche": "Noche",
+        "manana_noche": "Mañana y noche",
+        "etiqueta_local": "Parche",
+        "texto_local": "solo si aparece un granito"
+      }
+    },
+    "para_ti": {
+      "type": "sl-para-ti",
+      "settings": {
+        "titulo": "¿[producto] es para ti?",
+        "titulo_si": "Sí, si…",
+        "titulo_otra": "Mejor otra opción, si…",
+        "aviso_prefijo": "Importante:"
+      }
+    },
+    "ingredientes": {
+      "type": "sl-ingredientes",
+      "settings": {
+        "titulo": "Ingredientes de [producto]",
+        "texto_inci": "Ver ingredientes completos (INCI)",
+        "titulo_inci": "Ingredientes completos (INCI)",
+        "cerrar_aria": "Cerrar"
+      }
+    },
+    "videos": {
+      "type": "sl-videos",
+      "settings": {
+        "titulo": "Skinland, en la vida real",
+        "bajada": "Qué trae, cómo se siente y cómo se usa.",
+        "fondo": "lila",
+        "videos": [
+          "skincare-coreano-sin-10-pasos",
+          "mi-pedido-skinland",
+          "una-rutina-pensada-para-su-piel",
+          "una-rutina-simple-pero-completa",
+          "todo-lo-necesario-para-una-rutina-comple"
+        ],
+        "chip_colab": "Colaboración pagada",
+        "cta_texto_defecto": "Comenzar mi rutina",
+        "agotado_texto": "Agotado",
+        "aviso_editor": "Videos ocultos: se muestran los videos con permiso de uso (metaobjeto Skinland · Video). Hoy no hay ninguno cargado.",
+        "reproducir_aria": "Reproducir video: [titulo]",
+        "cerrar_aria": "Cerrar video"
+      }
+    },
+    "faq": {
+      "type": "sl-faq",
+      "settings": {
+        "titulo": "Preguntas sobre [producto]",
+        "globales": [],
+        "texto_aly": "¿Otra duda? Pregúntale a Aly →",
+        "texto_whatsapp": "¿Otra duda? Escríbenos por WhatsApp →"
+      }
+    },
+    "cta_final": {
+      "type": "sl-cta-final",
+      "settings": {
+        "texto_ahorras": "Ahorras [ahorro]",
+        "titulo": "Tu rutina para [tipo de piel], lista para empezar.",
+        "titulo_alterno": "Tu [producto], lista para empezar.",
+        "titulo_individual": "[producto], listo para sumar a tu rutina.",
+        "coleccion_rutinas": "rutinas",
+        "texto_ver_rutina": "Ver la rutina completa: [titulo] →",
+        "cta_texto_defecto": "Comenzar mi rutina",
+        "agotado_texto": "Agotado"
+      }
+    },
+    "sticky": {
+      "type": "sl-sticky-atc",
+      "settings": {
+        "texto_ahorras": "Ahorras [ahorro]",
+        "cta_texto_defecto": "Comenzar mi rutina",
+        "agotado_texto": "Agotado",
+        "etiqueta_aria": "Comprar"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "resenas",
+    "uso",
+    "para_ti",
+    "ingredientes",
+    "videos",
+    "faq",
+    "cta_final",
+    "sticky"
+  ]
+}
