@@ -1,0 +1,81 @@
+{{ 'sl-lp-producto.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign mf = product.metafields.custom
+  assign nombre = mf.nombre_corto.value | default: product.title
+  assign inci = mf.ingredientes_inci.value
+  assign activos = ''
+  assign n = 0
+  if mf.ing1_nombre.value != blank
+    assign n = n | plus: 1
+  endif
+  if mf.ing2_nombre.value != blank
+    assign n = n | plus: 1
+  endif
+  if mf.ing3_nombre.value != blank
+    assign n = n | plus: 1
+  endif
+-%}
+
+{%- if n > 0 -%}
+  <section class="sl-lp sl-lp__wrap" aria-labelledby="sl-lpa-{{ section.id }}">
+    <h2 class="sl-lp__h2" id="sl-lpa-{{ section.id }}">{{ section.settings.titulo | replace: '[n]', n | replace: '[producto]', nombre }}</h2>
+    {%- for i in (1..3) -%}
+      {%- liquid
+        case i
+          when 1
+            assign a_nombre = mf.ing1_nombre.value
+            assign a_desc = mf.ing1_desc.value
+            assign a_detalle = mf.ing1_detalle.value
+          when 2
+            assign a_nombre = mf.ing2_nombre.value
+            assign a_desc = mf.ing2_desc.value
+            assign a_detalle = mf.ing2_detalle.value
+          when 3
+            assign a_nombre = mf.ing3_nombre.value
+            assign a_desc = mf.ing3_desc.value
+            assign a_detalle = mf.ing3_detalle.value
+        endcase
+        assign sigla = a_nombre
+        if a_nombre contains '-'
+          assign sigla = a_nombre | split: '-' | last
+        endif
+        assign sigla = sigla | upcase
+        assign sigla_corta = sigla | truncate: 4, ''
+        if sigla.size > 4
+          assign sigla_corta = sigla | truncate: 3, ''
+        endif
+      -%}
+      {%- if a_nombre != blank -%}
+        <div class="sl-lp__card sl-lpa__item sl-lpa__item--{{ i }}">
+          <span class="sl-lpa__chip" aria-hidden="true">{{ sigla_corta }}</span>
+          <span>
+            <b>{{ a_nombre }}{% if a_desc != blank %} · {{ a_desc }}{% endif %}</b>
+            {%- if a_detalle != blank -%}<span class="t">{{ a_detalle }}</span>{%- endif -%}
+          </span>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if inci != blank -%}
+      <details class="sl-lpa__inci">
+        <summary>{{ section.settings.texto_inci }}</summary>
+        <p>{{ inci | escape }}</p>
+      </details>
+    {%- endif -%}
+  </section>
+{%- elsif request.design_mode -%}
+  <p class="sl-lp__wrap">{{ section.settings.aviso_editor }}</p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Skinland · LP · Activos",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "titulo", "label": "Título ([n] = cantidad de activos, [producto])", "default": "[n] activos clave en [producto]" },
+    { "type": "text", "id": "texto_inci", "label": "Texto del desplegable de ingredientes", "default": "Ver ingredientes completos (INCI)" },
+    { "type": "text", "id": "aviso_editor", "label": "Aviso en el editor", "default": "Sección oculta: faltan los metacampos de activos (ing1_nombre, ing2_nombre, ing3_nombre) de este producto." }
+  ],
+  "presets": [{ "name": "Skinland · LP · Activos" }]
+}
+{% endschema %}

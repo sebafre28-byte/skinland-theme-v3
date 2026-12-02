@@ -1,0 +1,63 @@
+{{ 'sl-lp-producto.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'sl-lp-producto.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign variante = product.selected_or_first_available_variant
+  assign form_id = 'sl-form-' | append: product.id
+  capture pack_raw
+    render 'sl-pack-datos', producto: product, variante: variante
+  endcapture
+  assign pk = pack_raw | strip | split: '|'
+  assign hay_pack = false
+  if pk.size == 3 and pk[2] == 'true'
+    assign hay_pack = true
+    assign pack_c = pk[0] | plus: 0
+    assign base_c = variante.price
+    if variante.compare_at_price > variante.price
+      assign base_c = variante.compare_at_price
+    endif
+    assign antes_c = base_c | times: 2
+    assign ahorro_c = antes_c | minus: pack_c
+    assign cu_c = pack_c | divided_by: 2
+    assign cu_t = cu_c | money_without_trailing_zeros
+  endif
+  assign envase = product.featured_image
+-%}
+
+{%- if hay_pack and ahorro_c > 0 -%}
+  <section class="sl-lp sl-lpp" aria-label="{{ section.settings.titulo | escape }}">
+    <div class="sl-lp__card sl-lpp__card">
+      <div class="sl-lpp__top">
+        {%- if envase != blank -%}
+          <div class="sl-lpp__imgs" aria-hidden="true">
+            <img src="{{ envase | image_url: width: 240 }}" alt="" width="92" height="92" loading="lazy">
+            <img src="{{ envase | image_url: width: 240 }}" alt="" width="92" height="92" loading="lazy">
+          </div>
+        {%- endif -%}
+        <span>
+          <span class="sl-lpp__t">{{ section.settings.titulo }}</span>
+          <span class="sl-lpp__cu">{{ section.settings.texto_cu | replace: '[precio]', cu_t }}</span>
+        </span>
+      </div>
+      <div class="sl-lpp__precio">
+        <span class="p">{{ pack_c | money_without_trailing_zeros }}</span>
+        <span class="x">{{ antes_c | money_without_trailing_zeros }}</span>
+        <span class="a">−{{ ahorro_c | money_without_trailing_zeros }}</span>
+      </div>
+      <button type="submit" form="{{ form_id }}" class="sl-lpp__btn" data-sl-lp-pack>{{ section.settings.texto_boton }}</button>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Skinland · LP · Pack x2",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Pack x2: una para ti y otra de repuesto" },
+    { "type": "text", "id": "texto_cu", "label": "Texto por unidad ([precio] = precio por unidad)", "default": "[precio] c/u" },
+    { "type": "text", "id": "texto_boton", "label": "Texto del botón", "default": "Agregar pack x2" }
+  ],
+  "presets": [{ "name": "Skinland · LP · Pack x2" }]
+}
+{% endschema %}

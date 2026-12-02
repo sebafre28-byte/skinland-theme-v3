@@ -1,0 +1,55 @@
+/* Landing de anuncios (producto): bloques propios, mismo sistema visual (Color Pop). Solo se usa con layout/landing. */
+.sl-lp { --lp-tinta: var(--sl-tinta, #17261f); --lp-gris: #3f4a45; --lp-borde: 2px solid var(--lp-tinta); font-family: var(--sl-font-body, 'Funnel Sans', system-ui, sans-serif); color: var(--lp-tinta); }
+.sl-lp h2, .sl-lp .sl-lp__d { font-family: var(--sl-font-display, 'Funnel Display', system-ui, sans-serif); letter-spacing: -.02em; margin: 0; }
+.sl-lp__h2 { font-size: 28px; font-weight: 800; line-height: 1.05; }
+.sl-lp__wrap { padding: 32px 16px 0; display: flex; flex-direction: column; gap: 12px; max-width: 640px; margin: 0 auto; }
+.sl-lp__card { border: var(--lp-borde); border-radius: 18px; box-sizing: border-box; background: var(--sl-blanco, #fff); }
+
+/* Banda lila con beneficio y fotos */
+.sl-lpb { margin-top: 28px; padding: 28px 16px; background: var(--sl-lila, #cbb8ff); border-top: var(--lp-borde); border-bottom: var(--lp-borde); }
+.sl-lpb__in { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.sl-lpb__chip { align-self: flex-start; background: #fff; border: var(--lp-borde); border-radius: 8px; padding: 2px 8px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.sl-lpb h2 { font-size: 30px; font-weight: 800; line-height: 1.05; }
+.sl-lpb p { margin: 0; font-size: 15px; line-height: 1.45; }
+.sl-lpb__foto { display: block; width: 100%; height: 300px; object-fit: cover; border: var(--lp-borde); border-radius: 18px; background: #fff; box-sizing: border-box; }
+.sl-lpb__pares { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.sl-lpb__par { display: flex; flex-direction: column; gap: 6px; }
+.sl-lpb__par img { display: block; width: 100%; height: 160px; object-fit: cover; border: var(--lp-borde); border-radius: 14px; background: #fff; box-sizing: border-box; }
+.sl-lpb__par img.sl-lpb__envase { object-fit: contain; }
+.sl-lpb__par b { font-size: 13px; line-height: 1.25; }
+
+/* Activos */
+.sl-lpa__item { display: flex; gap: 12px; padding: 14px; }
+.sl-lpa__chip { flex: none; display: flex; align-items: center; justify-content: center; width: 54px; height: 54px; border-radius: 50%; border: var(--lp-borde); font-family: var(--sl-font-display, 'Funnel Display', system-ui, sans-serif); font-size: 12px; font-weight: 800; background: var(--sl-menta, #8ee3b8); }
+.sl-lpa__item--2 .sl-lpa__chip { background: var(--sl-amarillo, #ffe58a); }
+.sl-lpa__item--3 .sl-lpa__chip { background: var(--sl-durazno, #ffb38a); }
+.sl-lpa__item b { display: block; font-family: var(--sl-font-display, 'Funnel Display', system-ui, sans-serif); font-size: 18px; line-height: 1.15; }
+.sl-lpa__item span.t { font-size: 13px; line-height: 1.4; }
+.sl-lpa__inci { border: var(--lp-borde); border-radius: 14px; background: #fff; padding: 10px 14px; font-size: 13px; }
+.sl-lpa__inci summary { cursor: pointer; list-style: none; font-weight: 700; }
+.sl-lpa__inci summary::-webkit-details-marker { display: none; }
+.sl-lpa__inci p { margin: 8px 0 0; font-size: 12px; line-height: 1.45; color: var(--lp-gris); }
+
+/* Cómo se usa */
+.sl-lpu__paso { display: flex; align-items: center; gap: 12px; padding: 10px; }
+.sl-lpu__foto { flex: none; width: 92px; height: 92px; object-fit: cover; border-radius: 12px; border: var(--lp-borde); box-sizing: border-box; background: #fff; }
+.sl-lpu__num { flex: none; width: 44px; height: 44px; border-radius: 50%; border: var(--lp-borde); display: flex; align-items: center; justify-content: center; background: var(--sl-lima, #dcf56c); font-family: var(--sl-font-display, 'Funnel Display', system-ui, sans-serif); font-size: 20px; font-weight: 800; }
+.sl-lpu__txt { font-size: 14px; line-height: 1.4; }
+.sl-lpu__txt b { display: block; font-family: var(--sl-font-display, 'Funnel Display', system-ui, sans-serif); font-size: 17px; margin-bottom: 2px; }
+
+/* Tarjeta del pack */
+.sl-lpp { padding: 32px 16px 0; max-width: 640px; margin: 0 auto; }
+.sl-lpp__card { background: var(--sl-amarillo, #ffe58a); padding: 18px 16px; box-shadow: 4px 4px 0 var(--lp-tinta); display: flex; flex-direction: column; gap: 12px; }
+.sl-lpp__top { display: flex; align-items: center; gap: 12px; }
+.sl-lpp__imgs { position: relative; flex: none; width: 120px; height: 120px; }
+.sl-lpp__imgs img { position: absolute; width: 92px; height: 92px; object-fit: contain; background: #fff; border: var(--lp-borde); border-radius: 12px; box-sizing: border-box; }
+.sl-lpp__imgs img:first-child { left: 0; top: 0; }
+.sl-lpp__imgs img:last-child { right: 0; bottom: 0; }
+.sl-lpp__t { display: block; font-family: var(--sl-font-display, 'Funnel Display', system-ui, sans-serif); font-size: 22px; font-weight: 800; line-height: 1.05; }
+.sl-lpp__cu { font-size: 13px; }
+.sl-lpp__precio { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sl-lpp__precio .p { font-family: var(--sl-font-display, 'Funnel Display', system-ui, sans-serif); font-size: 34px; font-weight: 800; line-height: 1; }
+.sl-lpp__precio .x { font-size: 18px; font-weight: 700; color: var(--lp-gris); text-decoration: line-through; text-decoration-thickness: 2px; }
+.sl-lpp__precio .a { background: var(--sl-lima, #dcf56c); border: var(--lp-borde); border-radius: 8px; padding: 2px 8px; font-family: var(--sl-font-display, 'Funnel Display', system-ui, sans-serif); font-size: 14px; font-weight: 800; }
+.sl-lpp__btn { display: flex; align-items: center; justify-content: center; min-height: 54px; width: 100%; background: var(--sl-compra, #3d5a4f); color: #fff; border: var(--lp-borde); border-radius: 14px; font-family: var(--sl-font-display, 'Funnel Display', system-ui, sans-serif); font-size: 19px; font-weight: 700; cursor: pointer; }
+.sl-lpp__btn[disabled] { opacity: .6; cursor: not-allowed; }

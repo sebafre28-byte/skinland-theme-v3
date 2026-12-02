@@ -81,17 +81,6 @@
         "aviso_editor": "Reseñas ocultas: se muestran con reseñas manuales válidas de este producto (metaobjeto Skinland · Reseña) o con una app de reseñas y su bloque agregado aquí."
       }
     },
-    "uso": {
-      "type": "sl-uso",
-      "settings": {
-        "titulo": "Cómo se usa [producto]",
-        "manana": "Mañana",
-        "noche": "Noche",
-        "manana_noche": "Mañana y noche",
-        "etiqueta_local": "Parche",
-        "texto_local": "solo si aparece un granito"
-      }
-    },
     "para_ti": {
       "type": "sl-para-ti",
       "settings": {
@@ -99,15 +88,6 @@
         "titulo_si": "Sí, si…",
         "titulo_otra": "Mejor otra opción, si…",
         "aviso_prefijo": "Importante:"
-      }
-    },
-    "ingredientes": {
-      "type": "sl-ingredientes",
-      "settings": {
-        "titulo": "Ingredientes de [producto]",
-        "texto_inci": "Ver ingredientes completos (INCI)",
-        "titulo_inci": "Ingredientes completos (INCI)",
-        "cerrar_aria": "Cerrar"
       }
     },
     "videos": {
@@ -140,19 +120,6 @@
         "texto_whatsapp": "¿Otra duda? Escríbenos por WhatsApp →"
       }
     },
-    "cta_final": {
-      "type": "sl-cta-final",
-      "settings": {
-        "texto_ahorras": "Ahorras [ahorro]",
-        "titulo": "Tu rutina para [tipo de piel], lista para empezar.",
-        "titulo_alterno": "Tu [producto], lista para empezar.",
-        "titulo_individual": "[producto], listo para sumar a tu rutina.",
-        "coleccion_rutinas": "rutinas",
-        "texto_ver_rutina": "Ver la rutina completa: [titulo] →",
-        "cta_texto_defecto": "Comenzar mi rutina",
-        "agotado_texto": "Agotado"
-      }
-    },
     "sticky": {
       "type": "sl-sticky-atc",
       "settings": {
@@ -161,16 +128,33 @@
         "agotado_texto": "Agotado",
         "etiqueta_aria": "Comprar"
       }
+    },
+    "beneficio": {
+      "type": "sl-lp-beneficio",
+      "settings": {}
+    },
+    "activos": {
+      "type": "sl-lp-activos",
+      "settings": {}
+    },
+    "uso_lp": {
+      "type": "sl-lp-uso",
+      "settings": {}
+    },
+    "pack_lp": {
+      "type": "sl-lp-pack",
+      "settings": {}
     }
   },
   "order": [
     "hero",
-    "ingredientes",
+    "beneficio",
+    "activos",
     "resenas",
     "videos",
-    "uso",
+    "uso_lp",
     "para_ti",
-    "cta_final",
+    "pack_lp",
     "faq",
     "sticky"
   ]

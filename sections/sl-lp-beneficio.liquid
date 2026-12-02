@@ -1,0 +1,80 @@
+{{ 'sl-lp-producto.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign mf = product.metafields.custom
+  assign nombre = mf.nombre_corto.value | default: product.title
+  assign texto = mf.problema_resuelve.value
+  assign tipos = mf.tipo_piel.value
+  assign t1 = tipos[0] | remove: 'Piel ' | remove: 'piel ' | downcase
+  assign t2 = tipos[1] | remove: 'Piel ' | remove: 'piel ' | downcase
+  assign para = ''
+  if t1 != blank and t2 != blank
+    assign para = t1 | append: ' ' | append: section.settings.texto_o | append: ' ' | append: t2
+  elsif t1 != blank
+    assign para = t1
+  endif
+  assign foto_grande = nil
+  assign foto_textura = nil
+  for img in product.images
+    assign alt = img.alt | downcase
+    if foto_grande == nil and alt contains section.settings.clave_foto_grande
+      assign foto_grande = img
+    endif
+    if foto_textura == nil and alt contains section.settings.clave_foto_textura
+      assign foto_textura = img
+    endif
+  endfor
+  assign envase = product.featured_image
+  assign dias = mf.duracion_dias.value | default: 0
+  assign leyenda_textura = mf.textura.value | split: '.' | first
+-%}
+
+{%- if texto != blank -%}
+  <section class="sl-lp sl-lpb" aria-labelledby="sl-lpb-{{ section.id }}">
+    <div class="sl-lpb__in">
+      {%- if para != blank -%}
+        <span class="sl-lpb__chip">{{ section.settings.texto_para | replace: '[tipos]', para }}</span>
+      {%- endif -%}
+      <h2 id="sl-lpb-{{ section.id }}">{{ section.settings.titulo | replace: '[producto]', nombre }}</h2>
+      <p>{{ texto }}</p>
+      {%- if foto_grande != nil -%}
+        <img class="sl-lpb__foto" src="{{ foto_grande | image_url: width: 800 }}" srcset="{{ foto_grande | image_url: width: 400 }} 400w, {{ foto_grande | image_url: width: 800 }} 800w" sizes="(min-width: 700px) 608px, calc(100vw - 32px)" alt="{{ foto_grande.alt | escape }}" width="{{ foto_grande.width }}" height="{{ foto_grande.height }}" loading="lazy">
+      {%- endif -%}
+      {%- if foto_textura != nil or envase != blank -%}
+        <div class="sl-lpb__pares">
+          {%- if foto_textura != nil -%}
+            <div class="sl-lpb__par">
+              <img src="{{ foto_textura | image_url: width: 500 }}" alt="{{ foto_textura.alt | escape }}" width="{{ foto_textura.width }}" height="{{ foto_textura.height }}" loading="lazy">
+              {%- if leyenda_textura != blank -%}<b>{{ leyenda_textura }}</b>{%- endif -%}
+            </div>
+          {%- endif -%}
+          {%- if envase != blank -%}
+            <div class="sl-lpb__par">
+              <img class="sl-lpb__envase" src="{{ envase | image_url: width: 500 }}" alt="{{ product.title | escape }}" width="{{ envase.width }}" height="{{ envase.height }}" loading="lazy">
+              {%- if dias > 0 -%}<b>{{ section.settings.texto_rinde | replace: '[dias]', dias }}</b>{%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+{%- elsif request.design_mode -%}
+  <p class="sl-lp__wrap">{{ section.settings.aviso_editor }}</p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Skinland · LP · Beneficio",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Qué hace [producto] por tu piel" },
+    { "type": "text", "id": "texto_para", "label": "Etiqueta superior ([tipos] = tipos de piel del producto)", "default": "Para piel [tipos]" },
+    { "type": "text", "id": "texto_o", "label": "Palabra de unión entre dos tipos de piel", "default": "o" },
+    { "type": "text", "id": "texto_rinde", "label": "Leyenda de la foto del envase", "default": "Rinde unos [dias] días" },
+    { "type": "text", "id": "clave_foto_grande", "label": "Texto del 'alt' que identifica la foto grande", "default": "modelo", "info": "Se usa la foto del producto cuyo texto alternativo contiene esta palabra." },
+    { "type": "text", "id": "clave_foto_textura", "label": "Texto del 'alt' que identifica la foto de textura", "default": "textura" },
+    { "type": "text", "id": "aviso_editor", "label": "Aviso en el editor", "default": "Sección oculta: falta el metacampo «problema_resuelve» de este producto." }
+  ],
+  "presets": [{ "name": "Skinland · LP · Beneficio" }]
+}
+{% endschema %}

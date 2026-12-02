@@ -1,0 +1,54 @@
+{{ 'sl-lp-producto.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign mf = product.metafields.custom
+  assign nombre = mf.nombre_corto.value | default: product.title
+  assign modo_uso = mf.modo_uso.value
+  assign lineas = modo_uso | escape | newline_to_br | split: '<br />'
+-%}
+
+{%- if modo_uso != blank -%}
+  <section class="sl-lp sl-lp__wrap" aria-labelledby="sl-lpu-{{ section.id }}">
+    <h2 class="sl-lp__h2" id="sl-lpu-{{ section.id }}">{{ section.settings.titulo | replace: '[producto]', nombre }}</h2>
+    <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px">
+      {%- assign num = 0 -%}
+      {%- for linea in lineas -%}
+        {%- assign texto = linea | strip -%}
+        {%- if texto != blank -%}
+          {%- assign num = num | plus: 1 -%}
+          {%- assign clave = section.settings.clave_foto_paso | append: num -%}
+          {%- assign foto_paso = nil -%}
+          {%- for img in product.images -%}
+            {%- assign alt = img.alt | downcase -%}
+            {%- if foto_paso == nil and alt contains clave -%}
+              {%- assign foto_paso = img -%}
+            {%- endif -%}
+          {%- endfor -%}
+          <li class="sl-lp__card sl-lpu__paso">
+            {%- if foto_paso != nil -%}
+              <img class="sl-lpu__foto" src="{{ foto_paso | image_url: width: 240 }}" alt="{{ foto_paso.alt | escape }}" width="92" height="92" loading="lazy">
+            {%- else -%}
+              <span class="sl-lpu__num" aria-hidden="true">{{ num }}</span>
+            {%- endif -%}
+            <span class="sl-lpu__txt">{{ texto }}</span>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ol>
+  </section>
+{%- elsif request.design_mode -%}
+  <p class="sl-lp__wrap">{{ section.settings.aviso_editor }}</p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Skinland · LP · Cómo se usa",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Cómo se usa [producto]" },
+    { "type": "text", "id": "clave_foto_paso", "label": "Texto del 'alt' que identifica la foto de cada paso (se le suma el número)", "default": "paso-", "info": "Ejemplo: una foto con alt «paso-1» se muestra en el paso 1." },
+    { "type": "text", "id": "aviso_editor", "label": "Aviso en el editor", "default": "Sección oculta: falta el metacampo «modo_uso» de este producto." }
+  ],
+  "presets": [{ "name": "Skinland · LP · Cómo se usa" }]
+}
+{% endschema %}
