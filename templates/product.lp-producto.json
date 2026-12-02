@@ -113,8 +113,8 @@
     "videos": {
       "type": "sl-videos",
       "settings": {
-        "titulo": "Skinland, en la vida real",
-        "bajada": "Qué trae, cómo se siente y cómo se usa.",
+        "titulo": "Clientas Skinland, en la vida real",
+        "bajada": "Pedidos y rutinas de clientas, con permiso de uso",
         "fondo": "lila",
         "videos": [
           "skincare-coreano-sin-10-pasos",
