@@ -156,7 +156,7 @@
 
 /* Precio con el ahorro pegado a su derecha; debajo costo por día y duración en una línea, y la suma por separado */
 .sl-buybox__precio-fila .sl-sticker { flex: none; align-self: center; }
-.sl-buybox__precio-fila { justify-content: flex-start; gap: 12px; }
+.sl-buybox__precio-fila { justify-content: flex-start; gap: 8px 12px; flex-wrap: wrap; }
 
 /* Foto dentro de un marco blanco (igual que las tarjetas de producto): la cápsula y el sello quedan sobre el marco */
 .sl-galeria__chip { top: 26px; left: 26px; }
