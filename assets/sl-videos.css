@@ -1,5 +1,10 @@
 .sl-videos { padding: 28px 0 26px; }
 .sl-videos--lila { background: var(--sl-lila); border-top: var(--sl-borde); }
+.sl-videos--oscuro { background: var(--sl-tinta); color: #fff; border-top: var(--sl-borde); }
+.sl-videos--oscuro .sl-h2 { color: var(--sl-lima); }
+.sl-videos--oscuro .sl-videos__bajada, .sl-videos--oscuro .sl-videos__nota { color: #c9c3b8; }
+.sl-videos--oscuro .sl-video-card__boton { color: #fff; }
+.sl-videos--oscuro .sl-video-card__marco { border-color: #fff; }
 .sl-videos__cabecera { display: flex; flex-direction: column; gap: 4px; padding-bottom: 14px; }
 .sl-videos__bajada { margin: 0; font-size: 14px; }
 .sl-videos__nota { margin: 12px 0 0; font-size: 12px; line-height: 1.4; }
