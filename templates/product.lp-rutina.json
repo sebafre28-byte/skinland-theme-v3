@@ -159,17 +159,27 @@
         "agotado_texto": "Agotado",
         "etiqueta_aria": "Comprar"
       }
+    },
+    "versiones": {
+      "type": "sl-lp-versiones",
+      "settings": {}
+    },
+    "garantia": {
+      "type": "sl-lp-garantia",
+      "settings": {}
     }
   },
   "order": [
     "hero",
     "incluye",
+    "versiones",
     "resultados",
     "resenas",
     "videos",
     "uso",
     "para_ti",
     "cta_final",
+    "garantia",
     "faq",
     "sticky"
   ]

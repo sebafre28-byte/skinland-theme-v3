@@ -144,6 +144,10 @@
     "pack_lp": {
       "type": "sl-lp-pack",
       "settings": {}
+    },
+    "garantia": {
+      "type": "sl-lp-garantia",
+      "settings": {}
     }
   },
   "order": [
@@ -155,10 +159,8 @@
     "uso_lp",
     "para_ti",
     "pack_lp",
+    "garantia",
     "faq",
     "sticky"
   ]
 }
-
-
-

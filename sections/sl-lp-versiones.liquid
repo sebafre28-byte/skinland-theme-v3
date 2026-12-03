@@ -1,0 +1,62 @@
+{{ 'sl-lp-producto.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign versiones = product.metafields.custom.versiones.value
+-%}
+
+{%- if versiones.size > 1 -%}
+  <section class="sl-lp sl-lp__wrap" aria-labelledby="sl-lpv-{{ section.id }}">
+    <h2 class="sl-lp__h2" id="sl-lpv-{{ section.id }}">{{ section.settings.titulo }}</h2>
+    {%- for v in versiones -%}
+      {%- liquid
+        assign vmf = v.metafields.custom
+        assign v_nombre = vmf.version_nombre.value | default: v.title
+        assign v_resumen = vmf.version_resumen.value
+        assign v_comp = vmf.routine_products.value
+        assign v_actual = false
+        if v.id == product.id
+          assign v_actual = true
+        endif
+      -%}
+      <div class="sl-lp__card sl-lpv__card{% if v_actual %} sl-lpv__card--actual{% endif %}">
+        <div class="sl-lpv__cab">
+          <b class="sl-lp__d">{{ v_nombre }}{% if v_comp.size > 0 %} · {{ section.settings.texto_pasos | replace: '[n]', v_comp.size }}{% endif %}</b>
+          <span class="sl-lp__d sl-lpv__precio">{{ v.price | money_without_trailing_zeros }}</span>
+        </div>
+        {%- if v_resumen != blank -%}<span class="sl-lpv__resumen">{{ v_resumen }}</span>{%- endif -%}
+        {%- if v_comp.size > 0 -%}
+          <ol class="sl-lpv__lista">
+            {%- for c in v_comp -%}
+              {%- capture paso_raw -%}{%- render 'sl-paso', componente: c, nombre: true -%}{%- endcapture -%}
+              <li>
+                {%- assign paso = paso_raw | strip -%}
+                {%- if paso != blank -%}<em>{{ paso }}</em>{%- endif -%}
+                {{ c.metafields.custom.nombre_corto.value | default: c.title }}
+              </li>
+            {%- endfor -%}
+          </ol>
+        {%- endif -%}
+        {%- if v_actual -%}
+          <span class="sl-lpv__estado">{{ section.settings.texto_actual }}</span>
+        {%- else -%}
+          <a class="sl-lpv__enlace" href="{{ v.url }}?view={{ section.settings.vista }}">{{ section.settings.texto_ver }}</a>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Skinland · LP · Versiones",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "titulo", "label": "Título", "default": "¿Cuál versión te conviene?" },
+    { "type": "text", "id": "texto_pasos", "label": "Texto de pasos ([n])", "default": "[n] pasos" },
+    { "type": "text", "id": "texto_actual", "label": "Texto de la versión que se está viendo", "default": "Estás viendo esta versión" },
+    { "type": "text", "id": "texto_ver", "label": "Texto del enlace a la otra versión", "default": "Ver esta versión" },
+    { "type": "text", "id": "vista", "label": "Vista de landing a la que enlaza", "default": "lp-rutina", "info": "Valor de ?view= que se agrega al enlace (lp-rutina, lp-kit o lp-producto)." }
+  ],
+  "presets": [{ "name": "Skinland · LP · Versiones" }]
+}
+{% endschema %}

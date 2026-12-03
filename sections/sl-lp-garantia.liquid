@@ -1,0 +1,57 @@
+{{ 'sl-lp-producto.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  capture wa_raw
+    render 'sl-whatsapp-url'
+  endcapture
+  assign wa = wa_raw | strip
+  assign url_cambios = shop.refund_policy.url
+-%}
+
+<section class="sl-lp sl-lp__wrap" aria-labelledby="sl-lpg-{{ section.id }}">
+  <h2 class="sl-lp__h2" id="sl-lpg-{{ section.id }}">{{ section.settings.titulo }}</h2>
+  <div class="sl-lpg__grid">
+    <div class="sl-lp__card sl-lpg__item sl-lpg__item--1">
+      <span class="sl-lpg__icono" aria-hidden="true">{% render 'sl-icon', name: 'shield', size: 20 %}</span>
+      <b>{{ section.settings.t1 }}</b>
+      <span>{{ section.settings.d1 }}</span>
+    </div>
+    <div class="sl-lp__card sl-lpg__item sl-lpg__item--2">
+      <span class="sl-lpg__icono" aria-hidden="true">{% render 'sl-icon', name: 'check', size: 20 %}</span>
+      <b>{{ section.settings.t2 }}</b>
+      <span>{{ section.settings.d2 }}{% if url_cambios != blank %} <a href="{{ url_cambios }}">{{ section.settings.enlace_cambios }}</a>{% endif %}</span>
+    </div>
+    <div class="sl-lp__card sl-lpg__item sl-lpg__item--3">
+      <span class="sl-lpg__icono" aria-hidden="true">{% render 'sl-icon', name: 'card', size: 20 %}</span>
+      <b>{{ section.settings.t3 }}</b>
+      <span>{{ settings.sl_conf_4_texto | default: section.settings.d3 }}</span>
+    </div>
+    {%- if wa != blank -%}
+      <div class="sl-lp__card sl-lpg__item sl-lpg__item--4">
+        <span class="sl-lpg__icono" aria-hidden="true">{% render 'sl-icon', name: 'chat', size: 20 %}</span>
+        <b>{{ section.settings.t4 }}</b>
+        <span><a href="{{ wa }}">{{ section.settings.d4 }}</a></span>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Skinland · LP · Garantía",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Compra tranquila" },
+    { "type": "text", "id": "t1", "label": "Tarjeta 1 · título", "default": "Productos originales" },
+    { "type": "text", "id": "d1", "label": "Tarjeta 1 · texto", "default": "Coreanos y seleccionados por Skinland." },
+    { "type": "text", "id": "t2", "label": "Tarjeta 2 · título", "default": "Cambios y devoluciones" },
+    { "type": "text", "id": "d2", "label": "Tarjeta 2 · texto", "default": "Según nuestra política vigente y la garantía legal." },
+    { "type": "text", "id": "enlace_cambios", "label": "Tarjeta 2 · texto del enlace", "default": "Ver política" },
+    { "type": "text", "id": "t3", "label": "Tarjeta 3 · título", "default": "Pago seguro" },
+    { "type": "text", "id": "d3", "label": "Tarjeta 3 · texto de respaldo", "default": "Mercado Pago, Webpay, crédito y débito." },
+    { "type": "text", "id": "t4", "label": "Tarjeta 4 · título", "default": "Te acompañamos" },
+    { "type": "text", "id": "d4", "label": "Tarjeta 4 · enlace", "default": "Escríbenos por WhatsApp" }
+  ],
+  "presets": [{ "name": "Skinland · LP · Garantía" }]
+}
+{% endschema %}

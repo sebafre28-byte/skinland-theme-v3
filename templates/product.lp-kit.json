@@ -158,6 +158,10 @@
         "agotado_texto": "Agotado",
         "etiqueta_aria": "Comprar"
       }
+    },
+    "garantia": {
+      "type": "sl-lp-garantia",
+      "settings": {}
     }
   },
   "order": [
@@ -169,6 +173,7 @@
     "uso",
     "para_ti",
     "cta_final",
+    "garantia",
     "faq",
     "sticky"
   ]
