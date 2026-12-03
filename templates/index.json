@@ -74,7 +74,7 @@
           "settings": {
             "texto": "Granitos",
             "coleccion": "anti-acne",
-            "producto": "kit-anti-acne",
+            "producto": "kit-anti-acne-v3",
             "color": "lima"
           }
         },
@@ -249,7 +249,7 @@
     "kit": {
       "type": "sl-kit-destacado",
       "settings": {
-        "kit": "kit-anti-acne",
+        "kit": "kit-anti-acne-v3",
         "coleccion": "kits",
         "eyebrow": "Kits por objetivo",
         "titulo": "Todo en una caja",
