@@ -379,6 +379,12 @@
             assign xs_pares = settings.sl_cart_cross_etiquetas | split: ','
             assign xs_ids = '|'
             assign en_carrito = '|'
+            assign hay_rutina = false
+            for item in cart.items
+              if item.product.metafields.custom.routine_products.value != blank
+                assign hay_rutina = true
+              endif
+            endfor
             for item in cart.items
               assign en_carrito = en_carrito | append: item.product.id | append: '|'
               for rc in item.product.metafields.custom.routine_products.value
@@ -391,7 +397,10 @@
           {%- comment -%} La primera recomendación va en una franja fija sobre el total (siempre visible); las demás, en el carrusel bajo los productos. {%- endcomment -%}
             {%- unless mostrar_comp -%}
               {%- for item in cart.items -%}
-                {%- if xs_n < xs_max -%}
+                {%- comment -%} Con una rutina o kit en el carrito solo se recomienda lo que esa rutina o kit define (su complemento o sérum); los productos sueltos no disparan más recomendaciones. {%- endcomment -%}
+                {%- if xs_n < xs_max and hay_rutina and item.product.metafields.custom.routine_products.value == blank -%}
+                  {%- assign xs_lista = '' | split: '|' -%}
+                {%- elsif xs_n < xs_max -%}
                   {%- assign xs_excluir = en_carrito | append: xs_ids -%}
                   {%- capture xs_handles -%}{% render 'sl-complementos', producto: item.product, maximo: 3, excluir: xs_excluir %}{%- endcapture -%}
                   {%- assign xs_lista = xs_handles | strip | split: '|' -%}

@@ -1,7 +1,7 @@
 {%- comment -%}
   Upsell del sérum de un kit: una fila mínima "Potencia tus resultados" con el sérum de custom.upsell_serum del kit.
   Parámetros: producto (el kit; en el carrito se omite y se toma el primer kit con sérum), carrito (true en el carrito), id_unico.
-  En la ficha (ficha: true, con form_id del formulario de compra) es una casilla: al marcarla, el botón principal agrega kit + sérum en un solo envío (sl-upsell.js).
+  En la ficha (ficha: true) el botón Agregar suma el kit y el sérum al carrito en un solo envío nativo (product-form de Dawn con items[]); si el kit ya está en el carrito, suma solo el sérum.
   Solo se muestra si el sérum existe, está disponible, tiene una sola variante y aún no está en el carrito.
   Precio: el que cobra Shopify (sin descuentos inventados). Agrega con un <product-form> nativo de Dawn.
 {%- endcomment -%}
@@ -41,22 +41,43 @@
   {{ 'sl-upsell.css' | asset_url | stylesheet_tag }}
   {%- if ficha and producto.available == false -%}
   {%- elsif ficha -%}
-    {%- assign us_total = producto.selected_or_first_available_variant.price | plus: us_var.price | money_without_trailing_zeros -%}
-    <label class="sl-upsell sl-upsell--ficha" for="{{ us_form_id }}-check">
+    {%- assign us_kit_ya = false -%}
+    {%- for item in cart.items -%}
+      {%- if item.product.id == producto.id -%}{%- assign us_kit_ya = true -%}{%- endif -%}
+    {%- endfor -%}
+    {%- assign us_kit_var = producto.selected_or_first_available_variant -%}
+    {%- assign us_total = us_kit_var.price | plus: us_var.price | money_without_trailing_zeros -%}
+    <div class="sl-upsell sl-upsell--ficha" data-sl-upsell-ficha>
       {%- if us_serum.featured_image -%}
         <img class="sl-upsell__foto" src="{{ us_serum.featured_image | image_url: width: 120 }}" alt="" width="44" height="44" loading="lazy">
       {%- endif -%}
-      <span class="sl-upsell__info">
+      <div class="sl-upsell__info">
         <span class="sl-upsell__titulo">{%- if us_etq != blank -%}<em class="sl-upsell__chip">{{ us_etq }}</em>{%- endif -%}{{ settings.sl_upsell_titulo }}</span>
         <span class="sl-upsell__prod"><strong>+ {{ us_var.price | money_without_trailing_zeros }}</strong> · {{ us_serum.title }}</span>
-        <span class="sl-upsell__bajada">{{ settings.sl_upsell_ficha_bajada | replace: '[total]', us_total }}</span>
-      </span>
-      <input type="checkbox" class="sl-upsell__check" id="{{ us_form_id }}-check" data-sl-upsell-check data-form="{{ form_id }}" data-variant="{{ us_var.id }}">
-      <span class="sl-upsell__toggle sl-btn sl-btn--sm" aria-hidden="true">
-        <span class="sl-upsell__toggle-off">{{ settings.sl_upsell_agregar }}</span>
-        <span class="sl-upsell__toggle-on">{{ settings.sl_upsell_agregado }}</span>
-      </span>
-    </label>
+        {%- if us_kit_ya -%}
+          {%- if settings.sl_upsell_bajada != blank -%}<span class="sl-upsell__bajada">{{ settings.sl_upsell_bajada }}</span>{%- endif -%}
+        {%- else -%}
+          <span class="sl-upsell__bajada">{{ settings.sl_upsell_ficha_bajada | replace: '[total]', us_total }}</span>
+        {%- endif -%}
+      </div>
+      <product-form class="sl-upsell__form" data-hide-errors="true">
+        {%- form 'product', us_serum, id: us_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+          {%- if us_kit_ya -%}
+            <input type="hidden" name="id" value="{{ us_var.id }}" class="product-variant-id">
+          {%- else -%}
+            <input type="hidden" name="items[0][id]" value="{{ us_kit_var.id }}">
+            <input type="hidden" name="items[0][quantity]" value="1">
+            <input type="hidden" name="items[1][id]" value="{{ us_var.id }}">
+            <input type="hidden" name="items[1][quantity]" value="1">
+          {%- endif -%}
+          <button type="submit" name="add" class="sl-btn sl-btn--sm">
+            <span>{{ settings.sl_upsell_agregar }}</span>
+            {%- render 'loading-spinner' -%}
+          </button>
+        {%- endform -%}
+      </product-form>
+    </div>
+    <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'sl-upsell.js' | asset_url }}" defer="defer"></script>
   {%- else -%}
   <div class="sl-upsell">

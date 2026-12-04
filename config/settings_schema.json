@@ -422,12 +422,6 @@
       },
       {
         "type": "text",
-        "id": "sl_upsell_agregado",
-        "label": "Upsell en la ficha: botón con el sérum ya sumado",
-        "default": "Agregado ✓"
-      },
-      {
-        "type": "text",
         "id": "sl_upsell_agregar",
         "label": "Upsell del sérum: botón",
         "default": "Agregar"
