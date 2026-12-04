@@ -244,7 +244,7 @@ html.slqc-bloqueado .shopify-section-group-footer-group, html.slqc-bloqueado foo
 /* Colores según la rutina o kit recomendado; solo Aly queda en blanco. Foto como franja baja */
 .slq-kit { background: var(--sl-necesidad, var(--sl-menta)); }
 .slqc--fin .slq-routine-alt { background: var(--sl-necesidad, var(--sl-menta)); }
-.slqc--fin .slq-kit > img { aspect-ratio: 2 / 1; object-position: center 35%; }
+.slqc--fin .slq-kit > img { aspect-ratio: auto; height: auto; object-fit: contain; }
 
 /* Formulario del correo compacto: el botón siempre a la vista */
 .slqc-form .slq-input { min-height: 46px; margin-bottom: 8px; }
