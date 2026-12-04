@@ -1,0 +1,108 @@
+{{ 'sl-favoritos.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign col = section.settings.coleccion
+  assign mostradas = 0
+-%}
+
+{%- capture tarjetas -%}
+  {%- if col != blank -%}
+    {%- for p in col.products -%}
+      {%- if p.available and mostradas < section.settings.maximo -%}
+        {%- assign mostradas = mostradas | plus: 1 -%}
+        {%- assign v = p.selected_or_first_available_variant -%}
+        {%- assign nombre = p.metafields.custom.nombre_corto.value | default: p.title -%}
+        {%- assign oferta = false -%}
+        {%- if v.compare_at_price > v.price -%}
+          {%- assign oferta = true -%}
+          {%- assign dif = v.compare_at_price | minus: v.price -%}
+          {%- assign pct = dif | times: 100.0 | divided_by: v.compare_at_price | round -%}
+        {%- endif -%}
+        {%- assign form_id = 'sl-fav-' | append: section.id | append: '-' | append: p.id -%}
+        <li class="sl-fav__item">
+          <article class="sl-fav__card">
+            <a class="sl-fav__enlace" href="{{ p.url }}">
+              <span class="sl-fav__foto">
+                {%- if oferta -%}
+                  <span class="sl-fav__chip sl-fav__chip--oferta">{{ section.settings.texto_oferta | replace: '[porcentaje]', pct }}</span>
+                {%- elsif section.settings.texto_destacado != blank -%}
+                  <span class="sl-fav__chip">{{ section.settings.texto_destacado }}</span>
+                {%- endif -%}
+                {%- if p.featured_image -%}
+                  {{ p.featured_image | image_url: width: 480 | image_tag: loading: 'lazy', widths: '240, 360, 480', sizes: '(min-width: 990px) 240px, 60vw', alt: p.featured_image.alt | default: p.title }}
+                {%- endif -%}
+              </span>
+              {%- if p.vendor != blank -%}<span class="sl-fav__marca">{{ p.vendor }}</span>{%- endif -%}
+              <h3 class="sl-fav__nombre">{{ nombre }}</h3>
+            </a>
+            <div class="sl-fav__pie">
+              <p class="sl-fav__precio">
+                <strong>{{ v.price | money_without_trailing_zeros }}</strong>
+                {%- if oferta -%}<s class="sl-fav__antes"><span>{{ section.settings.texto_antes }}</span> {{ v.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}
+              </p>
+              {%- if p.variants.size > 1 -%}
+                <a class="sl-fav__boton" href="{{ p.url }}">{{ section.settings.texto_ver }}</a>
+              {%- else -%}
+                <product-form class="sl-fav__form" data-hide-errors="true">
+                  {%- form 'product', p, id: form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                    <input type="hidden" name="id" value="{{ v.id }}" class="product-variant-id">
+                    <button type="submit" name="add" class="sl-fav__boton">
+                      <span>{{ section.settings.texto_agregar }}</span>
+                      {%- render 'loading-spinner' -%}
+                    </button>
+                  {%- endform -%}
+                </product-form>
+              {%- endif -%}
+            </div>
+          </article>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- if mostradas > 0 -%}
+  <section class="sl-fav sl-scope" aria-labelledby="sl-fav-{{ section.id }}">
+    <div class="sl-container">
+      <div class="sl-fav__cab">
+        <div class="sl-fav__intro">
+          {%- if section.settings.eyebrow != blank -%}<span class="sl-fav__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+          <h2 class="sl-h2" id="sl-fav-{{ section.id }}">{{ section.settings.titulo }}</h2>
+          {%- if section.settings.bajada != blank -%}<p class="sl-fav__bajada">{{ section.settings.bajada }}</p>{%- endif -%}
+        </div>
+        <div class="sl-fav__flechas">
+          <button type="button" class="sl-fav__flecha" data-dir="-1" aria-label="{{ section.settings.texto_anterior | escape }}">←</button>
+          <button type="button" class="sl-fav__flecha" data-dir="1" aria-label="{{ section.settings.texto_siguiente | escape }}">→</button>
+        </div>
+      </div>
+    </div>
+    <ul class="sl-fav__pista" role="list" tabindex="0" aria-label="{{ section.settings.titulo | escape }}" data-sl-fav-pista>{{ tarjetas }}</ul>
+  </section>
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'sl-favoritos.js' | asset_url }}" defer="defer"></script>
+{%- elsif request.design_mode -%}
+  <p class="sl-scope" style="margin:16px;padding:12px 16px;border:2px dashed currentColor;border-radius:14px;font-size:13px">{{ section.settings.aviso_editor }}</p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Skinland · Favoritos",
+  "tag": "div",
+  "settings": [
+    { "type": "collection", "id": "coleccion", "label": "Colección de favoritos", "info": "Productos y orden vienen de la colección. Si queda vacía, la sección se oculta." },
+    { "type": "range", "id": "maximo", "label": "Máximo de productos", "min": 2, "max": 12, "step": 1, "default": 8 },
+    { "type": "text", "id": "eyebrow", "label": "Etiqueta superior", "default": "Destacados" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Favoritos de Skinland" },
+    { "type": "text", "id": "bajada", "label": "Bajada", "info": "Opcional.", "default": "Selección del equipo, con ofertas vigentes." },
+    { "type": "text", "id": "texto_destacado", "label": "Etiqueta de producto destacado", "default": "Destacado" },
+    { "type": "text", "id": "texto_oferta", "label": "Etiqueta de oferta", "info": "Se muestra solo si Shopify tiene precio anterior mayor al actual. Usa [porcentaje].", "default": "Oferta −[porcentaje]%" },
+    { "type": "text", "id": "texto_antes", "label": "Palabra junto al precio tachado", "default": "Antes" },
+    { "type": "text", "id": "texto_agregar", "label": "Botón agregar", "default": "Agregar" },
+    { "type": "text", "id": "texto_ver", "label": "Botón si tiene varias versiones", "default": "Ver opciones" },
+    { "type": "text", "id": "texto_anterior", "label": "Flecha anterior (accesibilidad)", "default": "Anterior" },
+    { "type": "text", "id": "texto_siguiente", "label": "Flecha siguiente (accesibilidad)", "default": "Siguiente" },
+    { "type": "text", "id": "aviso_editor", "label": "Aviso en el editor", "info": "Solo se ve en el editor de temas, cuando no hay productos disponibles.", "default": "Esta sección se oculta: elige una colección con productos disponibles." }
+  ],
+  "presets": [{ "name": "Skinland · Favoritos" }]
+}
+{% endschema %}

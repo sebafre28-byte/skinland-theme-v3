@@ -426,6 +426,16 @@
         "mensaje_ok": "Listo, ya estás suscrita.",
         "beneficio": ""
       }
+    },
+    "favoritos": {
+      "type": "sl-favoritos",
+      "settings": {
+        "coleccion": "favoritos-home",
+        "maximo": 8,
+        "eyebrow": "Destacados",
+        "titulo": "Favoritos de Skinland",
+        "bajada": "Selección del equipo, con ofertas vigentes."
+      }
     }
   },
   "order": [
@@ -434,6 +444,7 @@
     "cinta",
     "rutinas",
     "kit",
+    "favoritos",
     "aly",
     "marcas",
     "videos",
