@@ -63,7 +63,7 @@
 
 {%- if mostradas > 0 -%}
   <section class="sl-fav sl-scope" aria-labelledby="sl-fav-{{ section.id }}">
-    <div class="sl-container">
+    <div class="sl-fav__in">
       <div class="sl-fav__cab">
         <div class="sl-fav__intro">
           {%- if section.settings.eyebrow != blank -%}<span class="sl-fav__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
@@ -75,8 +75,8 @@
           <button type="button" class="sl-fav__flecha" data-dir="1" aria-label="{{ section.settings.texto_siguiente | escape }}">→</button>
         </div>
       </div>
+      <ul class="sl-fav__pista" role="list" tabindex="0" aria-label="{{ section.settings.titulo | escape }}" data-sl-fav-pista>{{ tarjetas }}</ul>
     </div>
-    <ul class="sl-fav__pista" role="list" tabindex="0" aria-label="{{ section.settings.titulo | escape }}" data-sl-fav-pista>{{ tarjetas }}</ul>
   </section>
   <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'sl-favoritos.js' | asset_url }}" defer="defer"></script>

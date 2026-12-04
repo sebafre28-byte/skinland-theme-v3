@@ -1,6 +1,7 @@
 /* sl-favoritos · carrusel de favoritos y ofertas en la home (scroll-snap nativo) */
 .sl-fav { padding: 26px 0 28px; background: var(--sl-crema); border-block: var(--sl-borde); }
-.sl-fav__cab { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.sl-fav__in { width: 100%; max-width: calc(var(--sl-contenedor) + var(--sl-gutter) * 2); margin: 0 auto; }
+.sl-fav__cab { display: flex; width: 100%; padding-inline: var(--sl-gutter); box-sizing: border-box; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
 .sl-fav__intro { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
 .sl-fav__eyebrow { padding: 5px 10px; border-radius: 999px; background: var(--sl-tinta); color: var(--sl-crema); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .sl-fav__bajada { margin: 0; font-size: 14px; line-height: 1.4; }
@@ -30,4 +31,5 @@
   .sl-fav { padding: 48px 0 52px; }
   .sl-fav__flechas { display: flex; }
   .sl-fav__item { flex-basis: calc((100% - var(--sl-gutter) * 2 - 14px * 3) / 4); }
+  .sl-fav__nombre { font-size: 15px; }
 }
