@@ -39,7 +39,8 @@
     {%- if us_etq == blank and us_serum.tags contains us_k -%}{%- assign us_etq = kv[1] | strip -%}{%- endif -%}
   {%- endfor -%}
   {{ 'sl-upsell.css' | asset_url | stylesheet_tag }}
-  {%- if ficha and producto.available == false -%}
+  {%- capture us_disp -%}{%- if ficha -%}{% render 'sl-disponible', producto: producto %}{%- endif -%}{%- endcapture -%}
+  {%- if ficha and us_disp contains 'false' -%}
   {%- elsif ficha -%}
     {%- assign us_kit_ya = false -%}
     {%- for item in cart.items -%}

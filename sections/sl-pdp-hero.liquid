@@ -5,6 +5,14 @@
   assign variante = product.selected_or_first_available_variant
   assign precio = variante.price
   assign disponible = variante.available
+  if disponible
+    capture disp_raw
+      render 'sl-disponible', producto: product
+    endcapture
+    unless disp_raw contains 'true'
+      assign disponible = false
+    endunless
+  endif
   assign form_id = 'sl-form-' | append: product.id
   assign comp_form_id = 'sl-form-comp-' | append: product.id
   assign comp_form_pack_id = 'sl-form-comp-pack-' | append: product.id
@@ -240,6 +248,9 @@
                   {%- liquid
                     assign v_nombre = v.metafields.custom.version_nombre.value | default: v.title
                     assign v_pasos = v.metafields.custom.routine_products.value.size
+                    capture v_disp
+                      render 'sl-disponible', producto: v
+                    endcapture
                     assign v_actual = false
                     if v.id == product.id
                       assign v_actual = true
@@ -266,10 +277,12 @@
                       {%- if v_actual -%}{% render 'sl-icon', name: 'check', size: 16 %}{%- endif -%}
                     </span>
                     <span class="sl-version__precio">{{ v.selected_or_first_available_variant.price | money_without_trailing_zeros }}</span>
-                    {%- if v.available == false -%}
+                    {%- if v_disp contains 'true' -%}
+                      {%- if v.metafields.custom.version_resumen.value != blank -%}
+                        <span class="sl-version__resumen">{{ v.metafields.custom.version_resumen.value }}</span>
+                      {%- endif -%}
+                    {%- else -%}
                       <span class="sl-version__resumen">{{ section.settings.agotado_texto }}</span>
-                    {%- elsif v.metafields.custom.version_resumen.value != blank -%}
-                      <span class="sl-version__resumen">{{ v.metafields.custom.version_resumen.value }}</span>
                     {%- endif -%}
                   </a>
                 {%- endfor -%}
@@ -418,7 +431,7 @@
               %}
             {%- endif -%}
 
-            {%- if product.available -%}
+            {%- if disponible -%}
               {% render 'sl-entrega' %}
             {%- endif -%}
           </div>

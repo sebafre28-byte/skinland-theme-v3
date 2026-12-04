@@ -5,6 +5,14 @@
   assign variante = product.selected_or_first_available_variant
   assign precio = variante.price
   assign disponible = variante.available
+  if disponible
+    capture disp_raw
+      render 'sl-disponible', producto: product
+    endcapture
+    unless disp_raw contains 'true'
+      assign disponible = false
+    endunless
+  endif
   assign form_id = 'sl-form-' | append: product.id
 
   capture pack_raw

@@ -21,8 +21,13 @@
 
   assign upgrade = product.metafields.custom.upgrade.value
   assign mostrar_upgrade = false
-  if upgrade != blank and upgrade.available
-    assign mostrar_upgrade = true
+  if upgrade != blank
+    capture up_disp
+      render 'sl-disponible', producto: upgrade
+    endcapture
+    if up_disp contains 'true'
+      assign mostrar_upgrade = true
+    endif
   endif
 -%}
 
