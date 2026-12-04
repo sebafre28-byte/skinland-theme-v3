@@ -441,6 +441,38 @@
 
 
   /* ── Estilo conversación (chat) ── */
+  /* Compra desde el resultado con el product-form nativo de Dawn (carro lateral y Section Rendering API).
+     Botón principal: agregar el plan; la ficha queda como enlace secundario. La línea lleva _quiz (oculta) para medir. */
+  function spinnerHTML(){ var t=document.getElementById(QID+'-spinner'); return t?t.innerHTML:'<div class="loading__spinner hidden"></div>'; }
+  function comprarHTML(p){
+    var esKit=p.quiz_tipo==='kit';
+    var txt=T(esKit?'btn_kit':'btn_rutina', esKit?'Agregar el kit · [precio]':'Agregar la rutina · [precio]').replace('[precio]',p.price);
+    var detalle='<a href="'+esc(p.url)+'" class="'+(p.variant_id?'slq-kit-detalle':'slq-kit-btn')+'" data-quiz-result="'+esc(p.handle)+'">'+esc(T('ver_recomendacion','Ver recomendación →'))+'</a>';
+    if(!p.variant_id) return detalle;
+    var accion=(window.routes&&window.routes.cart_add_url)||'/cart/add';
+    var H='<div class="slq-comprar"><product-form class="slq-pf" data-hide-errors="false">';
+    H+='<form method="post" action="'+esc(accion)+'" id="'+QID+'-comprar-'+Number(p.id)+'" accept-charset="UTF-8" class="form" enctype="multipart/form-data" novalidate="novalidate" data-type="add-to-cart-form">';
+    H+='<input type="hidden" name="form_type" value="product"><input type="hidden" name="utf8" value="✓">';
+    H+='<input type="hidden" name="id" value="'+Number(p.variant_id)+'"><input type="hidden" name="quantity" value="1"><input type="hidden" name="properties[_quiz]" value="'+VERSION+'">';
+    H+='<div class="product-form__error-message-wrapper slq-pf-error" role="alert" hidden><span class="product-form__error-message"></span></div>';
+    H+='<button type="submit" name="add" class="slq-kit-btn slq-pf-btn"><span>'+esc(txt)+'</span>'+spinnerHTML()+'</button>';
+    H+='</form></product-form>'+detalle+'</div>';
+    return H;
+  }
+  /* Después de agregar: el botón usado confirma; si Shopify devuelve error, el product-form lo muestra */
+  function escucharCarro(){
+    if(typeof subscribe==='undefined'||typeof PUB_SUB_EVENTS==='undefined') return;
+    document.addEventListener('submit',function(e){ var f=e.target&&e.target.closest?e.target.closest('.slq-pf'):null; if(f) f.setAttribute('data-pendiente',''); },true);
+    subscribe(PUB_SUB_EVENTS.cartUpdate,function(d){
+      if(!d||d.source!=='product-form') return;
+      document.querySelectorAll('.slq-pf[data-pendiente]').forEach(function(pf){
+        pf.removeAttribute('data-pendiente');
+        var s=pf.querySelector('button[type="submit"] span'); if(s) s.textContent=T('agregado','Listo, está en tu carro ✓');
+        pf.classList.add('slq-pf--ok');
+      });
+    });
+    subscribe(PUB_SUB_EVENTS.cartError,function(){ document.querySelectorAll('.slq-pf[data-pendiente]').forEach(function(pf){ pf.removeAttribute('data-pendiente'); }); });
+  }
   function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function chatNombre(){ return ROOT.dataset.chatNombre || 'Aly'; }
   function avatarTipo(){
@@ -719,7 +751,7 @@ else if(best.quiz_tipo === 'rutina' && Number(best.routine_steps) === 4){
         if(best.suma&&best.ahorro) H+='<span class="sl-sticker">'+T('ahorras','Ahorras [ahorro]').replace('[ahorro]','\u2212'+best.ahorro)+'</span>';
         H+='</div>';
         if(best.suma&&best.ahorro) H+='<p class="slq-kit-ahorro"><span class="slq-kit-compare">'+T('por_separado','Si compras los productos por separado pagarías')+' <s>'+best.suma+'</s></span></p>';
-        H+='<a href="'+best.url+'" class="slq-kit-btn" data-quiz-result="'+best.handle+'">'+T('ver_recomendacion','Ver recomendación →')+'</a>';
+        H+=comprarHTML(best);
         H+='</div></div></div>';
 
         if(rec.alternativaRutina){
@@ -807,6 +839,7 @@ else if(best.quiz_tipo === 'rutina' && Number(best.routine_steps) === 4){
     }
   }
 
+  document.addEventListener('DOMContentLoaded',escucharCarro);
   document.addEventListener('DOMContentLoaded',init);
   document.addEventListener('shopify:section:load',function(e){
     if(e.detail&&e.detail.sectionId===ROOT.dataset.sectionId) init();

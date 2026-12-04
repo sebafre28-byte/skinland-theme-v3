@@ -283,3 +283,19 @@ html.slqc-bloqueado .shopify-section-group-footer-group, html.slqc-bloqueado foo
   html.slqc-bloqueado:has(.slqc--fin), html.slqc-bloqueado:has(.slqc--fin) body { overflow: visible; }
   html.slqc-bloqueado:has(.slqc--fin) footer, html.slqc-bloqueado:has(.slqc--fin) .sl-footer, html.slqc-bloqueado:has(.slqc--fin) .shopify-section-group-footer-group { display: revert; }
 }
+
+/* Compra desde el resultado (product-form nativo): botón principal para agregar y enlace discreto a la ficha */
+.slq-comprar { display: flex; flex-direction: column; gap: 8px; }
+.slq-pf { display: block; }
+.slq-pf form { margin: 0; }
+.slq-pf-btn { position: relative; width: 100%; cursor: pointer; font: inherit; font-family: var(--sl-font-display); font-size: 17px; font-weight: 700; line-height: 1.2; text-align: center; }
+.slq-pf-btn:focus-visible { outline: 3px solid var(--sl-tinta); outline-offset: 3px; }
+.slq-pf-btn[aria-disabled='true'] { cursor: progress; }
+.slq-pf-btn .loading__spinner { position: absolute; inset: 0; display: grid; place-items: center; }
+.slq-pf-btn .loading__spinner.hidden { display: none; }
+.slq-pf-btn .loading__spinner svg { width: 20px; height: 20px; }
+.slq-pf-btn.loading > span { visibility: hidden; }
+.slq-pf--ok .slq-pf-btn { background: var(--sl-lima); color: var(--sl-tinta); box-shadow: none; }
+.slq-pf-error { margin: 0 0 8px; padding: 8px 10px; border: 1.5px solid var(--sl-tinta); border-radius: 10px; background: color-mix(in srgb, var(--sl-rosa) 30%, var(--sl-blanco)); font-size: 13px; line-height: 1.35; }
+.slq-pf-error[hidden] { display: none; }
+.slq-kit-detalle { align-self: center; min-height: 40px; display: inline-flex; align-items: center; padding: 0 6px; color: var(--sl-tinta); font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }

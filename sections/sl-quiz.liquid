@@ -38,6 +38,7 @@
   {%- endform -%}
 </div>
 </template>
+<template id="{{ qid }}-spinner">{%- render 'loading-spinner' -%}</template>
 <iframe id="{{ qid }}-shopify-target" name="{{ qid }}-shopify-target" class="slq-native-frame" title="" aria-hidden="true" tabindex="-1"></iframe>
 
 {%- comment %} ── Datos JSON ── {% endcomment %}
@@ -208,6 +209,7 @@
           {%- assign prod_count = prod_count | plus: 1 -%}
           {
             "id": {{ p.id }},
+            "variant_id": {{ p.selected_or_first_available_variant.id }},
             "handle": {{ p.handle | json }},
             "title": {{ p.title | json }},
             "url": {{ p.url | json }},
@@ -239,6 +241,9 @@
     "sin_datos": {{ section.settings.ui_sin_datos | json }},
     "reiniciar": {{ section.settings.ui_reiniciar | json }},
     "ver_recomendacion": {{ section.settings.ui_ver_recomendacion | json }},
+    "btn_kit": {{ section.settings.ui_btn_kit | json }},
+    "btn_rutina": {{ section.settings.ui_btn_rutina | json }},
+    "agregado": {{ section.settings.ui_agregado | json }},
     "guardando": {{ section.settings.ui_guardando | json }},
     "nombre": {{ section.settings.ui_nombre | json }},
     "nombre_ph": {{ section.settings.ui_nombre_ph | json }},
@@ -280,6 +285,7 @@
   }
 }
 </script>
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'sl-quiz.js' | asset_url }}" defer="defer"></script>
 
 {% schema %}
@@ -593,8 +599,28 @@
     {
       "type": "text",
       "id": "ui_ver_recomendacion",
-      "label": "Botón del resultado",
+      "label": "Enlace secundario del resultado (a la ficha)",
       "default": "Ver recomendación →"
+    },
+    {
+      "type": "text",
+      "id": "ui_btn_kit",
+      "label": "Botón de compra (kit)",
+      "info": "[precio] = precio del kit.",
+      "default": "Agregar el kit · [precio]"
+    },
+    {
+      "type": "text",
+      "id": "ui_btn_rutina",
+      "label": "Botón de compra (rutina)",
+      "info": "[precio] = precio de la rutina.",
+      "default": "Agregar la rutina · [precio]"
+    },
+    {
+      "type": "text",
+      "id": "ui_agregado",
+      "label": "Botón después de agregar",
+      "default": "Listo, está en tu carro ✓"
     },
     {
       "type": "text",
