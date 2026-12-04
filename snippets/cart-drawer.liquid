@@ -423,14 +423,15 @@
                         {%- assign xs_k = kv[0] | strip -%}
                         {%- if xs_etq == blank and c.tags contains xs_k -%}{%- assign xs_etq = kv[1] | strip -%}{%- endif -%}
                       {%- endfor -%}
+                      {%- capture xs_nombre -%}<a class="sl-enlace-prod" href="{{ c.url }}" target="_blank" rel="noopener">{{ c.title | escape }}</a>{%- endcapture -%}
                       {%- capture xs_card -%}
                       <div class="sl-cart__cross-card">
                         {%- if c.featured_image -%}
-                          <img class="sl-cart__cross-foto" src="{{ c.featured_image | image_url: width: 160 }}" alt="" width="64" height="64" loading="lazy">
+                          <a class="sl-foto-enlace" href="{{ c.url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="sl-cart__cross-foto" src="{{ c.featured_image | image_url: width: 160 }}" alt="" width="64" height="64" loading="lazy"></a>
                         {%- endif -%}
                         <div class="sl-cart__cross-info">
                           {%- if xs_etq != blank -%}<span class="sl-cart__cross-etiqueta">{{ xs_etq }}</span>{%- endif -%}
-                          <p class="sl-cart__cross-texto">{{ settings.sl_cart_cross_texto | replace: '[producto]', c.title | replace: '[precio]', xs_precio_t }}</p>
+                          <p class="sl-cart__cross-texto">{{ settings.sl_cart_cross_texto | replace: '[precio]', xs_precio_t | replace: '[producto]', xs_nombre }}</p>
                         </div>
                         {%- if c.variants.size > 1 -%}
                           <a class="sl-btn sl-btn--sm sl-cart__cross-boton" href="{{ c.url }}">{{ settings.sl_cart_cross_ver }}</a>
@@ -450,11 +451,11 @@
                       {%- capture xs_mini -%}
                         <div class="sl-cart__strip">
                           {%- if c.featured_image -%}
-                            <img class="sl-cart__strip-foto" src="{{ c.featured_image | image_url: width: 120 }}" alt="" width="44" height="44" loading="lazy">
+                            <a class="sl-foto-enlace" href="{{ c.url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="sl-cart__strip-foto" src="{{ c.featured_image | image_url: width: 120 }}" alt="" width="44" height="44" loading="lazy"></a>
                           {%- endif -%}
                           <div class="sl-cart__strip-info">
                             <span class="sl-cart__strip-titulo">{% if xs_etq != blank %}<em class="sl-upsell__chip">{{ xs_etq }}</em>{% endif %}{{ settings.sl_cart_cross_titulo }}</span>
-                            <span class="sl-cart__strip-prod"><strong>{{ xs_precio_t }}</strong> · {{ c.title }}</span>
+                            <span class="sl-cart__strip-prod"><strong>{{ xs_precio_t }}</strong> · {{ xs_nombre }}</span>
                             {%- if settings.sl_upsell_bajada != blank -%}<span class="sl-upsell__bajada">{{ settings.sl_upsell_bajada }}</span>{%- endif -%}
                           </div>
                           {%- if c.variants.size > 1 -%}
@@ -504,9 +505,10 @@
             {%- assign comp_precio_t = comp_var.price | money_without_trailing_zeros -%}
             <div class="sl-cart__complemento">
               {%- if comp.featured_image -%}
-                <img class="sl-cart__complemento-foto" src="{{ comp.featured_image | image_url: width: 120 }}" alt="" width="52" height="52" loading="lazy">
+                <a class="sl-foto-enlace" href="{{ comp.url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="sl-cart__complemento-foto" src="{{ comp.featured_image | image_url: width: 120 }}" alt="" width="52" height="52" loading="lazy"></a>
               {%- endif -%}
-              <p class="sl-cart__complemento-texto">{{ settings.sl_cart_comp | replace: '[producto]', comp.title | replace: '[precio]', comp_precio_t }}</p>
+              {%- capture comp_nombre -%}<a class="sl-enlace-prod" href="{{ comp.url }}" target="_blank" rel="noopener">{{ comp.title | escape }}</a>{%- endcapture -%}
+              <p class="sl-cart__complemento-texto">{{ settings.sl_cart_comp | replace: '[precio]', comp_precio_t | replace: '[producto]', comp_nombre }}</p>
               <product-form class="sl-cart__form" data-hide-errors="true">
                 {%- form 'product', comp, id: 'sl-cart-comp-form', class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
                   <input type="hidden" name="id" value="{{ comp_var.id }}" class="product-variant-id">

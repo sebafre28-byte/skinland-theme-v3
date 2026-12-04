@@ -50,11 +50,11 @@
     {%- assign us_total = us_kit_var.price | plus: us_var.price | money_without_trailing_zeros -%}
     <div class="sl-upsell sl-upsell--ficha" data-sl-upsell-ficha>
       {%- if us_serum.featured_image -%}
-        <img class="sl-upsell__foto" src="{{ us_serum.featured_image | image_url: width: 120 }}" alt="" width="44" height="44" loading="lazy">
+        <a class="sl-foto-enlace" href="{{ us_serum.url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="sl-upsell__foto" src="{{ us_serum.featured_image | image_url: width: 120 }}" alt="" width="44" height="44" loading="lazy"></a>
       {%- endif -%}
       <div class="sl-upsell__info">
         <span class="sl-upsell__titulo">{%- if us_etq != blank -%}<em class="sl-upsell__chip">{{ us_etq }}</em>{%- endif -%}{{ settings.sl_upsell_titulo }}</span>
-        <span class="sl-upsell__prod"><strong>+ {{ us_var.price | money_without_trailing_zeros }}</strong> · {{ us_serum.title }}</span>
+        <span class="sl-upsell__prod"><strong>+ {{ us_var.price | money_without_trailing_zeros }}</strong> · <a class="sl-enlace-prod" href="{{ us_serum.url }}" target="_blank" rel="noopener">{{ us_serum.title }}</a></span>
         {%- if us_kit_ya -%}
           {%- if settings.sl_upsell_bajada != blank -%}<span class="sl-upsell__bajada">{{ settings.sl_upsell_bajada }}</span>{%- endif -%}
         {%- else -%}
@@ -83,11 +83,11 @@
   {%- else -%}
   <div class="sl-upsell">
     {%- if us_serum.featured_image -%}
-      <img class="sl-upsell__foto" src="{{ us_serum.featured_image | image_url: width: 120 }}" alt="" width="44" height="44" loading="lazy">
+      <a class="sl-foto-enlace" href="{{ us_serum.url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="sl-upsell__foto" src="{{ us_serum.featured_image | image_url: width: 120 }}" alt="" width="44" height="44" loading="lazy"></a>
     {%- endif -%}
     <div class="sl-upsell__info">
       <span class="sl-upsell__titulo">{%- if us_etq != blank -%}<em class="sl-upsell__chip">{{ us_etq }}</em>{%- endif -%}{{ settings.sl_upsell_titulo }}</span>
-      <span class="sl-upsell__prod"><strong>{{ us_var.price | money_without_trailing_zeros }}</strong> · {{ us_serum.title }}</span>
+      <span class="sl-upsell__prod"><strong>{{ us_var.price | money_without_trailing_zeros }}</strong> · <a class="sl-enlace-prod" href="{{ us_serum.url }}" target="_blank" rel="noopener">{{ us_serum.title }}</a></span>
       {%- if settings.sl_upsell_bajada != blank -%}<span class="sl-upsell__bajada">{{ settings.sl_upsell_bajada }}</span>{%- endif -%}
     </div>
     <product-form class="sl-upsell__form" data-hide-errors="true">

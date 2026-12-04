@@ -64,9 +64,10 @@
       {%- if sugerir -%}
         <div class="sl-envio__complemento">
           {%- if comp.featured_image -%}
-            <img class="sl-envio__foto" src="{{ comp.featured_image | image_url: width: 120 }}" alt="" width="52" height="52" loading="lazy">
+            <a class="sl-foto-enlace" href="{{ comp.url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="sl-envio__foto" src="{{ comp.featured_image | image_url: width: 120 }}" alt="" width="52" height="52" loading="lazy"></a>
           {%- endif -%}
-          <p class="sl-envio__texto">{{ texto_complemento | replace: '[producto]', comp.title | replace: '[precio]', comp_precio }}</p>
+          {%- capture comp_nombre -%}<a class="sl-enlace-prod" href="{{ comp.url }}" target="_blank" rel="noopener">{{ comp.title | escape }}</a>{%- endcapture -%}
+          <p class="sl-envio__texto">{{ texto_complemento | replace: '[precio]', comp_precio | replace: '[producto]', comp_nombre }}</p>
           <product-form class="sl-envio__form" data-hide-errors="true">
             {%- form 'product', comp, id: comp_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
               <input type="hidden" name="id" value="{{ comp_var.id }}" class="product-variant-id">
