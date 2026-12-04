@@ -486,7 +486,8 @@
       <div class="drawer__footer">
         <div class="cart-drawer__footer">
         {%- if cart != empty -%}
-          {{ xs_strip }}
+          {%- capture sl_upsell -%}{% render 'sl-upsell-serum', carrito: true, id_unico: 'carrito' %}{%- endcapture -%}
+          {%- if sl_upsell contains 'sl-upsell' -%}{{ sl_upsell }}{%- else -%}{{ xs_strip }}{%- endif -%}
 
           {%- if mostrar_comp -%}
             {%- assign comp_precio_t = comp_var.price | money_without_trailing_zeros -%}

@@ -403,6 +403,18 @@
       },
       {
         "type": "text",
+        "id": "sl_upsell_titulo",
+        "label": "Upsell del sérum: título",
+        "default": "Potencia tus resultados"
+      },
+      {
+        "type": "text",
+        "id": "sl_upsell_agregar",
+        "label": "Upsell del sérum: botón",
+        "default": "Agregar"
+      },
+      {
+        "type": "text",
         "id": "sl_cart_upgrade",
         "label": "Botón de subir al kit",
         "default": "Cámbiate a [titulo] por +[diferencia] →",

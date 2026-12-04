@@ -1,0 +1,53 @@
+{%- comment -%}
+  Upsell del sérum de un kit: una fila mínima "Potencia tus resultados" con el sérum de custom.upsell_serum del kit.
+  Parámetros: producto (el kit; en el carrito se omite y se toma el primer kit con sérum), carrito (true en el carrito), id_unico.
+  Solo se muestra si el sérum existe, está disponible, tiene una sola variante y aún no está en el carrito.
+  Precio: el que cobra Shopify (sin descuentos inventados). Agrega con un <product-form> nativo de Dawn.
+{%- endcomment -%}
+{%- liquid
+  assign us_serum = blank
+  assign us_kit = producto
+  if carrito
+    assign us_kit = blank
+    for item in cart.items
+      if us_kit == blank and item.product.metafields.custom.upsell_serum.value != blank
+        assign us_kit = item.product
+      endif
+    endfor
+  endif
+  if us_kit != blank
+    assign us_serum = us_kit.metafields.custom.upsell_serum.value
+  endif
+  assign us_ya = false
+  if us_serum != blank
+    for item in cart.items
+      if item.product.id == us_serum.id
+        assign us_ya = true
+      endif
+    endfor
+  endif
+-%}
+{%- if us_serum != blank and us_serum.available and us_serum.variants.size == 1 and us_ya == false -%}
+  {%- assign us_var = us_serum.selected_or_first_available_variant -%}
+  {%- assign us_form_id = 'sl-upsell-' | append: id_unico | append: '-' | append: us_serum.id -%}
+  {{ 'sl-upsell.css' | asset_url | stylesheet_tag }}
+  <div class="sl-upsell">
+    {%- if us_serum.featured_image -%}
+      <img class="sl-upsell__foto" src="{{ us_serum.featured_image | image_url: width: 120 }}" alt="" width="44" height="44" loading="lazy">
+    {%- endif -%}
+    <div class="sl-upsell__info">
+      <span class="sl-upsell__titulo">{{ settings.sl_upsell_titulo }}</span>
+      <span class="sl-upsell__prod"><strong>{{ us_var.price | money_without_trailing_zeros }}</strong> · {{ us_serum.title }}</span>
+    </div>
+    <product-form class="sl-upsell__form" data-hide-errors="true">
+      {%- form 'product', us_serum, id: us_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+        <input type="hidden" name="id" value="{{ us_var.id }}" class="product-variant-id">
+        <button type="submit" name="add" class="sl-btn sl-btn--sm">
+          <span>{{ settings.sl_upsell_agregar }}</span>
+          {%- render 'loading-spinner' -%}
+        </button>
+      {%- endform -%}
+    </product-form>
+  </div>
+  {%- unless carrito -%}<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>{%- endunless -%}
+{%- endif -%}
