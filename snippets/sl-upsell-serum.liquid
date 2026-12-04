@@ -52,6 +52,10 @@
         <span class="sl-upsell__bajada">{{ settings.sl_upsell_ficha_bajada | replace: '[total]', us_total }}</span>
       </span>
       <input type="checkbox" class="sl-upsell__check" id="{{ us_form_id }}-check" data-sl-upsell-check data-form="{{ form_id }}" data-variant="{{ us_var.id }}">
+      <span class="sl-upsell__toggle sl-btn sl-btn--sm" aria-hidden="true">
+        <span class="sl-upsell__toggle-off">{{ settings.sl_upsell_agregar }}</span>
+        <span class="sl-upsell__toggle-on">{{ settings.sl_upsell_agregado }}</span>
+      </span>
     </label>
     <script src="{{ 'sl-upsell.js' | asset_url }}" defer="defer"></script>
   {%- else -%}
