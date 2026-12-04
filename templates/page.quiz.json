@@ -46,7 +46,7 @@
             "question_role": "objetivo_principal",
             "question_heading": "Si pudieras resolver una sola cosa, ¿cuál sería?",
             "question_sub": "Elige la que más te pesa hoy. Es la que manda en tu recomendación.",
-            "respuestas_aly": "objetivo-antiacne | Entiendo, los granitos pueden ser molestos. Voy a buscar rutinas y kits pensados para que tu piel se vea más calmada y pareja.\nobjetivo-manchas | Perfecto. Buscaremos opciones que ayuden a que el tono se vea más parejo y luminoso, siempre con protector solar.\nobjetivo-antiedad | Muy bien. Pensaremos en hidratación y cuidado diario para que tu piel se vea descansada y cómoda.\nobjetivo-hidratar | Claro, cuando la piel se siente tirante se nota. Armaremos algo enfocado en hidratar y dar confort.\nobjetivo-calmar | Gracias por avisar. Priorizaré fórmulas suaves que ayuden a calmar la apariencia de la piel.\nobjetivo-poros | Entendido. Buscaremos algo que ayude a que los poros se vean más finos y el brillo se note menos.",
+            "respuestas_aly": "objetivo-antiacne | Te entiendo, [nombre], los granitos pueden ser molestos. Voy a buscar rutinas y kits pensados para que tu piel se vea más calmada y pareja.\nobjetivo-manchas | ¡Perfecto, [nombre]! Buscaremos opciones que ayuden a que el tono se vea más parejo y luminoso, siempre con protector solar.\nobjetivo-antiedad | ¡Muy bien, [nombre]! Pensaremos en hidratación y cuidado diario para que tu piel se vea descansada y cómoda.\nobjetivo-hidratar | Claro, [nombre], cuando la piel se siente tirante se nota. Armaremos algo enfocado en hidratar y dar confort.\nobjetivo-calmar | Gracias por contarme, [nombre]. Priorizaré fórmulas suaves que ayuden a calmar la apariencia de la piel.\nobjetivo-poros | Entendido, [nombre]. Buscaremos algo que ayude a que los poros se vean más finos y el brillo se note menos.",
             "opt1_label": "Granitos o acné",
             "opt1_desc": "Brotes frecuentes o puntos negros",
             "opt1_tag": "objetivo-antiacne",
@@ -131,13 +131,13 @@
       "settings": {
         "chat_nombre": "Aly",
         "chat_avatar": "aly1",
-        "chat_saludo": "¡Hola! Te puedo recomendar un kit o rutina que se adapte a tus necesidades.",
+        "chat_saludo": "¡Hola! 👋 Soy Aly, de Skinland.",
         "routine_level_respuestas": "preferencia-rutina-3 | Perfecto, una rutina simple es más fácil de mantener todos los días.\npreferencia-rutina-4 | Genial, con experiencia podemos sumar un paso extra para trabajar tu piel.\npreferencia-kit | Entendido, buscaré un kit enfocado en esa necesidad.",
         "eyebrow": "Test de piel · 2 minutos",
         "titulo": "Encuentra tu rutina ideal",
         "bajada": "Responde unas preguntas sobre tu piel y te recomendamos una rutina simple, con productos seleccionados por Skinland y en el orden correcto.",
-        "capture_heading": "Recibe tu rutina en tu correo",
-        "capture_sub": "Escribe tus datos y te enviamos tu recomendación, más consejos de skincare.",
+        "capture_heading": "[nombre], ¡tu rutina está lista! ✨",
+        "capture_sub": "¿A qué correo te la mando? Así la tienes a mano, con tips para usarla bien.",
         "consent_text": "Acepto recibir comunicaciones de Skinland. Me puedo dar de baja cuando quiera.",
         "klaviyo_public_key": "SPSSX4",
         "klaviyo_list_id": "YarMfD",
@@ -184,7 +184,11 @@
         "ui_alt_titulo_completa": "Rutina Esencial · [pasos] pasos",
         "ui_alt_label_simple": "Si prefieres algo más corto y simple, también puedes elegir",
         "ui_alt_titulo_simple": "Rutina Express · [pasos] pasos",
-        "ui_alt_boton": "Ver rutina →"
+        "ui_alt_boton": "Ver rutina →",
+        "chat_pide_nombre": "Te ayudo a escoger tu skincare en 2 minutos. Para empezar, ¿cómo te llamas?",
+        "chat_hola_nombre": "¡Un gusto, [nombre]! 💚 Te hago unas preguntas cortas sobre tu piel. Aquí no hay respuestas malas.",
+        "ui_nombre_seguir": "Seguir →",
+        "ui_nombre_saltar": "Prefiero no decirlo"
       }
     }
   },

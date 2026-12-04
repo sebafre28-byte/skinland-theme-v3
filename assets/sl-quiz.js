@@ -6,7 +6,17 @@
   var NS   = ROOT.dataset.ns;
   var DATA = {};
   var NOMBRE = '';
-  function conNombre(t){ t=String(t==null?'':t); if(NOMBRE) return t.replace(/\[nombre\]/g,esc(NOMBRE)); return t.replace(/\[nombre\],?\s*/g,'').replace(/^([a-záéíóú])/,function(c){ return c.toUpperCase(); }); }
+  function conNombre(t){
+    t=String(t==null?'':t); if(NOMBRE) return t.replace(/\[nombre\]/g,esc(NOMBRE));
+    t=t.replace(/\[nombre\]\s*,\s*/g,'').replace(/\s*,?\s*\[nombre\]/g,'').trim();
+    return t.replace(/^([¡¿]?)(\p{Ll})/u,function(m,a,c){ return a+c.toUpperCase(); });
+  }
+  /* Primer nombre, solo letras, con mayúscula inicial */
+  function limpiarNombre(v){
+    v=(String(v||'').trim().split(/\s+/)[0]||'').replace(/[^\p{L}'’-]/gu,'').slice(0,20);
+    if(v.length>1&&v===v.toUpperCase()) v=v.charAt(0)+v.slice(1).toLowerCase();
+    return v?v.charAt(0).toUpperCase()+v.slice(1):'';
+  }
   var SIN_MOVIMIENTO = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var VERSION = 'v14';
   function T(k,def){ var u=(DATA&&DATA.ui)||{}; return (u[k]!==undefined&&u[k]!=='')?u[k]:def; }
@@ -566,9 +576,9 @@
     if(!tray) return;
     state[it].cur=steps.length; chatProgress(rootId,steps.length); tray.innerHTML='';
     function show(){
-      chatMsg(rootId,'aly','<strong>'+(cap.heading||'Recibe tu rutina en tu correo')+'</strong><span class="slqc-sub">'+(cap.sub||'Escribe tus datos y te enviamos tu recomendación, más consejos de skincare.')+'</span>');
-      var H='<div class="slqc-resp-cab"><span>'+T('chat_responde','Tu respuesta')+'</span><span>'+T('chat_escribe','Escribe tus datos')+' ↓</span></div><div class="slqc-form">';
-      H+='<input class="slq-input" type="text" id="'+rootId+'-name" aria-label="'+T('nombre','Nombre')+'" placeholder="'+T('nombre_ph','Tu nombre')+'" autocomplete="given-name">';
+      chatMsg(rootId,'aly','<strong>'+conNombre(cap.heading||'Recibe tu rutina en tu correo')+'</strong><span class="slqc-sub">'+conNombre(cap.sub||'Escribe tus datos y te enviamos tu recomendación, más consejos de skincare.')+'</span>');
+      var H='<div class="slqc-resp-cab"><span>'+T('chat_responde','Tu respuesta')+'</span><span>'+(NOMBRE?esc(T('chat_escribe_correo','Escribe tu correo')):T('chat_escribe','Escribe tus datos'))+' ↓</span></div><div class="slqc-form">';
+      if(!NOMBRE) H+='<input class="slq-input" type="text" id="'+rootId+'-name" aria-label="'+T('nombre','Nombre')+'" placeholder="'+T('nombre_ph','Tu nombre')+'" autocomplete="given-name">';
       H+='<input class="slq-input" type="email" id="'+rootId+'-em" aria-label="'+T('email','Email')+'" placeholder="'+T('email_ph','tu@email.com')+'" autocomplete="email" inputmode="email">';
       H+='<label class="slq-consent"><input type="checkbox" id="'+rootId+'-consent-em" onchange="'+NS+'Q.onConsent(\''+rootId+'\',\'em\')"><span>'+(cap.consent_text||'Acepto recibir comunicaciones de Skinland. Me puedo dar de baja cuando quiera.')+'</span></label>';
       H+='<p class="slq-consent-error" id="'+rootId+'-consent-err-em">'+T('consent_error','Debes aceptar para continuar.')+'</p>';
@@ -581,13 +591,38 @@
   }
   function chatStart(rootId){
     var it=instOf(rootId), h=$id(rootId+'-hilo'), tray=$id(rootId+'-bandeja');
-    state[it]={cur:0,answers:{}};
+    /* Si vuelve a empezar y ya dio su nombre, no se lo pedimos otra vez */
+    var pedir=!!T('pide_nombre','')&&!NOMBRE;
+    state[it]={cur:0,answers:{},pidio:pedir};
     if(h) h.innerHTML=''; if(tray) tray.innerHTML='';
     chatProgress(rootId,0);
+    var pl=$id(rootId+'-pl'); if(pedir&&pl) pl.textContent='';
     var saludo=ROOT.dataset.chatSaludo;
-    function primera(){ if((DATA.steps||[]).length) chatAsk(rootId,0,SIN_MOVIMIENTO); }
-    if(!saludo){ primera(); return; }
-    chatTyping(rootId,function(){ chatMsg(rootId,'aly',esc(saludo)); setTimeout(primera,SIN_MOVIMIENTO?0:1200); },1600);
+    function primera(){ if((DATA.steps||[]).length) chatAsk(rootId,0,SIN_MOVIMIENTO&&!pedir); }
+    function luego(){ if(pedir) chatTyping(rootId,function(){ chatMsg(rootId,'aly',esc(T('pide_nombre',''))); chatPideNombre(rootId); },1500); else primera(); }
+    if(!saludo){ luego(); return; }
+    chatTyping(rootId,function(){ chatMsg(rootId,'aly',esc(saludo)); setTimeout(luego,SIN_MOVIMIENTO?0:600); },1400);
+  }
+  function chatPideNombre(rootId){
+    var tray=$id(rootId+'-bandeja'); if(!tray) return;
+    var H='<div class="slqc-resp-cab"><span>'+T('chat_responde','Tu respuesta')+'</span><span>'+esc(T('chat_escribe_nombre','Escribe tu nombre'))+' ↓</span></div>';
+    H+='<form class="slqc-form slqc-nombre" novalidate onsubmit="'+NS+'Q.nombre(\''+rootId+'\');return false;">';
+    H+='<input class="slq-input" type="text" id="'+rootId+'-nom" aria-label="'+esc(T('nombre','Nombre'))+'" placeholder="'+esc(T('nombre_ph','Tu nombre'))+'" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" maxlength="40">';
+    H+='<button type="submit" class="slq-btn slq-btn--primary slqc-enviar">'+esc(T('nombre_seguir','Seguir →'))+'</button>';
+    H+='<button type="button" class="slq-skip" onclick="'+NS+'Q.nombre(\''+rootId+'\',true)">'+esc(T('nombre_saltar','Prefiero no decirlo'))+'</button>';
+    H+='</form>';
+    tray.innerHTML=H; tray.scrollTop=0; chatKeep(rootId);
+    /* En computador queda listo para escribir; en celular el teclado se abre recién cuando la persona toca */
+    if(window.matchMedia&&window.matchMedia('(pointer: fine)').matches){ var i=$id(rootId+'-nom'); if(i) i.focus({ preventScroll:true }); }
+  }
+  /* Al volver atrás se rehace el hilo: saludo, nombre y respuesta de Aly, sin animación */
+  function chatIntroHistorial(rootId){
+    var saludo=ROOT.dataset.chatSaludo, hola=T('hola_nombre','');
+    if(saludo) chatMsg(rootId,'aly',esc(saludo));
+    if(!state[instOf(rootId)].pidio) return;
+    chatMsg(rootId,'aly',esc(T('pide_nombre','')));
+    chatMsg(rootId,'yo',esc(NOMBRE||T('nombre_saltar','Prefiero no decirlo')));
+    if(hola) chatMsg(rootId,'aly',conNombre(esc(hola)));
   }
   function buildChatHTML(rootId){
     var total=(DATA.steps||[]).length+1;
@@ -607,6 +642,18 @@
   }
 
   window[NS+'Q'] = {
+    nombre: function(rootId,saltar){
+      var inp=$id(rootId+'-nom'), tray=$id(rootId+'-bandeja');
+      var n=saltar?'':limpiarNombre(inp&&inp.value);
+      if(!saltar&&!n){ if(inp){ inp.classList.add('error'); inp.focus(); } return; }
+      if(inp) inp.blur();
+      NOMBRE=n; if(tray) tray.innerHTML='';
+      chatMsg(rootId,'yo',esc(n||T('nombre_saltar','Prefiero no decirlo')));
+      var hola=T('hola_nombre','');
+      function primera(){ if((DATA.steps||[]).length) chatAsk(rootId,0); }
+      if(!hola){ primera(); return; }
+      chatTyping(rootId,function(){ chatMsg(rootId,'aly',conNombre(esc(hola))); setTimeout(primera,SIN_MOVIMIENTO?0:Math.min(3500,Math.max(1400,hola.length*35))); },1500);
+    },
     chatPick: function(rootId,i,k){
       var steps=DATA.steps||[], step=steps[i], it=instOf(rootId), tray=$id(rootId+'-bandeja');
       if(!step||!step.options[k]) return;
@@ -616,7 +663,7 @@
       state[it].answers[step.id]=[opt.tag];
       var reply=(step.replies||{})[opt.tag];
       function seguir(){ if(i<steps.length-1) chatAsk(rootId,i+1); else chatCapture(rootId); }
-      if(reply) chatTyping(rootId,function(){ chatMsg(rootId,'aly',esc(reply)); setTimeout(seguir,SIN_MOVIMIENTO?0:Math.min(5000,Math.max(2200,reply.length*45))); },2200);
+      if(reply) chatTyping(rootId,function(){ chatMsg(rootId,'aly',conNombre(esc(reply))); setTimeout(seguir,SIN_MOVIMIENTO?0:Math.min(5000,Math.max(2200,reply.length*45))); },2200);
       else seguir();
     },
     chatBack: function(rootId){
@@ -624,13 +671,13 @@
       var target=Math.max(0,Math.min(state[it].cur,steps.length)-1);
       for(var j=target;j<steps.length;j++) delete state[it].answers[steps[j].id];
       if(h) h.innerHTML='';
-      var saludo=ROOT.dataset.chatSaludo; if(saludo) chatMsg(rootId,'aly',esc(saludo));
+      chatIntroHistorial(rootId);
       for(var n=0;n<target;n++){
         var st=steps[n], tag=(state[it].answers[st.id]||[])[0], lab='';
         st.options.forEach(function(o){ if(o.tag===tag) lab=o.label; });
         chatMsg(rootId,'aly','<strong>'+st.heading+'</strong>'+(st.sub?'<span class="slqc-sub">'+st.sub+'</span>':''));
         chatMsg(rootId,'yo',lab);
-        var rp=(st.replies||{})[tag]; if(rp) chatMsg(rootId,'aly',esc(rp));
+        var rp=(st.replies||{})[tag]; if(rp) chatMsg(rootId,'aly',conNombre(esc(rp)));
       }
       chatAsk(rootId,target,true);
     },
@@ -641,7 +688,7 @@
     submitCapture: function(rootId){
       var it=instOf(rootId);
       var nameEl=$id(rootId+'-name'), emEl=$id(rootId+'-em');
-      var name=nameEl?nameEl.value.trim():'';
+      var name=nameEl?nameEl.value.trim():NOMBRE;
       var email=emEl?emEl.value.trim():'';
       var cb=$id(rootId+'-consent-em'), err=$id(rootId+'-consent-err-em');
 
@@ -688,12 +735,12 @@
       if(sc) sc.innerHTML='';
 
       if(sc&&status){
-        var who=status.name?', '+status.name.split(' ')[0]:'';
+        var who=status.name?', '+esc(status.name.split(' ')[0]):'';
         var msg='';
         if(status.klaviyoOk&&(DATA.capture||{}).email_flow_active){
-          msg='Tu recomendación fue registrada y la enviaremos a <b>'+status.email+'</b>. Revisa también promociones o spam.';
+          msg='Tu recomendación fue registrada y la enviaremos a <b>'+esc(status.email)+'</b>. Revisa también promociones o spam.';
         }else if(status.shopifyOk||status.klaviyoOk){
-          msg='Guardamos tu perfil correctamente con el email <b>'+status.email+'</b>. Tu recomendación aparece a continuación.';
+          msg='Guardamos tu perfil correctamente con el email <b>'+esc(status.email)+'</b>. Tu recomendación aparece a continuación.';
         }else{
           msg='Tu recomendación está lista, pero no pudimos confirmar el registro del email. Intenta nuevamente más tarde.';
         }

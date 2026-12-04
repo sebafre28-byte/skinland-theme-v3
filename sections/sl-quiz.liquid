@@ -256,7 +256,11 @@
     "alt_titulo_completa": {{ section.settings.ui_alt_titulo_completa | json }},
     "alt_label_simple": {{ section.settings.ui_alt_label_simple | json }},
     "alt_titulo_simple": {{ section.settings.ui_alt_titulo_simple | json }},
-    "alt_boton": {{ section.settings.ui_alt_boton | json }}
+    "alt_boton": {{ section.settings.ui_alt_boton | json }},
+    "pide_nombre": {{ section.settings.chat_pide_nombre | default: '' | json }},
+    "hola_nombre": {{ section.settings.chat_hola_nombre | default: '' | json }},
+    "nombre_seguir": {{ section.settings.ui_nombre_seguir | default: '' | json }},
+    "nombre_saltar": {{ section.settings.ui_nombre_saltar | default: '' | json }}
   },
   "capture": {
     "heading": {{ section.settings.capture_heading | json }},
@@ -325,7 +329,33 @@
       "type": "text",
       "id": "chat_saludo",
       "label": "Saludo inicial",
-      "default": "¡Hola! Te puedo recomendar un kit o rutina que se adapte a tus necesidades."
+      "default": "¡Hola! 👋 Soy Aly, de Skinland."
+    },
+    {
+      "type": "text",
+      "id": "chat_pide_nombre",
+      "label": "Pide el nombre",
+      "info": "Si lo dejas vacío, el chat no pide el nombre.",
+      "default": "Te ayudo a escoger tu skincare en 2 minutos. Para empezar, ¿cómo te llamas?"
+    },
+    {
+      "type": "text",
+      "id": "chat_hola_nombre",
+      "label": "Respuesta al nombre",
+      "info": "[nombre] = nombre de la persona. Funciona en todos los textos del chat.",
+      "default": "¡Un gusto, [nombre]! 💚 Te hago unas preguntas cortas sobre tu piel."
+    },
+    {
+      "type": "text",
+      "id": "ui_nombre_seguir",
+      "label": "Botón después del nombre",
+      "default": "Seguir →"
+    },
+    {
+      "type": "text",
+      "id": "ui_nombre_saltar",
+      "label": "Saltar el nombre",
+      "default": "Prefiero no decirlo"
     },
     {
       "type": "textarea",
