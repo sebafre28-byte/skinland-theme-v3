@@ -1,0 +1,181 @@
+{
+  "sections": {
+    "quiz": {
+      "type": "sl-quiz-v2",
+      "blocks": {
+        "q_piel": {
+          "type": "pregunta",
+          "settings": {
+            "rol": "piel",
+            "maximo": 1,
+            "titulo": "Una hora después de lavarte la cara, sin ponerte nada, ¿cómo la sientes?",
+            "instruccion": "Piensa en un día normal.",
+            "respuestas_aly": "tipo-piel-seca | Gracias por contarme. Cuando la piel se siente tirante, lo que más ayuda es limpiar suave e hidratar bien.\ntipo-piel-normal | ¡Qué bien! Entonces la idea es mantenerla equilibrada, sin sobrecargarla.\ntipo-piel-mixta | Clásico de la zona T. Buscaré texturas que equilibren sin resecar las mejillas.\ntipo-piel-grasa | Entiendo, el brillo es muy común. Iremos con texturas ligeras que no se sientan pesadas.",
+            "chips": "tipo-piel-seca | Piel seca\ntipo-piel-normal | Piel equilibrada\ntipo-piel-mixta | Piel mixta\ntipo-piel-grasa | Piel grasa",
+            "opt1_label": "Tirante o áspera",
+            "opt1_desc": "Pide crema al rato",
+            "opt1_valor": "tipo-piel-seca",
+            "opt2_label": "Cómoda",
+            "opt2_desc": "Ni tirante ni con brillo",
+            "opt2_valor": "tipo-piel-normal",
+            "opt3_label": "Con brillo en frente y nariz",
+            "opt3_desc": "Las mejillas, normales o secas",
+            "opt3_valor": "tipo-piel-mixta",
+            "opt4_label": "Con brillo en toda la cara",
+            "opt4_desc": "Se ve brillante al mediodía",
+            "opt4_valor": "tipo-piel-grasa"
+          }
+        },
+        "q_necesidades": {
+          "type": "pregunta",
+          "settings": {
+            "rol": "necesidades",
+            "maximo": 2,
+            "titulo": "¿Qué te gustaría ver distinto en tu piel?",
+            "instruccion": "Elige hasta 2. La primera que toques es tu prioridad.",
+            "respuestas_aly": "objetivo-antiacne | Anotado. Te recomendaré algo para que tu piel se vea más limpia y pareja.\nobjetivo-poros | Anotado. Buscaré productos que ayuden a que los poros se vean más finos.\nobjetivo-control-sebo | Anotado. Iremos con opciones que ayudan a controlar el brillo durante el día.\nobjetivo-manchas | Anotado. Buscaré productos que ayuden a que el tono se vea más parejo, siempre con protector solar.\nobjetivo-luminosidad | Anotado. Vamos por una piel que se vea más luminosa.\nobjetivo-antiedad | Anotado. Buscaré productos que ayuden a que las líneas finas se vean más suaves.\nobjetivo-hidratar | Anotado. Lo principal será que tu piel se sienta hidratada y cómoda.\nobjetivo-calmar | Anotado. Partiremos por fórmulas suaves que ayudan a calmar la apariencia de las rojeces.",
+            "chips": "objetivo-antiacne | Granitos\nobjetivo-poros | Poros\nobjetivo-control-sebo | Brillo\nobjetivo-manchas | Manchas\nobjetivo-luminosidad | Piel apagada\nobjetivo-antiedad | Líneas finas\nobjetivo-hidratar | Tirantez\nobjetivo-calmar | Rojeces",
+            "opt1_label": "Granitos",
+            "opt1_desc": "Aparecen brotes o granitos",
+            "opt1_valor": "objetivo-antiacne",
+            "opt2_label": "Puntos negros y poros",
+            "opt2_desc": "Poros que se notan",
+            "opt2_valor": "objetivo-poros",
+            "opt3_label": "Brillo",
+            "opt3_desc": "Se ve grasa durante el día",
+            "opt3_valor": "objetivo-control-sebo",
+            "opt4_label": "Manchas o marcas",
+            "opt4_desc": "Marcas de granitos o de sol",
+            "opt4_valor": "objetivo-manchas",
+            "opt5_label": "Piel apagada",
+            "opt5_desc": "Le falta luminosidad",
+            "opt5_valor": "objetivo-luminosidad",
+            "opt6_label": "Líneas finas",
+            "opt6_desc": "Líneas de expresión",
+            "opt6_valor": "objetivo-antiedad",
+            "opt7_label": "Tirantez",
+            "opt7_desc": "Le falta hidratación",
+            "opt7_valor": "objetivo-hidratar",
+            "opt8_label": "Rojeces",
+            "opt8_desc": "Se enrojece con facilidad",
+            "opt8_valor": "objetivo-calmar"
+          }
+        },
+        "q_granitos": {
+          "type": "pregunta",
+          "settings": {
+            "rol": "granitos",
+            "maximo": 1,
+            "titulo": "¿Cómo son tus granitos?",
+            "mostrar_si": "objetivo-antiacne",
+            "instruccion": "Así elijo el apoyo correcto.",
+            "respuestas_aly": "granitos-ocasional | Perfecto. Para esos días, un apoyo puntual suele bastar.\ngranitos-brotes | Entiendo. Sumaré un paso que ayude a que tu piel se vea más calmada y pareja.\ngranitos-profundos | Gracias por contarme. Te armo un plan suave y al final te dejo una recomendación importante.",
+            "opt1_label": "De vez en cuando",
+            "opt1_desc": "Uno que otro, aislado",
+            "opt1_valor": "granitos-ocasional",
+            "opt2_label": "Brotes seguidos",
+            "opt2_desc": "Aparecen varios a la vez",
+            "opt2_valor": "granitos-brotes",
+            "opt3_label": "Grandes o que duelen",
+            "opt3_desc": "Profundos o que dejan marca",
+            "opt3_valor": "granitos-profundos"
+          }
+        },
+        "q_embarazo": {
+          "type": "pregunta",
+          "settings": {
+            "rol": "embarazo",
+            "maximo": 1,
+            "titulo": "¿Estás embarazada o en lactancia?",
+            "mostrar_si": "objetivo-antiedad, objetivo-luminosidad",
+            "instruccion": "Solo lo uso para elegir tu plan. No lo guardamos.",
+            "respuestas_aly": "embarazo-si | Gracias por contarme. Dejaré fuera los productos con retinoides.\nembarazo-no | Perfecto, gracias.",
+            "opt1_label": "Sí",
+            "opt1_desc": "Embarazada o en lactancia",
+            "opt1_valor": "embarazo-si",
+            "opt2_label": "No",
+            "opt2_valor": "embarazo-no"
+          }
+        },
+        "q_reactividad": {
+          "type": "pregunta",
+          "settings": {
+            "rol": "reactividad",
+            "maximo": 1,
+            "titulo": "Cuando pruebas un producto nuevo, tu piel…",
+            "respuestas_aly": "sensibilidad-ninguna | Qué bueno, eso me da más libertad para elegir.\nsensibilidad-reactiva | Gracias. Priorizaré fórmulas de intensidad suave o baja.\nsensibilidad-muy-reactiva | Entiendo. Iremos con la línea para piel sensible y de a un producto nuevo a la vez.",
+            "chips": "sensibilidad-ninguna | Tolera bien\nsensibilidad-reactiva | A veces reacciona\nsensibilidad-muy-reactiva | Piel reactiva",
+            "opt1_label": "Lo tolera bien",
+            "opt1_desc": "Casi nunca reacciona",
+            "opt1_valor": "sensibilidad-ninguna",
+            "opt2_label": "A veces pica o se enrojece",
+            "opt2_desc": "Prefiero fórmulas suaves",
+            "opt2_valor": "sensibilidad-reactiva",
+            "opt3_label": "Reacciona casi siempre",
+            "opt3_desc": "Tengo que ir con mucho cuidado",
+            "opt3_valor": "sensibilidad-muy-reactiva"
+          }
+        },
+        "q_tiempo": {
+          "type": "pregunta",
+          "settings": {
+            "rol": "tiempo",
+            "maximo": 1,
+            "titulo": "¿Cuánto tiempo le quieres dar a tu rutina?",
+            "instruccion": "En la mañana y en la noche.",
+            "respuestas_aly": "pasos-3 | Perfecto, lo simple es más fácil de mantener todos los días.\npasos-4 | Genial, entonces te armo algo más completo.",
+            "chips": "pasos-3 | 3 pasos · 2 min\npasos-4 | 4 pasos · 5 min",
+            "opt1_label": "2 minutos",
+            "opt1_desc": "3 pasos, lo esencial",
+            "opt1_valor": "pasos-3",
+            "opt2_label": "5 minutos",
+            "opt2_desc": "4 pasos, más completa",
+            "opt2_valor": "pasos-4"
+          }
+        }
+      },
+      "block_order": [
+        "q_piel",
+        "q_necesidades",
+        "q_granitos",
+        "q_embarazo",
+        "q_reactividad",
+        "q_tiempo"
+      ],
+      "settings": {
+        "chat_nombre": "Aly",
+        "chat_avatar": "aly1",
+        "chat_saludo": "¡Hola! Te hago unas preguntas rápidas y te armo un plan para tu piel.",
+        "eyebrow": "Test de piel · 2 minutos",
+        "titulo": "Encuentra tu plan de skincare",
+        "bajada": "Responde unas preguntas sobre tu piel y te armamos un plan con productos seleccionados por Skinland, en el orden correcto.",
+        "coleccion": "recomendaciones-quiz",
+        "complementos": [
+          "skin1004-madagascar-centella-tea-trica-relief-ampoule-100ml",
+          "skin1004-centella-poremizing-fresh-ampoule-100ml",
+          "round-lab-pine-calming-cica-ampoule-30ml",
+          "eqqualberry-hyaltoin-flooding-serum-30ml",
+          "celimax-the-vita-a-retinal-shot-tightening-booster-15ml",
+          "the-saem-see-saw-ac-control-clear-spot-patch-24-unidades"
+        ],
+        "precaucion_embarazo": [
+          "centellian24-the-madeca-cream-time-reverse-50ml",
+          "celimax-the-vita-a-retinal-shot-tightening-booster-15ml"
+        ],
+        "lineas_piel": "tipo-piel-seca | rutina-hidratacion | tipo-piel-seca | piel seca\ntipo-piel-normal | rutina-equilibrio | tipo-piel-mixta | piel equilibrada\ntipo-piel-mixta | rutina-equilibrio | tipo-piel-mixta | piel mixta\ntipo-piel-grasa | rutina-control-sebo | tipo-piel-grasa | piel grasa\ntipo-piel-sensible | rutina-calmante | tipo-piel-sensible | piel sensible",
+        "kits_prioridad": "objetivo-antiacne | objetivo-principal-antiacne\nobjetivo-manchas | objetivo-principal-manchas\nobjetivo-luminosidad | objetivo-principal-manchas\nobjetivo-antiedad | objetivo-principal-antiedad",
+        "capture_heading": "Te mando tu plan al correo",
+        "capture_sub": "Déjame tu nombre y correo y te envío tu plan, más consejos para tu piel.",
+        "consent_text": "Acepto recibir comunicaciones de Skinland. Me puedo dar de baja cuando quiera.",
+        "klaviyo_public_key": "SPSSX4",
+        "klaviyo_list_id": "YarMfD",
+        "klaviyo_event_name": "Skin Quiz Completed",
+        "email_flow_active": true,
+        "debug_mode": false
+      }
+    }
+  },
+  "order": [
+    "quiz"
+  ]
+}

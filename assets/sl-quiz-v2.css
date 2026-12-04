@@ -1,0 +1,68 @@
+/* Test de piel v2 · se carga después de sl-quiz.css y reutiliza su chat y su tarjeta de resultado.
+   Aquí solo va lo nuevo: elección múltiple en orden, perfil, "por qué", cómo se usa, súmale y botones de compra nativos. */
+
+/* Elección múltiple: número de orden y botón Listo */
+.slq2-multi .slqc-op { padding-right: 34px; }
+.slq2-multi .slqc-op::after { display: none; }
+.slq2-orden { position: absolute; top: 50%; right: 8px; translate: 0 -50%; display: grid; place-items: center; width: 22px; height: 22px; border: 2px solid var(--sl-tinta); border-radius: 50%; background: var(--sl-blanco); font-style: normal; font-size: 12px; font-weight: 800; line-height: 1; }
+.slq2-multi .slqc-op.slq2-on { background: var(--sl-lima); }
+.slq2-multi .slqc-op.slq2-on .slq2-orden { background: var(--sl-tinta); color: var(--sl-blanco); }
+.slq2-multi .slqc-op.slq2-off { opacity: .45; }
+.slq2-multi .slqc-op:active { background: var(--sl-lima); }
+.slq2-listo { width: 100%; flex: none; min-height: 46px; margin-top: 6px; }
+
+/* Perfil en chips */
+.slq2-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
+.slq2-chips li { padding: 5px 11px; border: 1.5px solid var(--sl-tinta); border-radius: 999px; background: var(--sl-blanco); font-size: 12.5px; font-weight: 700; line-height: 1.2; }
+.slq2-chips li.slq2-chips__prio { background: var(--sl-lima); }
+
+/* Bloques dentro de la tarjeta */
+.slq2-tit { margin: 0 0 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+.slq2-why, .slq2-uso { padding: 10px 12px; border: var(--sl-borde); border-radius: var(--sl-radio-m); background: var(--sl-blanco); }
+.slq2-why ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.slq2-why li { position: relative; padding-left: 22px; font-size: 14px; line-height: 1.4; }
+.slq2-why li::before { content: '✓'; position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 16px; height: 16px; margin-top: 1px; border-radius: 50%; background: var(--sl-tinta); color: var(--sl-blanco); font-size: 10px; font-weight: 800; }
+.slq2-uso__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.slq2-uso__m { display: inline-block; margin-bottom: 4px; padding: 2px 8px; border-radius: 999px; background: var(--sl-crema); font-size: 12px; font-weight: 800; }
+.slq2-uso ol { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.slq2-uso li { font-size: 12.5px; line-height: 1.3; }
+.slq2-uso li b { font-weight: 800; }
+.slq2-uso li span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.slq2-uso li em { font-style: normal; font-weight: 700; opacity: .75; }
+.slq2-uso__extra { opacity: .85; }
+
+/* Súmale */
+.slq2-suma { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; align-items: center; padding: 10px 12px; border: 2px dashed var(--sl-tinta); border-radius: var(--sl-radio-m); background: color-mix(in srgb, var(--sl-blanco) 75%, transparent); }
+.slq2-suma img { width: 48px; height: 48px; object-fit: contain; border: 1.5px solid var(--sl-tinta); border-radius: 10px; background: var(--sl-blanco); }
+.slq2-suma > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.slq2-suma__e { align-self: flex-start; padding: 2px 8px; border-radius: 999px; background: var(--sl-tinta); color: var(--sl-blanco); font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.slq2-suma__t { color: var(--sl-tinta); font-size: 14px; font-weight: 800; line-height: 1.25; text-decoration: underline; text-underline-offset: 2px; }
+.slq2-suma__p { font-size: 12.5px; line-height: 1.35; }
+
+/* Notas de cuidado */
+.slq2-notas { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.slq2-notas li { padding: 8px 10px; border-left: 4px solid var(--sl-tinta); border-radius: 0 10px 10px 0; background: color-mix(in srgb, var(--sl-blanco) 70%, transparent); font-size: 13px; line-height: 1.4; }
+
+/* Botones de compra (product-form nativo) */
+.slq2-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+.slq2-pf { display: block; }
+.slq2-pf form { margin: 0; }
+.slq2-btn { position: relative; width: 100%; min-height: 54px; font: inherit; cursor: pointer; }
+.slq-kit-btn.slq2-btn { font-family: var(--sl-font-display); font-size: 16.5px; font-weight: 700; line-height: 1.2; text-align: center; }
+.slq2-btn--sec { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 16px; border: var(--sl-borde); border-radius: var(--sl-radio-m); background: var(--sl-blanco); color: var(--sl-tinta); font-size: 14.5px; font-weight: 700; }
+.slq2-btn:focus-visible { outline: 3px solid var(--sl-tinta); outline-offset: 3px; }
+.slq2-btn[aria-disabled='true'] { cursor: progress; }
+.slq2-btn .loading__spinner { position: absolute; inset: 0; display: grid; place-items: center; }
+.slq2-btn .loading__spinner.hidden { display: none; }
+.slq2-btn .loading__spinner svg { width: 20px; height: 20px; }
+.slq2-btn.loading > span { visibility: hidden; }
+.slq2-pf--ok .slq2-btn { background: var(--sl-lima); color: var(--sl-tinta); box-shadow: none; }
+.slq2-error { margin: 8px 0 0; padding: 8px 10px; border: 1.5px solid var(--sl-tinta); border-radius: 10px; background: color-mix(in srgb, var(--sl-rosa) 30%, var(--sl-blanco)); font-size: 13px; line-height: 1.35; }
+.slq2-error[hidden] { display: none; }
+.slq2-detalle { align-self: center; padding: 4px 6px; color: var(--sl-tinta); font-size: 13.5px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+
+@media screen and (min-width: 990px) {
+  .slq2-chips { margin-bottom: 18px; }
+  .slq2-why li { font-size: 15px; }
+  .slq2-uso li { font-size: 13.5px; }
+}
