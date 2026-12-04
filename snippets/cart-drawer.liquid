@@ -10,6 +10,7 @@
 
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 {{ 'sl-cart-drawer.css' | asset_url | stylesheet_tag }}
+{{ 'sl-upsell.css' | asset_url | stylesheet_tag }}
 
 <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'sl-cart-drawer.js' | asset_url }}" defer="defer"></script>
@@ -443,8 +444,9 @@
                             <img class="sl-cart__strip-foto" src="{{ c.featured_image | image_url: width: 120 }}" alt="" width="44" height="44" loading="lazy">
                           {%- endif -%}
                           <div class="sl-cart__strip-info">
-                            <span class="sl-cart__strip-titulo">{{ settings.sl_cart_cross_titulo }}{% if xs_etq != blank %} · {{ xs_etq }}{% endif %}</span>
+                            <span class="sl-cart__strip-titulo">{% if xs_etq != blank %}<em class="sl-upsell__chip">{{ xs_etq }}</em>{% endif %}{{ settings.sl_cart_cross_titulo }}</span>
                             <span class="sl-cart__strip-prod"><strong>{{ xs_precio_t }}</strong> · {{ c.title }}</span>
+                            {%- if settings.sl_upsell_bajada != blank -%}<span class="sl-upsell__bajada">{{ settings.sl_upsell_bajada }}</span>{%- endif -%}
                           </div>
                           {%- if c.variants.size > 1 -%}
                             <a class="sl-btn sl-btn--sm sl-cart__strip-boton" href="{{ c.url }}">{{ settings.sl_cart_cross_ver }}</a>
@@ -545,12 +547,6 @@
                     <dd>−{{ discount.total_allocated_amount | money_without_trailing_zeros }}</dd>
                   </div>
                 {%- endfor -%}
-              {%- endif -%}
-              {%- if ahorro_total > 0 -%}
-                <div class="sl-cart__fila sl-cart__fila--ahorro">
-                  <dt>{{ settings.sl_cart_ahorro_rutina }}</dt>
-                  <dd>−{{ ahorro_total | money_without_trailing_zeros }}</dd>
-                </div>
               {%- endif -%}
               <div class="sl-cart__fila">
                 <dt>{{ settings.sl_cart_envio_linea }}</dt>

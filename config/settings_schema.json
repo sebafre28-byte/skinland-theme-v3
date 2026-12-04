@@ -409,6 +409,19 @@
       },
       {
         "type": "text",
+        "id": "sl_upsell_bajada",
+        "label": "Upsell y sugerencia del carrito: frase de apoyo",
+        "default": "Súmalo: ayuda a potenciar tu rutina"
+      },
+      {
+        "type": "text",
+        "id": "sl_upsell_ficha_bajada",
+        "label": "Upsell en la ficha: frase bajo el sérum",
+        "default": "Se agrega junto con tu kit · total [total]",
+        "info": "Usa [total] (kit + sérum, calculado)."
+      },
+      {
+        "type": "text",
         "id": "sl_upsell_agregar",
         "label": "Upsell del sérum: botón",
         "default": "Agregar"

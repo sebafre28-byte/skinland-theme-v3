@@ -359,7 +359,7 @@
               </button>
             {%- endform -%}
           </product-form>
-          {% render 'sl-upsell-serum', producto: product, id_unico: 'ficha' %}
+          {% render 'sl-upsell-serum', producto: product, id_unico: 'ficha', ficha: true, form_id: form_id %}
           {%- unless disponible -%}
             <p class="sl-aviso">{% render 'sl-aviso-stock', producto: product, clase: 'sl-btn sl-btn--block' %}</p>
           {%- endunless -%}

@@ -1,6 +1,7 @@
 {%- comment -%}
   Upsell del sérum de un kit: una fila mínima "Potencia tus resultados" con el sérum de custom.upsell_serum del kit.
   Parámetros: producto (el kit; en el carrito se omite y se toma el primer kit con sérum), carrito (true en el carrito), id_unico.
+  En la ficha (ficha: true, con form_id del formulario de compra) es una casilla: al marcarla, el botón principal agrega kit + sérum en un solo envío (sl-upsell.js).
   Solo se muestra si el sérum existe, está disponible, tiene una sola variante y aún no está en el carrito.
   Precio: el que cobra Shopify (sin descuentos inventados). Agrega con un <product-form> nativo de Dawn.
 {%- endcomment -%}
@@ -30,14 +31,38 @@
 {%- if us_serum != blank and us_serum.available and us_serum.variants.size == 1 and us_ya == false -%}
   {%- assign us_var = us_serum.selected_or_first_available_variant -%}
   {%- assign us_form_id = 'sl-upsell-' | append: id_unico | append: '-' | append: us_serum.id -%}
+  {%- assign us_etq = '' -%}
+  {%- assign us_pares = settings.sl_cart_cross_etiquetas | split: ',' -%}
+  {%- for par in us_pares -%}
+    {%- assign kv = par | split: '=' -%}
+    {%- assign us_k = kv[0] | strip -%}
+    {%- if us_etq == blank and us_serum.tags contains us_k -%}{%- assign us_etq = kv[1] | strip -%}{%- endif -%}
+  {%- endfor -%}
   {{ 'sl-upsell.css' | asset_url | stylesheet_tag }}
+  {%- if ficha and producto.available == false -%}
+  {%- elsif ficha -%}
+    {%- assign us_total = producto.selected_or_first_available_variant.price | plus: us_var.price | money_without_trailing_zeros -%}
+    <label class="sl-upsell sl-upsell--ficha" for="{{ us_form_id }}-check">
+      {%- if us_serum.featured_image -%}
+        <img class="sl-upsell__foto" src="{{ us_serum.featured_image | image_url: width: 120 }}" alt="" width="44" height="44" loading="lazy">
+      {%- endif -%}
+      <span class="sl-upsell__info">
+        <span class="sl-upsell__titulo">{%- if us_etq != blank -%}<em class="sl-upsell__chip">{{ us_etq }}</em>{%- endif -%}{{ settings.sl_upsell_titulo }}</span>
+        <span class="sl-upsell__prod"><strong>+ {{ us_var.price | money_without_trailing_zeros }}</strong> · {{ us_serum.title }}</span>
+        <span class="sl-upsell__bajada">{{ settings.sl_upsell_ficha_bajada | replace: '[total]', us_total }}</span>
+      </span>
+      <input type="checkbox" class="sl-upsell__check" id="{{ us_form_id }}-check" data-sl-upsell-check data-form="{{ form_id }}" data-variant="{{ us_var.id }}">
+    </label>
+    <script src="{{ 'sl-upsell.js' | asset_url }}" defer="defer"></script>
+  {%- else -%}
   <div class="sl-upsell">
     {%- if us_serum.featured_image -%}
       <img class="sl-upsell__foto" src="{{ us_serum.featured_image | image_url: width: 120 }}" alt="" width="44" height="44" loading="lazy">
     {%- endif -%}
     <div class="sl-upsell__info">
-      <span class="sl-upsell__titulo">{{ settings.sl_upsell_titulo }}</span>
+      <span class="sl-upsell__titulo">{%- if us_etq != blank -%}<em class="sl-upsell__chip">{{ us_etq }}</em>{%- endif -%}{{ settings.sl_upsell_titulo }}</span>
       <span class="sl-upsell__prod"><strong>{{ us_var.price | money_without_trailing_zeros }}</strong> · {{ us_serum.title }}</span>
+      {%- if settings.sl_upsell_bajada != blank -%}<span class="sl-upsell__bajada">{{ settings.sl_upsell_bajada }}</span>{%- endif -%}
     </div>
     <product-form class="sl-upsell__form" data-hide-errors="true">
       {%- form 'product', us_serum, id: us_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
@@ -49,5 +74,6 @@
       {%- endform -%}
     </product-form>
   </div>
-  {%- unless carrito -%}<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>{%- endunless -%}
-{%- endif -%}
+
+  {%- endif -%}
+  {%- endif -%}
