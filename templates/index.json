@@ -430,11 +430,12 @@
     "favoritos": {
       "type": "sl-favoritos",
       "settings": {
-        "coleccion": "favoritos-home",
+        "coleccion": "mas-vendidos",
         "maximo": 8,
-        "eyebrow": "Destacados",
-        "titulo": "Favoritos de Skinland",
-        "bajada": "Selección del equipo, con ofertas vigentes."
+        "eyebrow": "Más vendidos",
+        "titulo": "Lo más vendido en Skinland",
+        "bajada": "Los productos que más se llevan.",
+        "texto_destacado": "Más vendido"
       }
     }
   },
