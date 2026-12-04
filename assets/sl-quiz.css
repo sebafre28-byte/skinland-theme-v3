@@ -299,3 +299,19 @@ html.slqc-bloqueado .shopify-section-group-footer-group, html.slqc-bloqueado foo
 .slq-pf-error { margin: 0 0 8px; padding: 8px 10px; border: 1.5px solid var(--sl-tinta); border-radius: 10px; background: color-mix(in srgb, var(--sl-rosa) 30%, var(--sl-blanco)); font-size: 13px; line-height: 1.35; }
 .slq-pf-error[hidden] { display: none; }
 .slq-kit-detalle { align-self: center; min-height: 40px; display: inline-flex; align-items: center; padding: 0 6px; color: var(--sl-tinta); font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Aly saluda con la mano cuando llega su primer mensaje (oculta con movimiento reducido) */
+.av-mano { opacity: 0; transform: translateY(34px); transform-box: view-box; transform-origin: 84px 100px; }
+@media (prefers-reduced-motion: no-preference) {
+  .slqc--saluda .av-mano { animation: aly-saluda 2.6s ease-in-out both; }
+}
+@keyframes aly-saluda {
+  0% { opacity: 0; transform: translateY(34px) rotate(0deg); }
+  14% { opacity: 1; transform: translateY(0) rotate(0deg); }
+  26% { transform: translateY(0) rotate(-7deg); }
+  40% { transform: translateY(0) rotate(15deg); }
+  54% { transform: translateY(0) rotate(-7deg); }
+  68% { transform: translateY(0) rotate(15deg); }
+  82% { opacity: 1; transform: translateY(0) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(34px) rotate(0deg); }
+}

@@ -7,7 +7,7 @@
   var DATA = {};
   var NOMBRE = '';
   function conNombre(t){
-    t=String(t==null?'':t); if(NOMBRE) return t.replace(/\[nombre\]/g,esc(NOMBRE));
+    t=String(t==null?'':t).replace(/\{([^{}]*)\}/g,NOMBRE?'$1':''); if(NOMBRE) return t.replace(/\[nombre\]/g,esc(NOMBRE));
     t=t.replace(/\[nombre\]\s*,\s*/g,'').replace(/\s*,?\s*\[nombre\]/g,'').trim();
     return t.replace(/^([¡¿]?)(\p{Ll})/u,function(m,a,c){ return a+c.toUpperCase(); });
   }
@@ -500,13 +500,31 @@
       frente:'<path class="av-pelo" d="M24.5 50C23.5 31 35 19.5 50 19.5S76.5 31 75.5 50C73 41 67 36.5 59 36C55 40.5 45 40.5 41 36C33 36.5 27 41 24.5 50z"/><path class="av-mecha" d="M46 24c-.5 4-2.5 7-5.5 9.5M54 24c.5 4 2.5 7 5.5 9.5"/>',
       extra:'<path class="av-estrella" d="M71 35l1.7 3.5 3.9.5-2.8 2.7.7 3.9-3.5-1.9-3.5 1.9.7-3.9-2.8-2.7 3.9-.5z"/>' },
   };
+  /* Mano que saluda: aparece y se mueve solo cuando llega el saludo (y nunca con movimiento reducido) */
+  var AV_MANO='<g class="av-mano"><path class="av-ropa" d="M73 106l5-26c2-4 9-4 11 0l3 26z"/><rect class="av-cara" x="74.6" y="53" width="4.2" height="13" rx="2.1"/><rect class="av-cara" x="78.6" y="51" width="4.2" height="14" rx="2.1"/><rect class="av-cara" x="82.6" y="51.5" width="4.2" height="14" rx="2.1"/><rect class="av-cara" x="86.4" y="54" width="4" height="12" rx="2"/><ellipse class="av-cara" cx="73.5" cy="69" rx="2.4" ry="4.2" transform="rotate(-30 73.5 69)"/><ellipse class="av-cara" cx="82.5" cy="68" rx="8.2" ry="8"/></g>';
   function avatarHTML(tamano){
     var foto=ROOT.dataset.chatFoto, t=avatarTipo();
     if(foto) return '<span class="slqc-av slqc-av--'+tamano+' slqc-av--foto" aria-hidden="true"><img src="'+esc(foto)+'" alt=""></span>';
     if(t==='letra') return '<span class="slqc-av slqc-av--'+tamano+' slqc-av--letra" aria-hidden="true">'+esc(chatNombre().charAt(0))+'</span>';
     var v=AV[t];
-    var S='<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g class="av-cuerpo">'+AV_CUERPO+'<g class="av-cabeza">'+v.atras+AV_CARA+v.frente+AV_RASGOS+v.extra+'</g></g>'+AV_DESTELLOS+'</svg>';
+    var S='<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g class="av-cuerpo">'+AV_CUERPO+'<g class="av-cabeza">'+v.atras+AV_CARA+v.frente+AV_RASGOS+v.extra+'</g>'+AV_MANO+'</g>'+AV_DESTELLOS+'</svg>';
     return '<span class="slqc-av slqc-av--'+tamano+' slqc-av--v'+t+'" aria-hidden="true">'+S+'</span>';
+  }
+  function chatSaluda(rootId){
+    var r=$id(rootId); if(!r||SIN_MOVIMIENTO) return;
+    r.classList.remove('slqc--saluda'); void r.offsetWidth; r.classList.add('slqc--saluda');
+    setTimeout(function(){ r.classList.remove('slqc--saluda'); },2800);
+  }
+  /* WhatsApp con el nombre y el resultado. Solo en enlaces wa.me o api.whatsapp.com; un enlace propio queda tal cual */
+  function waConResultado(url,plan){
+    var t=T('wa_resultado','');
+    if(!url||!t||!plan) return url;
+    t=t.replace(/\{([^{}]*)\}/g,NOMBRE?'$1':'').replace(/\[nombre\]/g,NOMBRE).replace(/\[resultado\]/g,plan).replace(/\s+/g,' ').trim();
+    try{
+      var u=new URL(url); if(!/^(wa\.me|api\.whatsapp\.com)$/i.test(u.hostname)) return url;
+      u.searchParams.delete('text'); var q=u.searchParams.toString();
+      return u.origin+u.pathname+'?'+(q?q+'&':'')+'text='+encodeURIComponent(t);
+    }catch(e){ return url; }
   }
   function chatHora(){ var d=new Date(); return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }
   /* La ventana ocupa lo que queda de pantalla bajo el encabezado del sitio (y se ajusta con el teclado) */
@@ -601,7 +619,7 @@
     function primera(){ if((DATA.steps||[]).length) chatAsk(rootId,0,SIN_MOVIMIENTO&&!pedir); }
     function luego(){ if(pedir) chatTyping(rootId,function(){ chatMsg(rootId,'aly',esc(T('pide_nombre',''))); chatPideNombre(rootId); },1500); else primera(); }
     if(!saludo){ luego(); return; }
-    chatTyping(rootId,function(){ chatMsg(rootId,'aly',esc(saludo)); setTimeout(luego,SIN_MOVIMIENTO?0:600); },1400);
+    chatTyping(rootId,function(){ chatMsg(rootId,'aly',esc(saludo)); chatSaluda(rootId); setTimeout(luego,SIN_MOVIMIENTO?0:900); },1400);
   }
   function chatPideNombre(rootId){
     var tray=$id(rootId+'-bandeja'); if(!tray) return;
@@ -721,7 +739,7 @@
       });
     },
     showResults: function(rootId,status){
-      NOMBRE=(status&&status.name?status.name.split(' ')[0]:'')||NOMBRE||'';
+      NOMBRE=(status&&status.name?limpiarNombre(status.name):'')||NOMBRE||'';
       var it=instOf(rootId), steps=DATA.steps||[], total=steps.length+1;
       var pf=$id(rootId+'-pf'), pl=$id(rootId+'-pl');
       if(pf) pf.style.width='100%';
@@ -836,7 +854,7 @@ else if(best.quiz_tipo === 'rutina' && Number(best.routine_steps) === 4){
       }
 
       if(R.wa_url){
-        H+='<div class="slq-wa"><strong class="slq-wa__t">'+conNombre(R.wa_titulo||'')+'</strong><p class="slq-wa__p">'+conNombre(R.wa_texto||'')+'</p><a class="slq-btn slq-btn--primary slq-wa__b" href="'+esc(R.wa_url)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9h8M8 12h5"/></svg>'+esc(R.wa_boton||'WhatsApp')+'</a></div>';
+        H+='<div class="slq-wa"><strong class="slq-wa__t">'+conNombre(R.wa_titulo||'')+'</strong><p class="slq-wa__p">'+conNombre(R.wa_texto||'')+'</p><a class="slq-btn slq-btn--primary slq-wa__b" href="'+esc(waConResultado(R.wa_url,best&&best.title))+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9h8M8 12h5"/></svg>'+esc(R.wa_boton||'WhatsApp')+'</a></div>';
       }
 
       if((DATA.capture||{}).debug_mode){

@@ -260,7 +260,8 @@
     "pide_nombre": {{ section.settings.chat_pide_nombre | default: '' | json }},
     "hola_nombre": {{ section.settings.chat_hola_nombre | default: '' | json }},
     "nombre_seguir": {{ section.settings.ui_nombre_seguir | default: '' | json }},
-    "nombre_saltar": {{ section.settings.ui_nombre_saltar | default: '' | json }}
+    "nombre_saltar": {{ section.settings.ui_nombre_saltar | default: '' | json }},
+    "wa_resultado": {{ section.settings.wa_mensaje_resultado | default: '' | json }}
   },
   "capture": {
     "heading": {{ section.settings.capture_heading | json }},
@@ -563,6 +564,13 @@
       "id": "wa_mensaje",
       "label": "Mensaje de WhatsApp",
       "default": "Hola Aly, hice el test de piel y quiero tu ayuda para elegir mi rutina."
+    },
+    {
+      "type": "text",
+      "id": "wa_mensaje_resultado",
+      "label": "Mensaje de WhatsApp con el resultado",
+      "info": "[resultado] = rutina o kit recomendado. Lo que va entre { } solo aparece si la persona dio su nombre.",
+      "default": "Hola Aly{, soy [nombre]} 👋 Hice el test de piel y me recomendó: [resultado]. Tengo una duda:"
     },
     {
       "type": "header",

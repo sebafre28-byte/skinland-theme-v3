@@ -12,7 +12,7 @@
   function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function T(k,def){ var u=DATA.ui||{}; return (u[k]!==undefined&&u[k]!=='')?u[k]:(def||''); }
   function conNombre(t){
-    t=String(t==null?'':t); if(NOMBRE) return t.replace(/\[nombre\]/g,esc(NOMBRE));
+    t=String(t==null?'':t).replace(/\{([^{}]*)\}/g,NOMBRE?'$1':''); if(NOMBRE) return t.replace(/\[nombre\]/g,esc(NOMBRE));
     t=t.replace(/\[nombre\]\s*,\s*/g,'').replace(/\s*,?\s*\[nombre\]/g,'').trim();
     return t.replace(/^([¡¿]?)(\p{Ll})/u,function(m,a,c){ return a+c.toUpperCase(); });
   }
@@ -83,11 +83,29 @@
   var AV_ATRAS='<circle class="av-pelo" cx="26" cy="22" r="11"/><circle class="av-pelo" cx="74" cy="22" r="11"/><circle class="av-lazo" cx="26" cy="22" r="3.4"/><circle class="av-lazo" cx="74" cy="22" r="3.4"/><ellipse class="av-pelo" cx="50" cy="46" rx="31" ry="33"/><path class="av-pelo" d="M27 40c-3.5 13 .5 28 7 38c-2.5-12-3-26-1-38z"/><path class="av-pelo" d="M73 40c3.5 13-.5 28-7 38c2.5-12 3-26 1-38z"/>';
   var AV_FRENTE='<path class="av-pelo" d="M24.5 50C23.5 31 35 19.5 50 19.5S76.5 31 75.5 50C73 41 67 36.5 59 36C55 40.5 45 40.5 41 36C33 36.5 27 41 24.5 50z"/><path class="av-mecha" d="M46 24c-.5 4-2.5 7-5.5 9.5M54 24c.5 4 2.5 7 5.5 9.5"/>';
   var AV_EXTRA='<path class="av-estrella" d="M71 35l1.7 3.5 3.9.5-2.8 2.7.7 3.9-3.5-1.9-3.5 1.9.7-3.9-2.8-2.7 3.9-.5z"/>';
+  /* Mano que saluda: aparece y se mueve solo cuando llega el saludo (y nunca con movimiento reducido) */
+  var AV_MANO='<g class="av-mano"><path class="av-ropa" d="M73 106l5-26c2-4 9-4 11 0l3 26z"/><rect class="av-cara" x="74.6" y="53" width="4.2" height="13" rx="2.1"/><rect class="av-cara" x="78.6" y="51" width="4.2" height="14" rx="2.1"/><rect class="av-cara" x="82.6" y="51.5" width="4.2" height="14" rx="2.1"/><rect class="av-cara" x="86.4" y="54" width="4" height="12" rx="2"/><ellipse class="av-cara" cx="73.5" cy="69" rx="2.4" ry="4.2" transform="rotate(-30 73.5 69)"/><ellipse class="av-cara" cx="82.5" cy="68" rx="8.2" ry="8"/></g>';
   function avatarHTML(tam){
     var foto=ROOT.dataset.chatFoto;
     if(foto) return '<span class="slqc-av slqc-av--'+tam+' slqc-av--foto" aria-hidden="true"><img src="'+esc(foto)+'" alt=""></span>';
     if(ROOT.dataset.chatAvatar==='letra') return '<span class="slqc-av slqc-av--'+tam+' slqc-av--letra" aria-hidden="true">'+esc(chatNombre().charAt(0))+'</span>';
-    return '<span class="slqc-av slqc-av--'+tam+' slqc-av--v1" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g class="av-cuerpo">'+AV_CUERPO+'<g class="av-cabeza">'+AV_ATRAS+AV_CARA+AV_FRENTE+AV_RASGOS+AV_EXTRA+'</g></g>'+AV_DESTELLOS+'</svg></span>';
+    return '<span class="slqc-av slqc-av--'+tam+' slqc-av--v1" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g class="av-cuerpo">'+AV_CUERPO+'<g class="av-cabeza">'+AV_ATRAS+AV_CARA+AV_FRENTE+AV_RASGOS+AV_EXTRA+'</g>'+AV_MANO+'</g>'+AV_DESTELLOS+'</svg></span>';
+  }
+  function saluda(r){
+    var el=$id(r); if(!el||SIN_MOVIMIENTO) return;
+    el.classList.remove('slqc--saluda'); void el.offsetWidth; el.classList.add('slqc--saluda');
+    setTimeout(function(){ el.classList.remove('slqc--saluda'); },2800);
+  }
+  /* WhatsApp con el nombre y el resultado. Solo en enlaces wa.me o api.whatsapp.com; un enlace propio queda tal cual */
+  function waConResultado(url,plan){
+    var t=T('wa_resultado','');
+    if(!url||!t||!plan) return url;
+    t=t.replace(/\{([^{}]*)\}/g,NOMBRE?'$1':'').replace(/\[nombre\]/g,NOMBRE).replace(/\[resultado\]/g,plan).replace(/\s+/g,' ').trim();
+    try{
+      var u=new URL(url); if(!/^(wa\.me|api\.whatsapp\.com)$/i.test(u.hostname)) return url;
+      u.searchParams.delete('text'); var q=u.searchParams.toString();
+      return u.origin+u.pathname+'?'+(q?q+'&':'')+'text='+encodeURIComponent(t);
+    }catch(e){ return url; }
   }
   function hora(){ var d=new Date(); return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }
   function medir(){
@@ -187,7 +205,7 @@
     function ir(){ if(primera>=0) preguntar(r,primera,SIN_MOVIMIENTO); }
     function luego(){ if(pedir) escribe(r,function(){ msg(r,'aly',esc(T('pide_nombre',''))); pideNombre(r); },1500); else ir(); }
     if(!saludo){ luego(); return; }
-    escribe(r,function(){ msg(r,'aly',esc(saludo)); setTimeout(luego,SIN_MOVIMIENTO?0:600); },1400);
+    escribe(r,function(){ msg(r,'aly',esc(saludo)); saluda(r); setTimeout(luego,SIN_MOVIMIENTO?0:900); },1400);
   }
   function pideNombre(r){
     var tray=$id(r+'-bandeja'); if(!tray) return;
@@ -371,7 +389,7 @@
   }
   function cierre(R,rec){
     var H='';
-    if(R.wa_url) H+='<div class="slq-wa"><strong class="slq-wa__t">'+esc(conNombre(R.wa_titulo||''))+'</strong><p class="slq-wa__p">'+esc(conNombre(R.wa_texto||''))+'</p><a class="slq-btn slq-btn--primary slq-wa__b" href="'+esc(R.wa_url)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9h8M8 12h5"/></svg>'+esc(R.wa_boton||'WhatsApp')+'</a></div>';
+    if(R.wa_url) H+='<div class="slq-wa"><strong class="slq-wa__t">'+conNombre(esc(R.wa_titulo||''))+'</strong><p class="slq-wa__p">'+conNombre(esc(R.wa_texto||''))+'</p><a class="slq-btn slq-btn--primary slq-wa__b" href="'+esc(waConResultado(R.wa_url,rec&&rec.plan&&rec.plan.title))+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9h8M8 12h5"/></svg>'+esc(R.wa_boton||'WhatsApp')+'</a></div>';
     if((DATA.capture||{}).debug_mode){
       var pr=perfil();
       var d='MOTOR v2 — cómo decidió\nperfil: '+JSON.stringify(pr)+'\n'+(rec.traza||[]).join('\n')+'\ncubre prioridad: '+(rec.cubrePrioridad?'sí':'no')+' · intensidad: '+(rec.intensidad||'—');
@@ -452,7 +470,7 @@
         .catch(function(){ self.resultado(r,{ name:name, email:email, shopifyOk:false, klaviyoOk:false }); });
     },
     resultado:function(r,status){
-      NOMBRE=(status&&status.name?status.name.split(' ')[0]:'')||NOMBRE||'';
+      NOMBRE=(status&&status.name?limpiarNombre(status.name):'')||NOMBRE||'';
       var pf=$id(r+'-pf'), pl=$id(r+'-pl'); if(pf) pf.style.width='100%'; if(pl) pl.textContent='✓ Listo';
       var res=$id(r+'-res'); if(res) res.classList.add('slq-results--on');
       var el=$id(r); if(el) el.classList.add('slqc--fin');
