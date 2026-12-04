@@ -117,9 +117,12 @@
             endif
           endif
           assign pv = p.selected_or_first_available_variant
+          capture p_disp
+            render 'sl-disponible', producto: p
+          endcapture
           assign us = p.metafields.custom.upsell_serum.value
         -%}
-        {%- if p.available and roles == 1 -%}
+        {%- if p_disp contains 'true' and roles == 1 -%}
           {%- if prod_count > 0 %},{%- endif -%}
           {%- assign prod_count = prod_count | plus: 1 -%}
           {

@@ -179,6 +179,9 @@
 
           assign suma_txt = ''
           assign ahorro_txt = ''
+          capture p_disp
+            render 'sl-disponible', producto: p
+          endcapture
           if p.metafields.custom.routine_products.value != blank
             capture bs_raw
               render 'sl-bundle-sum', product: p
@@ -204,7 +207,7 @@
           endif
         -%}
 
-        {%- if p.available and role_count == 1 -%}
+        {%- if p_disp contains 'true' and role_count == 1 -%}
           {%- if prod_count > 0 %},{%- endif -%}
           {%- assign prod_count = prod_count | plus: 1 -%}
           {

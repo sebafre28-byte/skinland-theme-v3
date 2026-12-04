@@ -9,7 +9,10 @@
 
   assign n_alt = 0
   for a in alternativas
-    if a.situacion.value != blank and a.producto.value != blank and a.producto.value.available
+    capture a_disp
+      render 'sl-disponible', producto: a.producto.value
+    endcapture
+    if a.situacion.value != blank and a.producto.value != blank and a_disp contains 'true'
       assign n_alt = n_alt | plus: 1
     endif
   endfor
@@ -43,7 +46,8 @@
             <ul class="sl-parati__lista" role="list">
               {%- if n_alt > 0 -%}
                 {%- for a in alternativas -%}
-                  {%- if a.situacion.value != blank and a.producto.value != blank and a.producto.value.available -%}
+                  {%- capture a_disp -%}{% render 'sl-disponible', producto: a.producto.value %}{%- endcapture -%}
+                  {%- if a.situacion.value != blank and a.producto.value != blank and a_disp contains 'true' -%}
                     <li>{{ a.situacion.value }} → <a href="{{ a.producto.value.url }}" data-sl-version>{{ a.producto.value.title }}</a></li>
                   {%- endif -%}
                 {%- endfor -%}

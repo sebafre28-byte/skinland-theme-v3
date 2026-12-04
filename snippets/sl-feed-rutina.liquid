@@ -5,6 +5,9 @@
 {%- endcomment -%}
 {%- liquid
   assign componentes = p.metafields.custom.routine_products.value
+  capture disp_p
+    render 'sl-disponible', producto: p
+  endcapture
   assign precio_c = p.selected_or_first_available_variant.price
   assign precio = precio_c | divided_by: 100
 
@@ -440,4 +443,4 @@
   endcapture
   assign url_p = shop.secure_url | append: p.url
 -%}
-{"t":{{ p.title | json }},"url":{{ url_p | json }},"img":{{ img_p | strip | json }},"precio":{{ precio }},"precio_fmt":{{ precio_c | money_without_trailing_zeros | json }},"suma":{{ suma_c | divided_by: 100 }},"suma_fmt":{{ suma_fmt | json }},"ahorro":{{ ahorro_c | divided_by: 100 }},"ahorro_fmt":{{ ahorro_fmt | json }},"version":{{ version | json }},"version_nombre":{{ version_nombre | json }},"resumen":{{ resumen | json }},"piel":{{ piel | json }},"color":{{ color_hex | json }},"n_pasos":{{ n_pasos }},"dias":{{ dias }},"dia_fmt":{{ dia_fmt | json }},"disponible":{{ p.available }},"envio_gratis":{{ envio_gratis }},"falta":{{ falta }},"falta_fmt":{{ falta_fmt | json }},"pct":{{ pct }},"pasos":[{{ pasos_json }}],"am":[{{ am_json }}],"pm":[{{ pm_json }}],"puntual":[{{ puntual_json }}],"para_quien":[{{ pq_json }}],"no_es":[{{ noes_json }}],"resultados":[{{ res_json }}],"videos":[{{ vid_json }}],"ing_top":[{{ ing_json }}]{% if version == 'express' %},"up":{{ up_json }},"kit":{{ kit_json }}{% elsif version == 'esencial' %},"down":{{ down_json }},"kit":{{ kit_json }}{% if extra_json != '' %},"extra":{{ extra_json }}{% endif %}{% endif %}{% if version == 'kit' %},"kit_suma":{{ kit_suma | json }}{% endif %}{% if comp_json != '' %},"comp":{{ comp_json }}{% endif %}}
+{"t":{{ p.title | json }},"url":{{ url_p | json }},"img":{{ img_p | strip | json }},"precio":{{ precio }},"precio_fmt":{{ precio_c | money_without_trailing_zeros | json }},"suma":{{ suma_c | divided_by: 100 }},"suma_fmt":{{ suma_fmt | json }},"ahorro":{{ ahorro_c | divided_by: 100 }},"ahorro_fmt":{{ ahorro_fmt | json }},"version":{{ version | json }},"version_nombre":{{ version_nombre | json }},"resumen":{{ resumen | json }},"piel":{{ piel | json }},"color":{{ color_hex | json }},"n_pasos":{{ n_pasos }},"dias":{{ dias }},"dia_fmt":{{ dia_fmt | json }},"disponible":{{ disp_p | strip }},"envio_gratis":{{ envio_gratis }},"falta":{{ falta }},"falta_fmt":{{ falta_fmt | json }},"pct":{{ pct }},"pasos":[{{ pasos_json }}],"am":[{{ am_json }}],"pm":[{{ pm_json }}],"puntual":[{{ puntual_json }}],"para_quien":[{{ pq_json }}],"no_es":[{{ noes_json }}],"resultados":[{{ res_json }}],"videos":[{{ vid_json }}],"ing_top":[{{ ing_json }}]{% if version == 'express' %},"up":{{ up_json }},"kit":{{ kit_json }}{% elsif version == 'esencial' %},"down":{{ down_json }},"kit":{{ kit_json }}{% if extra_json != '' %},"extra":{{ extra_json }}{% endif %}{% endif %}{% if version == 'kit' %},"kit_suma":{{ kit_suma | json }}{% endif %}{% if comp_json != '' %},"comp":{{ comp_json }}{% endif %}}

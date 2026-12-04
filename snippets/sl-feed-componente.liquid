@@ -30,7 +30,10 @@
   assign elegida = nil
   assign elegida_rango = 0
   for r in todos
-    if r.metafields.custom.routine_products.value.size > 0 and r.available
+    capture disp_r
+      render 'sl-disponible', producto: r
+    endcapture
+    if r.metafields.custom.routine_products.value.size > 0 and disp_r contains 'true'
       assign contiene = false
       for c in r.metafields.custom.routine_products.value
         if c.id == p.id

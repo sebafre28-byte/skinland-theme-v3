@@ -13,7 +13,10 @@
   assign manuales = producto.metafields.custom.complementos_recomendados.value
   if manuales != blank
     for c in manuales
-      if n < limite and c.available and c.id != producto.id
+      capture c_disp
+        render 'sl-disponible', producto: c
+      endcapture
+      if n < limite and c_disp contains 'true' and c.id != producto.id
         assign marca = '|' | append: c.id | append: '|'
         unless excluir contains marca
           assign n = n | plus: 1

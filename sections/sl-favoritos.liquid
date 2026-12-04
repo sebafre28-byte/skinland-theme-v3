@@ -8,7 +8,8 @@
 {%- capture tarjetas -%}
   {%- if col != blank -%}
     {%- for p in col.products -%}
-      {%- if p.available and mostradas < section.settings.maximo -%}
+      {%- capture p_disp -%}{% render 'sl-disponible', producto: p %}{%- endcapture -%}
+      {%- if p_disp contains 'true' and mostradas < section.settings.maximo -%}
         {%- assign mostradas = mostradas | plus: 1 -%}
         {%- assign v = p.selected_or_first_available_variant -%}
         {%- assign nombre = p.metafields.custom.nombre_corto.value | default: p.title -%}
