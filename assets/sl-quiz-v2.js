@@ -11,7 +11,17 @@
   function $id(id){ return document.getElementById(id); }
   function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function T(k,def){ var u=DATA.ui||{}; return (u[k]!==undefined&&u[k]!=='')?u[k]:(def||''); }
-  function conNombre(t){ t=String(t==null?'':t); if(NOMBRE) return t.replace(/\[nombre\]/g,esc(NOMBRE)); return t.replace(/\[nombre\],?\s*/g,'').replace(/^([a-záéíóú])/,function(c){ return c.toUpperCase(); }); }
+  function conNombre(t){
+    t=String(t==null?'':t); if(NOMBRE) return t.replace(/\[nombre\]/g,esc(NOMBRE));
+    t=t.replace(/\[nombre\]\s*,\s*/g,'').replace(/\s*,?\s*\[nombre\]/g,'').trim();
+    return t.replace(/^([¡¿]?)(\p{Ll})/u,function(m,a,c){ return a+c.toUpperCase(); });
+  }
+  /* Primer nombre, solo letras, con mayúscula inicial */
+  function limpiarNombre(v){
+    v=(String(v||'').trim().split(/\s+/)[0]||'').replace(/[^\p{L}'’-]/gu,'').slice(0,20);
+    if(v.length>1&&v===v.toUpperCase()) v=v.charAt(0)+v.slice(1).toLowerCase();
+    return v?v.charAt(0).toUpperCase()+v.slice(1):'';
+  }
   function minus(t){ t=String(t||''); return t.charAt(0).toLowerCase()+t.slice(1); }
   function unique(a){ return a.filter(function(x,i){ return a.indexOf(x)===i; }); }
 
@@ -140,7 +150,7 @@
     msg(r,'yo',esc(unir(etiquetas(s,vals))));
     var reply=(s.replies||{})[vals[0]];
     function seguir(){ var n=siguiente(i); if(n>=0) preguntar(r,n); else captura(r); }
-    if(reply) escribe(r,function(){ msg(r,'aly',esc(reply)); setTimeout(seguir,SIN_MOVIMIENTO?0:Math.min(4500,Math.max(1800,reply.length*40))); });
+    if(reply) escribe(r,function(){ msg(r,'aly',conNombre(esc(reply))); setTimeout(seguir,SIN_MOVIMIENTO?0:Math.min(4500,Math.max(1800,reply.length*40))); });
     else seguir();
   }
 
@@ -153,9 +163,9 @@
     var cap=DATA.capture||{}, tray=$id(r+'-bandeja'); if(!tray) return;
     state.cur=steps().length; progreso(r,state.hist.length); tray.innerHTML='';
     function mostrar(){
-      msg(r,'aly','<strong>'+esc(cap.heading)+'</strong><span class="slqc-sub">'+esc(cap.sub)+'</span>');
-      var H='<div class="slqc-resp-cab"><span>Tu respuesta</span><span>Escribe tus datos ↓</span></div><div class="slqc-form">';
-      H+='<input class="slq-input" type="text" id="'+r+'-name" aria-label="'+esc(T('nombre','Nombre'))+'" placeholder="'+esc(T('nombre_ph','Tu nombre'))+'" autocomplete="given-name">';
+      msg(r,'aly','<strong>'+conNombre(esc(cap.heading))+'</strong><span class="slqc-sub">'+conNombre(esc(cap.sub))+'</span>');
+      var H='<div class="slqc-resp-cab"><span>Tu respuesta</span><span>'+(NOMBRE?esc(T('escribe_correo','Escribe tu correo')):'Escribe tus datos')+' ↓</span></div><div class="slqc-form">';
+      if(!NOMBRE) H+='<input class="slq-input" type="text" id="'+r+'-name" aria-label="'+esc(T('nombre','Nombre'))+'" placeholder="'+esc(T('nombre_ph','Tu nombre'))+'" autocomplete="given-name">';
       H+='<input class="slq-input" type="email" id="'+r+'-em" aria-label="'+esc(T('email','Email'))+'" placeholder="'+esc(T('email_ph','tu@email.cl'))+'" autocomplete="email" inputmode="email">';
       H+='<label class="slq-consent"><input type="checkbox" id="'+r+'-consent" onchange="'+NS+'Q.consentir(\''+r+'\')"><span>'+esc(cap.consent_text)+'</span></label>';
       H+='<p class="slq-consent-error" id="'+r+'-consent-err">'+esc(T('consent_error','Debes aceptar para continuar.'))+'</p>';
@@ -167,13 +177,38 @@
   }
   function empezar(r){
     var h=$id(r+'-hilo'), tray=$id(r+'-bandeja');
-    state={ answers:{}, hist:[], cur:0, multi:[] };
+    /* Si vuelve a empezar y ya dio su nombre, no se lo pedimos otra vez */
+    var pedir=!!T('pide_nombre','')&&!NOMBRE;
+    state={ answers:{}, hist:[], cur:0, multi:[], pidio:pedir };
     if(h) h.innerHTML=''; if(tray) tray.innerHTML='';
     progreso(r,0);
+    var pl=$id(r+'-pl'); if(pedir&&pl) pl.textContent='';
     var saludo=ROOT.dataset.chatSaludo, primera=siguiente(-1);
     function ir(){ if(primera>=0) preguntar(r,primera,SIN_MOVIMIENTO); }
-    if(!saludo){ ir(); return; }
-    escribe(r,function(){ msg(r,'aly',esc(saludo)); setTimeout(ir,SIN_MOVIMIENTO?0:1000); },1400);
+    function luego(){ if(pedir) escribe(r,function(){ msg(r,'aly',esc(T('pide_nombre',''))); pideNombre(r); },1500); else ir(); }
+    if(!saludo){ luego(); return; }
+    escribe(r,function(){ msg(r,'aly',esc(saludo)); setTimeout(luego,SIN_MOVIMIENTO?0:600); },1400);
+  }
+  function pideNombre(r){
+    var tray=$id(r+'-bandeja'); if(!tray) return;
+    var H='<div class="slqc-resp-cab"><span>Tu respuesta</span><span>'+esc(T('escribe_nombre','Escribe tu nombre'))+' ↓</span></div>';
+    H+='<form class="slqc-form slqc-nombre" novalidate onsubmit="'+NS+'Q.nombre(\''+r+'\');return false;">';
+    H+='<input class="slq-input" type="text" id="'+r+'-nom" aria-label="'+esc(T('nombre','Nombre'))+'" placeholder="'+esc(T('nombre_ph','Tu nombre'))+'" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" maxlength="40">';
+    H+='<button type="submit" class="slq-btn slq-btn--primary slqc-enviar">'+esc(T('nombre_seguir','Seguir →'))+'</button>';
+    H+='<button type="button" class="slq-skip" onclick="'+NS+'Q.nombre(\''+r+'\',true)">'+esc(T('nombre_saltar','Prefiero no decirlo'))+'</button>';
+    H+='</form>';
+    tray.innerHTML=H; tray.scrollTop=0; bajar(r);
+    /* En computador queda listo para escribir; en celular el teclado se abre recién cuando la persona toca */
+    if(window.matchMedia&&window.matchMedia('(pointer: fine)').matches){ var i=$id(r+'-nom'); if(i) i.focus({ preventScroll:true }); }
+  }
+  /* Al volver atrás se rehace el hilo: saludo, nombre y respuesta de Aly, sin animación */
+  function introHistorial(r){
+    var saludo=ROOT.dataset.chatSaludo, hola=T('hola_nombre','');
+    if(saludo) msg(r,'aly',esc(saludo));
+    if(!state.pidio) return;
+    msg(r,'aly',esc(T('pide_nombre','')));
+    msg(r,'yo',esc(NOMBRE||T('nombre_saltar','Prefiero no decirlo')));
+    if(hola) msg(r,'aly',conNombre(esc(hola)));
   }
   function armar(r){
     var R=DATA.results||{};
@@ -376,25 +411,37 @@
       });
       var l=$id(r+'-listo'); if(l) l.disabled=!state.multi.length;
     },
+    nombre:function(r,saltar){
+      var inp=$id(r+'-nom'), tray=$id(r+'-bandeja');
+      var n=saltar?'':limpiarNombre(inp&&inp.value);
+      if(!saltar&&!n){ if(inp){ inp.classList.add('error'); inp.focus(); } return; }
+      if(inp) inp.blur();
+      NOMBRE=n; if(tray) tray.innerHTML='';
+      msg(r,'yo',esc(n||T('nombre_saltar','Prefiero no decirlo')));
+      var hola=T('hola_nombre',''), primera=siguiente(-1);
+      function ir(){ if(primera>=0) preguntar(r,primera); }
+      if(!hola){ ir(); return; }
+      escribe(r,function(){ msg(r,'aly',conNombre(esc(hola))); setTimeout(ir,SIN_MOVIMIENTO?0:Math.min(3500,Math.max(1400,hola.length*35))); },1500);
+    },
     confirmar:function(r,i){ if(state.multi.length) responder(r,i,state.multi.slice()); },
     atras:function(r){
       if(!state.hist.length) return;
       var vuelve=state.hist.pop(), h=$id(r+'-hilo');
       for(var j=vuelve;j<steps().length;j++) delete state.answers[steps()[j].id];
       if(h) h.innerHTML='';
-      var saludo=ROOT.dataset.chatSaludo; if(saludo) msg(r,'aly',esc(saludo));
+      introHistorial(r);
       state.hist.forEach(function(i){
         var s=steps()[i], vals=state.answers[s.id]||[];
         msg(r,'aly',pregunta(s)); msg(r,'yo',esc(unir(etiquetas(s,vals))));
-        var rp=(s.replies||{})[vals[0]]; if(rp) msg(r,'aly',esc(rp));
+        var rp=(s.replies||{})[vals[0]]; if(rp) msg(r,'aly',conNombre(esc(rp)));
       });
       preguntar(r,vuelve,true);
     },
     consentir:function(r){ var cb=$id(r+'-consent'), err=$id(r+'-consent-err'); if(cb&&cb.checked&&err) err.classList.remove('show'); },
     enviar:function(r){
       var nEl=$id(r+'-name'), eEl=$id(r+'-em'), cb=$id(r+'-consent'), err=$id(r+'-consent-err');
-      var name=nEl?nEl.value.trim():'', email=eEl?eEl.value.trim():'';
-      if(!name){ nEl.classList.add('error'); nEl.focus(); return; } nEl.classList.remove('error');
+      var name=nEl?nEl.value.trim():NOMBRE, email=eEl?eEl.value.trim():'';
+      if(!name){ if(nEl){ nEl.classList.add('error'); nEl.focus(); } return; } if(nEl) nEl.classList.remove('error');
       if(!emailValido(email)){ eEl.classList.add('error'); eEl.focus(); return; } eEl.classList.remove('error');
       if(!cb||!cb.checked){ if(err) err.classList.add('show'); if(cb) cb.focus(); return; } if(err) err.classList.remove('show');
       var rec=recomendacion(), btn=$id(r+'-submit'), self=this;

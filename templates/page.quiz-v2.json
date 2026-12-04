@@ -33,7 +33,7 @@
             "maximo": 2,
             "titulo": "¿Qué te gustaría ver distinto en tu piel?",
             "instruccion": "Elige hasta 2. La primera que toques es tu prioridad.",
-            "respuestas_aly": "objetivo-antiacne | Anotado. Te recomendaré algo para que tu piel se vea más limpia y pareja.\nobjetivo-poros | Anotado. Buscaré productos que ayuden a que los poros se vean más finos.\nobjetivo-control-sebo | Anotado. Iremos con opciones que ayudan a controlar el brillo durante el día.\nobjetivo-manchas | Anotado. Buscaré productos que ayuden a que el tono se vea más parejo, siempre con protector solar.\nobjetivo-luminosidad | Anotado. Vamos por una piel que se vea más luminosa.\nobjetivo-antiedad | Anotado. Buscaré productos que ayuden a que las líneas finas se vean más suaves.\nobjetivo-hidratar | Anotado. Lo principal será que tu piel se sienta hidratada y cómoda.\nobjetivo-calmar | Anotado. Partiremos por fórmulas suaves que ayudan a calmar la apariencia de las rojeces.",
+            "respuestas_aly": "objetivo-antiacne | Anotado, [nombre]. Te recomendaré algo para que tu piel se vea más limpia y pareja.\nobjetivo-poros | Anotado, [nombre]. Buscaré productos que ayuden a que los poros se vean más finos.\nobjetivo-control-sebo | Anotado, [nombre]. Iremos con opciones que ayudan a controlar el brillo durante el día.\nobjetivo-manchas | Anotado, [nombre]. Buscaré productos que ayuden a que el tono se vea más parejo, siempre con protector solar.\nobjetivo-luminosidad | Anotado, [nombre]. Vamos por una piel que se vea más luminosa.\nobjetivo-antiedad | Anotado, [nombre]. Buscaré productos que ayuden a que las líneas finas se vean más suaves.\nobjetivo-hidratar | Anotado, [nombre]. Lo principal será que tu piel se sienta hidratada y cómoda.\nobjetivo-calmar | Anotado, [nombre]. Partiremos por fórmulas suaves que ayudan a calmar la apariencia de las rojeces.",
             "chips": "objetivo-antiacne | Granitos\nobjetivo-poros | Poros\nobjetivo-control-sebo | Brillo\nobjetivo-manchas | Manchas\nobjetivo-luminosidad | Piel apagada\nobjetivo-antiedad | Líneas finas\nobjetivo-hidratar | Tirantez\nobjetivo-calmar | Rojeces",
             "opt1_label": "Granitos",
             "opt1_desc": "Aparecen brotes o granitos",
@@ -145,7 +145,7 @@
       "settings": {
         "chat_nombre": "Aly",
         "chat_avatar": "aly1",
-        "chat_saludo": "¡Hola! Te hago unas preguntas rápidas y te armo un plan para tu piel.",
+        "chat_saludo": "¡Hola! 👋 Soy Aly, de Skinland.",
         "eyebrow": "Test de piel · 2 minutos",
         "titulo": "Encuentra tu plan de skincare",
         "bajada": "Responde unas preguntas sobre tu piel y te armamos un plan con productos seleccionados por Skinland, en el orden correcto.",
@@ -164,8 +164,8 @@
         ],
         "lineas_piel": "tipo-piel-seca | rutina-hidratacion | tipo-piel-seca | piel seca\ntipo-piel-normal | rutina-equilibrio | tipo-piel-mixta | piel equilibrada\ntipo-piel-mixta | rutina-equilibrio | tipo-piel-mixta | piel mixta\ntipo-piel-grasa | rutina-control-sebo | tipo-piel-grasa | piel grasa\ntipo-piel-sensible | rutina-calmante | tipo-piel-sensible | piel sensible",
         "kits_prioridad": "objetivo-antiacne | objetivo-principal-antiacne\nobjetivo-manchas | objetivo-principal-manchas\nobjetivo-luminosidad | objetivo-principal-manchas\nobjetivo-antiedad | objetivo-principal-antiedad",
-        "capture_heading": "Te mando tu plan al correo",
-        "capture_sub": "Déjame tu nombre y correo y te envío tu plan, más consejos para tu piel.",
+        "capture_heading": "[nombre], ¡tu plan está listo! ✨",
+        "capture_sub": "¿A qué correo te lo mando? Así lo tienes a mano, con tips para usarlo bien.",
         "consent_text": "Acepto recibir comunicaciones de Skinland. Me puedo dar de baja cuando quiera.",
         "klaviyo_public_key": "SPSSX4",
         "klaviyo_list_id": "YarMfD",
@@ -173,7 +173,11 @@
         "email_flow_active": true,
         "debug_mode": false,
         "results_heading": "[nombre], este es tu plan",
-        "results_sub": "Lo armé con tus respuestas. Abajo te cuento por qué elegí cada cosa."
+        "results_sub": "Lo armé con tus respuestas. Abajo te cuento por qué elegí cada cosa.",
+        "chat_pide_nombre": "Te ayudo a escoger tu skincare en 2 minutos. Para empezar, ¿cómo te llamas?",
+        "chat_hola_nombre": "¡Un gusto, [nombre]! 💚 Te hago unas preguntas cortas sobre tu piel. Aquí no hay respuestas malas.",
+        "ui_nombre_seguir": "Seguir →",
+        "ui_nombre_saltar": "Prefiero no decirlo"
       }
     }
   },

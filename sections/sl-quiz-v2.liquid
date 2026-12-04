@@ -183,11 +183,13 @@
     }
   },
   "ui": {
-    {%- assign ui_keys = 'atras,listo,elige_hasta,ver_rutina,sin_datos,reiniciar,guardando,nombre,nombre_ph,email,email_ph,consent_error,por_separado,ahorras,etiqueta_kit,etiqueta_rutina,chip_prioridad,chip_segunda,why_titulo,why_kit,why_apto,why_rutina,why_cubre,why_suave,why_sensible,why_kit_piel,why_kit_intenso,why_kit_embarazo,why_kit_sin,uso_titulo,uso_am,uso_pm,uso_suma,suma_etiqueta,suma_prioridad,suma_tiempo,suma_segunda,btn_con_suma,btn_solo,btn_plan,agregado,ver_detalle,alt_kit,alt_mas,alt_menos,alt_boton,nota_derma,nota_embarazo,nota_reactiva,nota_sin_producto' | split: ',' -%}
+    {%- assign ui_keys = 'atras,listo,elige_hasta,ver_rutina,sin_datos,reiniciar,guardando,nombre,nombre_ph,email,email_ph,consent_error,por_separado,ahorras,etiqueta_kit,etiqueta_rutina,chip_prioridad,chip_segunda,why_titulo,why_kit,why_apto,why_rutina,why_cubre,why_suave,why_sensible,why_kit_piel,why_kit_intenso,why_kit_embarazo,why_kit_sin,uso_titulo,uso_am,uso_pm,uso_suma,suma_etiqueta,suma_prioridad,suma_tiempo,suma_segunda,btn_con_suma,btn_solo,btn_plan,agregado,ver_detalle,alt_kit,alt_mas,alt_menos,alt_boton,nota_derma,nota_embarazo,nota_reactiva,nota_sin_producto,nombre_seguir,nombre_saltar' | split: ',' -%}
     {%- for k in ui_keys -%}
       {%- assign sk = 'ui_' | append: k -%}
-      {{ k | json }}: {{ section.settings[sk] | default: '' | json }}{%- unless forloop.last %},{% endunless -%}
+      {{ k | json }}: {{ section.settings[sk] | default: '' | json }},
     {%- endfor -%}
+    "pide_nombre": {{ section.settings.chat_pide_nombre | default: '' | json }},
+    "hola_nombre": {{ section.settings.chat_hola_nombre | default: '' | json }}
   },
   "capture": {
     "heading": {{ section.settings.capture_heading | json }},
@@ -259,7 +261,33 @@
       "type": "text",
       "id": "chat_saludo",
       "label": "Saludo inicial",
-      "default": "¡Hola! Te hago unas preguntas rápidas y te armo un plan para tu piel."
+      "default": "¡Hola! 👋 Soy Aly, de Skinland."
+    },
+    {
+      "type": "text",
+      "id": "chat_pide_nombre",
+      "label": "Pide el nombre",
+      "info": "Si lo dejas vacío, el chat no pide el nombre.",
+      "default": "Te ayudo a escoger tu skincare en 2 minutos. Para empezar, ¿cómo te llamas?"
+    },
+    {
+      "type": "text",
+      "id": "chat_hola_nombre",
+      "label": "Respuesta al nombre",
+      "info": "[nombre] = nombre de la persona. Funciona en todos los textos del chat.",
+      "default": "¡Un gusto, [nombre]! 💚 Te hago unas preguntas cortas sobre tu piel."
+    },
+    {
+      "type": "text",
+      "id": "ui_nombre_seguir",
+      "label": "Botón después del nombre",
+      "default": "Seguir →"
+    },
+    {
+      "type": "text",
+      "id": "ui_nombre_saltar",
+      "label": "Saltar el nombre",
+      "default": "Prefiero no decirlo"
     },
     {
       "type": "header",
