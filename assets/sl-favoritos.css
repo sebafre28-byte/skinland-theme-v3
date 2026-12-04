@@ -1,8 +1,8 @@
 /* sl-favoritos · carrusel de favoritos y ofertas en la home (scroll-snap nativo) */
-.sl-fav { padding: 26px 0 28px; background: var(--sl-lima); border-block: var(--sl-borde); }
+.sl-fav { padding: 26px 0 28px; background: var(--sl-crema); border-block: var(--sl-borde); }
 .sl-fav__cab { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
 .sl-fav__intro { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
-.sl-fav__eyebrow { padding: 5px 10px; border-radius: 999px; background: var(--sl-tinta); color: var(--sl-lima); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.sl-fav__eyebrow { padding: 5px 10px; border-radius: 999px; background: var(--sl-tinta); color: var(--sl-crema); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .sl-fav__bajada { margin: 0; font-size: 14px; line-height: 1.4; }
 .sl-fav__flechas { display: none; gap: 8px; }
 .sl-fav__flecha { width: 44px; height: 44px; border: var(--sl-borde); border-radius: 14px; background: var(--sl-blanco); font-family: var(--sl-font-display); font-size: 18px; font-weight: 800; color: var(--sl-tinta); cursor: pointer; box-shadow: 3px 3px 0 var(--sl-tinta); }
