@@ -171,7 +171,9 @@
         "klaviyo_list_id": "YarMfD",
         "klaviyo_event_name": "Skin Quiz Completed",
         "email_flow_active": true,
-        "debug_mode": false
+        "debug_mode": false,
+        "results_heading": "[nombre], este es tu plan",
+        "results_sub": "Lo armé con tus respuestas. Abajo te cuento por qué elegí cada cosa."
       }
     }
   },
