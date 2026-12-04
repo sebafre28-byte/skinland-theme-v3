@@ -1,0 +1,6 @@
+.sl-upsell { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 10px; margin-top: 12px; padding: 8px 10px; border: var(--sl-borde); border-radius: var(--sl-radio-l); background: var(--sl-lima); }
+.sl-upsell__foto { width: 44px; height: 44px; object-fit: contain; padding: 3px; border: var(--sl-borde); border-radius: 10px; background: var(--sl-blanco); }
+.sl-upsell__info { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.sl-upsell__titulo { font-size: 12px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; line-height: 1.2; }
+.sl-upsell__prod { font-size: 12px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sl-upsell__form { margin: 0; }
