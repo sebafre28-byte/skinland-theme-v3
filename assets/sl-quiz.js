@@ -809,7 +809,6 @@ else if(best.quiz_tipo === 'rutina' && Number(best.routine_steps) === 4){
         }
         H+='<p class="slq-kit-why">'+conNombre(whyTxt)+'</p>';
 
-        if(best.description) H+='<p class="slq-kit-desc">'+best.description+'</p>';
 
         H+='<div class="slq-kit-foot"><div class="slq-kit-prices">';
         H+='<span class="slq-kit-price">'+best.price+'</span>';

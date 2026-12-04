@@ -42,7 +42,6 @@
 .slq-kit-tag { align-self: flex-start; margin: 0; padding: 5px 10px; border: var(--sl-borde); border-radius: 999px; background: var(--sl-blanco); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; transform: rotate(-2deg); }
 .slq-kit-title { margin: 0; font-family: var(--sl-font-display); font-size: 28px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
 .slq-kit-why { margin: 0; padding: 10px 12px; border: var(--sl-borde); border-radius: var(--sl-radio-m); background: var(--sl-blanco); font-size: 14px; line-height: 1.45; }
-.slq-kit-desc { margin: 0; font-size: 14px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .slq-kit-prices { display: flex; align-items: center; flex-wrap: nowrap; justify-content: flex-start; gap: 12px; margin-bottom: 6px; }
 .slq-kit-prices .sl-sticker { flex: none; }
 .slq-kit-price { font-family: var(--sl-font-display); font-size: 32px; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
@@ -217,7 +216,6 @@ html.slqc-bloqueado .shopify-section-group-footer-group, html.slqc-bloqueado foo
 .slqc--fin .slq-kit > img { width: 100%; height: auto; aspect-ratio: 16 / 10; padding: 0; object-fit: cover; border-right: 0; border-bottom: var(--sl-borde); }
 .slqc--fin .slq-kit-body { padding: 14px; gap: 8px; }
 .slqc--fin .slq-kit-title { font-size: 24px; }
-.slqc--fin .slq-kit-desc { -webkit-line-clamp: 3; }
 .slqc--fin .slq-kit-price { font-size: 28px; }
 .slqc--fin .slq-prods-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
 .slqc--fin .slq-routine-alt { flex-direction: column; align-items: stretch; }
