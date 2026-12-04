@@ -15,3 +15,4 @@
 .sl-tarjeta__ahorro { margin: 0; }
 .sl-tarjeta__precio { margin-top: auto; }
 .sl-tarjeta__foto img { mix-blend-mode: multiply; filter: brightness(1.04) contrast(1.02); }
+.sl-tarjeta__aviso { display: flex; align-items: center; justify-content: center; min-height: 40px; margin-top: -4px; padding: 6px 10px; border: var(--sl-borde); border-radius: var(--sl-radio-m); background: var(--sl-blanco); color: var(--sl-tinta); font-size: 13px; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; }

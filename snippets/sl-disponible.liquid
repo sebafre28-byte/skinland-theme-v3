@@ -1,0 +1,22 @@
+{%- comment -%}
+  ¿Se puede comprar este producto? Imprime "true" o "false".
+  Kits y rutinas (custom.routine_products): además de su propio stock, cada producto que los compone
+  tiene que estar disponible (ajuste del tema "Kits y rutinas: agotado si falta un producto").
+  Solo cambia lo que se muestra: no toca el inventario.
+
+  Uso:
+    {%- capture disp_raw -%}{% render 'sl-disponible', producto: product %}{%- endcapture -%}
+    {%- assign disponible = false -%}{%- if disp_raw contains 'true' -%}{%- assign disponible = true -%}{%- endif -%}
+{%- endcomment -%}
+{%- liquid
+  assign disp = producto.available
+  if disp and settings.sl_stock_componentes
+    for c in producto.metafields.custom.routine_products.value
+      unless c.available
+        assign disp = false
+        break
+      endunless
+    endfor
+  endif
+-%}
+{{- disp -}}

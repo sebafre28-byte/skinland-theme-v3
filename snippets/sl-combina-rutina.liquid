@@ -13,6 +13,13 @@
   assign ahorro = bs[1] | plus: 0
   assign completo = bs[2]
   assign variante = rutina.selected_or_first_available_variant
+  capture disp_raw
+    render 'sl-disponible', producto: rutina
+  endcapture
+  assign disponible = false
+  if disp_raw contains 'true'
+    assign disponible = true
+  endif
   assign precio = variante.price
   assign precio_t = precio | money_without_trailing_zeros
   assign ahorro_t = ahorro | money_without_trailing_zeros
@@ -55,7 +62,7 @@
     </p>
   {%- endif -%}
   <div class="sl-combina__acciones">
-    {%- if rutina.available -%}
+    {%- if disponible -%}
       <product-form class="sl-combina__form" data-hide-errors="true">
         {%- form 'product', rutina, id: form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
           <input type="hidden" name="id" value="{{ variante.id }}" class="product-variant-id">
@@ -67,6 +74,7 @@
       </product-form>
     {%- else -%}
       <p class="sl-combina__agotado">{{ texto_agotado }}</p>
+      {% render 'sl-aviso-stock', producto: rutina %}
     {%- endif -%}
     <a class="sl-combina__ver" href="{{ rutina.url }}">{{ texto_ver | replace: '[titulo]', rutina.title }}</a>
   </div>

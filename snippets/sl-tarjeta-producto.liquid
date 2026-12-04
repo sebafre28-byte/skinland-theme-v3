@@ -2,9 +2,17 @@
   Tarjeta de producto suelto con botón agregar que respeta el stock.
   Parámetros: product, form_id (único en la página), texto_agregar, texto_agotado, texto_ver, mostrar_marca (opcional: muestra el proveedor).
   Agrega con un <product-form> nativo de Dawn; si el producto tiene varias variantes, lleva a su ficha.
+  Agotado (incluye kits con un producto sin stock, ver sl-disponible): muestra "Agotado" y el enlace de aviso.
 {%- endcomment -%}
 {%- liquid
   assign variante = product.selected_or_first_available_variant
+  capture disp_raw
+    render 'sl-disponible', producto: product
+  endcapture
+  assign disponible = false
+  if disp_raw contains 'true'
+    assign disponible = true
+  endif
   capture paso_raw
     render 'sl-paso', componente: product, nombre: true
   endcapture
@@ -56,8 +64,9 @@
     <p class="sl-tarjeta__precio">{{ variante.price | money_without_trailing_zeros }}</p>
     {%- if ahorro_texto != blank -%}<p class="sl-tarjeta__ahorro"><span class="sl-sticker">{{ ahorro_texto }}</span></p>{%- endif -%}
   </a>
-  {%- if product.available == false -%}
+  {%- if disponible == false -%}
     <span class="sl-tarjeta__agotado">{{ texto_agotado }}</span>
+    {% render 'sl-aviso-stock', producto: product, clase: 'sl-tarjeta__aviso' %}
   {%- elsif product.variants.size > 1 -%}
     <a class="sl-tarjeta__boton" href="{{ product.url }}">{{ texto_ver }}</a>
   {%- else -%}

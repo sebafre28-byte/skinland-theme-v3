@@ -7,7 +7,8 @@
   if settings.sl_aviso_stock_url != blank
     assign destino = settings.sl_aviso_stock_url
   else
-    assign mensaje = settings.sl_aviso_stock_mensaje | replace: '[producto]', producto.title
+    assign url_producto = request.origin | append: producto.url
+    assign mensaje = settings.sl_aviso_stock_mensaje | replace: '[producto]', producto.title | replace: '[url]', url_producto
     capture destino_raw
       render 'sl-whatsapp-url', mensaje: mensaje
     endcapture

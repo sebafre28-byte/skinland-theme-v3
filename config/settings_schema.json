@@ -574,6 +574,13 @@
         "info": "Si pones un formulario (p. ej. de Klaviyo), se usa en vez de WhatsApp."
       },
       {
+        "type": "checkbox",
+        "id": "sl_stock_componentes",
+        "label": "Kits y rutinas: agotado si falta un producto",
+        "info": "Si uno de los productos que los componen está sin stock, el kit o la rutina se muestra agotado y con el aviso, aunque tenga stock propio. No cambia el inventario.",
+        "default": true
+      },
+      {
         "type": "header",
         "content": "Por qué confiar (bloque con íconos)"
       },

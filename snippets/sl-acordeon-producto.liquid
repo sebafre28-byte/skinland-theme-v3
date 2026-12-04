@@ -7,6 +7,13 @@
   Todos los importes salen de sl-bundle-sum y de los precios de Shopify.
 {%- endcomment -%}
 {%- liquid
+  capture disp_raw
+    render 'sl-disponible', producto: product
+  endcapture
+  assign disponible = false
+  if disp_raw contains 'true'
+    assign disponible = true
+  endif
   capture bs_raw
     render 'sl-bundle-sum', product: product
   endcapture
@@ -43,7 +50,7 @@
   <summary class="sl-acordeon__fila">
     <strong class="sl-acordeon__nombre">{{ nombre }}</strong>
     <span class="sl-acordeon__lado">
-      {%- if product.available -%}{{ desde_t }}{%- else -%}{{ texto_agotado }}{%- endif -%}
+      {%- if disponible -%}{{ desde_t }}{%- else -%}{{ texto_agotado }}{%- endif -%}
       <svg class="sl-acordeon__flecha" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
     </span>
   </summary>
@@ -82,7 +89,7 @@
         <span class="sl-sticker">{{ texto_ahorras | default: '[ahorro]' | replace: '[ahorro]', ahorro_menos }}</span>
       {%- endif -%}
     </div>
-    {%- if product.available -%}
+    {%- if disponible -%}
       <a class="sl-btn sl-btn--lg sl-btn--block" href="{{ product.url }}">{{ boton | replace: '[titulo]', product.title }}</a>
     {%- else -%}
       <p class="sl-acordeon__agotado">{{ texto_agotado }}</p>
