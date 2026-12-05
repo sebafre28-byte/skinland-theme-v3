@@ -166,7 +166,7 @@
         "texto_hasta": "Hasta [monto]",
         "texto_sobre": "Sobre [monto]",
         "texto_conteo": "[n] regalos",
-        "mostrar_cinta": false,
+        "mostrar_cinta": true,
         "cinta_texto": "Navidad ✦ hasta [max]% OFF",
         "cinta_color": "tinta",
         "mostrar_encabezado": false,
