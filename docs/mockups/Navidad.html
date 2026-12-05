@@ -39,15 +39,15 @@ img{display:block;max-width:100%}
 .marca{display:inline-block;transform:rotate(-1.5deg);background:var(--lima);border:2px solid var(--tinta);border-radius:12px;padding:0 8px;margin-top:6px}
 .hero p{margin:0;font-size:16px;line-height:1.5}
 .escena{position:relative;height:290px;border:2px solid var(--tinta);border-radius:26px;background:var(--rosa);box-shadow:6px 6px 0 var(--tinta);overflow:hidden}
-.escena__prod{position:absolute;bottom:50px;width:146px;mix-blend-mode:multiply}
-.regalo{position:absolute;bottom:-2px;height:80px;border:2px solid var(--tinta);border-bottom:0;border-radius:10px 10px 0 0;background:var(--c)}
+.escena__prod{position:absolute;left:var(--x);bottom:calc(50px + var(--y,0px));width:34%;transform:rotate(var(--r));transform-origin:50% 100%;mix-blend-mode:multiply}
+.regalo{position:absolute;bottom:-2px;height:62px;border:2px solid var(--tinta);border-bottom:0;border-radius:10px 10px 0 0;background:var(--c)}
 .regalo::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:18px;margin-left:-9px;background:#fff;border-left:2px solid var(--tinta);border-right:2px solid var(--tinta)}
 .regalo__tapa{position:absolute;left:-8px;right:-8px;top:-24px;height:26px;border:2px solid var(--tinta);border-radius:8px;background:var(--c)}
 .regalo__tapa::before{content:'';position:absolute;left:50%;top:-2px;bottom:-2px;width:18px;margin-left:-9px;background:#fff;border-left:2px solid var(--tinta);border-right:2px solid var(--tinta)}
 .regalo__lazo{position:absolute;left:50%;top:-52px;width:64px;margin-left:-32px}
 .chispa{position:absolute;font-size:20px;line-height:1}
 .sticker{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid var(--tinta);border-radius:999px;background:var(--durazno);box-shadow:3px 3px 0 var(--tinta);transform:rotate(8deg);text-align:center}
-.sticker--hero{top:14px;right:14px;width:104px;height:104px}
+.sticker--hero{top:14px;left:14px;width:100px;height:100px;transform:rotate(-8deg)}
 .sticker small{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .sticker b{font-family:'Funnel Display',sans-serif;font-weight:800;font-size:34px;letter-spacing:-.04em;line-height:.9}
 .botones{display:flex;flex-direction:column;gap:10px}
@@ -70,11 +70,11 @@ img{display:block;max-width:100%}
 
 /* Presupuesto */
 .tramos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tramo{position:relative;min-height:158px;border:2px solid var(--tinta);border-radius:20px;background:var(--c);box-shadow:4px 4px 0 var(--tinta);padding:14px;text-decoration:none;overflow:hidden;display:flex;flex-direction:column;gap:4px}
+.tramo{position:relative;min-height:170px;border:2px solid var(--tinta);border-radius:20px;background:var(--c);box-shadow:4px 4px 0 var(--tinta);padding:14px;text-decoration:none;overflow:hidden;display:flex;flex-direction:column;gap:4px}
 .tramo small{font-size:12px;font-weight:700}
 .tramo .d{font-size:25px;max-width:118px}
 .tramo__chip{position:absolute;top:10px;right:10px;transform:rotate(4deg);font-size:10px;font-weight:700;padding:3px 8px;border:2px solid var(--tinta);border-radius:999px;background:#fff;z-index:1}
-.tramo img{position:absolute;right:-8px;bottom:-6px;width:92px;mix-blend-mode:multiply}
+.tramo img{position:absolute;right:12px;bottom:12px;width:56px;height:56px;object-fit:cover;border:2px solid var(--tinta);border-radius:14px;background:#fff;transform:rotate(5deg)}
 .tramo__flecha{position:absolute;left:14px;bottom:12px;width:32px;height:32px;border:2px solid var(--tinta);border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
 
 /* Filtros por piel */
@@ -143,11 +143,11 @@ img{display:block;max-width:100%}
   .hero > :not(.escena){grid-column:1}
   .hero > .chip-rot{justify-self:start}
   .escena{grid-column:2;grid-row:1 / span 6;height:470px}
-  .escena__prod{width:250px;bottom:70px}
-  .regalo{height:120px}
+  .escena__prod{left:var(--xd);width:28%;bottom:calc(78px + var(--y,0px))}
+  .regalo{height:110px}
   .regalo__tapa{top:-30px;height:32px}
   .regalo__lazo{top:-66px;width:84px;margin-left:-42px}
-  .sticker--hero{width:132px;height:132px;top:24px;right:24px}
+  .sticker--hero{width:132px;height:132px;top:24px;left:24px}
   .sticker--hero b{font-size:44px}
   .hero h1{font-size:62px}
   .hero p{font-size:18px;max-width:520px}
@@ -159,7 +159,7 @@ img{display:block;max-width:100%}
   .tramos{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
   .tramo{min-height:210px;padding:20px}
   .tramo .d{font-size:32px;max-width:none}
-  .tramo img{width:128px}
+  .tramo img{width:92px;height:92px}
   .pildoras{margin:0;padding:0;flex-wrap:wrap}
   .grilla{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
   .tarjeta__foto{height:230px}
@@ -180,7 +180,7 @@ img{display:block;max-width:100%}
 </style>
 </head>
 <body>
-<div class="franja">Navidad en Skinland ✦ Hasta 20% OFF en regalos ✦ Envío gratis en RM sobre $29.990</div>
+<div class="franja">Navidad en Skinland ✦ Hasta 20% OFF en regalos ✦ Envío gratis sobre $29.990</div>
 
 <div class="pagina">
 <header class="header">
@@ -196,17 +196,20 @@ img{display:block;max-width:100%}
 
   <div class="escena" aria-hidden="true">
     <span class="sticker sticker--hero"><small>Hasta</small><b>20%</b><small>OFF</small></span>
-    <span class="chispa" style="left:22px;top:26px">✦</span>
-    <span class="chispa" style="left:120px;top:58px;font-size:14px">✦</span>
-    <span class="chispa" style="right:150px;top:22px;font-size:26px">✦</span>
-    <img class="escena__prod" src="navidad/img/345.jpg" alt="" style="left:2%;transform:rotate(-8deg)">
-    <img class="escena__prod" src="navidad/img/celimax.jpg" alt="" style="left:31%;bottom:70px">
-    <img class="escena__prod" src="navidad/img/teatrica.jpg" alt="" style="right:2%;transform:rotate(7deg)">
+    <span class="chispa" style="right:26px;top:26px">✦</span>
+    <span class="chispa" style="right:70px;top:58px;font-size:14px">✦</span>
+    <span class="chispa" style="left:46%;top:18px;font-size:26px">✦</span>
+    <img class="escena__prod" src="navidad/img/345.jpg" alt="" style="--x:0%;--xd:2%;--r:-14deg">
+    <img class="escena__prod" src="navidad/img/celimax.jpg" alt="" style="--x:13%;--xd:14%;--r:-3deg;--y:12px">
+    <img class="escena__prod" src="navidad/img/madeca.jpg" alt="" style="--x:26%;--xd:26%;--r:10deg">
+    <img class="escena__prod" src="navidad/img/teatrica.jpg" alt="" style="--x:40%;--xd:46%;--r:-9deg">
+    <img class="escena__prod" src="navidad/img/nida.jpg" alt="" style="--x:53%;--xd:58%;--r:3deg;--y:12px">
+    <img class="escena__prod" src="navidad/img/bojsun.jpg" alt="" style="--x:66%;--xd:70%;--r:13deg">
     <div class="regalo" style="--c:#dcf56c;left:6%;width:40%">
       <div class="regalo__tapa"></div>
       <svg class="regalo__lazo" viewBox="0 0 64 36" fill="#fff" stroke="#17261f" stroke-width="2.5" stroke-linejoin="round"><path d="M32 22C20 2 3 4 7 19c3 10 16 9 25 3z"/><path d="M32 22C44 2 61 4 57 19c-3 10-16 9-25 3z"/><rect x="26" y="15" width="12" height="13" rx="4"/></svg>
     </div>
-    <div class="regalo" style="--c:#cbb8ff;right:5%;width:42%;height:74px">
+    <div class="regalo" style="--c:#cbb8ff;right:5%;width:42%;height:52px">
       <div class="regalo__tapa"></div>
       <svg class="regalo__lazo" viewBox="0 0 64 36" fill="#fff" stroke="#17261f" stroke-width="2.5" stroke-linejoin="round"><path d="M32 22C20 2 3 4 7 19c3 10 16 9 25 3z"/><path d="M32 22C44 2 61 4 57 19c-3 10-16 9-25 3z"/><rect x="26" y="15" width="12" height="13" rx="4"/></svg>
     </div>
@@ -224,10 +227,10 @@ img{display:block;max-width:100%}
 <section class="sec" id="presupuesto">
   <h2 class="d">Regalos por presupuesto</h2>
   <div class="tramos">
-    <a class="tramo" href="#" style="--c:#dcf56c"><small>Regalos</small><span class="d">Hasta $15.000</span><span class="tramo__chip">Amigo secreto</span><img src="navidad/img/patch.jpg" alt=""><span class="tramo__flecha" aria-hidden="true">→</span></a>
-    <a class="tramo" href="#" style="--c:#8ee3b8"><small>Regalos</small><span class="d">Hasta $20.000</span><img src="navidad/img/bojsun.jpg" alt=""><span class="tramo__flecha" aria-hidden="true">→</span></a>
-    <a class="tramo" href="#" style="--c:#a9d8ff"><small>Regalos</small><span class="d">Hasta $25.000</span><img src="navidad/img/madeca.jpg" alt=""><span class="tramo__flecha" aria-hidden="true">→</span></a>
-    <a class="tramo" href="#rutinas" style="--c:#ffb38a"><small>Regala una</small><span class="d">Rutina o kit</span><img src="navidad/img/numbuzin.jpg" alt=""><span class="tramo__flecha" aria-hidden="true">→</span></a>
+    <a class="tramo" href="#" style="--c:#dcf56c"><small>Regalos</small><span class="d">Hasta $20.000</span><span class="tramo__chip">Amigo secreto</span><img src="navidad/img/bojsun.jpg" alt=""><span class="tramo__flecha" aria-hidden="true">→</span></a>
+    <a class="tramo" href="#" style="--c:#8ee3b8"><small>Regalos</small><span class="d">Hasta $40.000</span><img src="navidad/img/345.jpg" alt=""><span class="tramo__flecha" aria-hidden="true">→</span></a>
+    <a class="tramo" href="#" style="--c:#a9d8ff"><small>Regalos</small><span class="d">Hasta $60.000</span><img src="navidad/img/kitacne.jpg" alt=""><span class="tramo__flecha" aria-hidden="true">→</span></a>
+    <a class="tramo" href="#" style="--c:#ffb38a"><small>Regalos</small><span class="d">Sobre $60.000</span><img src="navidad/img/rutgrasa.jpg" alt=""><span class="tramo__flecha" aria-hidden="true">→</span></a>
   </div>
 </section>
 
@@ -306,7 +309,7 @@ img{display:block;max-width:100%}
       <h2 class="d">Para que llegue antes de Navidad</h2>
       <div class="fila"><span>Compra en RM</span><b>hasta el [fecha]</b></div>
       <div class="fila"><span>Compra en regiones</span><b>hasta el [fecha]</b></div>
-      <div class="fila"><span>Envío gratis en RM</span><b>sobre $29.990</b></div>
+      <div class="fila"><span>Envío gratis (excepto Magallanes)</span><b>sobre $29.990</b></div>
       <span class="nota">[Las fechas de corte se ocultan si no están en los ajustes]</span>
     </div>
     <div class="caja" style="--c:#cbb8ff">
