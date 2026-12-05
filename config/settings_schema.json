@@ -678,6 +678,26 @@
         "id": "sl_campana_antes",
         "label": "Texto junto al precio tachado",
         "default": "Antes"
+      },
+      {
+        "type": "checkbox",
+        "id": "sl_campana_pack",
+        "label": "Mostrar el ahorro del Pack x2 en las tarjetas",
+        "info": "Mientras haya una campaña activa. Solo en productos sin precio de campaña que tengan «Pack x2 · precio», ahorro real y stock para 2. El descuento lo cobra Shopify con su descuento automático: revisa que calce con el metacampo.",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "sl_campana_pack_texto",
+        "label": "Texto chico del sticker de pack",
+        "default": "Pack x2"
+      },
+      {
+        "type": "text",
+        "id": "sl_campana_pack_precio",
+        "label": "Precio del pack bajo el precio",
+        "info": "Usa [monto].",
+        "default": "2 por [monto]"
       }
     ]
   },

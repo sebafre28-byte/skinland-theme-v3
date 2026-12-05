@@ -22,6 +22,12 @@
 .sl-tarjeta__off { position: absolute; top: 6px; right: 6px; z-index: 1; display: grid; place-items: center; width: 50px; height: 50px; border: var(--sl-borde); border-radius: 999px; background: var(--sl-durazno); box-shadow: 2px 2px 0 var(--sl-tinta); color: var(--sl-tinta); font-family: var(--sl-font-display); font-size: 15px; font-weight: 800; letter-spacing: -.03em; transform: rotate(10deg); }
 .sl-tarjeta__antes { font-family: var(--sl-font-body); font-size: 12px; font-weight: 400; white-space: nowrap; }
 .sl-tarjeta__antes s { text-decoration-thickness: 1.5px; }
+/* Sticker de Pack x2: texto chico arriba del %. */
+.sl-tarjeta__off--pack { align-content: center; gap: 1px; width: 58px; height: 58px; background: var(--sl-lima); line-height: 1; }
+.sl-tarjeta__off--pack small { font-family: var(--sl-font-body); font-size: 8px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.sl-tarjeta__pack { font-weight: 700; }
 @media screen and (min-width: 750px) {
   .sl-tarjeta__off { width: 58px; height: 58px; font-size: 17px; }
+  .sl-tarjeta__off--pack { width: 64px; height: 64px; }
+  .sl-tarjeta__off--pack small { font-size: 9px; }
 }

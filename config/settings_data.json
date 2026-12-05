@@ -16,6 +16,7 @@
     "sl_conf_4_texto": "Mercado Pago, Webpay, crédito y débito",
     "sl_campana_etiqueta": "navidad-2026-precio",
     "sl_campana_vigencia": "Válido hasta el 31 de diciembre de 2026 o hasta agotar stock.",
+    "sl_campana_pack": true,
     "logo_width": 90,
     "favicon": "shopify://shop_images/Skinland_Favicon_V3.png",
     "type_header_font": "assistant_n4",

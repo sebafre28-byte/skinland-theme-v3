@@ -4,6 +4,9 @@
   Agrega con un <product-form> nativo de Dawn; si el producto tiene varias variantes, lleva a su ficha.
   Agotado (incluye kits con un producto sin stock, ver sl-disponible): muestra "Agotado" y el enlace de aviso.
   Campaña (ver sl-campana-pct): sticker "−X%" y precio de antes tachado, solo con la etiqueta de la campaña activa.
+  Pack x2 en campaña (ajuste sl_campana_pack): si el producto no tiene precio de campaña pero sí un pack válido
+  (sl-pack-datos, con stock para 2), el sticker muestra el % que se ahorra llevando 2 y bajo el precio va "2 por $X".
+  El % sale de 2 × precio vs. precio del pack, redondeado hacia abajo.
 {%- endcomment -%}
 {%- liquid
   assign variante = product.selected_or_first_available_variant
@@ -33,6 +36,20 @@
     render 'sl-campana-pct', producto: product
   endcapture
   assign camp_pct = camp_raw | strip | plus: 0
+  assign pack_pct = 0
+  if camp_pct == 0 and settings.sl_campana_pack and settings.sl_campana_etiqueta != blank and product.metafields.custom.routine_products.value == blank
+    capture pack_raw
+      render 'sl-pack-datos', producto: product, variante: variante
+    endcapture
+    assign pack_d = pack_raw | strip | split: '|'
+    if pack_d.size == 3 and pack_d[2] == 'true'
+      assign pack_c = pack_d[0] | plus: 0
+      assign pack_ahorro = pack_d[1] | plus: 0
+      assign pack_base = variante.price | times: 2
+      assign pack_pct = pack_ahorro | times: 100 | divided_by: pack_base
+      assign pack_monto = pack_c | money_without_trailing_zeros
+    endif
+  endif
   assign es_rutina = false
   assign ahorro_texto = ''
   if product.metafields.custom.routine_products.value != blank
@@ -58,7 +75,8 @@
 <article class="sl-tarjeta" data-sl-color="{{ color }}">
   <a class="sl-tarjeta__enlace" href="{{ product.url }}">
     <span class="sl-tarjeta__foto">
-      {%- if camp_pct > 0 -%}<span class="sl-tarjeta__off">{{ settings.sl_campana_sticker | replace: '[pct]', camp_pct }}</span>{%- endif -%}
+      {%- if camp_pct > 0 -%}<span class="sl-tarjeta__off">{{ settings.sl_campana_sticker | replace: '[pct]', camp_pct }}</span>
+      {%- elsif pack_pct > 0 -%}<span class="sl-tarjeta__off sl-tarjeta__off--pack"><small>{{ settings.sl_campana_pack_texto }}</small>{{ settings.sl_campana_sticker | replace: '[pct]', pack_pct }}</span>{%- endif -%}
       {%- if tipo != blank -%}<span class="sl-tarjeta__chip">{{ tipo }}</span>{%- endif -%}
       {%- if product.featured_image -%}
         {{ product.featured_image | image_url: width: 480 | image_tag: loading: 'lazy', widths: '240, 360, 480', sizes: '(min-width: 990px) 260px, 45vw', alt: product.featured_image.alt | default: product.title }}
@@ -69,7 +87,8 @@
     {%- if beneficio != blank -%}<p class="sl-tarjeta__beneficio">{{ beneficio }}</p>{%- endif -%}
     <p class="sl-tarjeta__precio">
       {{- variante.price | money_without_trailing_zeros -}}
-      {%- if camp_pct > 0 %} <span class="sl-tarjeta__antes">{{ settings.sl_campana_antes }} <s>{{ variante.compare_at_price | money_without_trailing_zeros }}</s></span>{%- endif -%}
+      {%- if camp_pct > 0 %} <span class="sl-tarjeta__antes">{{ settings.sl_campana_antes }} <s>{{ variante.compare_at_price | money_without_trailing_zeros }}</s></span>
+      {%- elsif pack_pct > 0 and settings.sl_campana_pack_precio != blank %} <span class="sl-tarjeta__antes sl-tarjeta__pack">{{ settings.sl_campana_pack_precio | replace: '[monto]', pack_monto }}</span>{%- endif -%}
     </p>
     {%- if ahorro_texto != blank -%}<p class="sl-tarjeta__ahorro"><span class="sl-sticker">{{ ahorro_texto }}</span></p>{%- endif -%}
   </a>
