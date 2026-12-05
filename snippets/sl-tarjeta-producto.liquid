@@ -3,6 +3,7 @@
   Parámetros: product, form_id (único en la página), texto_agregar, texto_agotado, texto_ver, mostrar_marca (opcional: muestra el proveedor).
   Agrega con un <product-form> nativo de Dawn; si el producto tiene varias variantes, lleva a su ficha.
   Agotado (incluye kits con un producto sin stock, ver sl-disponible): muestra "Agotado" y el enlace de aviso.
+  Campaña (ver sl-campana-pct): sticker "−X%" y precio de antes tachado, solo con la etiqueta de la campaña activa.
 {%- endcomment -%}
 {%- liquid
   assign variante = product.selected_or_first_available_variant
@@ -28,6 +29,10 @@
     assign color = 'blanco'
   endif
   assign beneficio = product.metafields.custom.beneficio_corto.value
+  capture camp_raw
+    render 'sl-campana-pct', producto: product
+  endcapture
+  assign camp_pct = camp_raw | strip | plus: 0
   assign es_rutina = false
   assign ahorro_texto = ''
   if product.metafields.custom.routine_products.value != blank
@@ -53,6 +58,7 @@
 <article class="sl-tarjeta" data-sl-color="{{ color }}">
   <a class="sl-tarjeta__enlace" href="{{ product.url }}">
     <span class="sl-tarjeta__foto">
+      {%- if camp_pct > 0 -%}<span class="sl-tarjeta__off">{{ settings.sl_campana_sticker | replace: '[pct]', camp_pct }}</span>{%- endif -%}
       {%- if tipo != blank -%}<span class="sl-tarjeta__chip">{{ tipo }}</span>{%- endif -%}
       {%- if product.featured_image -%}
         {{ product.featured_image | image_url: width: 480 | image_tag: loading: 'lazy', widths: '240, 360, 480', sizes: '(min-width: 990px) 260px, 45vw', alt: product.featured_image.alt | default: product.title }}
@@ -61,7 +67,10 @@
     {%- if mostrar_marca and product.vendor != blank -%}<p class="sl-tarjeta__marca">{{ product.vendor }}</p>{%- endif -%}
     <h3 class="sl-tarjeta__titulo">{{ product.title }}</h3>
     {%- if beneficio != blank -%}<p class="sl-tarjeta__beneficio">{{ beneficio }}</p>{%- endif -%}
-    <p class="sl-tarjeta__precio">{{ variante.price | money_without_trailing_zeros }}</p>
+    <p class="sl-tarjeta__precio">
+      {{- variante.price | money_without_trailing_zeros -}}
+      {%- if camp_pct > 0 %} <span class="sl-tarjeta__antes">{{ settings.sl_campana_antes }} <s>{{ variante.compare_at_price | money_without_trailing_zeros }}</s></span>{%- endif -%}
+    </p>
     {%- if ahorro_texto != blank -%}<p class="sl-tarjeta__ahorro"><span class="sl-sticker">{{ ahorro_texto }}</span></p>{%- endif -%}
   </a>
   {%- if disponible == false -%}

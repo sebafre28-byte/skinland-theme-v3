@@ -16,3 +16,12 @@
 .sl-tarjeta__precio { margin-top: auto; }
 .sl-tarjeta__foto img { mix-blend-mode: multiply; filter: brightness(1.04) contrast(1.02); }
 .sl-tarjeta__aviso { display: flex; align-items: center; justify-content: center; min-height: 40px; margin-top: -4px; padding: 6px 10px; border: var(--sl-borde); border-radius: var(--sl-radio-m); background: var(--sl-blanco); color: var(--sl-tinta); font-size: 13px; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; }
+/* Campaña: sticker "−X%" y precio de antes (solo productos con la etiqueta de la campaña activa) */
+/* Con sticker de campaña arriba a la derecha, el chip baja para que no se tapen. */
+.sl-tarjeta__off ~ .sl-tarjeta__chip { top: auto; bottom: 8px; }
+.sl-tarjeta__off { position: absolute; top: 6px; right: 6px; z-index: 1; display: grid; place-items: center; width: 50px; height: 50px; border: var(--sl-borde); border-radius: 999px; background: var(--sl-durazno); box-shadow: 2px 2px 0 var(--sl-tinta); color: var(--sl-tinta); font-family: var(--sl-font-display); font-size: 15px; font-weight: 800; letter-spacing: -.03em; transform: rotate(10deg); }
+.sl-tarjeta__antes { font-family: var(--sl-font-body); font-size: 12px; font-weight: 400; white-space: nowrap; }
+.sl-tarjeta__antes s { text-decoration-thickness: 1.5px; }
+@media screen and (min-width: 750px) {
+  .sl-tarjeta__off { width: 58px; height: 58px; font-size: 17px; }
+}

@@ -1,0 +1,16 @@
+{%- comment -%}
+  % de descuento de campaña de un producto. Imprime 0 si no aplica.
+  Aplica solo si el producto tiene la etiqueta de la campaña (ajuste sl_campana_etiqueta) y, en Shopify,
+  el precio de comparación de su variante es mayor que el precio. Redondeado hacia abajo: nunca se exagera.
+  Parámetro: producto.
+{%- endcomment -%}
+{%- liquid
+  assign cp_pct = 0
+  if settings.sl_campana_etiqueta != blank and producto.tags contains settings.sl_campana_etiqueta
+    assign cp_v = producto.selected_or_first_available_variant
+    if cp_v.compare_at_price > cp_v.price
+      assign cp_pct = cp_v.compare_at_price | minus: cp_v.price | times: 100 | divided_by: cp_v.compare_at_price
+    endif
+  endif
+-%}
+{{- cp_pct -}}

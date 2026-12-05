@@ -645,6 +645,33 @@
         "id": "sl_conf_pagos_extra",
         "label": "Otros medios de pago (texto)",
         "info": "Opcional. Se suma a los íconos de los medios activos en Shopify. Ej.: Webpay, transferencia."
+      },
+      {
+        "type": "header",
+        "content": "Campañas (Navidad, Cyber y otras)"
+      },
+      {
+        "type": "paragraph",
+        "content": "Un producto muestra su descuento solo si tiene la etiqueta de la campaña y, en Shopify, su precio de comparación es mayor que su precio. El % se calcula con esos dos precios y se redondea hacia abajo. Sin etiqueta, ningún producto muestra descuento."
+      },
+      {
+        "type": "text",
+        "id": "sl_campana_etiqueta",
+        "label": "Etiqueta de la campaña activa",
+        "info": "Ejemplo: navidad-2026. Déjala vacía cuando termine la campaña."
+      },
+      {
+        "type": "text",
+        "id": "sl_campana_sticker",
+        "label": "Sticker de descuento",
+        "info": "Usa [pct].",
+        "default": "−[pct]%"
+      },
+      {
+        "type": "text",
+        "id": "sl_campana_antes",
+        "label": "Texto junto al precio tachado",
+        "default": "Antes"
       }
     ]
   },
