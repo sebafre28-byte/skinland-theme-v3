@@ -78,6 +78,18 @@
         "aviso_vigencia": "Falta la vigencia de la promoción: sin ella la landing no cumple la ley del consumidor."
       }
     },
+    "rich_text_MPt96K": {
+      "type": "rich-text",
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 12,
+        "padding_bottom": 12
+      }
+    },
     "regalos": {
       "type": "sl-campana-regalos",
       "blocks": {
@@ -261,6 +273,7 @@
   "order": [
     "franja",
     "hero",
+    "rich_text_MPt96K",
     "regalos",
     "rutinas",
     "despacho",
