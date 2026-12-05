@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skinland V3 · Landing Navidad</title>
+<!-- Mockup Skinland V3 · Landing de Navidad (/collections/navidad, layout landing).
+     Responsivo: se revisa a 390 y 1280 px. Especificación visual: docs/SPECS-V3.md.
+     Los [corchetes] son datos que faltan o bloques condicionales.
+     Precios con descuento: PROPUESTA. Aún no existen en Shopify. Precios normales, stock y componentes: datos reales del 5-dic-2026. -->
+<style>
+@font-face{font-family:'Funnel Display';font-weight:500;font-display:swap;src:url('../fuentes/funnel-display-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Funnel Display';font-weight:700;font-display:swap;src:url('../fuentes/funnel-display-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Funnel Display';font-weight:800;font-display:swap;src:url('../fuentes/funnel-display-latin-800-normal.woff2') format('woff2')}
+@font-face{font-family:'Funnel Sans';font-weight:400;font-display:swap;src:url('../fuentes/funnel-sans-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Funnel Sans';font-weight:600;font-display:swap;src:url('../fuentes/funnel-sans-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Funnel Sans';font-weight:700;font-display:swap;src:url('../fuentes/funnel-sans-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:swap;src:url('_solo-mockup/cormorant-garamond-latin-600-normal.woff2') format('woff2')}
+
+:root{--tinta:#17261f;--logo:#12221c;--salvia:#a5afa0;--crema:#f0ece6;--blanco:#fff;--compra:#3d5a4f;--texto-2:#3f4a45;--lima:#dcf56c;--menta:#8ee3b8;--durazno:#ffb38a;--celeste:#a9d8ff;--lila:#cbb8ff;--amarillo:#ffe58a;--rosa:#ffa3c8}
+*{box-sizing:border-box}
+body{margin:0;overflow-x:hidden;background:var(--crema);color:var(--tinta);font-family:'Funnel Sans',sans-serif;font-size:15px;line-height:1.45}
+a{color:inherit}
+img{display:block;max-width:100%}
+.d{font-family:'Funnel Display',sans-serif;font-weight:800;letter-spacing:-.03em;line-height:1}
+.wrap{padding:0 20px}
+.nota{display:block;font-size:12px;color:var(--texto-2)}
+
+/* Franja y header (layout landing: solo logo y carrito) */
+.franja{background:var(--lima);border-bottom:2px solid var(--tinta);padding:9px 12px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-align:center;white-space:nowrap;overflow:hidden}
+.header{height:68px;padding:0 16px 0 20px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:var(--logo);text-decoration:none}
+.carrito{width:44px;height:44px;border:2px solid var(--tinta);border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center}
+
+/* Hero */
+.hero{padding:10px 20px 30px;display:flex;flex-direction:column;gap:16px}
+.chip-rot{align-self:flex-start;transform:rotate(-2deg);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:7px 12px;border:2px solid var(--tinta);border-radius:999px;background:#fff}
+.hero h1{margin:0;font-size:44px;line-height:.95;letter-spacing:-.035em}
+.marca{display:inline-block;transform:rotate(-1.5deg);background:var(--lima);border:2px solid var(--tinta);border-radius:12px;padding:0 8px;margin-top:6px}
+.hero p{margin:0;font-size:16px;line-height:1.5}
+.escena{position:relative;height:290px;border:2px solid var(--tinta);border-radius:26px;background:var(--rosa);box-shadow:6px 6px 0 var(--tinta);overflow:hidden}
+.escena__prod{position:absolute;bottom:50px;width:146px;mix-blend-mode:multiply}
+.regalo{position:absolute;bottom:-2px;height:80px;border:2px solid var(--tinta);border-bottom:0;border-radius:10px 10px 0 0;background:var(--c)}
+.regalo::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:18px;margin-left:-9px;background:#fff;border-left:2px solid var(--tinta);border-right:2px solid var(--tinta)}
+.regalo__tapa{position:absolute;left:-8px;right:-8px;top:-24px;height:26px;border:2px solid var(--tinta);border-radius:8px;background:var(--c)}
+.regalo__tapa::before{content:'';position:absolute;left:50%;top:-2px;bottom:-2px;width:18px;margin-left:-9px;background:#fff;border-left:2px solid var(--tinta);border-right:2px solid var(--tinta)}
+.regalo__lazo{position:absolute;left:50%;top:-52px;width:64px;margin-left:-32px}
+.chispa{position:absolute;font-size:20px;line-height:1}
+.sticker{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid var(--tinta);border-radius:999px;background:var(--durazno);box-shadow:3px 3px 0 var(--tinta);transform:rotate(8deg);text-align:center}
+.sticker--hero{top:14px;right:14px;width:104px;height:104px}
+.sticker small{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.sticker b{font-family:'Funnel Display',sans-serif;font-weight:800;font-size:34px;letter-spacing:-.04em;line-height:.9}
+.botones{display:flex;flex-direction:column;gap:10px}
+.btn{height:54px;border:2px solid var(--tinta);border-radius:14px;font-family:'Funnel Display',sans-serif;font-size:17px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn--tinta{background:var(--tinta);color:#fff}
+.btn--blanco{background:#fff;font-family:'Funnel Sans',sans-serif;font-size:15px;height:50px}
+.vigencia{font-size:13px;color:var(--texto-2)}
+.confianza{display:flex;flex-wrap:wrap;gap:8px}
+.confianza span{font-size:12px;font-weight:700;padding:6px 10px;border:2px solid var(--tinta);border-radius:999px;background:#fff}
+
+/* Cinta */
+.cinta-caja{overflow:hidden;padding:10px 0}
+.cinta{margin:0 -10px 24px;transform:rotate(-2deg);background:var(--tinta);color:var(--lima);border-block:2px solid var(--tinta);padding:12px 0;white-space:nowrap;overflow:hidden;font-size:30px}
+
+/* Encabezados de sección */
+.sec{padding:0 20px 38px;display:flex;flex-direction:column;gap:14px}
+.sec h2{margin:0;font-size:32px}
+.sec__baja{margin:-4px 0 0;font-size:15px}
+.ojo{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border:2px solid var(--tinta);border-radius:999px;background:var(--c,#fff)}
+
+/* Presupuesto */
+.tramos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tramo{position:relative;min-height:158px;border:2px solid var(--tinta);border-radius:20px;background:var(--c);box-shadow:4px 4px 0 var(--tinta);padding:14px;text-decoration:none;overflow:hidden;display:flex;flex-direction:column;gap:4px}
+.tramo small{font-size:12px;font-weight:700}
+.tramo .d{font-size:25px;max-width:118px}
+.tramo__chip{position:absolute;top:10px;right:10px;transform:rotate(4deg);font-size:10px;font-weight:700;padding:3px 8px;border:2px solid var(--tinta);border-radius:999px;background:#fff;z-index:1}
+.tramo img{position:absolute;right:-8px;bottom:-6px;width:92px;mix-blend-mode:multiply}
+.tramo__flecha{position:absolute;left:14px;bottom:12px;width:32px;height:32px;border:2px solid var(--tinta);border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+
+/* Filtros por piel */
+.pildoras{display:flex;gap:8px;overflow:hidden;margin:0 -20px;padding:0 20px}
+.pildora{flex:0 0 auto;height:40px;padding:0 14px;border:2px solid var(--tinta);border-radius:999px;background:var(--c,#fff);font-size:13px;font-weight:700;display:flex;align-items:center}
+.pildora--on{background:var(--tinta);color:#fff}
+.pildora--test{border-style:dashed;background:transparent}
+
+/* Tarjetas */
+.grilla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tarjeta{border:2px solid var(--tinta);border-radius:18px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.tarjeta__foto{position:relative;height:150px;background:var(--c);border-bottom:2px solid var(--tinta);display:flex;align-items:center;justify-content:center}
+.tarjeta__foto img{height:132px;width:auto;mix-blend-mode:multiply}
+.tarjeta__chip{position:absolute;top:8px;left:8px;font-size:10px;font-weight:700;padding:3px 8px;border:2px solid var(--tinta);border-radius:999px;background:#fff}
+.sticker--off{top:-2px;right:-2px;width:56px;height:56px;transform:rotate(10deg)}
+.sticker--off b{font-size:17px}
+.tarjeta__info{padding:10px;display:flex;flex-direction:column;gap:5px;flex:1}
+.tarjeta h3{margin:0;font-size:13px;font-weight:700;line-height:1.25}
+.precio{margin-top:auto;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px}
+.precio .d{font-size:20px}
+.antes{font-size:12px;color:var(--texto-2)}
+.antes s{text-decoration-thickness:1.5px}
+.agregar{height:40px;border:2px solid var(--tinta);border-radius:10px;background:var(--compra);color:#fff;font-family:'Funnel Sans',sans-serif;font-size:13px;font-weight:700}
+.dashed{border:2px dashed var(--tinta);border-radius:14px;padding:10px 12px;font-size:12px;background:transparent}
+
+/* Rutinas */
+.carrusel{display:flex;gap:12px;overflow:hidden;margin:0 -20px;padding:0 20px 6px}
+.kit{flex:0 0 268px;border:2px solid var(--tinta);border-radius:20px;background:#fff;box-shadow:4px 4px 0 var(--tinta);overflow:hidden;display:flex;flex-direction:column}
+.kit__foto{position:relative;height:178px;border-bottom:2px solid var(--tinta);background:var(--c)}
+.kit__foto img{width:100%;height:100%;object-fit:cover}
+.kit__info{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.kit__chip{align-self:flex-start;font-size:10px;font-weight:700;padding:3px 8px;border:2px solid var(--tinta);border-radius:999px;background:var(--c)}
+.kit h3{margin:0;font-size:20px}
+.kit .precio .d{font-size:28px}
+.ahorro{align-self:flex-start;font-size:12px;font-weight:700;background:var(--lima);border:2px solid var(--tinta);border-radius:8px;padding:3px 8px}
+.separado{font-size:12px;color:var(--texto-2)}
+.kit .btn{height:46px;font-size:15px;margin-top:4px}
+
+/* Envío y Aly */
+.duo{display:flex;flex-direction:column;gap:16px}
+.caja{border:2px solid var(--tinta);border-radius:24px;background:var(--c);box-shadow:6px 6px 0 var(--tinta);padding:20px;display:flex;flex-direction:column;gap:12px}
+.caja h2{margin:0;font-size:28px}
+.fila{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border:2px solid var(--tinta);border-radius:14px;background:#fff;font-size:14px}
+.fila b{font-family:'Funnel Display',sans-serif;font-size:17px}
+.aly{display:flex;align-items:center;gap:10px}
+.aly__avatar{width:48px;height:48px;border:2px solid var(--tinta);border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center;font-family:'Funnel Display',sans-serif;font-weight:800}
+.burbuja{border:2px solid var(--tinta);border-radius:4px 16px 16px 16px;background:#fff;padding:10px 12px;font-size:14px}
+
+/* Bases */
+.bases{border:2px solid var(--tinta);border-radius:16px;background:#fff;padding:14px 16px;font-size:13px}
+.bases summary{font-weight:700;font-size:14px;cursor:pointer}
+.bases p{margin:8px 0 0;color:var(--texto-2)}
+
+/* Footer reducido */
+.footer{background:var(--tinta);color:#c9c3b8;padding:28px 20px 34px;display:flex;flex-direction:column;gap:12px;font-size:13px}
+.footer .logo{color:var(--salvia)}
+.footer nav{display:flex;flex-wrap:wrap;gap:14px}
+.footer a{color:#fff}
+
+@media (min-width:960px){
+  .franja{font-size:12px}
+  .header{height:84px;padding:0 40px}
+  .logo{font-size:34px}
+  .pagina{max-width:1280px;margin:0 auto}
+  .hero{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:22px 48px;padding:24px 40px 56px}
+  .hero > :not(.escena){grid-column:1}
+  .hero > .chip-rot{justify-self:start}
+  .escena{grid-column:2;grid-row:1 / span 6;height:470px}
+  .escena__prod{width:250px;bottom:70px}
+  .regalo{height:120px}
+  .regalo__tapa{top:-30px;height:32px}
+  .regalo__lazo{top:-66px;width:84px;margin-left:-42px}
+  .sticker--hero{width:132px;height:132px;top:24px;right:24px}
+  .sticker--hero b{font-size:44px}
+  .hero h1{font-size:62px}
+  .hero p{font-size:18px;max-width:520px}
+  .botones{flex-direction:row}
+  .botones .btn{flex:0 0 260px}
+  .cinta{font-size:40px;margin:0 -20px 40px}
+  .sec{padding:0 40px 64px;gap:18px}
+  .sec h2{font-size:44px}
+  .tramos{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+  .tramo{min-height:210px;padding:20px}
+  .tramo .d{font-size:32px;max-width:none}
+  .tramo img{width:128px}
+  .pildoras{margin:0;padding:0;flex-wrap:wrap}
+  .grilla{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .tarjeta__foto{height:230px}
+  .tarjeta__foto img{height:200px}
+  .tarjeta__info{padding:16px;gap:8px}
+  .tarjeta h3{font-size:15px}
+  .precio .d{font-size:24px}
+  .agregar{height:48px;font-size:15px}
+  .sticker--off{width:64px;height:64px}
+  .sticker--off b{font-size:21px}
+  .ver-todos{align-self:center;width:340px}
+  .carrusel{margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .kit__foto{height:250px}
+  .duo{flex-direction:row}
+  .duo > *{flex:1}
+  .footer{padding:36px 40px;flex-direction:row;align-items:center;justify-content:space-between}
+}
+</style>
+</head>
+<body>
+<div class="franja">Navidad en Skinland ✦ Hasta 20% OFF en regalos ✦ Envío gratis en RM sobre $29.990</div>
+
+<div class="pagina">
+<header class="header">
+  <a class="logo" href="#">skinland.</a>
+  <a class="carrito" href="#" aria-label="Carrito, 0 productos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17261f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></a>
+</header>
+
+<!-- 1. HERO -->
+<section class="hero">
+  <span class="chip-rot">Navidad 2026 ✦ K-beauty</span>
+  <h1 class="d">Regalos de skincare coreano con <span class="marca">hasta 20% OFF</span></h1>
+  <p>Elige por presupuesto o por tipo de piel. Productos 100% originales y con envío a todo Chile.</p>
+
+  <div class="escena" aria-hidden="true">
+    <span class="sticker sticker--hero"><small>Hasta</small><b>20%</b><small>OFF</small></span>
+    <span class="chispa" style="left:22px;top:26px">✦</span>
+    <span class="chispa" style="left:120px;top:58px;font-size:14px">✦</span>
+    <span class="chispa" style="right:150px;top:22px;font-size:26px">✦</span>
+    <img class="escena__prod" src="navidad/img/345.jpg" alt="" style="left:2%;transform:rotate(-8deg)">
+    <img class="escena__prod" src="navidad/img/celimax.jpg" alt="" style="left:31%;bottom:70px">
+    <img class="escena__prod" src="navidad/img/teatrica.jpg" alt="" style="right:2%;transform:rotate(7deg)">
+    <div class="regalo" style="--c:#dcf56c;left:6%;width:40%">
+      <div class="regalo__tapa"></div>
+      <svg class="regalo__lazo" viewBox="0 0 64 36" fill="#fff" stroke="#17261f" stroke-width="2.5" stroke-linejoin="round"><path d="M32 22C20 2 3 4 7 19c3 10 16 9 25 3z"/><path d="M32 22C44 2 61 4 57 19c-3 10-16 9-25 3z"/><rect x="26" y="15" width="12" height="13" rx="4"/></svg>
+    </div>
+    <div class="regalo" style="--c:#cbb8ff;right:5%;width:42%;height:74px">
+      <div class="regalo__tapa"></div>
+      <svg class="regalo__lazo" viewBox="0 0 64 36" fill="#fff" stroke="#17261f" stroke-width="2.5" stroke-linejoin="round"><path d="M32 22C20 2 3 4 7 19c3 10 16 9 25 3z"/><path d="M32 22C44 2 61 4 57 19c-3 10-16 9-25 3z"/><rect x="26" y="15" width="12" height="13" rx="4"/></svg>
+    </div>
+  </div>
+
+  <div class="botones">
+    <a class="btn btn--tinta" href="#regalos">Ver regalos <span aria-hidden="true">↓</span></a>
+    <a class="btn btn--blanco" href="#presupuesto">Elegir por presupuesto</a>
+  </div>
+  <span class="vigencia">Válido hasta el [fecha de término] o hasta agotar stock. <a href="#bases">Bases</a></span>
+  <div class="confianza"><span>✓ 100% originales</span><span>Envío a todo Chile</span><span>Pago seguro</span></div>
+</section>
+
+<!-- 2. POR PRESUPUESTO (los tramos se calculan solos con el precio que cobra Shopify) -->
+<section class="sec" id="presupuesto">
+  <h2 class="d">Regalos por presupuesto</h2>
+  <div class="tramos">
+    <a class="tramo" href="#" style="--c:#dcf56c"><small>Regalos</small><span class="d">Hasta $15.000</span><span class="tramo__chip">Amigo secreto</span><img src="navidad/img/patch.jpg" alt=""><span class="tramo__flecha" aria-hidden="true">→</span></a>
+    <a class="tramo" href="#" style="--c:#8ee3b8"><small>Regalos</small><span class="d">Hasta $20.000</span><img src="navidad/img/bojsun.jpg" alt=""><span class="tramo__flecha" aria-hidden="true">→</span></a>
+    <a class="tramo" href="#" style="--c:#a9d8ff"><small>Regalos</small><span class="d">Hasta $25.000</span><img src="navidad/img/madeca.jpg" alt=""><span class="tramo__flecha" aria-hidden="true">→</span></a>
+    <a class="tramo" href="#rutinas" style="--c:#ffb38a"><small>Regala una</small><span class="d">Rutina o kit</span><img src="navidad/img/numbuzin.jpg" alt=""><span class="tramo__flecha" aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<div class="cinta-caja"><div class="cinta d" aria-hidden="true">Navidad ✦ hasta 20% OFF ✦ Navidad ✦ hasta 20% OFF ✦ Navidad ✦ hasta 20% OFF ✦ Navidad ✦ hasta 20% OFF</div></div>
+
+<!-- 3. GRILLA CON DESCUENTO -->
+<section class="sec" id="regalos">
+  <span class="ojo" style="--c:#ffa3c8">Navidad</span>
+  <h2 class="d">Regalos hasta 20% OFF</h2>
+  <p class="sec__baja">¿Para qué piel es tu regalo?</p>
+  <div class="pildoras">
+    <span class="pildora pildora--on">Todos</span>
+    <span class="pildora" style="--c:#8ee3b8">Piel grasa</span>
+    <span class="pildora" style="--c:#ffb38a">Piel seca</span>
+    <span class="pildora" style="--c:#a9d8ff">Piel mixta</span>
+    <span class="pildora" style="--c:#cbb8ff">Sensible</span>
+    <span class="pildora pildora--test">No sé → test</span>
+  </div>
+  <span class="dashed">[Descuentos de propuesta: aún no existen en Shopify. El % se calcula con el precio de antes y el que cobra Shopify, redondeado hacia abajo]</span>
+
+  <div class="grilla">
+    <article class="tarjeta">
+      <div class="tarjeta__foto" style="--c:#cbb8ff"><span class="tarjeta__chip">Sensible</span><span class="sticker sticker--off"><b>−20%</b></span><img src="navidad/img/345.jpg" alt="Dr.Althea 345 Relief Cream"></div>
+      <div class="tarjeta__info"><h3>Dr.Althea 345 Relief Cream 50ml</h3><div class="precio"><span class="d">$23.990</span><span class="antes">Antes <s>$29.990</s></span></div><button class="agregar" type="button">Agregar</button></div>
+    </article>
+    <article class="tarjeta">
+      <div class="tarjeta__foto" style="--c:#dcf56c"><span class="tarjeta__chip">Granitos</span><span class="sticker sticker--off"><b>−20%</b></span><img src="navidad/img/teatrica.jpg" alt="SKIN1004 Tea-Trica Relief Ampoule"></div>
+      <div class="tarjeta__info"><h3>SKIN1004 Tea-Trica Relief Ampoule 100ml</h3><div class="precio"><span class="d">$23.990</span><span class="antes">Antes <s>$29.990</s></span></div><button class="agregar" type="button">Agregar</button></div>
+    </article>
+    <article class="tarjeta">
+      <div class="tarjeta__foto" style="--c:#ffb38a"><span class="tarjeta__chip">Piel seca</span><span class="sticker sticker--off"><b>−17%</b></span><img src="navidad/img/madeca.jpg" alt="Centellian24 Madeca Cream Time Reverse"></div>
+      <div class="tarjeta__info"><h3>Centellian24 Madeca Cream Time Reverse 50ml</h3><div class="precio"><span class="d">$22.990</span><span class="antes">Antes <s>$27.990</s></span></div><button class="agregar" type="button">Agregar</button></div>
+    </article>
+    <article class="tarjeta">
+      <div class="tarjeta__foto" style="--c:#ffa3c8"><span class="tarjeta__chip">Antiedad</span><span class="sticker sticker--off"><b>−18%</b></span><img src="navidad/img/celimax.jpg" alt="Celimax Retinal Shot"></div>
+      <div class="tarjeta__info"><h3>Celimax The Vita-A Retinal Shot 15ml</h3><div class="precio"><span class="d">$17.990</span><span class="antes">Antes <s>$21.990</s></span></div><button class="agregar" type="button">Agregar</button></div>
+    </article>
+    <article class="tarjeta">
+      <div class="tarjeta__foto" style="--c:#a9d8ff"><span class="tarjeta__chip">Hidratación</span><span class="sticker sticker--off"><b>−16%</b></span><img src="navidad/img/nida.jpg" alt="NIDA Youthful Formula Ultimate Moisturizing Cream"></div>
+      <div class="tarjeta__info"><h3>NIDA Ultimate Moisturizing Cream 100ml</h3><div class="precio"><span class="d">$14.990</span><span class="antes">Antes <s>$17.990</s></span></div><button class="agregar" type="button">Agregar</button></div>
+    </article>
+    <article class="tarjeta">
+      <div class="tarjeta__foto" style="--c:#dcf56c"><span class="tarjeta__chip">Granitos</span><span class="sticker sticker--off"><b>−16%</b></span><img src="navidad/img/patch.jpg" alt="The Saem Clear Spot Patch"></div>
+      <div class="tarjeta__info"><h3>The Saem Clear Spot Patch · 24 u.</h3><div class="precio"><span class="d">$4.990</span><span class="antes">Antes <s>$5.990</s></span></div><button class="agregar" type="button">Agregar</button></div>
+    </article>
+  </div>
+  <a class="btn btn--blanco ver-todos" href="#">Ver los [n] regalos</a>
+</section>
+
+<!-- 4. RUTINAS Y KITS ("Por separado" = suma de sus productos con el precio de Navidad) -->
+<section class="sec" id="rutinas">
+  <span class="ojo" style="--c:#ffb38a">El regalo completo</span>
+  <h2 class="d">Regala la rutina entera</h2>
+  <p class="sec__baja">Todo lo que necesita en una caja, y más barato que comprar cada producto por separado.</p>
+  <div class="carrusel">
+    <article class="kit">
+      <div class="kit__foto" style="--c:#dcf56c"><img src="navidad/img/kitacne.jpg" alt="Kit Anti Acné"><span class="sticker sticker--off"><b>−15%</b></span></div>
+      <div class="kit__info"><span class="kit__chip" style="--c:#dcf56c">Granitos · 4 productos</span><h3 class="d">Kit Anti Acné</h3><div class="precio"><span class="d">$55.990</span><span class="antes">Antes <s>$65.990</s></span></div><span class="ahorro">Ahorras $6.970</span><span class="separado">Por separado: $62.960</span><a class="btn btn--blanco" href="#">Ver kit →</a></div>
+    </article>
+    <article class="kit">
+      <div class="kit__foto" style="--c:#8ee3b8"><img src="navidad/img/expgrasa.jpg" alt="Rutina Express Piel Grasa"><span class="sticker sticker--off"><b>−16%</b></span></div>
+      <div class="kit__info"><span class="kit__chip" style="--c:#8ee3b8">Piel grasa · 3 pasos</span><h3 class="d">Rutina Express Piel Grasa</h3><div class="precio"><span class="d">$49.990</span><span class="antes">Antes <s>$59.990</s></span></div><span class="ahorro">Ahorras $3.980</span><span class="separado">Por separado: $53.970</span><a class="btn btn--blanco" href="#">Ver rutina →</a></div>
+    </article>
+    <article class="kit">
+      <div class="kit__foto" style="--c:#cbb8ff"><img src="navidad/img/expsens.jpg" alt="Rutina Express Piel Sensible"><span class="sticker sticker--off"><b>−14%</b></span></div>
+      <div class="kit__info"><span class="kit__chip" style="--c:#cbb8ff">Sensible · 3 pasos</span><h3 class="d">Rutina Express Piel Sensible</h3><div class="precio"><span class="d">$46.990</span><span class="antes">Antes <s>$54.990</s></span></div><span class="ahorro">Ahorras $2.980</span><span class="separado">Por separado: $49.970</span><a class="btn btn--blanco" href="#">Ver rutina →</a></div>
+    </article>
+  </div>
+</section>
+
+<!-- 5. ENVÍO Y AYUDA -->
+<section class="sec">
+  <div class="duo">
+    <div class="caja" style="--c:#ffe58a">
+      <span class="ojo">Despacho</span>
+      <h2 class="d">Para que llegue antes de Navidad</h2>
+      <div class="fila"><span>Compra en RM</span><b>hasta el [fecha]</b></div>
+      <div class="fila"><span>Compra en regiones</span><b>hasta el [fecha]</b></div>
+      <div class="fila"><span>Envío gratis en RM</span><b>sobre $29.990</b></div>
+      <span class="nota">[Las fechas de corte se ocultan si no están en los ajustes]</span>
+    </div>
+    <div class="caja" style="--c:#cbb8ff">
+      <div class="aly"><span class="aly__avatar">Aly</span><h2 class="d" style="font-size:26px">¿No sabes qué regalar?</h2></div>
+      <div class="burbuja">Cuéntame cómo es su piel y te ayudo a elegir el regalo.</div>
+      <a class="btn btn--blanco" href="#">Escribir por WhatsApp</a>
+      <a class="btn btn--tinta" href="#" style="height:50px;font-size:15px">Hacer el test de piel · 1 min</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6. BASES (cumplimiento SERNAC: vigencia, stock y condiciones a la vista) -->
+<section class="sec" id="bases">
+  <details class="bases" open>
+    <summary>Bases de la promoción</summary>
+    <p>Válida del [fecha de inicio] al [fecha de término] o hasta agotar stock, solo en skinland.cl. Los precios publicados ya incluyen el descuento y el IVA. [No acumulable con otros cupones.] Derecho a retracto y garantía legal según nuestras políticas. <a href="#">[Bases completas]</a></p>
+  </details>
+</section>
+</div>
+
+<footer class="footer">
+  <span class="logo">skinland.</span>
+  <nav><a href="#">Envíos</a><a href="#">Cambios y devoluciones</a><a href="#">Contacto</a></nav>
+  <span>[Contacto desde ajustes] · © 2026 Skinland</span>
+</footer>
+</body>
+</html>
