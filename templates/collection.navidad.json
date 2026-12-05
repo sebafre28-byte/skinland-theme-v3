@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "layout": "landing",
   "sections": {
@@ -7,25 +16,29 @@
         "t1": {
           "type": "texto",
           "settings": {
-            "texto": "Navidad en Skinland"
+            "texto": "Navidad en Skinland",
+            "enlace": ""
           }
         },
         "t2": {
           "type": "texto",
           "settings": {
-            "texto": "Regalos de skincare coreano"
+            "texto": "Regalos de skincare coreano",
+            "enlace": ""
           }
         },
         "t3": {
           "type": "texto",
           "settings": {
-            "texto": "Productos 100% originales"
+            "texto": "Productos 100% originales",
+            "enlace": ""
           }
         },
         "t4": {
           "type": "envio_gratis",
           "settings": {
-            "texto": "Envío gratis sobre"
+            "texto": "Envío gratis sobre",
+            "enlace": ""
           }
         }
       },
@@ -43,20 +56,26 @@
     },
     "hero": {
       "type": "sl-campana-hero",
+      "disabled": true,
       "settings": {
         "imagen": "shopify://shop_images/navidad-2026-portada-computador.jpg",
         "imagen_movil": "shopify://shop_images/navidad-2026-portada-celular.jpg",
+        "imagen_enlace": "",
+        "imagen_sticker": true,
         "chip": "Navidad ✦ K-beauty",
         "titulo": "Regalos de skincare coreano con [marcador]",
         "marcador": "hasta [max]% OFF",
         "titulo_sin_descuento": "Regalos de skincare coreano para esta Navidad",
         "texto": "Elige por presupuesto o por tipo de piel. Productos 100% originales y con envío a todo Chile.",
+        "productos": [],
         "sticker_arriba": "Hasta",
         "sticker_abajo": "OFF",
         "boton_1": "Ver regalos ↓",
         "boton_2": "Elegir por presupuesto",
+        "vigencia": "",
         "texto_bases": "Bases",
-        "sellos": "✓ 100% originales, Envío a todo Chile, Pago seguro"
+        "sellos": "✓ 100% originales, Envío a todo Chile, Pago seguro",
+        "aviso_vigencia": "Falta la vigencia de la promoción: sin ella la landing no cumple la ley del consumidor."
       }
     },
     "regalos": {
@@ -80,7 +99,8 @@
             "antetitulo": "Regalos",
             "minimo": 20000,
             "maximo": 40000,
-            "color": "menta"
+            "color": "menta",
+            "chip": ""
           }
         },
         "tramo-60": {
@@ -90,7 +110,8 @@
             "antetitulo": "Regalos",
             "minimo": 40000,
             "maximo": 60000,
-            "color": "celeste"
+            "color": "celeste",
+            "chip": ""
           }
         },
         "tramo-mas60": {
@@ -99,7 +120,8 @@
             "coleccion": "regalos-sobre-60000",
             "antetitulo": "Regalos",
             "minimo": 60000,
-            "color": "durazno"
+            "color": "durazno",
+            "chip": ""
           }
         },
         "piel-grasa": {
@@ -151,13 +173,28 @@
       ],
       "settings": {
         "tramos_titulo": "Regalos por presupuesto",
+        "tramos_estilo": "tarjetas",
+        "texto_hasta": "Hasta [monto]",
+        "texto_sobre": "Sobre [monto]",
+        "texto_conteo": "[n] regalos",
+        "mostrar_cinta": true,
         "cinta_texto": "Navidad ✦ hasta [max]% OFF",
         "cinta_color": "tinta",
+        "mostrar_encabezado": true,
         "ojo": "Navidad",
         "grilla_titulo": "Regalos hasta [max]% OFF",
         "grilla_titulo_sin": "Regalos de Navidad",
+        "texto_piel": "¿Para qué piel es tu regalo?",
+        "texto_todos": "Todos",
+        "texto_test": "No sé → test",
+        "piel_universal": "Todo tipo de piel",
+        "texto_ver_todos": "Ver todos",
+        "texto_vacio": "No hay regalos con ese filtro. Prueba otro.",
         "maximo": 50,
-        "mostrar_agotados": true
+        "mostrar_agotados": true,
+        "texto_agregar": "Agregar",
+        "texto_agotado": "Agotado",
+        "texto_ver": "Ver opciones"
       }
     },
     "rutinas": {
@@ -165,6 +202,11 @@
       "settings": {
         "ojo": "El regalo completo",
         "titulo": "Regala la rutina entera",
+        "bajada": "Todo lo que necesita en una caja, y más barato que comprar cada producto por separado.",
+        "texto_ahorras": "Ahorras [ahorro]",
+        "texto_por_separado": "Por separado: [suma]",
+        "texto_boton": "Ver qué incluye →",
+        "texto_agotado": "Agotado",
         "maximo": 6
       }
     },
@@ -174,13 +216,15 @@
         "rm": {
           "type": "fecha",
           "settings": {
-            "etiqueta": "Compra en RM"
+            "etiqueta": "Compra en RM",
+            "valor": ""
           }
         },
         "regiones": {
           "type": "fecha",
           "settings": {
-            "etiqueta": "Compra en regiones"
+            "etiqueta": "Compra en regiones",
+            "valor": ""
           }
         }
       },
@@ -189,9 +233,17 @@
         "regiones"
       ],
       "settings": {
+        "ojo": "Despacho",
         "titulo": "Para que llegue antes de Navidad",
         "envio_etiqueta": "Envío gratis (excepto Magallanes)",
-        "mostrar_ayuda": true
+        "envio_valor": "sobre [umbral]",
+        "aviso_editor": "Agrega las fechas de corte (bloques \"Fecha de corte\") para mostrar el despacho.",
+        "mostrar_ayuda": true,
+        "ayuda_titulo": "¿No sabes qué regalar?",
+        "ayuda_texto": "Cuéntame cómo es su piel y te ayudo a elegir el regalo.",
+        "boton_whatsapp": "Escribir por WhatsApp",
+        "mensaje_whatsapp": "Hola, quiero ayuda para elegir un regalo de Navidad.",
+        "boton_test": "Hacer el test de piel · 1 min"
       }
     },
     "bases": {
@@ -199,7 +251,10 @@
       "settings": {
         "titulo": "Bases de la promoción",
         "texto": "<p>Precios de Navidad válidos del 5 al 31 de diciembre de 2026 o hasta agotar stock, en los productos que muestran su descuento en esta página. El precio «Antes» es el precio al que se vendía cada producto antes de la campaña.</p><p>Pack x2: en NIDA Ultimate Cream, Dr.Althea 345, Centellian24 Madeca y Celimax Retinal Shot, el descuento se aplica automáticamente al llevar 2 unidades del mismo producto. El precio del pack se muestra en cada producto. Los cupones de descuento no se combinan con el Pack x2.</p><p>Las rutinas y kits mantienen su precio habitual. Todos los precios incluyen IVA.</p>",
-        "abierto": true
+        "enlace": "",
+        "texto_enlace": "Ver bases completas",
+        "abierto": true,
+        "aviso_editor": "Faltan las bases de la promoción: vigencia, stock y condiciones."
       }
     }
   },
