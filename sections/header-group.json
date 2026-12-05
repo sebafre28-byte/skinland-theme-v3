@@ -6,7 +6,8 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */{
+ */
+{
   "name": "t:sections.header.name",
   "type": "header",
   "sections": {
@@ -16,33 +17,45 @@
         "envio": {
           "type": "envio_gratis",
           "settings": {
-            "texto": "Envío gratis sobre"
-          }
-        },
-        "originales": {
-          "type": "texto",
-          "settings": {
-            "texto": "Productos 100% originales"
+            "texto": "Envío gratis sobre",
+            "enlace": ""
           }
         },
         "chile": {
           "type": "texto",
           "settings": {
-            "texto": "Despacho a todo Chile"
+            "texto": "Despacho a todo Chile",
+            "enlace": ""
           }
         },
         "wsp": {
           "type": "texto",
           "settings": {
-            "texto": "Asesoría gratis por WhatsApp"
+            "texto": "NAVIDAD HASTA 20% OFF 🎅🏻🎄",
+            "enlace": "shopify://collections/navidad"
+          }
+        },
+        "originales": {
+          "type": "texto",
+          "settings": {
+            "texto": "Productos 100% originales",
+            "enlace": ""
+          }
+        },
+        "texto_YqmMn6": {
+          "type": "texto",
+          "settings": {
+            "texto": "NAVIDAD HASTA 20% OFF 🎅🏻🎄",
+            "enlace": "shopify://collections/navidad"
           }
         }
       },
       "block_order": [
         "envio",
         "chile",
+        "wsp",
         "originales",
-        "wsp"
+        "texto_YqmMn6"
       ],
       "settings": {
         "etiqueta_aria": "Anuncios"
@@ -52,7 +65,12 @@
       "type": "sl-header",
       "settings": {
         "menu": "main-menu",
-        "test_texto": "Test de piel"
+        "aly_texto": "Conversa con Aly",
+        "test_texto": "Test de piel",
+        "menu_aria": "Abrir menú",
+        "cerrar_aria": "Cerrar menú",
+        "nav_aria": "Principal",
+        "buscar_aria": "Buscar"
       }
     }
   },
