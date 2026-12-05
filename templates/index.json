@@ -52,8 +52,8 @@
         "sticker": "Ahorra hasta [ahorro]",
         "coleccion_ahorro_1": "rutinas",
         "coleccion_ahorro_2": "kits",
-        "boton_texto": "Encuentra tu rutina",
-        "boton_coleccion": "rutinas",
+        "boton_texto": "NAVIDAD 20% OFF",
+        "boton_coleccion": "navidad",
         "test_texto": "Haz el test de piel · 1 min"
       }
     },
@@ -261,6 +261,24 @@
         "texto_agotado": "Agotado"
       }
     },
+    "favoritos": {
+      "type": "sl-favoritos",
+      "settings": {
+        "coleccion": "mas-vendidos",
+        "maximo": 8,
+        "eyebrow": "Más vendidos",
+        "titulo": "Lo más vendido en Skinland",
+        "bajada": "Los productos que más se llevan.",
+        "texto_destacado": "Más vendido",
+        "texto_oferta": "Oferta −[porcentaje]%",
+        "texto_antes": "Antes",
+        "texto_agregar": "Agregar",
+        "texto_ver": "Ver opciones",
+        "texto_anterior": "Anterior",
+        "texto_siguiente": "Siguiente",
+        "aviso_editor": "Esta sección se oculta: elige una colección con productos disponibles."
+      }
+    },
     "aly": {
       "type": "sl-aly",
       "blocks": {
@@ -425,17 +443,6 @@
         "boton": "Suscribirme",
         "mensaje_ok": "Listo, ya estás suscrita.",
         "beneficio": ""
-      }
-    },
-    "favoritos": {
-      "type": "sl-favoritos",
-      "settings": {
-        "coleccion": "mas-vendidos",
-        "maximo": 8,
-        "eyebrow": "Más vendidos",
-        "titulo": "Lo más vendido en Skinland",
-        "bajada": "Los productos que más se llevan.",
-        "texto_destacado": "Más vendido"
       }
     }
   },
