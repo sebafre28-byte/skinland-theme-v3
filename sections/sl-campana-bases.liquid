@@ -1,0 +1,39 @@
+{%- comment -%}
+  Bases de la promoción (vigencia, stock y condiciones a la vista). Sin texto, no aparece.
+  El ancla #bases la usa el enlace "Bases" de la portada de campaña.
+{%- endcomment -%}
+{%- if section.settings.texto != blank -%}
+  {{ 'sl-campana.css' | asset_url | stylesheet_tag }}
+  <div class="sl-scope sl-cb" id="bases">
+    <div class="sl-container sl-cr__bloque">
+      <details class="sl-cb__caja"{% if section.settings.abierto %} open{% endif %}>
+        <summary class="sl-cb__titulo">{{ section.settings.titulo }}</summary>
+        <div class="sl-cb__texto">
+          {{ section.settings.texto }}
+          {%- if section.settings.enlace != blank and section.settings.texto_enlace != blank -%}
+            <p><a href="{{ section.settings.enlace }}">{{ section.settings.texto_enlace }}</a></p>
+          {%- endif -%}
+        </div>
+      </details>
+    </div>
+  </div>
+{%- elsif request.design_mode -%}
+  <p class="sl-scope sl-campana-aviso" id="bases">{{ section.settings.aviso_editor }}</p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Campaña · Bases",
+  "tag": "section",
+  "class": "sl-campana-bases-section",
+  "settings": [
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Bases de la promoción" },
+    { "type": "richtext", "id": "texto", "label": "Texto", "info": "Vigencia (desde y hasta), stock, si se acumula o no con cupones y que los precios incluyen IVA." },
+    { "type": "url", "id": "enlace", "label": "Enlace a las bases completas" },
+    { "type": "text", "id": "texto_enlace", "label": "Texto del enlace", "default": "Ver bases completas" },
+    { "type": "checkbox", "id": "abierto", "label": "Mostrar abierto", "default": true },
+    { "type": "text", "id": "aviso_editor", "label": "Aviso si falta el texto (solo editor)", "default": "Faltan las bases de la promoción: vigencia, stock y condiciones." }
+  ],
+  "presets": [{ "name": "Campaña · Bases" }]
+}
+{% endschema %}

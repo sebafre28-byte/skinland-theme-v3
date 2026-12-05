@@ -1,0 +1,105 @@
+{%- comment -%}
+  Despacho y ayuda de una landing de campaña.
+  Despacho: filas con fechas de corte (bloques) + envío gratis calculado desde el ajuste del tema. Sin filas, no aparece.
+  Ayuda: Aly con WhatsApp (sl-whatsapp-url) y el test de piel (ajuste sl_test_url). Sin ninguno de los dos, no aparece.
+{%- endcomment -%}
+{%- liquid
+  assign filas = 0
+  for block in section.blocks
+    if block.settings.etiqueta != blank and block.settings.valor != blank
+      assign filas = filas | plus: 1
+    endif
+  endfor
+  capture wa_raw
+    render 'sl-whatsapp-url', mensaje: section.settings.mensaje_whatsapp
+  endcapture
+  assign wa = wa_raw | strip
+  assign hay_ayuda = false
+  if section.settings.mostrar_ayuda
+    if wa != blank and section.settings.boton_whatsapp != blank
+      assign hay_ayuda = true
+    endif
+    if settings.sl_test_url != blank and section.settings.boton_test != blank
+      assign hay_ayuda = true
+    endif
+  endif
+-%}
+{%- if filas > 0 or hay_ayuda -%}
+  {{ 'sl-campana.css' | asset_url | stylesheet_tag }}
+  {{ 'sl-aly.css' | asset_url | stylesheet_tag }}
+  <div class="sl-scope sl-cd">
+    <div class="sl-container sl-cr__bloque">
+      <div class="sl-cd__duo">
+        {%- if filas > 0 -%}
+          <div class="sl-cd__caja" data-sl-color="amarillo">
+            {%- if section.settings.ojo != blank -%}<span class="sl-cr__ojo sl-cr__ojo--blanco">{{ section.settings.ojo }}</span>{%- endif -%}
+            <h2 class="sl-h2 sl-cd__titulo">{{ section.settings.titulo }}</h2>
+            <ul class="sl-cd__filas" role="list">
+              {%- for block in section.blocks -%}
+                {%- if block.settings.etiqueta != blank and block.settings.valor != blank -%}
+                  <li class="sl-cd__fila" {{ block.shopify_attributes }}><span>{{ block.settings.etiqueta }}</span><strong>{{ block.settings.valor }}</strong></li>
+                {%- endif -%}
+              {%- endfor -%}
+              {%- if section.settings.envio_etiqueta != blank and settings.sl_envio_gratis_umbral > 0 -%}
+                {%- assign umbral = settings.sl_envio_gratis_umbral | times: 100 | money_without_trailing_zeros -%}
+                <li class="sl-cd__fila"><span>{{ section.settings.envio_etiqueta }}</span><strong>{{ section.settings.envio_valor | replace: '[umbral]', umbral }}</strong></li>
+              {%- endif -%}
+            </ul>
+          </div>
+        {%- elsif request.design_mode -%}
+          <p class="sl-campana-aviso">{{ section.settings.aviso_editor }}</p>
+        {%- endif -%}
+        {%- if hay_ayuda -%}
+          <div class="sl-cd__caja" data-sl-color="lila">
+            <div class="sl-cd__aly">
+              {% render 'sl-aly-avatar' %}
+              <h2 class="sl-h3 sl-cd__aly-titulo">{{ section.settings.ayuda_titulo }}</h2>
+            </div>
+            {%- if section.settings.ayuda_texto != blank -%}<p class="sl-cd__burbuja">{{ section.settings.ayuda_texto }}</p>{%- endif -%}
+            {%- if wa != blank and section.settings.boton_whatsapp != blank -%}
+              <a class="sl-btn sl-btn--lg sl-btn--block" href="{{ wa }}" target="_blank" rel="noopener">{{ section.settings.boton_whatsapp }}</a>
+            {%- endif -%}
+            {%- if settings.sl_test_url != blank and section.settings.boton_test != blank -%}
+              <a class="sl-btn sl-btn--tinta sl-btn--block" href="{{ settings.sl_test_url }}">{{ section.settings.boton_test }}</a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Campaña · Despacho",
+  "tag": "section",
+  "class": "sl-campana-despacho-section",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "header", "content": "Despacho" },
+    { "type": "text", "id": "ojo", "label": "Etiqueta superior", "default": "Despacho" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Para que llegue antes de Navidad" },
+    { "type": "text", "id": "envio_etiqueta", "label": "Fila de envío gratis", "info": "El monto sale del ajuste \"Envío gratis desde\" del tema. Vacío: no se muestra.", "default": "Envío gratis" },
+    { "type": "text", "id": "envio_valor", "label": "Monto del envío gratis", "info": "Usa [umbral].", "default": "sobre [umbral]" },
+    { "type": "text", "id": "aviso_editor", "label": "Aviso si faltan fechas (solo editor)", "default": "Agrega las fechas de corte (bloques \"Fecha de corte\") para mostrar el despacho." },
+    { "type": "header", "content": "Ayuda" },
+    { "type": "checkbox", "id": "mostrar_ayuda", "label": "Mostrar ayuda de Aly", "default": true },
+    { "type": "text", "id": "ayuda_titulo", "label": "Título", "default": "¿No sabes qué regalar?" },
+    { "type": "text", "id": "ayuda_texto", "label": "Mensaje de Aly", "default": "Cuéntame cómo es su piel y te ayudo a elegir el regalo." },
+    { "type": "text", "id": "boton_whatsapp", "label": "Botón de WhatsApp", "default": "Escribir por WhatsApp" },
+    { "type": "text", "id": "mensaje_whatsapp", "label": "Mensaje de WhatsApp", "default": "Hola, quiero ayuda para elegir un regalo de Navidad." },
+    { "type": "text", "id": "boton_test", "label": "Botón del test", "default": "Hacer el test de piel · 1 min" }
+  ],
+  "blocks": [
+    {
+      "type": "fecha",
+      "name": "Fecha de corte",
+      "settings": [
+        { "type": "text", "id": "etiqueta", "label": "Zona", "default": "Compra en RM" },
+        { "type": "text", "id": "valor", "label": "Fecha", "info": "Ej.: hasta el 21 de diciembre. Vacía: la fila no aparece." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Campaña · Despacho" }]
+}
+{% endschema %}

@@ -1,0 +1,258 @@
+{%- comment -%}
+  Regalos de una landing de campaña: tramos de presupuesto, cinta y grilla de la colección.
+  Los tramos y el filtro por tipo de piel filtran la grilla en la misma página (sl-campana.js), sin recargar.
+  Cada tramo cuenta solo productos disponibles con el precio que cobra Shopify; un tramo sin productos no aparece.
+  Grilla: primero los disponibles y, si el ajuste lo pide, los agotados al final (con "Avísame").
+{%- endcomment -%}
+{{ 'sl-campana.css' | asset_url | stylesheet_tag }}
+{{ 'sl-tarjeta.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  capture max_raw
+    render 'sl-campana-max', productos: collection.products
+  endcapture
+  assign max = max_raw | strip | plus: 0
+  assign universales = section.settings.piel_universal | split: ','
+  assign hay_tramos = false
+  assign hay_pieles = false
+  for block in section.blocks
+    if block.type == 'tramo'
+      assign hay_tramos = true
+    elsif block.type == 'piel'
+      assign hay_pieles = true
+    endif
+  endfor
+-%}
+<div class="sl-scope sl-cr" data-sl-campana data-t-conteo="{{ section.settings.texto_conteo | escape }}">
+  {%- if hay_tramos -%}
+    <div class="sl-container sl-cr__bloque" id="presupuesto">
+      {%- if section.settings.tramos_titulo != blank -%}<h2 class="sl-h2">{{ section.settings.tramos_titulo }}</h2>{%- endif -%}
+      <div class="sl-cr__tramos">
+        {%- for block in section.blocks -%}
+          {%- if block.type != 'tramo' -%}{%- continue -%}{%- endif -%}
+          {%- liquid
+            assign t_min = block.settings.minimo | default: 0 | times: 100
+            assign t_max = block.settings.maximo | default: 0 | times: 100
+            assign t_n = 0
+            assign t_img = block.settings.imagen
+            for p in collection.products limit: 50
+              assign t_precio = p.selected_or_first_available_variant.price
+              if t_precio <= t_min
+                continue
+              endif
+              if t_max > 0 and t_precio > t_max
+                continue
+              endif
+              capture t_disp
+                render 'sl-disponible', producto: p
+              endcapture
+              if t_disp contains 'true'
+                assign t_n = t_n | plus: 1
+                if t_img == blank and p.featured_image
+                  assign t_img = p.featured_image
+                endif
+              endif
+            endfor
+            if t_max > 0
+              assign t_monto = t_max | money_without_trailing_zeros
+              assign t_titulo = section.settings.texto_hasta | replace: '[monto]', t_monto
+            else
+              assign t_monto = t_min | money_without_trailing_zeros
+              assign t_titulo = section.settings.texto_sobre | replace: '[monto]', t_monto
+            endif
+          -%}
+          {%- if t_n > 0 -%}
+            <a class="sl-cr__tramo" href="#regalos" data-sl-tramo data-min="{{ t_min }}" data-max="{{ t_max }}" data-titulo="{{ t_titulo | escape }}" data-sl-color="{{ block.settings.color }}" aria-current="false" {{ block.shopify_attributes }}>
+              {%- if block.settings.antetitulo != blank -%}<small class="sl-cr__tramo-ante">{{ block.settings.antetitulo }}</small>{%- endif -%}
+              <span class="sl-cr__tramo-titulo">{{ t_titulo }}</span>
+              <span class="sl-cr__tramo-conteo">{{ section.settings.texto_conteo | replace: '[n]', t_n }}</span>
+              {%- if block.settings.chip != blank -%}<span class="sl-cr__tramo-chip">{{ block.settings.chip }}</span>{%- endif -%}
+              {%- if t_img != blank -%}{{ t_img | image_url: width: 200 | image_tag: class: 'sl-cr__tramo-img', widths: '120, 200', sizes: '92px', loading: 'lazy', alt: '' }}{%- endif -%}
+              <span class="sl-cr__tramo-flecha" aria-hidden="true">→</span>
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- liquid
+    assign cinta = section.settings.cinta_texto
+    if cinta contains '[max]' and max == 0
+      assign cinta = ''
+    endif
+    assign cinta = cinta | replace: '[max]', max
+  -%}
+  {%- if cinta != blank -%}
+    <div class="sl-cr__cinta-caja" aria-hidden="true">
+      <div class="sl-cr__cinta" data-sl-color="{{ section.settings.cinta_color }}">
+        {%- for i in (1..6) -%}<span>{{ cinta }}</span><span class="sl-cr__cinta-sep">✦</span>{%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="sl-container sl-cr__bloque" id="regalos">
+    {%- if section.settings.ojo != blank -%}<span class="sl-cr__ojo">{{ section.settings.ojo }}</span>{%- endif -%}
+    <h2 class="sl-h2">
+      {%- if max > 0 -%}{{ section.settings.grilla_titulo | replace: '[max]', max }}{%- else -%}{{ section.settings.grilla_titulo_sin }}{%- endif -%}
+    </h2>
+    {%- if hay_pieles -%}
+      {%- if section.settings.texto_piel != blank -%}<p class="sl-cr__pregunta">{{ section.settings.texto_piel }}</p>{%- endif -%}
+      <div class="sl-cr__pildoras" role="group" aria-label="{{ section.settings.texto_piel | escape }}">
+        <button type="button" class="sl-cr__pildora" data-sl-piel-btn="" aria-pressed="true">{{ section.settings.texto_todos }}</button>
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'piel' -%}
+            <button type="button" class="sl-cr__pildora" data-sl-piel-btn="{{ block.id }}" data-sl-color="{{ block.settings.color }}" aria-pressed="false" {{ block.shopify_attributes }}>{{ block.settings.titulo }}</button>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if settings.sl_test_url != blank and section.settings.texto_test != blank -%}
+          <a class="sl-cr__pildora sl-cr__pildora--test" href="{{ settings.sl_test_url }}">{{ section.settings.texto_test }}</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+    <p class="sl-cr__estado" data-sl-estado hidden>
+      <span data-sl-estado-texto></span>
+      <button type="button" class="sl-cr__limpiar" data-sl-limpiar>{{ section.settings.texto_ver_todos }}</button>
+    </p>
+
+    <ul class="sl-cr__grid" role="list">
+      {%- for pasada in (1..2) -%}
+        {%- if pasada == 2 and section.settings.mostrar_agotados == false -%}{%- break -%}{%- endif -%}
+        {%- for product in collection.products limit: section.settings.maximo -%}
+          {%- liquid
+            capture g_disp
+              render 'sl-disponible', producto: product
+            endcapture
+            assign g_ok = false
+            if g_disp contains 'true'
+              assign g_ok = true
+            endif
+            if pasada == 1 and g_ok == false
+              continue
+            endif
+            if pasada == 2 and g_ok
+              continue
+            endif
+            assign g_tp = product.metafields.custom.tipo_piel.value
+            assign g_universal = false
+            for u in universales
+              assign u2 = u | strip
+              if u2 != blank and g_tp contains u2
+                assign g_universal = true
+              endif
+            endfor
+            assign g_pieles = '|'
+            for block in section.blocks
+              if block.type != 'piel'
+                continue
+              endif
+              assign g_match = g_universal
+              if block.settings.valor != blank and g_tp contains block.settings.valor
+                assign g_match = true
+              endif
+              if block.settings.etiqueta != blank and product.tags contains block.settings.etiqueta
+                assign g_match = true
+              endif
+              if g_match
+                assign g_pieles = g_pieles | append: block.id | append: '|'
+              endif
+            endfor
+            assign form_id = 'sl-cr-' | append: section.id | append: '-' | append: product.id
+          -%}
+          <li data-sl-precio="{{ product.selected_or_first_available_variant.price }}" data-sl-piel="{{ g_pieles }}">
+            {% render 'sl-tarjeta-producto',
+              product: product,
+              form_id: form_id,
+              texto_agregar: section.settings.texto_agregar,
+              texto_agotado: section.settings.texto_agotado,
+              texto_ver: section.settings.texto_ver
+            %}
+          </li>
+        {%- endfor -%}
+      {%- endfor -%}
+    </ul>
+    <p class="sl-cr__vacio" data-sl-vacio hidden>{{ section.settings.texto_vacio }}</p>
+  </div>
+</div>
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'sl-campana.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Campaña · Regalos",
+  "tag": "section",
+  "class": "sl-campana-regalos-section",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "header", "content": "Regalos por presupuesto" },
+    { "type": "text", "id": "tramos_titulo", "label": "Título", "default": "Regalos por presupuesto" },
+    { "type": "text", "id": "texto_hasta", "label": "Tramo con tope", "info": "Usa [monto].", "default": "Hasta [monto]" },
+    { "type": "text", "id": "texto_sobre", "label": "Tramo sin tope", "info": "Usa [monto].", "default": "Sobre [monto]" },
+    { "type": "text", "id": "texto_conteo", "label": "Contador", "info": "Usa [n]. Cuenta solo productos disponibles.", "default": "[n] regalos" },
+    { "type": "header", "content": "Cinta" },
+    { "type": "text", "id": "cinta_texto", "label": "Texto de la cinta", "info": "Usa [max] para el mayor % real. Si no hay descuentos y el texto usa [max], la cinta no aparece.", "default": "Navidad ✦ hasta [max]% OFF" },
+    { "type": "select", "id": "cinta_color", "label": "Color de la cinta", "default": "tinta", "options": [
+      { "value": "tinta", "label": "Oscuro" }, { "value": "rosa", "label": "Rosa" }, { "value": "lima", "label": "Lima" }, { "value": "lila", "label": "Lila" }
+    ] },
+    { "type": "header", "content": "Grilla" },
+    { "type": "text", "id": "ojo", "label": "Etiqueta superior", "default": "Navidad" },
+    { "type": "text", "id": "grilla_titulo", "label": "Título con descuento", "info": "Usa [max].", "default": "Regalos hasta [max]% OFF" },
+    { "type": "text", "id": "grilla_titulo_sin", "label": "Título si no hay descuentos", "default": "Regalos de Navidad" },
+    { "type": "text", "id": "texto_piel", "label": "Pregunta del filtro por piel", "default": "¿Para qué piel es tu regalo?" },
+    { "type": "text", "id": "texto_todos", "label": "Opción para ver todo", "default": "Todos" },
+    { "type": "text", "id": "texto_test", "label": "Enlace al test de piel", "info": "Lleva al test de los ajustes del tema.", "default": "No sé → test" },
+    { "type": "text", "id": "piel_universal", "label": "Valores que sirven para toda piel", "info": "Separados por coma. Los productos con este valor en Tipo de piel aparecen en todos los filtros.", "default": "Todo tipo de piel" },
+    { "type": "text", "id": "texto_ver_todos", "label": "Botón para quitar el filtro", "default": "Ver todos" },
+    { "type": "text", "id": "texto_vacio", "label": "Sin resultados", "default": "No hay regalos con ese filtro. Prueba otro." },
+    { "type": "range", "id": "maximo", "label": "Máximo de productos", "min": 8, "max": 50, "step": 1, "default": 50 },
+    { "type": "checkbox", "id": "mostrar_agotados", "label": "Mostrar agotados al final", "info": "Con \"Avísame cuando vuelva\".", "default": true },
+    { "type": "text", "id": "texto_agregar", "label": "Botón agregar", "default": "Agregar" },
+    { "type": "text", "id": "texto_agotado", "label": "Texto agotado", "default": "Agotado" },
+    { "type": "text", "id": "texto_ver", "label": "Botón con varias variantes", "default": "Ver opciones" }
+  ],
+  "blocks": [
+    {
+      "type": "tramo",
+      "name": "Tramo de presupuesto",
+      "settings": [
+        { "type": "text", "id": "antetitulo", "label": "Texto chico", "default": "Regalos" },
+        { "type": "number", "id": "minimo", "label": "Desde (sin incluir, en pesos)", "default": 0 },
+        { "type": "number", "id": "maximo", "label": "Hasta (incluido, en pesos)", "info": "0 o vacío: sin tope (se muestra \"Sobre [monto]\")." },
+        { "type": "select", "id": "color", "label": "Color", "default": "lima", "options": [
+          { "value": "lima", "label": "Lima" }, { "value": "menta", "label": "Menta" }, { "value": "celeste", "label": "Celeste" },
+          { "value": "durazno", "label": "Durazno" }, { "value": "lila", "label": "Lila" }, { "value": "amarillo", "label": "Amarillo" }, { "value": "rosa", "label": "Rosa" }
+        ] },
+        { "type": "text", "id": "chip", "label": "Sello opcional", "info": "Ej.: Amigo secreto." },
+        { "type": "image_picker", "id": "imagen", "label": "Imagen", "info": "Opcional. Si no hay, se usa la foto del primer producto del tramo." }
+      ]
+    },
+    {
+      "type": "piel",
+      "name": "Filtro por tipo de piel",
+      "settings": [
+        { "type": "text", "id": "titulo", "label": "Texto del botón", "default": "Piel grasa" },
+        { "type": "text", "id": "valor", "label": "Valor en el metacampo Tipo de piel", "default": "Piel grasa" },
+        { "type": "text", "id": "etiqueta", "label": "O etiqueta del producto", "info": "Para kits sin Tipo de piel. Ej.: tipo-piel-grasa.", "default": "tipo-piel-grasa" },
+        { "type": "select", "id": "color", "label": "Color", "default": "menta", "options": [
+          { "value": "menta", "label": "Menta" }, { "value": "durazno", "label": "Durazno" }, { "value": "celeste", "label": "Celeste" },
+          { "value": "lila", "label": "Lila" }, { "value": "lima", "label": "Lima" }, { "value": "amarillo", "label": "Amarillo" }, { "value": "rosa", "label": "Rosa" }
+        ] }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Campaña · Regalos",
+      "blocks": [
+        { "type": "tramo", "settings": { "minimo": 0, "maximo": 20000, "color": "lima", "chip": "Amigo secreto" } },
+        { "type": "tramo", "settings": { "minimo": 20000, "maximo": 40000, "color": "menta" } },
+        { "type": "tramo", "settings": { "minimo": 40000, "maximo": 60000, "color": "celeste" } },
+        { "type": "tramo", "settings": { "minimo": 60000, "color": "durazno" } },
+        { "type": "piel", "settings": { "titulo": "Piel grasa", "valor": "Piel grasa", "etiqueta": "tipo-piel-grasa", "color": "menta" } },
+        { "type": "piel", "settings": { "titulo": "Piel seca", "valor": "Piel seca", "etiqueta": "tipo-piel-seca", "color": "durazno" } },
+        { "type": "piel", "settings": { "titulo": "Piel mixta", "valor": "Piel mixta", "etiqueta": "tipo-piel-mixta", "color": "celeste" } },
+        { "type": "piel", "settings": { "titulo": "Sensible", "valor": "Piel sensible", "etiqueta": "tipo-piel-sensible", "color": "lila" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

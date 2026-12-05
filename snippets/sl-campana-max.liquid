@@ -1,0 +1,24 @@
+{%- comment -%}
+  Mayor % de descuento de campaña entre los productos disponibles de una lista (máx. 50). Imprime 0 si no hay.
+  Sirve para que "hasta X% OFF" salga de los precios reales de Shopify y no de un texto escrito a mano.
+  Parámetro: productos (por ejemplo, collection.products).
+{%- endcomment -%}
+{%- liquid
+  assign cm_max = 0
+  for cm_p in productos limit: 50
+    capture cm_disp
+      render 'sl-disponible', producto: cm_p
+    endcapture
+    unless cm_disp contains 'true'
+      continue
+    endunless
+    capture cm_raw
+      render 'sl-campana-pct', producto: cm_p
+    endcapture
+    assign cm_n = cm_raw | strip | plus: 0
+    if cm_n > cm_max
+      assign cm_max = cm_n
+    endif
+  endfor
+-%}
+{{- cm_max -}}

@@ -1,0 +1,207 @@
+{
+  "layout": "landing",
+  "sections": {
+    "franja": {
+      "type": "sl-cinta",
+      "blocks": {
+        "t1": {
+          "type": "texto",
+          "settings": {
+            "texto": "Navidad en Skinland"
+          }
+        },
+        "t2": {
+          "type": "texto",
+          "settings": {
+            "texto": "Regalos de skincare coreano"
+          }
+        },
+        "t3": {
+          "type": "texto",
+          "settings": {
+            "texto": "Productos 100% originales"
+          }
+        },
+        "t4": {
+          "type": "envio_gratis",
+          "settings": {
+            "texto": "Envío gratis sobre"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "settings": {
+        "etiqueta_aria": "Navidad en Skinland",
+        "color": "lima",
+        "sentido": "normal"
+      }
+    },
+    "hero": {
+      "type": "sl-campana-hero",
+      "settings": {
+        "chip": "Navidad ✦ K-beauty",
+        "titulo": "Regalos de skincare coreano con [marcador]",
+        "marcador": "hasta [max]% OFF",
+        "titulo_sin_descuento": "Regalos de skincare coreano para esta Navidad",
+        "texto": "Elige por presupuesto o por tipo de piel. Productos 100% originales y con envío a todo Chile.",
+        "sticker_arriba": "Hasta",
+        "sticker_abajo": "OFF",
+        "boton_1": "Ver regalos ↓",
+        "boton_2": "Elegir por presupuesto",
+        "texto_bases": "Bases",
+        "sellos": "✓ 100% originales, Envío a todo Chile, Pago seguro"
+      }
+    },
+    "regalos": {
+      "type": "sl-campana-regalos",
+      "blocks": {
+        "tramo-20": {
+          "type": "tramo",
+          "settings": {
+            "antetitulo": "Regalos",
+            "minimo": 0,
+            "maximo": 20000,
+            "color": "lima",
+            "chip": "Amigo secreto"
+          }
+        },
+        "tramo-40": {
+          "type": "tramo",
+          "settings": {
+            "antetitulo": "Regalos",
+            "minimo": 20000,
+            "maximo": 40000,
+            "color": "menta"
+          }
+        },
+        "tramo-60": {
+          "type": "tramo",
+          "settings": {
+            "antetitulo": "Regalos",
+            "minimo": 40000,
+            "maximo": 60000,
+            "color": "celeste"
+          }
+        },
+        "tramo-mas60": {
+          "type": "tramo",
+          "settings": {
+            "antetitulo": "Regalos",
+            "minimo": 60000,
+            "color": "durazno"
+          }
+        },
+        "piel-grasa": {
+          "type": "piel",
+          "settings": {
+            "titulo": "Piel grasa",
+            "valor": "Piel grasa",
+            "etiqueta": "tipo-piel-grasa",
+            "color": "menta"
+          }
+        },
+        "piel-seca": {
+          "type": "piel",
+          "settings": {
+            "titulo": "Piel seca",
+            "valor": "Piel seca",
+            "etiqueta": "tipo-piel-seca",
+            "color": "durazno"
+          }
+        },
+        "piel-mixta": {
+          "type": "piel",
+          "settings": {
+            "titulo": "Piel mixta",
+            "valor": "Piel mixta",
+            "etiqueta": "tipo-piel-mixta",
+            "color": "celeste"
+          }
+        },
+        "piel-sensible": {
+          "type": "piel",
+          "settings": {
+            "titulo": "Sensible",
+            "valor": "Piel sensible",
+            "etiqueta": "tipo-piel-sensible",
+            "color": "lila"
+          }
+        }
+      },
+      "block_order": [
+        "tramo-20",
+        "tramo-40",
+        "tramo-60",
+        "tramo-mas60",
+        "piel-grasa",
+        "piel-seca",
+        "piel-mixta",
+        "piel-sensible"
+      ],
+      "settings": {
+        "tramos_titulo": "Regalos por presupuesto",
+        "cinta_texto": "Navidad ✦ hasta [max]% OFF",
+        "cinta_color": "tinta",
+        "ojo": "Navidad",
+        "grilla_titulo": "Regalos hasta [max]% OFF",
+        "grilla_titulo_sin": "Regalos de Navidad",
+        "maximo": 50,
+        "mostrar_agotados": true
+      }
+    },
+    "rutinas": {
+      "type": "sl-campana-rutinas",
+      "settings": {
+        "ojo": "El regalo completo",
+        "titulo": "Regala la rutina entera",
+        "maximo": 6
+      }
+    },
+    "despacho": {
+      "type": "sl-campana-despacho",
+      "blocks": {
+        "rm": {
+          "type": "fecha",
+          "settings": {
+            "etiqueta": "Compra en RM"
+          }
+        },
+        "regiones": {
+          "type": "fecha",
+          "settings": {
+            "etiqueta": "Compra en regiones"
+          }
+        }
+      },
+      "block_order": [
+        "rm",
+        "regiones"
+      ],
+      "settings": {
+        "titulo": "Para que llegue antes de Navidad",
+        "envio_etiqueta": "Envío gratis (excepto Magallanes)",
+        "mostrar_ayuda": true
+      }
+    },
+    "bases": {
+      "type": "sl-campana-bases",
+      "settings": {
+        "titulo": "Bases de la promoción",
+        "abierto": true
+      }
+    }
+  },
+  "order": [
+    "franja",
+    "hero",
+    "regalos",
+    "rutinas",
+    "despacho",
+    "bases"
+  ]
+}

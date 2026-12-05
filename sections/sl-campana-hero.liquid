@@ -1,0 +1,96 @@
+{%- comment -%}
+  Portada de una landing de campaña (colección con plantilla propia, p. ej. collection.navidad).
+  "Hasta X% OFF" sale del mayor descuento real de la colección (sl-campana-max); si no hay descuentos, se muestra
+  el título sin descuento y el sticker no aparece. La escena muestra hasta 6 productos dentro de cajas de regalo.
+{%- endcomment -%}
+{{ 'sl-campana.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  capture max_raw
+    render 'sl-campana-max', productos: collection.products
+  endcapture
+  assign max = max_raw | strip | plus: 0
+  assign fuente = section.settings.productos
+  if fuente == blank
+    assign fuente = collection.products
+  endif
+-%}
+<div class="sl-scope sl-ch">
+  <div class="sl-container sl-ch__grid">
+    <div class="sl-ch__texto">
+      {%- if section.settings.chip != blank -%}<span class="sl-ch__chip">{{ section.settings.chip }}</span>{%- endif -%}
+      <h1 class="sl-h1 sl-ch__titulo">
+        {%- if max > 0 -%}
+          {%- capture marcador -%}<span class="sl-marcador">{{ section.settings.marcador | replace: '[max]', max }}</span>{%- endcapture -%}
+          {{- section.settings.titulo | replace: '[marcador]', marcador -}}
+        {%- else -%}
+          {{- section.settings.titulo_sin_descuento -}}
+        {%- endif -%}
+      </h1>
+      {%- if section.settings.texto != blank -%}<p class="sl-ch__bajada">{{ section.settings.texto }}</p>{%- endif -%}
+    </div>
+
+    <div class="sl-ch__escena" aria-hidden="true">
+      {%- if max > 0 -%}
+        <span class="sl-ch__sticker"><small>{{ section.settings.sticker_arriba }}</small><b>{{ max }}%</b><small>{{ section.settings.sticker_abajo }}</small></span>
+      {%- endif -%}
+      <span class="sl-ch__chispa sl-ch__chispa--1">✦</span>
+      <span class="sl-ch__chispa sl-ch__chispa--2">✦</span>
+      <span class="sl-ch__chispa sl-ch__chispa--3">✦</span>
+      {%- assign n = 0 -%}
+      {%- for p in fuente limit: 50 -%}
+        {%- if n >= 6 -%}{%- break -%}{%- endif -%}
+        {%- if p.available and p.featured_image -%}
+          {%- assign n = n | plus: 1 -%}
+          {%- assign clase_prod = 'sl-ch__prod sl-ch__prod--' | append: n -%}
+          {{ p.featured_image | image_url: width: 400 | image_tag: class: clase_prod, widths: '200, 300, 400', sizes: '(min-width: 990px) 170px, 34vw', loading: 'eager', alt: '' }}
+        {%- endif -%}
+      {%- endfor -%}
+      <span class="sl-ch__regalo sl-ch__regalo--1"><span class="sl-ch__tapa"></span>{% render 'sl-campana-lazo' %}</span>
+      <span class="sl-ch__regalo sl-ch__regalo--2"><span class="sl-ch__tapa"></span>{% render 'sl-campana-lazo' %}</span>
+    </div>
+
+    <div class="sl-ch__acciones">
+      <div class="sl-ch__botones">
+        {%- if section.settings.boton_1 != blank -%}<a class="sl-btn sl-btn--tinta" href="#regalos">{{ section.settings.boton_1 }}</a>{%- endif -%}
+        {%- if section.settings.boton_2 != blank -%}<a class="sl-btn sl-btn--lg" href="#presupuesto">{{ section.settings.boton_2 }}</a>{%- endif -%}
+      </div>
+      {%- if section.settings.vigencia != blank -%}
+        <p class="sl-ch__vigencia">{{ section.settings.vigencia }}{% if section.settings.texto_bases != blank %} <a href="#bases">{{ section.settings.texto_bases }}</a>{% endif %}</p>
+      {%- elsif request.design_mode -%}
+        <p class="sl-campana-aviso">{{ section.settings.aviso_vigencia }}</p>
+      {%- endif -%}
+      {%- assign sellos = section.settings.sellos | split: ',' -%}
+      {%- if sellos.size > 0 -%}
+        <ul class="sl-ch__sellos" role="list">
+          {%- for s in sellos -%}{%- assign s2 = s | strip -%}{%- if s2 != blank -%}<li>{{ s2 }}</li>{%- endif -%}{%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Campaña · Portada",
+  "tag": "section",
+  "class": "sl-campana-hero-section",
+  "settings": [
+    { "type": "paragraph", "content": "Para la página de una colección de campaña. El \"hasta X%\" se calcula con los precios de Shopify de los productos de la colección que tengan la etiqueta de la campaña (Ajustes del tema → Skinland · Sistema → Campañas)." },
+    { "type": "text", "id": "chip", "label": "Etiqueta superior", "default": "Navidad ✦ K-beauty" },
+    { "type": "text", "id": "titulo", "label": "Título con descuento", "info": "Usa [marcador] para el texto destacado.", "default": "Regalos de skincare coreano con [marcador]" },
+    { "type": "text", "id": "marcador", "label": "Texto destacado", "info": "Usa [max]: el mayor % de descuento real de la colección.", "default": "hasta [max]% OFF" },
+    { "type": "text", "id": "titulo_sin_descuento", "label": "Título si no hay descuentos", "default": "Regalos de skincare coreano para esta Navidad" },
+    { "type": "textarea", "id": "texto", "label": "Bajada", "default": "Elige por presupuesto o por tipo de piel. Productos 100% originales y con envío a todo Chile." },
+    { "type": "product_list", "id": "productos", "label": "Productos de la escena", "limit": 6, "info": "Hasta 6, con foto de fondo blanco. Si lo dejas vacío, se usan los primeros productos disponibles de la colección." },
+    { "type": "text", "id": "sticker_arriba", "label": "Sticker: texto arriba del %", "default": "Hasta" },
+    { "type": "text", "id": "sticker_abajo", "label": "Sticker: texto abajo del %", "default": "OFF" },
+    { "type": "text", "id": "boton_1", "label": "Botón principal (baja a los regalos)", "default": "Ver regalos ↓" },
+    { "type": "text", "id": "boton_2", "label": "Botón secundario (baja a los presupuestos)", "default": "Elegir por presupuesto" },
+    { "type": "text", "id": "vigencia", "label": "Vigencia de la promoción", "info": "Obligatoria por la ley del consumidor. Ej.: Válido hasta el 24 de diciembre o hasta agotar stock." },
+    { "type": "text", "id": "texto_bases", "label": "Enlace a las bases", "default": "Bases" },
+    { "type": "text", "id": "sellos", "label": "Sellos", "info": "Separados por coma. Solo cosas reales.", "default": "✓ 100% originales, Envío a todo Chile, Pago seguro" },
+    { "type": "text", "id": "aviso_vigencia", "label": "Aviso si falta la vigencia (solo editor)", "default": "Falta la vigencia de la promoción: sin ella la landing no cumple la ley del consumidor." }
+  ],
+  "presets": [{ "name": "Campaña · Portada" }]
+}
+{% endschema %}

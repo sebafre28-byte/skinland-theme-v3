@@ -1,0 +1,118 @@
+{%- comment -%}
+  "Regala la rutina entera": rutinas y kits de la colección (productos con custom.routine_products).
+  "Por separado" y "Ahorras" salen de sl-bundle-sum (suma real de sus productos con el precio que cobra Shopify).
+  El % de campaña y el precio de antes, de sl-campana-pct. Primero los disponibles; los agotados, al final con "Avísame".
+  Sin rutinas ni kits en la colección, la sección no aparece.
+{%- endcomment -%}
+{%- liquid
+  assign hay = 0
+  for p in collection.products limit: 50
+    if p.metafields.custom.routine_products.value != blank
+      assign hay = hay | plus: 1
+    endif
+  endfor
+-%}
+{%- if hay > 0 -%}
+  {{ 'sl-campana.css' | asset_url | stylesheet_tag }}
+  <div class="sl-scope sl-crt">
+    <div class="sl-container sl-cr__bloque">
+      {%- if section.settings.ojo != blank -%}<span class="sl-cr__ojo sl-cr__ojo--durazno">{{ section.settings.ojo }}</span>{%- endif -%}
+      <h2 class="sl-h2">{{ section.settings.titulo }}</h2>
+      {%- if section.settings.bajada != blank -%}<p class="sl-cr__pregunta">{{ section.settings.bajada }}</p>{%- endif -%}
+      <ul class="sl-crt__lista" role="list">
+        {%- assign mostrados = 0 -%}
+        {%- for pasada in (1..2) -%}
+          {%- for p in collection.products limit: 50 -%}
+            {%- if mostrados >= section.settings.maximo -%}{%- break -%}{%- endif -%}
+            {%- if p.metafields.custom.routine_products.value == blank -%}{%- continue -%}{%- endif -%}
+            {%- liquid
+              capture k_disp_raw
+                render 'sl-disponible', producto: p
+              endcapture
+              assign k_disp = false
+              if k_disp_raw contains 'true'
+                assign k_disp = true
+              endif
+              if pasada == 1 and k_disp == false
+                continue
+              endif
+              if pasada == 2 and k_disp
+                continue
+              endif
+              assign mostrados = mostrados | plus: 1
+              assign k_v = p.selected_or_first_available_variant
+              capture k_pct_raw
+                render 'sl-campana-pct', producto: p
+              endcapture
+              assign k_pct = k_pct_raw | strip | plus: 0
+              capture k_bs_raw
+                render 'sl-bundle-sum', product: p
+              endcapture
+              assign k_bs = k_bs_raw | strip | split: '|'
+              assign k_suma = k_bs[0] | plus: 0
+              assign k_ahorro = k_bs[1] | plus: 0
+              capture k_color_raw
+                render 'sl-color-necesidad', product: p
+              endcapture
+              assign k_color = k_color_raw | strip
+              assign k_chip = p.metafields.custom.routine_badge.value
+              if k_chip == blank
+                assign k_chip = settings.sl_tarjeta_productos | replace: '[n]', k_bs[3]
+              endif
+            -%}
+            <li>
+              <article class="sl-crt__kit" data-sl-color="{{ k_color }}">
+                <a class="sl-crt__foto" href="{{ p.url }}" tabindex="-1" aria-hidden="true">
+                  {%- if p.featured_image -%}
+                    {{ p.featured_image | image_url: width: 640 | image_tag: widths: '320, 480, 640', sizes: '(min-width: 990px) 380px, 270px', loading: 'lazy', alt: '' }}
+                  {%- endif -%}
+                  {%- if k_pct > 0 -%}<span class="sl-tarjeta__off">{{ settings.sl_campana_sticker | replace: '[pct]', k_pct }}</span>{%- endif -%}
+                </a>
+                <div class="sl-crt__info">
+                  {%- if k_chip != blank -%}<span class="sl-crt__chip">{{ k_chip }}</span>{%- endif -%}
+                  <h3 class="sl-h3"><a class="sl-crt__nombre" href="{{ p.url }}">{{ p.title }}</a></h3>
+                  <p class="sl-crt__precio">
+                    <span class="sl-crt__monto">{{ k_v.price | money_without_trailing_zeros }}</span>
+                    {%- if k_pct > 0 %} <span class="sl-tarjeta__antes">{{ settings.sl_campana_antes }} <s>{{ k_v.compare_at_price | money_without_trailing_zeros }}</s></span>{%- endif -%}
+                  </p>
+                  {%- if k_ahorro > 0 and k_disp -%}
+                    {%- assign k_ahorro_t = k_ahorro | money_without_trailing_zeros -%}
+                    {%- assign k_suma_t = k_suma | money_without_trailing_zeros -%}
+                    <span class="sl-sticker sl-crt__ahorro">{{ section.settings.texto_ahorras | replace: '[ahorro]', k_ahorro_t }}</span>
+                    <span class="sl-crt__separado">{{ section.settings.texto_por_separado | replace: '[suma]', k_suma_t }}</span>
+                  {%- endif -%}
+                  {%- if k_disp -%}
+                    <a class="sl-btn sl-btn--block sl-crt__boton" href="{{ p.url }}">{{ section.settings.texto_boton }}</a>
+                  {%- else -%}
+                    <span class="sl-tarjeta__agotado">{{ section.settings.texto_agotado }}</span>
+                    {% render 'sl-aviso-stock', producto: p, clase: 'sl-tarjeta__aviso' %}
+                  {%- endif -%}
+                </div>
+              </article>
+            </li>
+          {%- endfor -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Campaña · Rutinas",
+  "tag": "section",
+  "class": "sl-campana-rutinas-section",
+  "settings": [
+    { "type": "paragraph", "content": "Muestra las rutinas y kits de la colección. \"Por separado\" es la suma real de sus productos y \"Ahorras\" es esa suma menos el precio." },
+    { "type": "text", "id": "ojo", "label": "Etiqueta superior", "default": "El regalo completo" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Regala la rutina entera" },
+    { "type": "text", "id": "bajada", "label": "Bajada", "default": "Todo lo que necesita en una caja, y más barato que comprar cada producto por separado." },
+    { "type": "text", "id": "texto_ahorras", "label": "Ahorro", "info": "Usa [ahorro].", "default": "Ahorras [ahorro]" },
+    { "type": "text", "id": "texto_por_separado", "label": "Por separado", "info": "Usa [suma].", "default": "Por separado: [suma]" },
+    { "type": "text", "id": "texto_boton", "label": "Botón", "default": "Ver qué incluye →" },
+    { "type": "text", "id": "texto_agotado", "label": "Texto agotado", "default": "Agotado" },
+    { "type": "range", "id": "maximo", "label": "Máximo de rutinas y kits", "min": 1, "max": 12, "step": 1, "default": 6 }
+  ],
+  "presets": [{ "name": "Campaña · Rutinas" }]
+}
+{% endschema %}
