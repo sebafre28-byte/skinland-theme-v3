@@ -44,6 +44,8 @@
     "hero": {
       "type": "sl-campana-hero",
       "settings": {
+        "imagen": "shopify://shop_images/navidad-2026-portada-computador.jpg",
+        "imagen_movil": "shopify://shop_images/navidad-2026-portada-celular.jpg",
         "chip": "Navidad ✦ K-beauty",
         "titulo": "Regalos de skincare coreano con [marcador]",
         "marcador": "hasta [max]% OFF",
@@ -196,6 +198,7 @@
       "type": "sl-campana-bases",
       "settings": {
         "titulo": "Bases de la promoción",
+        "texto": "<p>Precios de Navidad válidos del 5 al 31 de diciembre de 2026 o hasta agotar stock, en los productos que muestran su descuento en esta página. El precio «Antes» es el precio al que se vendía cada producto antes de la campaña.</p><p>Pack x2: en NIDA Ultimate Cream, Dr.Althea 345, Centellian24 Madeca y Celimax Retinal Shot, el descuento se aplica automáticamente al llevar 2 unidades del mismo producto. El precio del pack se muestra en cada producto. Los cupones de descuento no se combinan con el Pack x2.</p><p>Las rutinas y kits mantienen su precio habitual. Todos los precios incluyen IVA.</p>",
         "abierto": true
       }
     }

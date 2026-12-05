@@ -3,7 +3,8 @@
   "Hasta X% OFF" sale del mayor descuento real de la colección (sl-campana-max); si no hay descuentos, se muestra
   el título sin descuento y el sticker no aparece. La escena muestra hasta 6 productos dentro de cajas de regalo.
   Con imagen de portada, se muestra solo la imagen (tipo banner, enlazada a los regalos) y la vigencia; el título
-  queda para lectores de pantalla.
+  queda para lectores de pantalla. El "hasta X%" no va en la imagen: el sticker se pone encima, calculado, arriba
+  a la derecha (la imagen debe dejar ese rincón libre) y desaparece solo si no hay descuentos.
 {%- endcomment -%}
 {{ 'sl-campana.css' | asset_url | stylesheet_tag }}
 {%- liquid
@@ -37,12 +38,17 @@
 <div class="sl-scope sl-ch sl-ch--imagen">
   <div class="sl-container sl-ch__banner-caja">
     <h1 class="visually-hidden">{{ titulo_txt }}</h1>
+    <div class="sl-ch__banner-marco">
     <a class="sl-ch__banner" href="{{ section.settings.imagen_enlace | default: '#regalos' }}">
       <picture>
         <source media="(max-width: 749px)" srcset="{{ img_mo | image_url: width: 750 }} 750w, {{ img_mo | image_url: width: 1100 }} 1100w, {{ img_mo | image_url: width: 1500 }} 1500w" sizes="100vw" width="{{ img_mo.width }}" height="{{ img_mo.height }}">
         {{ img_pc | image_url: width: 2400 | image_tag: class: 'sl-ch__banner-img', widths: '990, 1400, 1800, 2400', sizes: '(min-width: 1400px) 1340px, 100vw', fetchpriority: 'high', loading: 'eager', alt: banner_alt }}
       </picture>
     </a>
+    {%- if max > 0 and section.settings.imagen_sticker -%}
+      <span class="sl-ch__sticker sl-ch__sticker--banner" aria-hidden="true"><small>{{ section.settings.sticker_arriba }}</small><b>{{ max }}%</b><small>{{ section.settings.sticker_abajo }}</small></span>
+    {%- endif -%}
+    </div>
     {{ vigencia_html }}
   </div>
 </div>
@@ -110,6 +116,7 @@
     { "type": "image_picker", "id": "imagen", "label": "Imagen para computador", "info": "Horizontal, recomendado 2400 × 900 px." },
     { "type": "image_picker", "id": "imagen_movil", "label": "Imagen para celular", "info": "Vertical, recomendado 1080 × 1350 px. Si no la subes, se usa la de computador." },
     { "type": "url", "id": "imagen_enlace", "label": "Enlace de la imagen", "info": "Si lo dejas vacío, baja a los regalos." },
+    { "type": "checkbox", "id": "imagen_sticker", "label": "Sticker «hasta X%» sobre la imagen", "info": "Arriba a la derecha, calculado con los precios de Shopify. Deja ese rincón libre en la imagen.", "default": true },
     { "type": "header", "content": "Portada con textos" },
     { "type": "paragraph", "content": "Para la página de una colección de campaña. El \"hasta X%\" se calcula con los precios de Shopify de los productos de la colección que tengan la etiqueta de la campaña (Ajustes del tema → Skinland · Sistema → Campañas)." },
     { "type": "text", "id": "chip", "label": "Etiqueta superior", "default": "Navidad ✦ K-beauty" },
