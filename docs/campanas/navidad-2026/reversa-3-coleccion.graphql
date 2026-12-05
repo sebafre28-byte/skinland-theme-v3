@@ -1,0 +1,4 @@
+# Reversa: saca la colección de la tienda online (no la borra; se puede reutilizar el próximo año).
+mutation NavidadDespublicar {
+  publishableUnpublish(id: "COLECCION_ID", input: [{ publicationId: "gid://shopify/Publication/167860601023" }]) { userErrors { field message } }
+}
