@@ -1,8 +1,16 @@
-/* Landing de campaña: los tramos de presupuesto y el filtro por tipo de piel filtran la grilla sin recargar.
-   Sin JS, los tramos son enlaces a #regalos y se ve la grilla completa. */
+/* Landing de campaña: el filtro por tipo de piel, y los tramos sin colección, filtran la grilla sin recargar.
+   Los tramos con colección son enlaces normales a su página (no llevan data-sl-tramo).
+   Sin JS, los tramos sin colección son enlaces a #regalos y se ve la grilla completa. */
 (() => {
   const root = document.querySelector('[data-sl-campana]');
   if (!root) return;
+  // En celular la fila de tramos se desliza: el de la página actual queda centrado a la vista.
+  const actual = root.querySelector('.sl-cr__pildora--tramo[aria-current="page"]');
+  if (actual && actual.parentElement.scrollWidth > actual.parentElement.clientWidth) {
+    const fila = actual.parentElement;
+    const delta = actual.getBoundingClientRect().left - fila.getBoundingClientRect().left;
+    fila.scrollLeft += delta - (fila.clientWidth - actual.offsetWidth) / 2;
+  }
   const grilla = root.querySelector('#regalos') || root;
   const items = [...root.querySelectorAll('[data-sl-precio]')];
   const tramos = [...root.querySelectorAll('[data-sl-tramo]')];

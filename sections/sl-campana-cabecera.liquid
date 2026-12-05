@@ -1,0 +1,63 @@
+{%- comment -%}
+  Cabecera de una página secundaria de campaña (p. ej. un tramo de presupuesto: collection.navidad-tramo).
+  Título = nombre de la colección en Shopify. "Hasta X% OFF" sale del mayor descuento real de esta colección
+  (sl-campana-max) y no aparece si no hay descuentos. [n] = productos disponibles de la colección.
+  La vigencia usa la de la sección o, si está vacía, la de Ajustes del tema → Campañas; "Bases" lleva a la landing.
+{%- endcomment -%}
+{{ 'sl-campana.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  capture max_raw
+    render 'sl-campana-max', productos: collection.products
+  endcapture
+  assign max = max_raw | strip | plus: 0
+  assign n = 0
+  for p in collection.products limit: 50
+    capture disp
+      render 'sl-disponible', producto: p
+    endcapture
+    if disp contains 'true'
+      assign n = n | plus: 1
+    endif
+  endfor
+  assign vigencia = section.settings.vigencia | default: settings.sl_campana_vigencia
+-%}
+<div class="sl-scope sl-cc">
+  <div class="sl-container sl-cc__caja">
+    {%- if section.settings.enlace != blank and section.settings.texto_volver != blank -%}
+      <a class="sl-cc__volver" href="{{ section.settings.enlace }}">{{ section.settings.texto_volver }}</a>
+    {%- endif -%}
+    {%- if section.settings.chip != blank or max > 0 -%}
+      <div class="sl-cc__fila">
+        {%- if section.settings.chip != blank -%}<span class="sl-ch__chip">{{ section.settings.chip }}</span>{%- endif -%}
+        {%- if max > 0 and section.settings.marcador != blank -%}<span class="sl-cc__off">{{ section.settings.marcador | replace: '[max]', max }}</span>{%- endif -%}
+      </div>
+    {%- endif -%}
+    <h1 class="sl-h1 sl-cc__titulo">{{ collection.title }}</h1>
+    {%- if section.settings.texto != blank and n > 0 -%}<p class="sl-cc__bajada">{{ section.settings.texto | replace: '[n]', n }}</p>{%- endif -%}
+    {%- if vigencia != blank -%}
+      <p class="sl-ch__vigencia">{{ vigencia }}{% if section.settings.enlace != blank and section.settings.texto_bases != blank %} <a href="{{ section.settings.enlace }}#bases">{{ section.settings.texto_bases }}</a>{% endif %}</p>
+    {%- elsif request.design_mode -%}
+      <p class="sl-campana-aviso">{{ section.settings.aviso_vigencia }}</p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Campaña · Cabecera",
+  "tag": "section",
+  "class": "sl-campana-cabecera-section",
+  "settings": [
+    { "type": "paragraph", "content": "Para páginas de colección dentro de una campaña, como cada tramo de presupuesto. El título es el nombre de la colección en Shopify." },
+    { "type": "url", "id": "enlace", "label": "Página principal de la campaña", "info": "Para el enlace de volver y el de las bases." },
+    { "type": "text", "id": "texto_volver", "label": "Texto para volver", "default": "← Todos los regalos" },
+    { "type": "text", "id": "chip", "label": "Etiqueta superior", "default": "Navidad ✦ K-beauty" },
+    { "type": "text", "id": "marcador", "label": "Descuento destacado", "info": "Usa [max]: el mayor % de descuento real de esta colección. Si no hay descuentos, no aparece.", "default": "hasta [max]% OFF" },
+    { "type": "text", "id": "texto", "label": "Bajada", "info": "Usa [n]: productos disponibles de la colección.", "default": "[n] regalos de skincare coreano, 100% originales." },
+    { "type": "text", "id": "vigencia", "label": "Vigencia de la promoción", "info": "Si la dejas vacía, se usa la de Ajustes del tema → Campañas." },
+    { "type": "text", "id": "texto_bases", "label": "Enlace a las bases", "default": "Bases" },
+    { "type": "text", "id": "aviso_vigencia", "label": "Aviso si falta la vigencia (solo editor)", "default": "Falta la vigencia de la promoción: sin ella la página no cumple la ley del consumidor." }
+  ],
+  "presets": [{ "name": "Campaña · Cabecera" }]
+}
+{% endschema %}

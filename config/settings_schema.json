@@ -662,6 +662,12 @@
       },
       {
         "type": "text",
+        "id": "sl_campana_vigencia",
+        "label": "Vigencia de la campaña",
+        "info": "Obligatoria mientras haya descuentos. Se muestra en la portada de la landing y en las páginas de cada tramo. Ej.: Válido hasta el 24 de diciembre de 2026 o hasta agotar stock."
+      },
+      {
+        "type": "text",
         "id": "sl_campana_sticker",
         "label": "Sticker de descuento",
         "info": "Usa [pct].",

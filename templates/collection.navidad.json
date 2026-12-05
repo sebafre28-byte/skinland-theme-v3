@@ -63,6 +63,7 @@
         "tramo-20": {
           "type": "tramo",
           "settings": {
+            "coleccion": "regalos-hasta-20000",
             "antetitulo": "Regalos",
             "minimo": 0,
             "maximo": 20000,
@@ -73,6 +74,7 @@
         "tramo-40": {
           "type": "tramo",
           "settings": {
+            "coleccion": "regalos-hasta-40000",
             "antetitulo": "Regalos",
             "minimo": 20000,
             "maximo": 40000,
@@ -82,6 +84,7 @@
         "tramo-60": {
           "type": "tramo",
           "settings": {
+            "coleccion": "regalos-hasta-60000",
             "antetitulo": "Regalos",
             "minimo": 40000,
             "maximo": 60000,
@@ -91,6 +94,7 @@
         "tramo-mas60": {
           "type": "tramo",
           "settings": {
+            "coleccion": "regalos-sobre-60000",
             "antetitulo": "Regalos",
             "minimo": 60000,
             "color": "durazno"

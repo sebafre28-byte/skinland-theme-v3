@@ -1,6 +1,6 @@
-/* Landing de campaña (sl-campana-*): portada, regalos, rutinas, despacho y bases. Mobile-first, en px. */
+/* Landing de campaña (sl-campana-*): portada, cabecera de tramo, regalos, rutinas, despacho y bases. Mobile-first, en px. */
 
-.sl-ch, .sl-cr, .sl-crt, .sl-cd, .sl-cb { color: var(--sl-tinta); }
+.sl-ch, .sl-cc, .sl-cr, .sl-crt, .sl-cd, .sl-cb { color: var(--sl-tinta); }
 .sl-cr__bloque { display: flex; flex-direction: column; gap: 14px; padding-block: 0 40px; }
 #presupuesto, #regalos, #bases { scroll-margin-top: 84px; }
 
@@ -43,11 +43,19 @@
 .sl-ch__sellos { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .sl-ch__sellos li { padding: 6px 10px; border: var(--sl-borde); border-radius: 999px; background: var(--sl-blanco); font-size: 12px; font-weight: 700; }
 
+/* ---------- Cabecera de una página de tramo ---------- */
+.sl-cc__caja { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-block: 14px 22px; }
+.sl-cc__volver { display: inline-flex; align-items: center; min-height: 36px; font-size: 14px; font-weight: 700; color: var(--sl-tinta); text-decoration: underline; text-underline-offset: 3px; }
+.sl-cc__fila { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sl-cc__off { padding: 6px 12px; border: var(--sl-borde); border-radius: 999px; background: var(--sl-durazno); box-shadow: 2px 2px 0 var(--sl-tinta); font-size: 13px; font-weight: 800; transform: rotate(2deg); }
+.sl-cc__titulo { font-size: 40px; }
+.sl-cc__bajada { margin: 0; font-size: 16px; line-height: 1.5; }
+
 /* ---------- Tramos de presupuesto ---------- */
 .sl-cr__tramos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .sl-cr__tramo { position: relative; display: flex; flex-direction: column; gap: 4px; min-height: 170px; padding: 14px; border: var(--sl-borde); border-radius: 20px; background: var(--sl-necesidad, var(--sl-lima)); box-shadow: var(--sl-sombra); color: var(--sl-tinta); text-decoration: none; overflow: hidden; transition: transform .15s, box-shadow .15s; }
 .sl-cr__tramo:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--sl-tinta); }
-.sl-cr__tramo[aria-current='true'] { box-shadow: 0 0 0 3px var(--sl-blanco), 0 0 0 5px var(--sl-tinta); transform: none; }
+.sl-cr__tramo[aria-current='true'], .sl-cr__tramo[aria-current='page'] { box-shadow: 0 0 0 3px var(--sl-blanco), 0 0 0 5px var(--sl-tinta); transform: none; }
 .sl-cr__tramo-ante { font-size: 12px; font-weight: 700; }
 .sl-cr__tramo-titulo { max-width: 120px; font-family: var(--sl-font-display); font-size: 25px; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
 .sl-cr__tramo-conteo { font-size: 12px; }
@@ -70,6 +78,11 @@
 .sl-cr__pildora { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: var(--sl-borde); border-radius: 999px; background: var(--sl-necesidad, var(--sl-blanco)); color: var(--sl-tinta); font: inherit; font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer; }
 .sl-cr__pildora[aria-pressed='true'] { background: var(--sl-tinta); color: var(--sl-blanco); }
 .sl-cr__pildora--test { border-style: dashed; background: transparent; }
+/* Tramos como botones chicos (páginas de cada tramo): el de la página actual va en oscuro. */
+.sl-cr__bloque--nav { gap: 8px; padding-block: 0 22px; }
+.sl-cr__pildora--tramo { gap: 8px; }
+.sl-cr__pildora--tramo[aria-current='page'] { background: var(--sl-tinta); color: var(--sl-blanco); }
+.sl-cr__pildora-n { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--sl-blanco); color: var(--sl-tinta); font-size: 11px; }
 .sl-cr__estado { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; font-size: 14px; font-weight: 700; }
 .sl-cr__estado[hidden] { display: none; }
 .sl-cr__limpiar { min-height: 36px; padding: 0 12px; border: var(--sl-borde); border-radius: 999px; background: var(--sl-blanco); color: var(--sl-tinta); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
@@ -117,6 +130,9 @@
 
 @media screen and (min-width: 750px) {
   .sl-cr__bloque { gap: 18px; padding-block: 0 64px; }
+  .sl-cr__bloque--nav { padding-block: 0 28px; }
+  .sl-cc__caja { padding-block: 24px 28px; }
+  .sl-cc__titulo { font-size: 56px; }
   .sl-cr__tramos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
   .sl-cr__tramo { min-height: 210px; padding: 20px; }
   .sl-cr__tramo-titulo { max-width: none; font-size: 32px; }

@@ -1,7 +1,10 @@
 {%- comment -%}
   Regalos de una landing de campaña: tramos de presupuesto, cinta y grilla de la colección.
-  Los tramos y el filtro por tipo de piel filtran la grilla en la misma página (sl-campana.js), sin recargar.
-  Cada tramo cuenta solo productos disponibles con el precio que cobra Shopify; un tramo sin productos no aparece.
+  Un tramo con colección lleva a la página de esa colección y cuenta sus productos disponibles; sin colección,
+  filtra la grilla de esta página por precio (sl-campana.js). El filtro por tipo de piel siempre filtra aquí, sin recargar.
+  Los conteos usan solo productos disponibles con el precio que cobra Shopify; un tramo sin productos no aparece
+  (salvo el de la página en que estás).
+  Estilos de tramos: tarjetas grandes (landing) o botones chicos (páginas de cada tramo).
   Grilla: primero los disponibles y, si el ajuste lo pide, los agotados al final (con "Avísame").
 {%- endcomment -%}
 {{ 'sl-campana.css' | asset_url | stylesheet_tag }}
@@ -24,9 +27,9 @@
 -%}
 <div class="sl-scope sl-cr" data-sl-campana data-t-conteo="{{ section.settings.texto_conteo | escape }}">
   {%- if hay_tramos -%}
-    <div class="sl-container sl-cr__bloque" id="presupuesto">
-      {%- if section.settings.tramos_titulo != blank -%}<h2 class="sl-h2">{{ section.settings.tramos_titulo }}</h2>{%- endif -%}
-      <div class="sl-cr__tramos">
+    {%- assign pildoras = false -%}
+    {%- if section.settings.tramos_estilo == 'pildoras' -%}{%- assign pildoras = true -%}{%- endif -%}
+    {%- capture tramos_html -%}
         {%- for block in section.blocks -%}
           {%- if block.type != 'tramo' -%}{%- continue -%}{%- endif -%}
           {%- liquid
@@ -34,13 +37,25 @@
             assign t_max = block.settings.maximo | default: 0 | times: 100
             assign t_n = 0
             assign t_img = block.settings.imagen
-            for p in collection.products limit: 50
-              assign t_precio = p.selected_or_first_available_variant.price
-              if t_precio <= t_min
-                continue
+            assign t_col = block.settings.coleccion
+            assign t_actual = false
+            if t_col != blank
+              assign t_fuente = t_col.products
+              if collection.id == t_col.id
+                assign t_actual = true
               endif
-              if t_max > 0 and t_precio > t_max
-                continue
+            else
+              assign t_fuente = collection.products
+            endif
+            for p in t_fuente limit: 50
+              assign t_precio = p.selected_or_first_available_variant.price
+              if t_col == blank
+                if t_precio <= t_min
+                  continue
+                endif
+                if t_max > 0 and t_precio > t_max
+                  continue
+                endif
               endif
               capture t_disp
                 render 'sl-disponible', producto: p
@@ -60,8 +75,16 @@
               assign t_titulo = section.settings.texto_sobre | replace: '[monto]', t_monto
             endif
           -%}
-          {%- if t_n > 0 -%}
-            <a class="sl-cr__tramo" href="#regalos" data-sl-tramo data-min="{{ t_min }}" data-max="{{ t_max }}" data-titulo="{{ t_titulo | escape }}" data-sl-color="{{ block.settings.color }}" aria-current="false" {{ block.shopify_attributes }}>
+          {%- if t_n == 0 and t_actual == false -%}{%- continue -%}{%- endif -%}
+          {%- capture t_attrs -%}
+            {%- if t_col != blank -%}href="{{ t_col.url }}"{% if t_actual %} aria-current="page"{% endif %}
+            {%- else -%}href="#regalos" data-sl-tramo data-min="{{ t_min }}" data-max="{{ t_max }}" data-titulo="{{ t_titulo | escape }}" aria-current="false"
+            {%- endif %} data-sl-color="{{ block.settings.color }}" {{ block.shopify_attributes }}
+          {%- endcapture -%}
+          {%- if pildoras -%}
+            <a class="sl-cr__pildora sl-cr__pildora--tramo" {{ t_attrs }}>{{ t_titulo }}{% if t_n > 0 %}<span class="sl-cr__pildora-n">{{ t_n }}</span>{% endif %}</a>
+          {%- else -%}
+            <a class="sl-cr__tramo" {{ t_attrs }}>
               {%- if block.settings.antetitulo != blank -%}<small class="sl-cr__tramo-ante">{{ block.settings.antetitulo }}</small>{%- endif -%}
               <span class="sl-cr__tramo-titulo">{{ t_titulo }}</span>
               <span class="sl-cr__tramo-conteo">{{ section.settings.texto_conteo | replace: '[n]', t_n }}</span>
@@ -71,8 +94,18 @@
             </a>
           {%- endif -%}
         {%- endfor -%}
+    {%- endcapture -%}
+    {%- if pildoras -%}
+      <nav class="sl-container sl-cr__bloque sl-cr__bloque--nav" id="presupuesto"{% if section.settings.tramos_titulo != blank %} aria-label="{{ section.settings.tramos_titulo | escape }}"{% endif %}>
+        {%- if section.settings.tramos_titulo != blank -%}<p class="sl-cr__pregunta">{{ section.settings.tramos_titulo }}</p>{%- endif -%}
+        <div class="sl-cr__pildoras">{{ tramos_html }}</div>
+      </nav>
+    {%- else -%}
+      <div class="sl-container sl-cr__bloque" id="presupuesto">
+        {%- if section.settings.tramos_titulo != blank -%}<h2 class="sl-h2">{{ section.settings.tramos_titulo }}</h2>{%- endif -%}
+        <div class="sl-cr__tramos">{{ tramos_html }}</div>
       </div>
-    </div>
+    {%- endif -%}
   {%- endif -%}
 
   {%- liquid
@@ -82,7 +115,7 @@
     endif
     assign cinta = cinta | replace: '[max]', max
   -%}
-  {%- if cinta != blank -%}
+  {%- if cinta != blank and section.settings.mostrar_cinta -%}
     <div class="sl-cr__cinta-caja" aria-hidden="true">
       <div class="sl-cr__cinta" data-sl-color="{{ section.settings.cinta_color }}">
         {%- for i in (1..6) -%}<span>{{ cinta }}</span><span class="sl-cr__cinta-sep">✦</span>{%- endfor -%}
@@ -91,10 +124,12 @@
   {%- endif -%}
 
   <div class="sl-container sl-cr__bloque" id="regalos">
-    {%- if section.settings.ojo != blank -%}<span class="sl-cr__ojo">{{ section.settings.ojo }}</span>{%- endif -%}
-    <h2 class="sl-h2">
-      {%- if max > 0 -%}{{ section.settings.grilla_titulo | replace: '[max]', max }}{%- else -%}{{ section.settings.grilla_titulo_sin }}{%- endif -%}
-    </h2>
+    {%- if section.settings.mostrar_encabezado -%}
+      {%- if section.settings.ojo != blank -%}<span class="sl-cr__ojo">{{ section.settings.ojo }}</span>{%- endif -%}
+      <h2 class="sl-h2">
+        {%- if max > 0 -%}{{ section.settings.grilla_titulo | replace: '[max]', max }}{%- else -%}{{ section.settings.grilla_titulo_sin }}{%- endif -%}
+      </h2>
+    {%- endif -%}
     {%- if hay_pieles -%}
       {%- if section.settings.texto_piel != blank -%}<p class="sl-cr__pregunta">{{ section.settings.texto_piel }}</p>{%- endif -%}
       <div class="sl-cr__pildoras" role="group" aria-label="{{ section.settings.texto_piel | escape }}">
@@ -185,15 +220,20 @@
   "settings": [
     { "type": "header", "content": "Regalos por presupuesto" },
     { "type": "text", "id": "tramos_titulo", "label": "Título", "default": "Regalos por presupuesto" },
+    { "type": "select", "id": "tramos_estilo", "label": "Estilo de los tramos", "default": "tarjetas", "info": "Botones chicos: para las páginas de cada tramo, arriba de la grilla.", "options": [
+      { "value": "tarjetas", "label": "Tarjetas grandes" }, { "value": "pildoras", "label": "Botones chicos" }
+    ] },
     { "type": "text", "id": "texto_hasta", "label": "Tramo con tope", "info": "Usa [monto].", "default": "Hasta [monto]" },
     { "type": "text", "id": "texto_sobre", "label": "Tramo sin tope", "info": "Usa [monto].", "default": "Sobre [monto]" },
     { "type": "text", "id": "texto_conteo", "label": "Contador", "info": "Usa [n]. Cuenta solo productos disponibles.", "default": "[n] regalos" },
     { "type": "header", "content": "Cinta" },
+    { "type": "checkbox", "id": "mostrar_cinta", "label": "Mostrar la cinta", "default": true },
     { "type": "text", "id": "cinta_texto", "label": "Texto de la cinta", "info": "Usa [max] para el mayor % real. Si no hay descuentos y el texto usa [max], la cinta no aparece.", "default": "Navidad ✦ hasta [max]% OFF" },
     { "type": "select", "id": "cinta_color", "label": "Color de la cinta", "default": "tinta", "options": [
       { "value": "tinta", "label": "Oscuro" }, { "value": "rosa", "label": "Rosa" }, { "value": "lima", "label": "Lima" }, { "value": "lila", "label": "Lila" }
     ] },
     { "type": "header", "content": "Grilla" },
+    { "type": "checkbox", "id": "mostrar_encabezado", "label": "Mostrar etiqueta y título de la grilla", "info": "Apágalo si la página ya tiene título arriba (p. ej. la página de un tramo).", "default": true },
     { "type": "text", "id": "ojo", "label": "Etiqueta superior", "default": "Navidad" },
     { "type": "text", "id": "grilla_titulo", "label": "Título con descuento", "info": "Usa [max].", "default": "Regalos hasta [max]% OFF" },
     { "type": "text", "id": "grilla_titulo_sin", "label": "Título si no hay descuentos", "default": "Regalos de Navidad" },
@@ -214,6 +254,7 @@
       "type": "tramo",
       "name": "Tramo de presupuesto",
       "settings": [
+        { "type": "collection", "id": "coleccion", "label": "Colección del tramo", "info": "Si eliges una, el tramo lleva a esa página y cuenta sus productos. Los montos de abajo arman el título y deben coincidir con las reglas de la colección. Sin colección, el tramo filtra la grilla de esta página." },
         { "type": "text", "id": "antetitulo", "label": "Texto chico", "default": "Regalos" },
         { "type": "number", "id": "minimo", "label": "Desde (sin incluir, en pesos)", "default": 0 },
         { "type": "number", "id": "maximo", "label": "Hasta (incluido, en pesos)", "info": "0 o vacío: sin tope (se muestra \"Sobre [monto]\")." },
