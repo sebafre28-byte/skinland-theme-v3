@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "layout": "landing",
   "sections": {
@@ -7,25 +16,29 @@
         "t1": {
           "type": "texto",
           "settings": {
-            "texto": "Navidad en Skinland"
+            "texto": "Navidad en Skinland",
+            "enlace": ""
           }
         },
         "t2": {
           "type": "texto",
           "settings": {
-            "texto": "Regalos de skincare coreano"
+            "texto": "Regalos de skincare coreano",
+            "enlace": ""
           }
         },
         "t3": {
           "type": "texto",
           "settings": {
-            "texto": "Productos 100% originales"
+            "texto": "Productos 100% originales",
+            "enlace": ""
           }
         },
         "t4": {
           "type": "envio_gratis",
           "settings": {
-            "texto": "Envío gratis sobre"
+            "texto": "Envío gratis sobre",
+            "enlace": ""
           }
         }
       },
@@ -48,8 +61,10 @@
         "texto_volver": "← Todos los regalos de Navidad",
         "chip": "Navidad ✦ K-beauty",
         "marcador": "hasta [max]% OFF",
-        "texto": "[n] regalos de skincare coreano, 100% originales.",
-        "texto_bases": "Bases"
+        "texto": "",
+        "vigencia": "",
+        "texto_bases": "Bases",
+        "aviso_vigencia": "Falta la vigencia de la promoción: sin ella la página no cumple la ley del consumidor."
       }
     },
     "regalos": {
@@ -73,7 +88,8 @@
             "antetitulo": "Regalos",
             "minimo": 20000,
             "maximo": 40000,
-            "color": "menta"
+            "color": "menta",
+            "chip": ""
           }
         },
         "tramo-60": {
@@ -83,7 +99,8 @@
             "antetitulo": "Regalos",
             "minimo": 40000,
             "maximo": 60000,
-            "color": "celeste"
+            "color": "celeste",
+            "chip": ""
           }
         },
         "tramo-mas60": {
@@ -92,7 +109,8 @@
             "coleccion": "regalos-sobre-60000",
             "antetitulo": "Regalos",
             "minimo": 60000,
-            "color": "durazno"
+            "color": "durazno",
+            "chip": ""
           }
         },
         "piel-grasa": {
@@ -145,6 +163,9 @@
       "settings": {
         "tramos_titulo": "Elige tu presupuesto",
         "tramos_estilo": "pildoras",
+        "texto_hasta": "Hasta [monto]",
+        "texto_sobre": "Sobre [monto]",
+        "texto_conteo": "[n] regalos",
         "mostrar_cinta": false,
         "cinta_texto": "Navidad ✦ hasta [max]% OFF",
         "cinta_color": "tinta",
@@ -152,8 +173,17 @@
         "ojo": "Navidad",
         "grilla_titulo": "Regalos hasta [max]% OFF",
         "grilla_titulo_sin": "Regalos de Navidad",
+        "texto_piel": "¿Para qué piel es tu regalo?",
+        "texto_todos": "Todos",
+        "texto_test": "No sé → test",
+        "piel_universal": "Todo tipo de piel",
+        "texto_ver_todos": "Ver todos",
+        "texto_vacio": "No hay regalos con ese filtro. Prueba otro.",
         "maximo": 50,
-        "mostrar_agotados": true
+        "mostrar_agotados": true,
+        "texto_agregar": "Agregar",
+        "texto_agotado": "Agotado",
+        "texto_ver": "Ver opciones"
       }
     }
   },
