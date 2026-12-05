@@ -43,6 +43,11 @@
 .sl-ch__sellos { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .sl-ch__sellos li { padding: 6px 10px; border: var(--sl-borde); border-radius: 999px; background: var(--sl-blanco); font-size: 12px; font-weight: 700; }
 
+/* Portada con imagen (tipo banner) */
+.sl-ch__banner-caja { display: flex; flex-direction: column; gap: 10px; padding-block: 12px 32px; }
+.sl-ch__banner { display: block; border: var(--sl-borde); border-radius: var(--sl-radio-galeria); background: var(--sl-rosa); box-shadow: var(--sl-sombra-destacada); overflow: hidden; }
+.sl-ch__banner img { display: block; width: 100%; height: auto; }
+
 /* ---------- Cabecera de una página de tramo ---------- */
 .sl-cc__caja { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-block: 14px 22px; }
 .sl-cc__volver { display: inline-flex; align-items: center; min-height: 36px; font-size: 14px; font-weight: 700; color: var(--sl-tinta); text-decoration: underline; text-underline-offset: 3px; }
@@ -133,6 +138,7 @@
   .sl-cr__bloque--nav { padding-block: 0 28px; }
   .sl-cc__caja { padding-block: 24px 28px; }
   .sl-cc__titulo { font-size: 56px; }
+  .sl-ch__banner-caja { padding-block: 20px 48px; }
   .sl-cr__tramos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
   .sl-cr__tramo { min-height: 210px; padding: 20px; }
   .sl-cr__tramo-titulo { max-width: none; font-size: 32px; }

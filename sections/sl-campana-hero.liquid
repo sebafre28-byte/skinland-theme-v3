@@ -2,6 +2,8 @@
   Portada de una landing de campaña (colección con plantilla propia, p. ej. collection.navidad).
   "Hasta X% OFF" sale del mayor descuento real de la colección (sl-campana-max); si no hay descuentos, se muestra
   el título sin descuento y el sticker no aparece. La escena muestra hasta 6 productos dentro de cajas de regalo.
+  Con imagen de portada, se muestra solo la imagen (tipo banner, enlazada a los regalos) y la vigencia; el título
+  queda para lectores de pantalla.
 {%- endcomment -%}
 {{ 'sl-campana.css' | asset_url | stylesheet_tag }}
 {%- liquid
@@ -13,7 +15,38 @@
   if fuente == blank
     assign fuente = collection.products
   endif
+  assign vigencia = section.settings.vigencia | default: settings.sl_campana_vigencia
+  assign img_pc = section.settings.imagen | default: section.settings.imagen_movil
+  assign img_mo = section.settings.imagen_movil | default: section.settings.imagen
+  if max > 0
+    assign titulo_txt = section.settings.marcador | replace: '[max]', max
+    assign titulo_txt = section.settings.titulo | replace: '[marcador]', titulo_txt
+  else
+    assign titulo_txt = section.settings.titulo_sin_descuento
+  endif
+  assign banner_alt = img_pc.alt | default: titulo_txt
 -%}
+{%- capture vigencia_html -%}
+  {%- if vigencia != blank -%}
+    <p class="sl-ch__vigencia">{{ vigencia }}{% if section.settings.texto_bases != blank %} <a href="#bases">{{ section.settings.texto_bases }}</a>{% endif %}</p>
+  {%- elsif request.design_mode -%}
+    <p class="sl-campana-aviso">{{ section.settings.aviso_vigencia }}</p>
+  {%- endif -%}
+{%- endcapture -%}
+{%- if img_pc != blank -%}
+<div class="sl-scope sl-ch sl-ch--imagen">
+  <div class="sl-container sl-ch__banner-caja">
+    <h1 class="visually-hidden">{{ titulo_txt }}</h1>
+    <a class="sl-ch__banner" href="{{ section.settings.imagen_enlace | default: '#regalos' }}">
+      <picture>
+        <source media="(max-width: 749px)" srcset="{{ img_mo | image_url: width: 750 }} 750w, {{ img_mo | image_url: width: 1100 }} 1100w, {{ img_mo | image_url: width: 1500 }} 1500w" sizes="100vw" width="{{ img_mo.width }}" height="{{ img_mo.height }}">
+        {{ img_pc | image_url: width: 2400 | image_tag: class: 'sl-ch__banner-img', widths: '990, 1400, 1800, 2400', sizes: '(min-width: 1400px) 1340px, 100vw', fetchpriority: 'high', loading: 'eager', alt: banner_alt }}
+      </picture>
+    </a>
+    {{ vigencia_html }}
+  </div>
+</div>
+{%- else -%}
 <div class="sl-scope sl-ch">
   <div class="sl-container sl-ch__grid">
     <div class="sl-ch__texto">
@@ -54,11 +87,7 @@
         {%- if section.settings.boton_1 != blank -%}<a class="sl-btn sl-btn--tinta" href="#regalos">{{ section.settings.boton_1 }}</a>{%- endif -%}
         {%- if section.settings.boton_2 != blank -%}<a class="sl-btn sl-btn--lg" href="#presupuesto">{{ section.settings.boton_2 }}</a>{%- endif -%}
       </div>
-      {%- if section.settings.vigencia != blank -%}
-        <p class="sl-ch__vigencia">{{ section.settings.vigencia }}{% if section.settings.texto_bases != blank %} <a href="#bases">{{ section.settings.texto_bases }}</a>{% endif %}</p>
-      {%- elsif request.design_mode -%}
-        <p class="sl-campana-aviso">{{ section.settings.aviso_vigencia }}</p>
-      {%- endif -%}
+      {{ vigencia_html }}
       {%- assign sellos = section.settings.sellos | split: ',' -%}
       {%- if sellos.size > 0 -%}
         <ul class="sl-ch__sellos" role="list">
@@ -68,6 +97,7 @@
     </div>
   </div>
 </div>
+{%- endif -%}
 
 {% schema %}
 {
@@ -75,6 +105,12 @@
   "tag": "section",
   "class": "sl-campana-hero-section",
   "settings": [
+    { "type": "header", "content": "Imagen de portada (opcional)" },
+    { "type": "paragraph", "content": "Si subes una imagen, la portada muestra solo la imagen (tipo banner) y la vigencia, en vez de la escena con textos y botones. Lo que diga la imagen tiene que ser real: el descuento debe existir en Shopify." },
+    { "type": "image_picker", "id": "imagen", "label": "Imagen para computador", "info": "Horizontal, recomendado 2400 × 900 px." },
+    { "type": "image_picker", "id": "imagen_movil", "label": "Imagen para celular", "info": "Vertical, recomendado 1080 × 1350 px. Si no la subes, se usa la de computador." },
+    { "type": "url", "id": "imagen_enlace", "label": "Enlace de la imagen", "info": "Si lo dejas vacío, baja a los regalos." },
+    { "type": "header", "content": "Portada con textos" },
     { "type": "paragraph", "content": "Para la página de una colección de campaña. El \"hasta X%\" se calcula con los precios de Shopify de los productos de la colección que tengan la etiqueta de la campaña (Ajustes del tema → Skinland · Sistema → Campañas)." },
     { "type": "text", "id": "chip", "label": "Etiqueta superior", "default": "Navidad ✦ K-beauty" },
     { "type": "text", "id": "titulo", "label": "Título con descuento", "info": "Usa [marcador] para el texto destacado.", "default": "Regalos de skincare coreano con [marcador]" },
@@ -86,7 +122,7 @@
     { "type": "text", "id": "sticker_abajo", "label": "Sticker: texto abajo del %", "default": "OFF" },
     { "type": "text", "id": "boton_1", "label": "Botón principal (baja a los regalos)", "default": "Ver regalos ↓" },
     { "type": "text", "id": "boton_2", "label": "Botón secundario (baja a los presupuestos)", "default": "Elegir por presupuesto" },
-    { "type": "text", "id": "vigencia", "label": "Vigencia de la promoción", "info": "Obligatoria por la ley del consumidor. Ej.: Válido hasta el 24 de diciembre o hasta agotar stock." },
+    { "type": "text", "id": "vigencia", "label": "Vigencia de la promoción", "info": "Obligatoria por la ley del consumidor. Si la dejas vacía, se usa la de Ajustes del tema → Campañas." },
     { "type": "text", "id": "texto_bases", "label": "Enlace a las bases", "default": "Bases" },
     { "type": "text", "id": "sellos", "label": "Sellos", "info": "Separados por coma. Solo cosas reales.", "default": "✓ 100% originales, Envío a todo Chile, Pago seguro" },
     { "type": "text", "id": "aviso_vigencia", "label": "Aviso si falta la vigencia (solo editor)", "default": "Falta la vigencia de la promoción: sin ella la landing no cumple la ley del consumidor." }
