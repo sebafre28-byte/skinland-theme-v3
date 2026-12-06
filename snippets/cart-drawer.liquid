@@ -570,7 +570,7 @@
 {%- if cart != empty and settings.sl_texto_cuotas != blank -%}
   {%- assign cuota = cart.total_price | divided_by: 300.0 | round | times: 100 -%}
   <p style="text-align:center; font-size:13px; font-weight:600; color:#3D5A4F; margin:0;">
-    💳 Hasta 3 cuotas sin interés de ≈ {{ cuota | money_without_trailing_zeros }}
+    💳 3 cuotas sin interés de {{ cuota | money_without_trailing_zeros }} aprox.
   </p>
 {%- endif -%}
 
