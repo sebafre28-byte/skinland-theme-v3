@@ -185,10 +185,57 @@
         "texto_agotado": "Agotado",
         "texto_ver": "Ver opciones"
       }
+    },
+    "aviso": {
+      "type": "sl-campana-aviso",
+      "blocks": {
+        "c20": {
+          "type": "chip",
+          "settings": {
+            "texto": "Amigo secreto · hasta $20.000",
+            "enlace": "shopify://collections/regalos-hasta-20000"
+          }
+        },
+        "c40": {
+          "type": "chip",
+          "settings": {
+            "texto": "Hasta $40.000",
+            "enlace": "shopify://collections/regalos-hasta-40000"
+          }
+        },
+        "c60": {
+          "type": "chip",
+          "settings": {
+            "texto": "Hasta $60.000",
+            "enlace": "shopify://collections/regalos-hasta-60000"
+          }
+        },
+        "sets": {
+          "type": "chip",
+          "settings": {
+            "texto": "Sets de regalo",
+            "enlace": "shopify://collections/sets-de-regalo"
+          }
+        }
+      },
+      "block_order": [
+        "c20",
+        "c40",
+        "c60",
+        "sets"
+      ],
+      "settings": {
+        "coleccion": "navidad",
+        "texto_descuento": "Navidad: hasta [max]% OFF",
+        "texto_envio": "Envío gratis desde [umbral]",
+        "texto_fecha": "Pide antes del [fecha] para que llegue antes del 24",
+        "texto_nav": "Regalos por presupuesto"
+      }
     }
   },
   "order": [
     "franja",
+    "aviso",
     "cabecera",
     "regalos"
   ]

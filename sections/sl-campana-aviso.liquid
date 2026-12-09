@@ -1,0 +1,81 @@
+{%- comment -%}
+  Hero corto de campaña + chips de presupuesto (bloques). [max] = mayor % real de la colección de campaña
+  (o de la actual); [umbral] = envío gratis de Ajustes del tema; [fecha] = ajuste editable.
+  Cada parte se oculta si no tiene dato. El chip cuyo enlace es la colección actual queda marcado.
+{%- endcomment -%}
+{{ 'sl-campana.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign col = section.settings.coleccion | default: collection
+  assign max = 0
+  if col != blank
+    capture max_raw
+      render 'sl-campana-max', productos: col.products
+    endcapture
+    assign max = max_raw | strip | plus: 0
+  endif
+  assign partes = ''
+  if max > 0 and section.settings.texto_descuento != blank
+    assign t = section.settings.texto_descuento | replace: '[max]', max
+    assign partes = partes | append: t | append: '|~|'
+  endif
+  if settings.sl_envio_gratis_umbral > 0 and section.settings.texto_envio != blank
+    assign umbral = settings.sl_envio_gratis_umbral | times: 100 | money_without_trailing_zeros
+    assign t = section.settings.texto_envio | replace: '[umbral]', umbral
+    assign partes = partes | append: t | append: '|~|'
+  endif
+  if section.settings.fecha != blank and section.settings.texto_fecha != blank
+    assign t = section.settings.texto_fecha | replace: '[fecha]', section.settings.fecha
+    assign partes = partes | append: t | append: '|~|'
+  endif
+  assign partes = partes | split: '|~|'
+-%}
+{%- if partes.size > 0 or section.blocks.size > 0 -%}
+<div class="sl-scope sl-ca">
+  <div class="sl-container sl-ca__caja">
+    {%- if partes.size > 0 -%}
+      <p class="sl-ca__linea">
+        {%- for p in partes -%}<span class="sl-ca__parte">{{ p }}</span>{%- unless forloop.last -%}<span class="sl-ca__sep" aria-hidden="true"> · </span>{%- endunless -%}{%- endfor -%}
+      </p>
+    {%- elsif request.design_mode -%}
+      <p class="sl-campana-aviso">{{ section.settings.aviso_editor }}</p>
+    {%- endif -%}
+    {%- if section.blocks.size > 0 -%}
+      <nav class="sl-cr__pildoras sl-ca__chips"{% if section.settings.texto_nav != blank %} aria-label="{{ section.settings.texto_nav | escape }}"{% endif %}>
+        {%- for block in section.blocks -%}
+          {%- if block.settings.texto != blank and block.settings.enlace != blank -%}
+            <a class="sl-cr__pildora sl-cr__pildora--tramo" href="{{ block.settings.enlace }}"{% if collection and block.settings.enlace == collection.url %} aria-current="page"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.texto }}</a>
+          {%- endif -%}
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Campaña · Hero corto",
+  "tag": "section",
+  "class": "sl-campana-aviso-section",
+  "settings": [
+    { "type": "collection", "id": "coleccion", "label": "Colección de la campaña", "info": "Para calcular [max]. Si la dejas vacía, se usa la colección de la página." },
+    { "type": "text", "id": "texto_descuento", "label": "Descuento", "info": "Usa [max]: el mayor % de descuento real. Sin descuentos, no aparece.", "default": "Navidad: hasta [max]% OFF" },
+    { "type": "text", "id": "texto_envio", "label": "Envío gratis", "info": "Usa [umbral]: sale de Ajustes del tema.", "default": "Envío gratis desde [umbral]" },
+    { "type": "text", "id": "fecha", "label": "Fecha límite de compra", "info": "Ej.: 19 de diciembre. Si la dejas vacía, no aparece esa parte." },
+    { "type": "text", "id": "texto_fecha", "label": "Texto de la fecha", "info": "Usa [fecha].", "default": "Pide antes del [fecha] para que llegue antes del 24" },
+    { "type": "text", "id": "texto_nav", "label": "Nombre de la fila de chips (accesibilidad)", "default": "Regalos por presupuesto" },
+    { "type": "text", "id": "aviso_editor", "label": "Aviso si no hay textos (solo editor)", "default": "Agrega al menos un texto o chip." }
+  ],
+  "blocks": [
+    {
+      "type": "chip",
+      "name": "Chip",
+      "settings": [
+        { "type": "text", "id": "texto", "label": "Texto", "default": "Hasta $20.000" },
+        { "type": "url", "id": "enlace", "label": "Enlace", "info": "Si apunta a la colección actual, el chip queda marcado." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Campaña · Hero corto" }]
+}
+{% endschema %}
