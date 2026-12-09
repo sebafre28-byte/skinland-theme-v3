@@ -1,28 +1,426 @@
 {%- comment -%}
-  "Regala la rutina entera": rutinas y kits de la colección (productos con custom.routine_products).
-  "Por separado" y "Ahorras" salen de sl-bundle-sum (suma real de sus productos con el precio que cobra Shopify).
-  El % de campaña y el precio de antes, de sl-campana-pct. Primero los disponibles; los agotados, al final con "Avísame".
-  Sin rutinas ni kits en la colección, la sección no aparece.
+  Skinland · Campaña Rutinas y Kits V2
+  Conserva los snippets de disponibilidad, campaña, ahorro y color.
+  Tarjeta final del quiz configurable; no cuenta en el máximo de productos.
 {%- endcomment -%}
 {%- liquid
+  assign col = section.settings.coleccion | default: collection
   assign hay = 0
-  for p in collection.products limit: 50
-    if p.metafields.custom.routine_products.value != blank
-      assign hay = hay | plus: 1
-    endif
-  endfor
+  if col != blank
+    for p in col.products limit: 50
+      if p.metafields.custom.routine_products.value != blank
+        assign hay = hay | plus: 1
+      endif
+    endfor
+  endif
+  assign quiz_url = section.settings.quiz_url
+  if quiz_url == blank
+    assign quiz_url = pages['quiz-de-piel-v2'].url
+  endif
+  if quiz_url == blank
+    assign quiz_url = pages['quiz-de-piel'].url
+  endif
+  assign quiz_visible = false
+  if section.settings.mostrar_quiz and quiz_url != blank
+    assign quiz_visible = true
+  endif
+  assign total_tarjetas = hay | at_most: section.settings.maximo
+  if quiz_visible
+    assign total_tarjetas = total_tarjetas | plus: 1
+  endif
 -%}
 {%- if hay > 0 -%}
   {{ 'sl-campana.css' | asset_url | stylesheet_tag }}
-  <div class="sl-scope sl-crt">
+  {% style %}
+    #shopify-section-{{ section.id }} .sl-crt-v2 {
+      --crt-ink: #17261F;
+      --crt-lime: #DDF879;
+      --crt-cream: #F0ECE6;
+      --crt-save: #35784C;
+      --crt-gap: 18px;
+      --crt-edge: 20px;
+      color: var(--crt-ink);
+      overflow: hidden;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2 .sl-cr__bloque {
+      min-width: 0;
+      box-sizing: border-box;
+      padding-top: 26px;
+      padding-bottom: 28px;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2 .sl-h2 {
+      margin: 10px 0 0;
+      line-height: 1.1;
+      text-wrap: balance;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2 .sl-cr__pregunta {
+      margin: 8px 0 0;
+      line-height: 1.4;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2__nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin: 12px 0 8px;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2__nav[hidden] { display: none; }
+    #shopify-section-{{ section.id }} .sl-crt-v2__hint {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+      font-size: 12px;
+      font-weight: 650;
+      line-height: 1.25;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2__arrow {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: transparent;
+      color: var(--crt-ink);
+      border: 2px solid var(--crt-ink);
+      border-radius: 50%;
+      font: inherit;
+      font-size: 22px;
+      cursor: pointer;
+      padding: 0;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2[data-scrollable='true'] .sl-crt-v2__hint { display: inline-flex; }
+    #shopify-section-{{ section.id }} .sl-crt-v2[data-scrollable='true'] .sl-crt-v2__arrow { display: inline-flex; }
+    #shopify-section-{{ section.id }} .sl-crt-v2__arrow:disabled { opacity: .35; cursor: default; }
+    #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__lista {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      gap: var(--crt-gap);
+      width: 100%;
+      max-width: none;
+      margin: 14px 0 0;
+      padding: 0 6px 8px 0;
+      list-style: none;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      box-sizing: border-box;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__lista::-webkit-scrollbar { display: none; }
+    #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__lista > li {
+      display: flex;
+      flex: 0 0 calc((100% - 2 * var(--crt-gap)) / 3);
+      width: auto;
+      min-width: 0;
+      max-width: none;
+      height: auto;
+      margin: 0;
+      padding: 0;
+      scroll-snap-align: start;
+      box-sizing: border-box;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__kit,
+    #shopify-section-{{ section.id }} .sl-crt-v2__quiz {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      width: 100%;
+      min-width: 0;
+      min-height: 0;
+      height: auto;
+      margin: 0;
+      padding: 0;
+      gap: 0;
+      color: var(--crt-ink);
+      background: #fff;
+      border: 2px solid var(--crt-ink);
+      border-radius: 20px;
+      box-shadow: 5px 5px 0 var(--crt-ink);
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__foto {
+      position: relative;
+      display: block;
+      flex: 0 0 auto;
+      width: 100%;
+      height: auto;
+      min-height: 0;
+      max-height: none;
+      aspect-ratio: 3 / 2;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-bottom: 2px solid var(--crt-ink);
+      border-radius: 0;
+      background: var(--crt-cream);
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__foto img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      object-fit: cover;
+      object-position: center;
+      margin: 0;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2 .sl-tarjeta__off {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: auto;
+      bottom: auto;
+      z-index: 1;
+      max-width: calc(100% - 20px);
+      background: #FFA3C8;
+      border: 2px solid var(--crt-ink);
+      border-radius: 999px;
+      padding: 5px 9px;
+      color: var(--crt-ink);
+      font-size: 12px;
+      font-weight: 750;
+      line-height: 1.15;
+      box-sizing: border-box;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__info {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      align-items: flex-start;
+      gap: 7px;
+      min-width: 0;
+      min-height: 0;
+      height: auto;
+      padding: 14px;
+      margin: 0;
+      box-sizing: border-box;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__chip {
+      display: inline-flex;
+      align-self: flex-start;
+      max-width: 100%;
+      height: auto;
+      margin: 0;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: normal;
+      box-sizing: border-box;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__info .sl-h3 {
+      margin: 0;
+      min-height: 0;
+      height: auto;
+      font-size: clamp(18px, 2vw, 23px);
+      line-height: 1.15;
+      letter-spacing: -.025em;
+      font-weight: 750;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__nombre {
+      color: inherit;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2__beneficio {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin: 0;
+      min-height: 0;
+      color: #56645B;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2__precios {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      width: 100%;
+      gap: 4px;
+      padding-top: 4px;
+      margin: 0;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__precio {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 8px;
+      margin: 0;
+      padding: 0;
+      min-height: 0;
+      line-height: 1.15;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__monto {
+      color: var(--crt-ink);
+      font-size: clamp(23px, 2.4vw, 30px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -.04em;
+      white-space: nowrap;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2 .sl-tarjeta__antes,
+    #shopify-section-{{ section.id }} .sl-crt-v2 .sl-tarjeta__antes s {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #65736A;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__separado {
+      margin: 0;
+      padding: 0;
+      font-size: 12px;
+      line-height: 1.25;
+      color: #65736A;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__ahorro {
+      display: block;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      color: var(--crt-save);
+      font-size: 13px;
+      font-weight: 750;
+      line-height: 1.25;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2__acciones {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 5px;
+      width: 100%;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__boton,
+    #shopify-section-{{ section.id }} .sl-crt-v2__quiz-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 44px;
+      height: auto;
+      max-width: none;
+      margin: 0;
+      padding: 10px;
+      border: 2px solid var(--crt-ink);
+      border-radius: 12px;
+      background: var(--crt-ink);
+      color: var(--crt-lime);
+      text-decoration: none;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 750;
+      line-height: 1.2;
+      text-align: center;
+      white-space: normal;
+      box-shadow: none;
+      box-sizing: border-box;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2 .sl-tarjeta__agotado { margin: 0; }
+    #shopify-section-{{ section.id }} .sl-crt-v2__quiz {
+      justify-content: center;
+      gap: 16px;
+      padding: clamp(18px, 3vw, 30px);
+      background: var(--crt-lime);
+      text-decoration: none;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2__quiz-icon {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      align-self: flex-start;
+      width: 48px;
+      height: 48px;
+      border: 2px solid var(--crt-ink);
+      border-radius: 50%;
+      background: #fff;
+      color: var(--crt-ink);
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2__quiz-icon svg { width: 26px; height: 26px; }
+    #shopify-section-{{ section.id }} .sl-crt-v2__quiz-titulo {
+      margin: 0;
+      color: var(--crt-ink);
+      font-size: clamp(26px, 3vw, 37px);
+      font-weight: 800;
+      letter-spacing: -.045em;
+      line-height: 1.03;
+      overflow-wrap: anywhere;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2__quiz-bajada {
+      margin: 0;
+      color: var(--crt-ink);
+      font-size: 15px;
+      line-height: 1.4;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2__quiz-cta { margin-top: 3px; }
+    #shopify-section-{{ section.id }} .sl-crt-v2 :is(a, button, ul):focus-visible {
+      outline: 2px solid var(--crt-ink);
+      outline-offset: -3px;
+    }
+    @media (hover: hover) {
+      #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__boton:hover,
+      #shopify-section-{{ section.id }} .sl-crt-v2__quiz:hover .sl-crt-v2__quiz-cta {
+        background: #fff;
+        color: var(--crt-ink);
+      }
+    }
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__lista > li { flex-basis: calc((100% - var(--crt-gap)) / 2.35); }
+    }
+    @media screen and (max-width: 749px) {
+      #shopify-section-{{ section.id }} .sl-crt-v2 { --crt-gap: 12px; --crt-edge: 18px; }
+      #shopify-section-{{ section.id }} .sl-crt-v2 .sl-cr__bloque { padding-top: 22px; padding-bottom: 22px; }
+      #shopify-section-{{ section.id }} .sl-crt-v2__nav { margin: 10px 0 6px; }
+      #shopify-section-{{ section.id }} .sl-crt-v2[data-scrollable='true'] .sl-crt-v2__arrow { display: none; }
+      #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__lista { margin-top: 10px; }
+      #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__lista > li { flex-basis: 72%; }
+      #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__lista > li:only-child { flex-basis: 100%; }
+      #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__kit,
+      #shopify-section-{{ section.id }} .sl-crt-v2__quiz { border-radius: 17px; box-shadow: 4px 4px 0 var(--crt-ink); }
+      #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__info { padding: 11px; gap: 6px; }
+      #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__info .sl-h3 { font-size: 19px; }
+      #shopify-section-{{ section.id }} .sl-crt-v2__beneficio { font-size: 12px; }
+      #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__chip { font-size: 11px; }
+      #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__monto { font-size: 25px; }
+      #shopify-section-{{ section.id }} .sl-crt-v2__quiz { gap: 13px; }
+      #shopify-section-{{ section.id }} .sl-crt-v2__quiz-bajada { font-size: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__lista { scroll-behavior: auto; }
+    }
+  {% endstyle %}
+  <sl-rutinas-carousel class="sl-scope sl-crt sl-crt-v2" style="display:block" aria-labelledby="sl-crt-title-{{ section.id }}">
     <div class="sl-container sl-cr__bloque">
-      {%- if section.settings.ojo != blank -%}<span class="sl-cr__ojo sl-cr__ojo--durazno">{{ section.settings.ojo }}</span>{%- endif -%}
-      <h2 class="sl-h2">{{ section.settings.titulo }}</h2>
-      {%- if section.settings.bajada != blank -%}<p class="sl-cr__pregunta">{{ section.settings.bajada }}</p>{%- endif -%}
-      <ul class="sl-crt__lista" role="list">
+      {%- if section.settings.ojo != blank -%}<span class="sl-cr__ojo sl-cr__ojo--durazno">{{ section.settings.ojo | escape }}</span>{%- endif -%}
+      <h2 class="sl-h2" id="sl-crt-title-{{ section.id }}">{{ section.settings.titulo | escape }}</h2>
+      {%- if section.settings.bajada != blank -%}<p class="sl-cr__pregunta">{{ section.settings.bajada | escape }}</p>{%- endif -%}
+      {%- if total_tarjetas > 1 -%}
+        <div class="sl-crt-v2__nav" data-crt-nav>
+          {%- if section.settings.texto_desliza != blank -%}<span class="sl-crt-v2__hint">{{ section.settings.texto_desliza | escape }} <span aria-hidden="true">→</span></span>{%- endif -%}
+          <button type="button" class="sl-crt-v2__arrow" data-crt-dir="-1" aria-label="Anterior" aria-controls="sl-crt-list-{{ section.id }}">←</button>
+          <button type="button" class="sl-crt-v2__arrow" data-crt-dir="1" aria-label="Siguiente" aria-controls="sl-crt-list-{{ section.id }}">→</button>
+        </div>
+      {%- endif -%}
+      <ul class="sl-crt__lista" id="sl-crt-list-{{ section.id }}" role="list" tabindex="0" aria-label="{{ section.settings.titulo | escape }}" data-crt-track>
         {%- assign mostrados = 0 -%}
         {%- for pasada in (1..2) -%}
-          {%- for p in collection.products limit: 50 -%}
+          {%- for p in col.products limit: 50 -%}
             {%- if mostrados >= section.settings.maximo -%}{%- break -%}{%- endif -%}
             {%- if p.metafields.custom.routine_products.value == blank -%}{%- continue -%}{%- endif -%}
             {%- liquid
@@ -55,46 +453,133 @@
                 render 'sl-color-necesidad', product: p
               endcapture
               assign k_color = k_color_raw | strip
-              assign k_chip = p.metafields.custom.routine_badge.value
+              assign mf = p.metafields.custom
+              assign k_chip = mf.routine_badge.value
               if k_chip == blank
                 assign k_chip = settings.sl_tarjeta_productos | replace: '[n]', k_bs[3]
               endif
+              assign k_beneficio = mf.routine_subtitle.value | strip
+              if k_beneficio == blank
+                assign k_beneficio = mf.beneficio_corto.value | strip
+              endif
+              if k_beneficio == blank
+                assign k_beneficio = mf.beneficios_clave.value | first | strip
+              endif
+              if k_beneficio == blank
+                assign k_beneficio = mf.copy_corto.value | strip_html | strip
+              endif
+              assign k_beneficio = k_beneficio | strip_html | strip_newlines | strip | truncatewords: 22
+              assign k_show_compare = false
+              if k_pct > 0 and k_v.compare_at_price > k_v.price
+                assign k_show_compare = true
+              endif
+              assign k_ahorro_t = k_ahorro | money_without_trailing_zeros
+              assign k_suma_t = k_suma | money_without_trailing_zeros
             -%}
             <li>
-              <article class="sl-crt__kit" data-sl-color="{{ k_color }}">
+              <article class="sl-crt__kit" data-sl-color="{{ k_color | escape }}">
                 <a class="sl-crt__foto" href="{{ p.url }}" tabindex="-1" aria-hidden="true">
                   {%- if p.featured_image -%}
-                    {{ p.featured_image | image_url: width: 640 | image_tag: widths: '320, 480, 640', sizes: '(min-width: 990px) 380px, 270px', loading: 'lazy', alt: '' }}
+                    {{ p.featured_image | image_url: width: 960 | image_tag: widths: '320, 480, 640, 800, 960', sizes: '(min-width: 990px) 33vw, (min-width: 750px) 43vw, 72vw', loading: 'lazy', alt: '' }}
                   {%- endif -%}
-                  {%- if k_pct > 0 -%}<span class="sl-tarjeta__off">{{ settings.sl_campana_sticker | replace: '[pct]', k_pct }}</span>{%- endif -%}
+                  {%- if k_pct > 0 -%}<span class="sl-tarjeta__off">{{ settings.sl_campana_sticker | replace: '[pct]', k_pct | escape }}</span>{%- endif -%}
                 </a>
                 <div class="sl-crt__info">
-                  {%- if k_chip != blank -%}<span class="sl-crt__chip">{{ k_chip }}</span>{%- endif -%}
-                  <h3 class="sl-h3"><a class="sl-crt__nombre" href="{{ p.url }}">{{ p.title }}</a></h3>
-                  <p class="sl-crt__precio">
-                    <span class="sl-crt__monto">{{ k_v.price | money_without_trailing_zeros }}</span>
-                    {%- if k_pct > 0 %} <span class="sl-tarjeta__antes">{{ settings.sl_campana_antes }} <s>{{ k_v.compare_at_price | money_without_trailing_zeros }}</s></span>{%- endif -%}
-                  </p>
-                  {%- if k_ahorro > 0 and k_disp -%}
-                    {%- assign k_ahorro_t = k_ahorro | money_without_trailing_zeros -%}
-                    {%- assign k_suma_t = k_suma | money_without_trailing_zeros -%}
-                    <span class="sl-sticker sl-crt__ahorro">{{ section.settings.texto_ahorras | replace: '[ahorro]', k_ahorro_t }}</span>
-                    <span class="sl-crt__separado">{{ section.settings.texto_por_separado | replace: '[suma]', k_suma_t }}</span>
+                  {%- if k_chip != blank -%}<span class="sl-crt__chip">{{ k_chip | escape }}</span>{%- endif -%}
+                  <h3 class="sl-h3"><a class="sl-crt__nombre" href="{{ p.url }}">{{ p.title | escape }}</a></h3>
+                  {%- if section.settings.mostrar_beneficio and k_beneficio != blank -%}
+                    <p class="sl-crt-v2__beneficio">{{ k_beneficio | escape }}</p>
                   {%- endif -%}
-                  {%- if k_disp -%}
-                    <a class="sl-btn sl-btn--block sl-crt__boton" href="{{ p.url }}">{{ section.settings.texto_boton }}</a>
-                  {%- else -%}
-                    <span class="sl-tarjeta__agotado">{{ section.settings.texto_agotado }}</span>
-                    {% render 'sl-aviso-stock', producto: p, clase: 'sl-tarjeta__aviso' %}
-                  {%- endif -%}
+                  <div class="sl-crt-v2__precios">
+                    <p class="sl-crt__precio">
+                      <span class="sl-crt__monto">{{ k_v.price | money_without_trailing_zeros }}</span>
+                      {%- if k_show_compare -%}<span class="sl-tarjeta__antes">{{ settings.sl_campana_antes | escape }} <s>{{ k_v.compare_at_price | money_without_trailing_zeros }}</s></span>{%- endif -%}
+                    </p>
+                    {%- if k_ahorro > 0 and k_disp -%}
+                      {%- if section.settings.mostrar_por_separado -%}<span class="sl-crt__separado">{{ section.settings.texto_por_separado | replace: '[suma]', k_suma_t | escape }}</span>{%- endif -%}
+                      {%- if section.settings.mostrar_ahorro -%}<span class="sl-crt__ahorro">{{ section.settings.texto_ahorras | replace: '[ahorro]', k_ahorro_t | escape }}</span>{%- endif -%}
+                    {%- endif -%}
+                  </div>
+                  <div class="sl-crt-v2__acciones">
+                    {%- if k_disp -%}
+                      <a class="sl-btn sl-btn--block sl-crt__boton" href="{{ p.url }}">{{ section.settings.texto_boton | escape }}</a>
+                    {%- else -%}
+                      <span class="sl-tarjeta__agotado">{{ section.settings.texto_agotado | escape }}</span>
+                      {% render 'sl-aviso-stock', producto: p, clase: 'sl-tarjeta__aviso' %}
+                    {%- endif -%}
+                  </div>
                 </div>
               </article>
             </li>
           {%- endfor -%}
         {%- endfor -%}
+        {%- if quiz_visible -%}
+          <li>
+            <a class="sl-crt-v2__quiz" href="{{ quiz_url | escape }}">
+              <span class="sl-crt-v2__quiz-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2zM19 15v6m-3-3h6M5 2v4M3 4h4"/></svg>
+              </span>
+              <h3 class="sl-crt-v2__quiz-titulo">{{ section.settings.quiz_titulo | escape }}</h3>
+              {%- if section.settings.quiz_bajada != blank -%}<p class="sl-crt-v2__quiz-bajada">{{ section.settings.quiz_bajada | escape }}</p>{%- endif -%}
+              <span class="sl-crt-v2__quiz-cta">{{ section.settings.quiz_boton | escape }} <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        {%- endif -%}
       </ul>
     </div>
-  </div>
+  </sl-rutinas-carousel>
+  <script>
+    if (!customElements.get('sl-rutinas-carousel')) {
+      customElements.define('sl-rutinas-carousel', class extends HTMLElement {
+        connectedCallback() {
+          if (this._initFrame || this._cleanup) return;
+          this._initFrame = requestAnimationFrame(() => {
+            this._initFrame = null;
+            if (!this.isConnected) return;
+            const track = this.querySelector('[data-crt-track]');
+            const prev = this.querySelector('[data-crt-dir="-1"]');
+            const next = this.querySelector('[data-crt-dir="1"]');
+            const nav = this.querySelector('[data-crt-nav]');
+            if (!track) return;
+            const update = () => {
+              const max = Math.max(0, track.scrollWidth - track.clientWidth);
+              const scrollable = max > 5;
+              this.dataset.scrollable = String(scrollable);
+              if (nav) nav.hidden = !scrollable;
+              if (prev) prev.disabled = track.scrollLeft <= 2;
+              if (next) next.disabled = track.scrollLeft >= max - 2;
+            };
+            const click = (e) => {
+              const button = e.target.closest('[data-crt-dir]');
+              if (!button || !this.contains(button)) return;
+              const items = track.children;
+              if (!items.length) return;
+              const step = items.length > 1 ? Math.abs(items[1].offsetLeft - items[0].offsetLeft) : items[0].getBoundingClientRect().width;
+              track.scrollBy({left: Number(button.dataset.crtDir) * step, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+            };
+            this.addEventListener('click', click);
+            track.addEventListener('scroll', update, {passive:true});
+            window.addEventListener('resize', update);
+            const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
+            if (observer) observer.observe(track);
+            update();
+            this._cleanup = () => {
+              this.removeEventListener('click', click);
+              track.removeEventListener('scroll', update);
+              window.removeEventListener('resize', update);
+              if (observer) observer.disconnect();
+            };
+          });
+        }
+        disconnectedCallback() {
+          if (this._initFrame) { cancelAnimationFrame(this._initFrame); this._initFrame = null; }
+          if (this._cleanup) { this._cleanup(); this._cleanup = null; }
+        }
+      });
+    }
+  </script>
+{%- elsif request.design_mode -%}
+  <p style="margin:16px;padding:12px;border:2px dashed currentColor;border-radius:12px">Selecciona una colección que contenga rutinas o kits con el metacampo custom.routine_products.</p>
 {%- endif -%}
 
 {% schema %}
@@ -103,15 +588,26 @@
   "tag": "section",
   "class": "sl-campana-rutinas-section",
   "settings": [
-    { "type": "paragraph", "content": "Muestra las rutinas y kits de la colección. \"Por separado\" es la suma real de sus productos y \"Ahorras\" es esa suma menos el precio." },
-    { "type": "text", "id": "ojo", "label": "Etiqueta superior", "default": "El regalo completo" },
-    { "type": "text", "id": "titulo", "label": "Título", "default": "Regala la rutina entera" },
-    { "type": "text", "id": "bajada", "label": "Bajada", "default": "Todo lo que necesita en una caja, y más barato que comprar cada producto por separado." },
+    { "type": "paragraph", "content": "Muestra las rutinas y kits. El ahorro se calcula a partir de los precios reales de sus productos mediante sl-bundle-sum." },
+    { "type": "collection", "id": "coleccion", "label": "Colección alternativa", "info": "Opcional. Si no eliges una, se usa la colección de la página." },
+    { "type": "text", "id": "ojo", "label": "Etiqueta superior", "default": "Regalos que cuidan" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "El regalo que sí van a usar." },
+    { "type": "text", "id": "bajada", "label": "Bajada", "default": "Descubre nuestros kits y rutinas de skincare para cada tipo de piel y necesidad." },
+    { "type": "range", "id": "maximo", "label": "Máximo de rutinas y kits", "min": 1, "max": 12, "step": 1, "default": 6 },
+    { "type": "checkbox", "id": "mostrar_beneficio", "label": "Mostrar beneficio de la rutina o kit", "default": true },
+    { "type": "checkbox", "id": "mostrar_ahorro", "label": "Mostrar ahorro real", "default": true },
+    { "type": "checkbox", "id": "mostrar_por_separado", "label": "Mostrar precio de productos por separado", "default": true },
     { "type": "text", "id": "texto_ahorras", "label": "Ahorro", "info": "Usa [ahorro].", "default": "Ahorras [ahorro]" },
     { "type": "text", "id": "texto_por_separado", "label": "Por separado", "info": "Usa [suma].", "default": "Por separado: [suma]" },
     { "type": "text", "id": "texto_boton", "label": "Botón", "default": "Ver qué incluye →" },
     { "type": "text", "id": "texto_agotado", "label": "Texto agotado", "default": "Agotado" },
-    { "type": "range", "id": "maximo", "label": "Máximo de rutinas y kits", "min": 1, "max": 12, "step": 1, "default": 6 }
+    { "type": "text", "id": "texto_desliza", "label": "Indicación de carrusel", "default": "Desliza para ver más" },
+    { "type": "header", "content": "Tarjeta final · Quiz" },
+    { "type": "checkbox", "id": "mostrar_quiz", "label": "Mostrar tarjeta del quiz", "default": true },
+    { "type": "text", "id": "quiz_titulo", "label": "Título de la tarjeta", "default": "¿No sabes qué regalar?" },
+    { "type": "textarea", "id": "quiz_bajada", "label": "Bajada de la tarjeta", "default": "Te ayudamos a encontrar la rutina ideal según su tipo de piel y necesidades." },
+    { "type": "text", "id": "quiz_boton", "label": "Texto del botón", "default": "Hacer el quiz" },
+    { "type": "url", "id": "quiz_url", "label": "Destino del quiz", "info": "Si queda vacío, se utiliza la página Quiz de piel v2 (o Quiz de piel si la primera no existe)." }
   ],
   "presets": [{ "name": "Campaña · Rutinas" }]
 }
