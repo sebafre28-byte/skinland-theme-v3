@@ -1,5 +1,5 @@
 {%- comment -%}
-  Skinland · Campaña Rutinas y Kits V5
+  Skinland · Campaña Rutinas y Kits V6 — compacta
   Conserva los snippets de disponibilidad, campaña, ahorro y color.
   Todas las rutinas y kits por defecto; orden configurable y quiz intercalado.
 {%- endcomment -%}
@@ -409,6 +409,121 @@
     }
     @media (prefers-reduced-motion: reduce) {
       #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__lista { scroll-behavior: auto; }
+    }
+  
+    /* V6 — Compactar cabecera y tarjetas sin reducir la fotografía. */
+    #shopify-section-{{ section.id }} .sl-crt-v2 .sl-cr__bloque {
+      display: block;
+      gap: 0;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2 .sl-cr__ojo {
+      display: inline-flex;
+      align-items: center;
+      margin: 0;
+      line-height: 1.15;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2 .sl-h2 {
+      margin: 10px 0 0;
+      padding: 0;
+      line-height: 1.08;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2 .sl-cr__pregunta {
+      margin: 7px 0 0;
+      padding: 0;
+      line-height: 1.32;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2__nav {
+      margin: 8px 0 0;
+      padding: 0;
+      min-height: 0;
+    }
+    #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__lista {
+      margin: 12px 0 0;
+    }
+    @media screen and (max-width: 749px) {
+      #shopify-section-{{ section.id }} .sl-crt-v2 .sl-cr__bloque {
+        padding-top: 16px;
+        padding-bottom: 18px;
+      }
+      #shopify-section-{{ section.id }} .sl-crt-v2 .sl-cr__ojo {
+        font-size: 10px;
+        padding: 5px 9px;
+      }
+      #shopify-section-{{ section.id }} .sl-crt-v2 .sl-h2 {
+        font-size: clamp(24px, 6.5vw, 29px);
+        letter-spacing: -.035em;
+        margin: 9px 0 0;
+        line-height: 1.08;
+        text-wrap: initial;
+      }
+      #shopify-section-{{ section.id }} .sl-crt-v2 .sl-cr__pregunta {
+        font-size: 14px;
+        margin: 7px 0 0;
+        line-height: 1.32;
+      }
+      #shopify-section-{{ section.id }} .sl-crt-v2__nav {
+        margin: 8px 0 0;
+        min-height: 0;
+      }
+      #shopify-section-{{ section.id }} .sl-crt-v2__hint {
+        display: inline-flex;
+        font-size: 11px;
+      }
+      #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__lista {
+        margin: 9px 0 0;
+        align-items: flex-start;
+      }
+      #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__lista > li {
+        align-self: flex-start;
+        height: auto;
+        min-height: 0;
+      }
+      #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__kit,
+      #shopify-section-{{ section.id }} .sl-crt-v2__quiz {
+        flex: 0 0 100%;
+        height: auto;
+        min-height: 0;
+      }
+      #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__info {
+        flex: 0 0 auto;
+        padding: 10px 11px 11px;
+        gap: 5px;
+        min-height: 0;
+        height: auto;
+      }
+      #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__info .sl-h3 {
+        font-size: 18px;
+        line-height: 1.13;
+        margin: 0;
+        min-height: 0;
+      }
+      #shopify-section-{{ section.id }} .sl-crt-v2__beneficio {
+        font-size: 12px;
+        line-height: 1.28;
+        -webkit-line-clamp: 2;
+        margin: 0;
+      }
+      #shopify-section-{{ section.id }} .sl-crt-v2__precios {
+        gap: 3px;
+        padding: 3px 0 0;
+      }
+      #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__monto {
+        font-size: 24px;
+      }
+      #shopify-section-{{ section.id }} .sl-crt-v2__acciones {
+        margin-top: 2px;
+        padding-top: 2px;
+        gap: 5px;
+      }
+      #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__boton {
+        min-height: 44px;
+        padding: 8px 10px;
+      }
+      #shopify-section-{{ section.id }} .sl-crt-v2__quiz {
+        min-height: 290px;
+        padding: 18px;
+        gap: 12px;
+      }
     }
   {% endstyle %}
   <sl-rutinas-carousel-v5 class="sl-scope sl-crt sl-crt-v2" style="display:block" aria-labelledby="sl-crt-title-{{ section.id }}" data-order="{{ section.settings.orden_productos | default: 'precio_asc' | escape }}" data-quiz-position="{{ section.settings.quiz_posicion | default: 3 }}" data-product-count="{{ hay }}">
