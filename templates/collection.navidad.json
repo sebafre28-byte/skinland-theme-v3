@@ -122,9 +122,9 @@
     "rutinas": {
       "type": "sl-campana-rutinas",
       "settings": {
-        "ojo": "El regalo completo",
-        "titulo": "Regala la rutina entera",
-        "bajada": "Todo lo que necesita en una caja, y más barato que comprar cada producto por separado.",
+        "ojo": "REGALOS QUE CUIDAN",
+        "titulo": "El regalo que sí van a usar.",
+        "bajada": "Descubre nuestros kits y rutinas de skincare para cada tipo de piel y necesidad.",
         "texto_ahorras": "Ahorras [ahorro]",
         "texto_por_separado": "Por separado: [suma]",
         "texto_boton": "Ver qué incluye →",
