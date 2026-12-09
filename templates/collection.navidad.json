@@ -122,14 +122,24 @@
     "rutinas": {
       "type": "sl-campana-rutinas",
       "settings": {
+        "coleccion": "",
         "ojo": "REGALOS QUE CUIDAN",
         "titulo": "El regalo que sí van a usar.",
         "bajada": "Descubre nuestros kits y rutinas de skincare para cada tipo de piel y necesidad.",
+        "maximo": 12,
+        "mostrar_beneficio": true,
+        "mostrar_ahorro": true,
+        "mostrar_por_separado": true,
         "texto_ahorras": "Ahorras [ahorro]",
         "texto_por_separado": "Por separado: [suma]",
         "texto_boton": "Ver qué incluye →",
         "texto_agotado": "Agotado",
-        "maximo": 8
+        "texto_desliza": "",
+        "mostrar_quiz": true,
+        "quiz_titulo": "¿No sabes qué regalar?",
+        "quiz_bajada": "Te ayudamos a encontrar la rutina ideal según su tipo de piel y necesidades.",
+        "quiz_boton": "Hacer el quiz",
+        "quiz_url": ""
       }
     },
     "regalos": {
