@@ -5,50 +5,211 @@
   assign mostradas = 0
 -%}
 
+{% style %}
+  #shopify-section-{{ section.id }} .sl-fav {
+    --fav-ink: #17261F;
+    --fav-lime: #DDF879;
+    --fav-cream: #F0ECE6;
+    --fav-pink: #FFA3C8;
+    --fav-gap: 16px;
+  }
+  #shopify-section-{{ section.id }} .sl-fav__pista {
+    display: flex; flex-wrap: nowrap; align-items: stretch;
+    gap: var(--fav-gap); width: 100%; margin: 0; padding: 0 6px 10px 0;
+    list-style: none; overflow-x: auto; scroll-snap-type: x mandatory;
+    scroll-behavior: smooth; scrollbar-width: thin; box-sizing: border-box;
+  }
+  #shopify-section-{{ section.id }} .sl-fav__item {
+    display: flex; flex: 0 0 calc((100% - 48px) / 4); width: auto;
+    min-width: 0; max-width: none; scroll-snap-align: start; box-sizing: border-box;
+  }
+  #shopify-section-{{ section.id }} .sl-fav__card {
+    display: flex; flex: 1; flex-direction: column; width: 100%; min-width: 0;
+    height: auto; padding: 14px; gap: 12px; box-sizing: border-box;
+    background: #fff; border: 2px solid var(--fav-ink); border-radius: 22px;
+    box-shadow: 5px 5px 0 var(--fav-ink); overflow: hidden;
+  }
+  #shopify-section-{{ section.id }} .sl-fav__enlace {
+    display: flex; flex-direction: column; flex: 1; gap: 6px; min-width: 0;
+    color: var(--fav-ink); text-decoration: none;
+  }
+  #shopify-section-{{ section.id }} .sl-fav__foto {
+    display: block; position: relative; width: 100%; height: auto; aspect-ratio: 1 / 1;
+    margin: 0 0 5px; border-radius: 15px; background: var(--fav-cream); overflow: hidden;
+  }
+  #shopify-section-{{ section.id }} .sl-fav__foto img {
+    display: block; width: 100%; height: 100%; object-fit: contain; box-sizing: border-box;
+  }
+  #shopify-section-{{ section.id }} .sl-fav__chip {
+    position: absolute; z-index: 2; top: 8px; left: 8px; right: auto; bottom: auto;
+    display: inline-flex; align-items: center; width: max-content;
+    max-width: calc(100% - 16px); padding: 5px 9px; box-sizing: border-box;
+    background: var(--fav-lime); color: var(--fav-ink); border: 2px solid var(--fav-ink);
+    border-radius: 999px; font-size: 11px; font-weight: 750; line-height: 1.2;
+  }
+  #shopify-section-{{ section.id }} .sl-fav__chip--oferta { background: var(--fav-pink); }
+  #shopify-section-{{ section.id }} .sl-fav__marca {
+    display: block; margin: 0; color: #65736A; font-size: 11px; font-weight: 650;
+    line-height: 1.25; letter-spacing: .045em; text-transform: uppercase;
+  }
+  #shopify-section-{{ section.id }} .sl-fav__nombre {
+    display: -webkit-box; margin: 0; min-height: 2.5em; color: var(--fav-ink);
+    font-size: clamp(15px, 1.4vw, 19px); font-weight: 750; line-height: 1.25;
+    letter-spacing: -.025em; overflow: hidden; overflow-wrap: anywhere;
+    -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  }
+  #shopify-section-{{ section.id }} .sl-fav__beneficio {
+    display: -webkit-box; margin: 0; min-height: 2.8em; color: #56645B;
+    font-size: 13px; line-height: 1.4; font-weight: 400; overflow: hidden;
+    overflow-wrap: anywhere; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  }
+  #shopify-section-{{ section.id }} .sl-fav__pie {
+    display: flex; flex-direction: column; align-items: stretch; gap: 10px;
+    margin-top: auto; width: 100%; min-width: 0;
+  }
+  #shopify-section-{{ section.id }} .sl-fav__precio {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+    margin: 0; width: 100%; min-width: 0;
+  }
+  #shopify-section-{{ section.id }} .sl-fav__precio-linea {
+    display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; row-gap: 3px; width: 100%;
+  }
+  #shopify-section-{{ section.id }} .sl-fav__precio-actual {
+    display: block; color: var(--fav-ink); font-size: clamp(21px, 2vw, 27px);
+    font-weight: 800; line-height: 1.15; letter-spacing: -.035em; white-space: nowrap;
+  }
+  #shopify-section-{{ section.id }} .sl-fav__antes {
+    display: inline-block; margin: 0; padding: 0; background: transparent; border: 0;
+    border-radius: 0; color: #65736A; font-size: 12px; font-weight: 500;
+    line-height: 1.3; text-decoration: none; white-space: nowrap;
+  }
+  #shopify-section-{{ section.id }} .sl-fav__antes s { text-decoration: line-through; }
+  #shopify-section-{{ section.id }} .sl-fav__ahorro {
+    display: block; margin: 0; color: #35784C; font-size: 12px; font-weight: 700; line-height: 1.3;
+  }
+  #shopify-section-{{ section.id }} .sl-fav__form,
+  #shopify-section-{{ section.id }} .sl-fav__form .form {
+    display: block; width: 100%; min-width: 0; margin: 0;
+  }
+  #shopify-section-{{ section.id }} .sl-fav__pie .sl-fav__boton {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    gap: 6px; width: 100%; max-width: none; min-height: 46px; height: auto;
+    margin: 0; padding: 10px 7px; box-sizing: border-box; background: var(--fav-ink);
+    color: var(--fav-lime); border: 2px solid var(--fav-ink); border-radius: 12px;
+    font-family: inherit; font-size: 13px; font-weight: 750; line-height: 1.25;
+    text-align: center; text-decoration: none; white-space: normal; cursor: pointer;
+  }
+  #shopify-section-{{ section.id }} .sl-fav__boton:disabled { opacity: .5; cursor: not-allowed; }
+  #shopify-section-{{ section.id }} .sl-fav__boton:focus-visible,
+  #shopify-section-{{ section.id }} .sl-fav__enlace:focus-visible {
+    outline: 2px solid var(--fav-ink); outline-offset: -2px;
+  }
+  @media (hover: hover) {
+    #shopify-section-{{ section.id }} .sl-fav__boton:hover:not(:disabled) {
+      background: var(--fav-lime); color: var(--fav-ink);
+    }
+  }
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    #shopify-section-{{ section.id }} .sl-fav__item { flex-basis: calc((100% - 32px) / 3); }
+    #shopify-section-{{ section.id }} .sl-fav__card { padding: 12px; border-radius: 19px; }
+  }
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} .sl-fav { --fav-gap: 12px; }
+    #shopify-section-{{ section.id }} .sl-fav__item { flex-basis: calc((100% - 12px) / 2); }
+    #shopify-section-{{ section.id }} .sl-fav__card { gap: 9px; padding: 9px; border-radius: 17px; box-shadow: 4px 4px 0 var(--fav-ink); }
+    #shopify-section-{{ section.id }} .sl-fav__enlace { gap: 5px; }
+    #shopify-section-{{ section.id }} .sl-fav__foto { margin-bottom: 4px; border-radius: 11px; }
+    #shopify-section-{{ section.id }} .sl-fav__chip { top: 5px; left: 5px; max-width: calc(100% - 10px); padding: 4px 6px; font-size: 10px; }
+    #shopify-section-{{ section.id }} .sl-fav__marca { font-size: 10px; }
+    #shopify-section-{{ section.id }} .sl-fav__nombre { font-size: 14px; }
+    #shopify-section-{{ section.id }} .sl-fav__beneficio { min-height: 3.9em; font-size: 12px; line-height: 1.3; -webkit-line-clamp: 3; }
+    #shopify-section-{{ section.id }} .sl-fav__pie { gap: 8px; }
+    #shopify-section-{{ section.id }} .sl-fav__precio-linea { flex-direction: column; align-items: flex-start; gap: 3px; }
+    #shopify-section-{{ section.id }} .sl-fav__precio-actual { font-size: 21px; }
+    #shopify-section-{{ section.id }} .sl-fav__antes,
+    #shopify-section-{{ section.id }} .sl-fav__ahorro { font-size: 11px; }
+    #shopify-section-{{ section.id }} .sl-fav__pie .sl-fav__boton { min-height: 44px; padding: 9px 5px; font-size: 12px; border-radius: 10px; }
+  }
+  @media screen and (max-width: 359px) {
+    #shopify-section-{{ section.id }} .sl-fav__item { flex-basis: 65%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #shopify-section-{{ section.id }} .sl-fav__pista { scroll-behavior: auto; }
+  }
+{% endstyle %}
+
 {%- capture tarjetas -%}
   {%- if col != blank -%}
     {%- for p in col.products -%}
+      {%- if mostradas >= section.settings.maximo -%}{%- break -%}{%- endif -%}
       {%- capture p_disp -%}{% render 'sl-disponible', producto: p %}{%- endcapture -%}
-      {%- if p_disp contains 'true' and mostradas < section.settings.maximo -%}
-        {%- assign mostradas = mostradas | plus: 1 -%}
-        {%- assign v = p.selected_or_first_available_variant -%}
-        {%- assign nombre = p.metafields.custom.nombre_corto.value | default: p.title -%}
-        {%- assign oferta = false -%}
-        {%- if v.compare_at_price > v.price -%}
-          {%- assign oferta = true -%}
-          {%- assign dif = v.compare_at_price | minus: v.price -%}
-          {%- assign pct = dif | times: 100.0 | divided_by: v.compare_at_price | round -%}
-        {%- endif -%}
-        {%- assign form_id = 'sl-fav-' | append: section.id | append: '-' | append: p.id -%}
+      {%- if p_disp contains 'true' -%}
+        {%- liquid
+          assign mostradas = mostradas | plus: 1
+          assign v = p.selected_or_first_available_variant
+          assign mf = p.metafields.custom
+          assign nombre = mf.nombre_corto.value | default: p.title
+          assign beneficio = mf.beneficio_corto.value | strip
+          if beneficio == blank
+            assign beneficio = mf.routine_subtitle.value | strip
+          endif
+          if beneficio == blank
+            assign beneficio = mf.beneficios_clave.value | first | strip
+          endif
+          if beneficio == blank
+            assign beneficio = mf.copy_corto.value | strip_html | strip_newlines | strip
+          endif
+          assign beneficio = beneficio | strip_html | strip_newlines | strip | truncatewords: 22
+          assign oferta = false
+          assign dif = 0
+          assign pct = 0
+          if v.compare_at_price != blank and v.compare_at_price > v.price
+            assign oferta = true
+            assign dif = v.compare_at_price | minus: v.price
+            assign pct = dif | times: 100.0 | divided_by: v.compare_at_price | round
+          endif
+          assign form_id = 'sl-fav-' | append: section.id | append: '-' | append: p.id
+          assign imagen_alt = p.featured_image.alt | default: p.title
+        -%}
         <li class="sl-fav__item">
           <article class="sl-fav__card">
             <a class="sl-fav__enlace" href="{{ p.url }}">
               <span class="sl-fav__foto">
                 {%- if oferta -%}
-                  <span class="sl-fav__chip sl-fav__chip--oferta">{{ section.settings.texto_oferta | replace: '[porcentaje]', pct }}</span>
+                  <span class="sl-fav__chip sl-fav__chip--oferta">{{ section.settings.texto_oferta | replace: '[porcentaje]', pct | escape }}</span>
                 {%- elsif section.settings.texto_destacado != blank -%}
-                  <span class="sl-fav__chip">{{ section.settings.texto_destacado }}</span>
+                  <span class="sl-fav__chip">{{ section.settings.texto_destacado | escape }}</span>
                 {%- endif -%}
                 {%- if p.featured_image -%}
-                  {{ p.featured_image | image_url: width: 480 | image_tag: loading: 'lazy', widths: '240, 360, 480', sizes: '(min-width: 990px) 240px, 60vw', alt: p.featured_image.alt | default: p.title }}
+                  {{ p.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '160, 240, 360, 480, 600', sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw', alt: imagen_alt }}
                 {%- endif -%}
               </span>
-              {%- if p.vendor != blank -%}<span class="sl-fav__marca">{{ p.vendor }}</span>{%- endif -%}
-              <h3 class="sl-fav__nombre">{{ nombre }}</h3>
+              {%- if p.vendor != blank -%}<span class="sl-fav__marca">{{ p.vendor | escape }}</span>{%- endif -%}
+              <h3 class="sl-fav__nombre">{{ nombre | escape }}</h3>
+              {%- if section.settings.mostrar_beneficio and beneficio != blank -%}
+                <p class="sl-fav__beneficio">{{ beneficio | escape }}</p>
+              {%- endif -%}
             </a>
             <div class="sl-fav__pie">
-              <p class="sl-fav__precio">
-                <strong>{{ v.price | money_without_trailing_zeros }}</strong>
-                {%- if oferta -%}<s class="sl-fav__antes"><span>{{ section.settings.texto_antes }}</span> {{ v.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}
-              </p>
+              <div class="sl-fav__precio">
+                <div class="sl-fav__precio-linea">
+                  <strong class="sl-fav__precio-actual">{{ v.price | money_without_trailing_zeros }}</strong>
+                  {%- if oferta -%}
+                    <span class="sl-fav__antes">{{ section.settings.texto_antes | escape }} <s>{{ v.compare_at_price | money_without_trailing_zeros }}</s></span>
+                  {%- endif -%}
+                </div>
+                {%- if oferta and section.settings.mostrar_ahorro -%}
+                  <span class="sl-fav__ahorro">{{ section.settings.texto_ahorro | escape }} {{ dif | money_without_trailing_zeros }}</span>
+                {%- endif -%}
+              </div>
               {%- if p.variants.size > 1 -%}
-                <a class="sl-fav__boton" href="{{ p.url }}">{{ section.settings.texto_ver }}</a>
+                <a class="sl-fav__boton" href="{{ p.url }}">{{ section.settings.texto_ver | escape }}</a>
               {%- else -%}
                 <product-form class="sl-fav__form" data-hide-errors="true">
                   {%- form 'product', p, id: form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
                     <input type="hidden" name="id" value="{{ v.id }}" class="product-variant-id">
-                    <button type="submit" name="add" class="sl-fav__boton">
-                      <span>{{ section.settings.texto_agregar }}</span>
+                    <button type="submit" name="add" class="sl-fav__boton" {% unless v.available %}disabled{% endunless %}>
+                      <span>{% if v.available %}{{ section.settings.texto_agregar | escape }}{% else %}{{ section.settings.texto_agotado | escape }}{% endif %}</span>
                       {%- render 'loading-spinner' -%}
                     </button>
                   {%- endform -%}
@@ -67,9 +228,9 @@
     <div class="sl-fav__in">
       <div class="sl-fav__cab">
         <div class="sl-fav__intro">
-          {%- if section.settings.eyebrow != blank -%}<span class="sl-fav__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
-          <h2 class="sl-h2" id="sl-fav-{{ section.id }}">{{ section.settings.titulo }}</h2>
-          {%- if section.settings.bajada != blank -%}<p class="sl-fav__bajada">{{ section.settings.bajada }}</p>{%- endif -%}
+          {%- if section.settings.eyebrow != blank -%}<span class="sl-fav__eyebrow">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
+          <h2 class="sl-h2" id="sl-fav-{{ section.id }}">{{ section.settings.titulo | escape }}</h2>
+          {%- if section.settings.bajada != blank -%}<p class="sl-fav__bajada">{{ section.settings.bajada | escape }}</p>{%- endif -%}
         </div>
         <div class="sl-fav__flechas">
           <button type="button" class="sl-fav__flecha" data-dir="-1" aria-label="{{ section.settings.texto_anterior | escape }}">←</button>
@@ -82,7 +243,7 @@
   <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'sl-favoritos.js' | asset_url }}" defer="defer"></script>
 {%- elsif request.design_mode -%}
-  <p class="sl-scope" style="margin:16px;padding:12px 16px;border:2px dashed currentColor;border-radius:14px;font-size:13px">{{ section.settings.aviso_editor }}</p>
+  <p class="sl-scope" style="margin:16px;padding:12px 16px;border:2px dashed currentColor;border-radius:14px;font-size:13px">{{ section.settings.aviso_editor | escape }}</p>
 {%- endif -%}
 
 {% schema %}
@@ -90,19 +251,26 @@
   "name": "Skinland · Favoritos",
   "tag": "div",
   "settings": [
-    { "type": "collection", "id": "coleccion", "label": "Colección de favoritos", "info": "Productos y orden vienen de la colección. Si queda vacía, la sección se oculta." },
+    { "type": "collection", "id": "coleccion", "label": "Colección de favoritos", "info": "Productos y orden vienen de la colección." },
     { "type": "range", "id": "maximo", "label": "Máximo de productos", "min": 2, "max": 12, "step": 1, "default": 8 },
+    { "type": "header", "content": "Textos de la sección" },
     { "type": "text", "id": "eyebrow", "label": "Etiqueta superior", "default": "Destacados" },
     { "type": "text", "id": "titulo", "label": "Título", "default": "Favoritos de Skinland" },
     { "type": "text", "id": "bajada", "label": "Bajada", "info": "Opcional.", "default": "Selección del equipo, con ofertas vigentes." },
+    { "type": "header", "content": "Información de las tarjetas" },
+    { "type": "checkbox", "id": "mostrar_beneficio", "label": "Mostrar beneficio corto", "info": "Utiliza metacampos existentes del producto.", "default": true },
     { "type": "text", "id": "texto_destacado", "label": "Etiqueta de producto destacado", "default": "Destacado" },
-    { "type": "text", "id": "texto_oferta", "label": "Etiqueta de oferta", "info": "Se muestra solo si Shopify tiene precio anterior mayor al actual. Usa [porcentaje].", "default": "Oferta −[porcentaje]%" },
+    { "type": "text", "id": "texto_oferta", "label": "Etiqueta de oferta", "info": "Usa [porcentaje] para mostrar el descuento.", "default": "−[porcentaje]% OFF" },
     { "type": "text", "id": "texto_antes", "label": "Palabra junto al precio tachado", "default": "Antes" },
-    { "type": "text", "id": "texto_agregar", "label": "Botón agregar", "default": "Agregar" },
+    { "type": "checkbox", "id": "mostrar_ahorro", "label": "Mostrar ahorro en pesos", "default": true },
+    { "type": "text", "id": "texto_ahorro", "label": "Texto del ahorro", "default": "Ahorras" },
+    { "type": "header", "content": "Botones" },
+    { "type": "text", "id": "texto_agregar", "label": "Botón agregar", "default": "Agregar +" },
     { "type": "text", "id": "texto_ver", "label": "Botón si tiene varias versiones", "default": "Ver opciones" },
+    { "type": "text", "id": "texto_agotado", "label": "Botón de producto agotado", "default": "Agotado" },
     { "type": "text", "id": "texto_anterior", "label": "Flecha anterior (accesibilidad)", "default": "Anterior" },
     { "type": "text", "id": "texto_siguiente", "label": "Flecha siguiente (accesibilidad)", "default": "Siguiente" },
-    { "type": "text", "id": "aviso_editor", "label": "Aviso en el editor", "info": "Solo se ve en el editor de temas, cuando no hay productos disponibles.", "default": "Esta sección se oculta: elige una colección con productos disponibles." }
+    { "type": "text", "id": "aviso_editor", "label": "Aviso en el editor", "info": "Solo se ve en el editor cuando no hay productos disponibles.", "default": "Esta sección se oculta: elige una colección con productos disponibles." }
   ],
   "presets": [{ "name": "Skinland · Favoritos" }]
 }
