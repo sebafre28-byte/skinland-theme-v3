@@ -119,6 +119,19 @@
         "padding_bottom": 12
       }
     },
+    "rutinas": {
+      "type": "sl-campana-rutinas",
+      "settings": {
+        "ojo": "El regalo completo",
+        "titulo": "Regala la rutina entera",
+        "bajada": "Todo lo que necesita en una caja, y más barato que comprar cada producto por separado.",
+        "texto_ahorras": "Ahorras [ahorro]",
+        "texto_por_separado": "Por separado: [suma]",
+        "texto_boton": "Ver qué incluye →",
+        "texto_agotado": "Agotado",
+        "maximo": 8
+      }
+    },
     "regalos": {
       "type": "sl-campana-regalos",
       "blocks": {
@@ -238,19 +251,6 @@
         "texto_ver": "Ver opciones"
       }
     },
-    "rutinas": {
-      "type": "sl-campana-rutinas",
-      "settings": {
-        "ojo": "El regalo completo",
-        "titulo": "Regala la rutina entera",
-        "bajada": "Todo lo que necesita en una caja, y más barato que comprar cada producto por separado.",
-        "texto_ahorras": "Ahorras [ahorro]",
-        "texto_por_separado": "Por separado: [suma]",
-        "texto_boton": "Ver qué incluye →",
-        "texto_agotado": "Agotado",
-        "maximo": 6
-      }
-    },
     "despacho": {
       "type": "sl-campana-despacho",
       "blocks": {
@@ -304,8 +304,8 @@
     "hero",
     "sl_favoritos_J6QUKH",
     "rich_text_MPt96K",
-    "regalos",
     "rutinas",
+    "regalos",
     "despacho",
     "bases"
   ]
