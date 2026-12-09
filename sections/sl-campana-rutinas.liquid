@@ -1,44 +1,23 @@
 {%- comment -%}
-  Skinland · Campaña Rutinas y Kits V4
+  Skinland · Campaña Rutinas y Kits V5
   Conserva los snippets de disponibilidad, campaña, ahorro y color.
   Todas las rutinas y kits por defecto; orden configurable y quiz intercalado.
 {%- endcomment -%}
 {%- liquid
-  assign col = section.settings.coleccion | default: collection
-  if section.settings.mostrar_todos
-    assign col_rutinas = collections['rutinas']
-    assign col_kits = collections['kits']
-    if col_rutinas != blank and col_kits != blank
-      assign productos = col_rutinas.products | concat: col_kits.products
-    elsif col_rutinas != blank
-      assign productos = col_rutinas.products
-    elsif col_kits != blank
-      assign productos = col_kits.products
-    endif
-    if productos == blank
-      assign productos = col.products
-    endif
-  else
-    assign productos = col.products
-  endif
-  case section.settings.orden_productos
-    when 'precio_desc'
-      assign productos = productos | sort: 'price' | reverse
-    when 'coleccion'
-      assign productos = productos
-    else
-      assign productos = productos | sort: 'price'
-  endcase
+  assign source_handles = 'rutinas|kits' | split: '|'
   assign hay = 0
   assign ids_contados = '|'
-  for p in productos
-    if p.metafields.custom.routine_products.value != blank
-      assign id_token = p.id | prepend: '|' | append: '|'
-      unless ids_contados contains id_token
-        assign hay = hay | plus: 1
-        assign ids_contados = ids_contados | append: p.id | append: '|'
-      endunless
-    endif
+  for source_handle in source_handles
+    assign source_collection = collections[source_handle]
+    for p in source_collection.products limit: 50
+      if p.metafields.custom.routine_products.value != blank
+        assign id_token = p.id | prepend: '|' | append: '|'
+        unless ids_contados contains id_token
+          assign hay = hay | plus: 1
+          assign ids_contados = ids_contados | append: p.id | append: '|'
+        endunless
+      endif
+    endfor
   endfor
   assign quiz_url = section.settings.quiz_url
   if quiz_url == blank
@@ -139,7 +118,7 @@
     }
     #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__lista::-webkit-scrollbar { display: none; }
     #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__lista > li {
-      display: flex;
+      display: flex !important;
       flex: 0 0 calc((100% - 2 * var(--crt-gap)) / 3);
       width: auto;
       min-width: 0;
@@ -432,7 +411,7 @@
       #shopify-section-{{ section.id }} .sl-crt-v2 .sl-crt__lista { scroll-behavior: auto; }
     }
   {% endstyle %}
-  <sl-rutinas-carousel class="sl-scope sl-crt sl-crt-v2" style="display:block" aria-labelledby="sl-crt-title-{{ section.id }}">
+  <sl-rutinas-carousel-v5 class="sl-scope sl-crt sl-crt-v2" style="display:block" aria-labelledby="sl-crt-title-{{ section.id }}" data-order="{{ section.settings.orden_productos | default: 'precio_asc' | escape }}" data-quiz-position="{{ section.settings.quiz_posicion | default: 3 }}" data-product-count="{{ hay }}">
     <div class="sl-container sl-cr__bloque">
       {%- if section.settings.ojo != blank -%}<span class="sl-cr__ojo sl-cr__ojo--durazno">{{ section.settings.ojo | escape }}</span>{%- endif -%}
       <h2 class="sl-h2" id="sl-crt-title-{{ section.id }}">{{ section.settings.titulo | escape }}</h2>
@@ -444,10 +423,13 @@
           <button type="button" class="sl-crt-v2__arrow" data-crt-dir="1" aria-label="Siguiente" aria-controls="sl-crt-list-{{ section.id }}">→</button>
         </div>
       {%- endif -%}
+      {%- if request.design_mode -%}
+        <p style="font-size:12px;margin:8px 0;">Vista del editor: {{ hay }} rutinas y kits + {% if quiz_visible %}1 quiz{% else %}0 quiz{% endif %}. Fuentes: Rutinas y Kits.</p>
+      {%- endif -%}
       <ul class="sl-crt__lista" id="sl-crt-list-{{ section.id }}" role="list" tabindex="0" aria-label="{{ section.settings.titulo | escape }}" data-crt-track>
         {%- capture tarjeta_quiz -%}
         {%- if quiz_visible -%}
-          <li>
+          <li data-crt-quiz>
             <a class="sl-crt-v2__quiz" href="{{ quiz_url | escape }}">
               <span class="sl-crt-v2__quiz-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2zM19 15v6m-3-3h6M5 2v4M3 4h4"/></svg>
@@ -464,7 +446,9 @@
         {%- assign quiz_posicion = section.settings.quiz_posicion | default: 3 -%}
         {%- assign ids_mostrados = '|' -%}
         {%- for pasada in (1..2) -%}
-          {%- for p in productos -%}
+          {%- for source_handle in source_handles -%}
+            {%- assign source_collection = collections[source_handle] -%}
+            {%- for p in source_collection.products limit: 50 -%}
             {%- if p.metafields.custom.routine_products.value == blank -%}{%- continue -%}{%- endif -%}
             {%- liquid
               capture k_disp_raw
@@ -523,7 +507,7 @@
               assign k_ahorro_t = k_ahorro | money_without_trailing_zeros
               assign k_suma_t = k_suma | money_without_trailing_zeros
             -%}
-            <li>
+            <li data-crt-product="{{ p.id }}" data-crt-price="{{ k_v.price }}" data-crt-available="{% if k_disp %}1{% else %}0{% endif %}">
               <article class="sl-crt__kit" data-sl-color="{{ k_color | escape }}">
                 <a class="sl-crt__foto" href="{{ p.url }}" tabindex="-1" aria-hidden="true">
                   {%- if p.featured_image -%}
@@ -563,6 +547,7 @@
               {{ tarjeta_quiz }}
               {%- assign quiz_insertado = true -%}
             {%- endif -%}
+            {%- endfor -%}
           {%- endfor -%}
         {%- endfor -%}
         {%- if quiz_visible and quiz_insertado == false -%}
@@ -570,10 +555,10 @@
         {%- endif -%}
       </ul>
     </div>
-  </sl-rutinas-carousel>
+  </sl-rutinas-carousel-v5>
   <script>
-    if (!customElements.get('sl-rutinas-carousel')) {
-      customElements.define('sl-rutinas-carousel', class extends HTMLElement {
+    if (!customElements.get('sl-rutinas-carousel-v5')) {
+      customElements.define('sl-rutinas-carousel-v5', class extends HTMLElement {
         connectedCallback() {
           if (this._initFrame || this._cleanup) return;
           this._initFrame = requestAnimationFrame(() => {
@@ -584,6 +569,21 @@
             const next = this.querySelector('[data-crt-dir="1"]');
             const nav = this.querySelector('[data-crt-nav]');
             if (!track) return;
+            const cards = Array.from(track.querySelectorAll(':scope > [data-crt-product]'));
+            const quiz = track.querySelector(':scope > [data-crt-quiz]');
+            const order = this.dataset.order;
+            const sorted = cards.map((card, index) => ({card, index})).sort((a, b) => {
+              const stock = Number(b.card.dataset.crtAvailable) - Number(a.card.dataset.crtAvailable);
+              if (stock) return stock;
+              if (order === 'precio_asc' || order === 'precio_desc') {
+                const diff = Number(a.card.dataset.crtPrice) - Number(b.card.dataset.crtPrice);
+                if (diff) return order === 'precio_desc' ? -diff : diff;
+              }
+              return a.index - b.index;
+            }).map(item => item.card);
+            const position = Math.min(sorted.length, Math.max(1, Number(this.dataset.quizPosition) || 3));
+            if (quiz) sorted.splice(position, 0, quiz);
+            sorted.forEach(card => track.appendChild(card));
             const update = () => {
               const max = Math.max(0, track.scrollWidth - track.clientWidth);
               const scrollable = max > 5;
@@ -622,7 +622,7 @@
     }
   </script>
 {%- elsif request.design_mode -%}
-  <p style="margin:16px;padding:12px;border:2px dashed currentColor;border-radius:12px">Selecciona una colección que contenga rutinas o kits con el metacampo custom.routine_products.</p>
+  <p style="margin:16px;padding:12px;border:2px dashed currentColor;border-radius:12px">No se encontraron productos visibles con custom.routine_products en las colecciones Rutinas y Kits. Comprueba que estén publicadas en Tienda online.</p>
 {%- endif -%}
 
 {% schema %}
@@ -631,29 +631,148 @@
   "tag": "section",
   "class": "sl-campana-rutinas-section",
   "settings": [
-    { "type": "paragraph", "content": "Muestra todas las rutinas y kits por defecto, sin límite manual. Disponibles primero, agotados al final. El ahorro se calcula mediante sl-bundle-sum." },
-    { "type": "checkbox", "id": "mostrar_todos", "label": "Mostrar todas las rutinas y kits", "default": true, "info": "Usa las colecciones Rutinas y Kits aunque el producto no pertenezca a la campaña." },
-    { "type": "collection", "id": "coleccion", "label": "Colección alternativa", "info": "Solo se usa al desactivar Mostrar todas las rutinas y kits. Si queda vacía, se usa la colección de la página." },
-    { "type": "select", "id": "orden_productos", "label": "Orden de las rutinas y kits", "options": [{ "value": "precio_asc", "label": "Precio: menor a mayor" }, { "value": "precio_desc", "label": "Precio: mayor a menor" }, { "value": "coleccion", "label": "Orden de las colecciones" }], "default": "precio_asc", "info": "Los productos disponibles siempre se muestran antes de los agotados. Se usa el precio mínimo de cada producto." },
-    { "type": "text", "id": "ojo", "label": "Etiqueta superior", "default": "Regalos que cuidan" },
-    { "type": "text", "id": "titulo", "label": "Título", "default": "El regalo que sí van a usar." },
-    { "type": "text", "id": "bajada", "label": "Bajada", "default": "Descubre nuestros kits y rutinas de skincare para cada tipo de piel y necesidad." },
-    { "type": "checkbox", "id": "mostrar_beneficio", "label": "Mostrar beneficio de la rutina o kit", "default": true },
-    { "type": "checkbox", "id": "mostrar_ahorro", "label": "Mostrar ahorro real", "default": true },
-    { "type": "checkbox", "id": "mostrar_por_separado", "label": "Mostrar precio de productos por separado", "default": true },
-    { "type": "text", "id": "texto_ahorras", "label": "Ahorro", "info": "Usa [ahorro].", "default": "Ahorras [ahorro]" },
-    { "type": "text", "id": "texto_por_separado", "label": "Por separado", "info": "Usa [suma].", "default": "Por separado: [suma]" },
-    { "type": "text", "id": "texto_boton", "label": "Botón", "default": "Ver qué incluye →" },
-    { "type": "text", "id": "texto_agotado", "label": "Texto agotado", "default": "Agotado" },
-    { "type": "text", "id": "texto_desliza", "label": "Indicación de carrusel", "default": "Desliza para ver más" },
-    { "type": "header", "content": "Tarjeta intercalada · Quiz" },
-    { "type": "checkbox", "id": "mostrar_quiz", "label": "Mostrar tarjeta del quiz", "default": true },
-    { "type": "range", "id": "quiz_posicion", "label": "Mostrar quiz después de N productos", "min": 1, "max": 12, "step": 1, "default": 3, "info": "Si hay menos productos, la tarjeta se muestra al final. No reemplaza ninguna rutina o kit." },
-    { "type": "text", "id": "quiz_titulo", "label": "Título de la tarjeta", "default": "¿No sabes qué regalar?" },
-    { "type": "textarea", "id": "quiz_bajada", "label": "Bajada de la tarjeta", "default": "Te ayudamos a encontrar la rutina ideal según su tipo de piel y necesidades." },
-    { "type": "text", "id": "quiz_boton", "label": "Texto del botón", "default": "Hacer el quiz" },
-    { "type": "url", "id": "quiz_url", "label": "Destino del quiz", "info": "Si queda vacío, se utiliza la página Quiz de piel v2 (o Quiz de piel si la primera no existe)." }
+    {
+      "type": "paragraph",
+      "content": "Muestra todos los productos visibles de las colecciones Rutinas y Kits, sin depender de la colección de la página. Disponibles primero, agotados al final."
+    },
+    {
+      "type": "select",
+      "id": "orden_productos",
+      "label": "Orden de las rutinas y kits",
+      "options": [
+        {
+          "value": "precio_asc",
+          "label": "Precio: menor a mayor"
+        },
+        {
+          "value": "precio_desc",
+          "label": "Precio: mayor a menor"
+        },
+        {
+          "value": "coleccion",
+          "label": "Orden de las colecciones"
+        }
+      ],
+      "default": "precio_asc",
+      "info": "Los disponibles siempre se muestran primero. El orden por precio usa el precio de la variante mostrada."
+    },
+    {
+      "type": "text",
+      "id": "ojo",
+      "label": "Etiqueta superior",
+      "default": "Regalos que cuidan"
+    },
+    {
+      "type": "text",
+      "id": "titulo",
+      "label": "Título",
+      "default": "El regalo que sí van a usar."
+    },
+    {
+      "type": "text",
+      "id": "bajada",
+      "label": "Bajada",
+      "default": "Descubre nuestros kits y rutinas de skincare para cada tipo de piel y necesidad."
+    },
+    {
+      "type": "checkbox",
+      "id": "mostrar_beneficio",
+      "label": "Mostrar beneficio de la rutina o kit",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "mostrar_ahorro",
+      "label": "Mostrar ahorro real",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "mostrar_por_separado",
+      "label": "Mostrar precio de productos por separado",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "texto_ahorras",
+      "label": "Ahorro",
+      "info": "Usa [ahorro].",
+      "default": "Ahorras [ahorro]"
+    },
+    {
+      "type": "text",
+      "id": "texto_por_separado",
+      "label": "Por separado",
+      "info": "Usa [suma].",
+      "default": "Por separado: [suma]"
+    },
+    {
+      "type": "text",
+      "id": "texto_boton",
+      "label": "Botón",
+      "default": "Ver qué incluye →"
+    },
+    {
+      "type": "text",
+      "id": "texto_agotado",
+      "label": "Texto agotado",
+      "default": "Agotado"
+    },
+    {
+      "type": "text",
+      "id": "texto_desliza",
+      "label": "Indicación de carrusel",
+      "default": "Desliza para ver más"
+    },
+    {
+      "type": "header",
+      "content": "Tarjeta intercalada · Quiz"
+    },
+    {
+      "type": "checkbox",
+      "id": "mostrar_quiz",
+      "label": "Mostrar tarjeta del quiz",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "quiz_posicion",
+      "label": "Mostrar quiz después de N productos",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 3,
+      "info": "Si hay menos productos, la tarjeta se muestra al final. No reemplaza ninguna rutina o kit."
+    },
+    {
+      "type": "text",
+      "id": "quiz_titulo",
+      "label": "Título de la tarjeta",
+      "default": "¿No sabes qué regalar?"
+    },
+    {
+      "type": "textarea",
+      "id": "quiz_bajada",
+      "label": "Bajada de la tarjeta",
+      "default": "Te ayudamos a encontrar la rutina ideal según su tipo de piel y necesidades."
+    },
+    {
+      "type": "text",
+      "id": "quiz_boton",
+      "label": "Texto del botón",
+      "default": "Hacer el quiz"
+    },
+    {
+      "type": "url",
+      "id": "quiz_url",
+      "label": "Destino del quiz",
+      "info": "Si queda vacío, se utiliza la página Quiz de piel v2 (o Quiz de piel si la primera no existe)."
+    }
   ],
-  "presets": [{ "name": "Campaña · Rutinas" }]
+  "presets": [
+    {
+      "name": "Campaña · Rutinas"
+    }
+  ]
 }
 {% endschema %}
