@@ -78,6 +78,25 @@
         "aviso_vigencia": "Falta la vigencia de la promoción: sin ella la landing no cumple la ley del consumidor."
       }
     },
+    "sl_favoritos_J6QUKH": {
+      "type": "sl-favoritos",
+      "name": "Skinland · Favoritos",
+      "settings": {
+        "coleccion": "mas-vendidos",
+        "maximo": 8,
+        "eyebrow": "",
+        "titulo": "Los favoritos de Navidad 🎄",
+        "bajada": "Regala skincare coreano con hasta 20% OFF.",
+        "texto_destacado": "Destacado",
+        "texto_oferta": "Oferta −[porcentaje]%",
+        "texto_antes": "Antes",
+        "texto_agregar": "Agregar",
+        "texto_ver": "Ver opciones",
+        "texto_anterior": "Anterior",
+        "texto_siguiente": "Siguiente",
+        "aviso_editor": "Esta sección se oculta: elige una colección con productos disponibles."
+      }
+    },
     "rich_text_MPt96K": {
       "type": "rich-text",
       "name": "t:sections.rich-text.presets.name",
@@ -130,7 +149,7 @@
           "type": "tramo",
           "settings": {
             "coleccion": "regalos-sobre-60000",
-            "antetitulo": "Regalos",
+            "antetitulo": "Para quienes",
             "minimo": 60000,
             "color": "durazno",
             "chip": ""
@@ -186,8 +205,8 @@
       "settings": {
         "tramos_titulo": "Una Navidad llena de skincare 🇰🇷 🎄🎄",
         "tramos_estilo": "tarjetas",
-        "texto_hasta": "Hasta [monto]",
-        "texto_sobre": "Sobre [monto]",
+        "texto_hasta": "menos de [monto]",
+        "texto_sobre": "aman el skincare",
         "texto_conteo": "",
         "mostrar_cinta": true,
         "cinta_texto": "Navidad ✦ hasta [max]% OFF",
@@ -273,6 +292,7 @@
   "order": [
     "franja",
     "hero",
+    "sl_favoritos_J6QUKH",
     "rich_text_MPt96K",
     "regalos",
     "rutinas",
