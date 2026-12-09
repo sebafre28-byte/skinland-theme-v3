@@ -25,20 +25,20 @@
   }
   #shopify-section-{{ section.id }} .sl-fav__card {
     display: flex; flex: 1; flex-direction: column; width: 100%; min-width: 0;
-    height: auto; padding: 14px; gap: 12px; box-sizing: border-box;
+    height: auto; min-height: 0; padding: 12px; gap: 9px; box-sizing: border-box;
     background: #fff; border: 2px solid var(--fav-ink); border-radius: 22px;
     box-shadow: 5px 5px 0 var(--fav-ink); overflow: hidden;
   }
   #shopify-section-{{ section.id }} .sl-fav__enlace {
-    display: flex; flex-direction: column; flex: 1; gap: 6px; min-width: 0;
+    display: flex; flex-direction: column; flex: 0 0 auto; gap: 4px; min-width: 0; min-height: 0; justify-content: flex-start;
     color: var(--fav-ink); text-decoration: none;
   }
   #shopify-section-{{ section.id }} .sl-fav__foto {
     display: block; position: relative; width: 100%; height: auto; aspect-ratio: 1 / 1;
-    margin: 0 0 5px; border-radius: 15px; background: var(--fav-cream); overflow: hidden;
+    margin: 0 0 3px; border-radius: 15px; background: var(--fav-cream); overflow: hidden;
   }
   #shopify-section-{{ section.id }} .sl-fav__foto img {
-    display: block; width: 100%; height: 100%; object-fit: contain; box-sizing: border-box;
+    display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; box-sizing: border-box;
   }
   #shopify-section-{{ section.id }} .sl-fav__chip {
     position: absolute; z-index: 2; top: 8px; left: 8px; right: auto; bottom: auto;
@@ -53,18 +53,18 @@
     line-height: 1.25; letter-spacing: .045em; text-transform: uppercase;
   }
   #shopify-section-{{ section.id }} .sl-fav__nombre {
-    display: -webkit-box; margin: 0; min-height: 2.5em; color: var(--fav-ink);
+    display: -webkit-box; margin: 0; padding: 0; min-height: 0; color: var(--fav-ink);
     font-size: clamp(15px, 1.4vw, 19px); font-weight: 750; line-height: 1.25;
     letter-spacing: -.025em; overflow: hidden; overflow-wrap: anywhere;
     -webkit-line-clamp: 2; -webkit-box-orient: vertical;
   }
   #shopify-section-{{ section.id }} .sl-fav__beneficio {
-    display: -webkit-box; margin: 0; min-height: 2.8em; color: #56645B;
+    display: -webkit-box; margin: 0; padding: 0; min-height: 0; color: #56645B;
     font-size: 13px; line-height: 1.4; font-weight: 400; overflow: hidden;
     overflow-wrap: anywhere; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
   }
   #shopify-section-{{ section.id }} .sl-fav__pie {
-    display: flex; flex-direction: column; align-items: stretch; gap: 10px;
+    display: flex; flex-direction: column; align-items: stretch; gap: 7px;
     margin-top: auto; width: 100%; min-width: 0;
   }
   #shopify-section-{{ section.id }} .sl-fav__precio {
@@ -83,7 +83,12 @@
     border-radius: 0; color: #65736A; font-size: 12px; font-weight: 500;
     line-height: 1.3; text-decoration: none; white-space: nowrap;
   }
-  #shopify-section-{{ section.id }} .sl-fav__antes s { text-decoration: line-through; }
+  #shopify-section-{{ section.id }} .sl-fav__antes s {
+    display: inline; margin: 0; padding: 0; border: 0; border-radius: 0;
+    box-shadow: none; background: transparent; color: inherit;
+    font: inherit; text-decoration: line-through;
+  }
+  #shopify-section-{{ section.id }} .sl-fav__deslizar { display: none; }
   #shopify-section-{{ section.id }} .sl-fav__ahorro {
     display: block; margin: 0; color: #35784C; font-size: 12px; font-weight: 700; line-height: 1.3;
   }
@@ -113,25 +118,62 @@
     #shopify-section-{{ section.id }} .sl-fav__item { flex-basis: calc((100% - 32px) / 3); }
     #shopify-section-{{ section.id }} .sl-fav__card { padding: 12px; border-radius: 19px; }
   }
+  /* Mobile: dos tarjetas y una vista parcial de la tercera. */
   @media screen and (max-width: 749px) {
-    #shopify-section-{{ section.id }} .sl-fav { --fav-gap: 12px; }
-    #shopify-section-{{ section.id }} .sl-fav__item { flex-basis: calc((100% - 12px) / 2); }
-    #shopify-section-{{ section.id }} .sl-fav__card { gap: 9px; padding: 9px; border-radius: 17px; box-shadow: 4px 4px 0 var(--fav-ink); }
-    #shopify-section-{{ section.id }} .sl-fav__enlace { gap: 5px; }
-    #shopify-section-{{ section.id }} .sl-fav__foto { margin-bottom: 4px; border-radius: 11px; }
-    #shopify-section-{{ section.id }} .sl-fav__chip { top: 5px; left: 5px; max-width: calc(100% - 10px); padding: 4px 6px; font-size: 10px; }
-    #shopify-section-{{ section.id }} .sl-fav__marca { font-size: 10px; }
-    #shopify-section-{{ section.id }} .sl-fav__nombre { font-size: 14px; }
-    #shopify-section-{{ section.id }} .sl-fav__beneficio { min-height: 3.9em; font-size: 12px; line-height: 1.3; -webkit-line-clamp: 3; }
-    #shopify-section-{{ section.id }} .sl-fav__pie { gap: 8px; }
-    #shopify-section-{{ section.id }} .sl-fav__precio-linea { flex-direction: column; align-items: flex-start; gap: 3px; }
-    #shopify-section-{{ section.id }} .sl-fav__precio-actual { font-size: 21px; }
+    #shopify-section-{{ section.id }} .sl-fav { --fav-gap: 10px; }
+    #shopify-section-{{ section.id }} .sl-fav__cab { margin-bottom: 10px; }
+    #shopify-section-{{ section.id }} .sl-fav__deslizar {
+      display: flex; align-items: center; justify-content: flex-end;
+      gap: 6px; margin: 0 0 8px; padding: 0 16px;
+      color: var(--fav-ink); font-size: 11px; font-weight: 650; line-height: 1.3;
+    }
+    #shopify-section-{{ section.id }} .sl-fav__deslizar svg { width: 18px; height: 14px; flex-shrink: 0; }
+    #shopify-section-{{ section.id }} .sl-fav__pista {
+      padding: 0 16px 10px; scroll-padding-inline: 16px;
+      -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+    }
+    #shopify-section-{{ section.id }} .sl-fav__item {
+      flex-basis: calc((100% - 20px) / 2.15);
+    }
+    #shopify-section-{{ section.id }} .sl-fav__pista--sin-extra .sl-fav__item {
+      flex-basis: calc((100% - 10px) / 2);
+    }
+    #shopify-section-{{ section.id }} .sl-fav__pista--unico .sl-fav__item {
+      flex-basis: min(100%, 240px);
+    }
+    #shopify-section-{{ section.id }} .sl-fav__card {
+      gap: 7px; padding: 8px; border-radius: 16px;
+      box-shadow: 3px 3px 0 var(--fav-ink);
+    }
+    #shopify-section-{{ section.id }} .sl-fav__enlace { gap: 3px; }
+    #shopify-section-{{ section.id }} .sl-fav__foto {
+      aspect-ratio: 5 / 4; margin: 0 0 3px; border-radius: 10px;
+    }
+    #shopify-section-{{ section.id }} .sl-fav__chip {
+      top: 5px; left: 5px; max-width: calc(100% - 10px);
+      padding: 3px 6px; font-size: 10px;
+    }
+    #shopify-section-{{ section.id }} .sl-fav__marca { font-size: 10px; line-height: 1.2; }
+    #shopify-section-{{ section.id }} .sl-fav__nombre { font-size: 14px; line-height: 1.2; min-height: 0; }
+    #shopify-section-{{ section.id }} .sl-fav__beneficio {
+      min-height: 0; font-size: 12px; line-height: 1.25; -webkit-line-clamp: 3;
+    }
+    #shopify-section-{{ section.id }} .sl-fav__pie { gap: 6px; }
+    #shopify-section-{{ section.id }} .sl-fav__precio { gap: 2px; }
+    #shopify-section-{{ section.id }} .sl-fav__precio-linea {
+      flex-direction: column; align-items: flex-start; gap: 1px;
+    }
+    #shopify-section-{{ section.id }} .sl-fav__precio-actual { font-size: 20px; line-height: 1.1; }
     #shopify-section-{{ section.id }} .sl-fav__antes,
-    #shopify-section-{{ section.id }} .sl-fav__ahorro { font-size: 11px; }
-    #shopify-section-{{ section.id }} .sl-fav__pie .sl-fav__boton { min-height: 44px; padding: 9px 5px; font-size: 12px; border-radius: 10px; }
+    #shopify-section-{{ section.id }} .sl-fav__ahorro { font-size: 11px; line-height: 1.2; }
+    #shopify-section-{{ section.id }} .sl-fav__pie .sl-fav__boton {
+      min-height: 44px; padding: 7px 4px; font-size: 12px; border-radius: 10px;
+    }
   }
   @media screen and (max-width: 359px) {
-    #shopify-section-{{ section.id }} .sl-fav__item { flex-basis: 65%; }
+    #shopify-section-{{ section.id }} .sl-fav__item { flex-basis: 61%; }
+    #shopify-section-{{ section.id }} .sl-fav__pista--sin-extra .sl-fav__item { flex-basis: calc((100% - 10px) / 2); }
+    #shopify-section-{{ section.id }} .sl-fav__pista--unico .sl-fav__item { flex-basis: min(100%, 240px); }
   }
   @media (prefers-reduced-motion: reduce) {
     #shopify-section-{{ section.id }} .sl-fav__pista { scroll-behavior: auto; }
@@ -237,7 +279,15 @@
           <button type="button" class="sl-fav__flecha" data-dir="1" aria-label="{{ section.settings.texto_siguiente | escape }}">→</button>
         </div>
       </div>
-      <ul class="sl-fav__pista" role="list" tabindex="0" aria-label="{{ section.settings.titulo | escape }}" data-sl-fav-pista>{{ tarjetas }}</ul>
+      {%- if mostradas > 2 and section.settings.texto_deslizar != blank -%}
+        <p class="sl-fav__deslizar">
+          {{ section.settings.texto_deslizar | escape }}
+          <svg viewBox="0 0 20 16" fill="none" aria-hidden="true" focusable="false">
+            <path d="M2 8h15m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </p>
+      {%- endif -%}
+      <ul class="sl-fav__pista{% if mostradas <= 2 %} sl-fav__pista--sin-extra{% endif %}{% if mostradas == 1 %} sl-fav__pista--unico{% endif %}" role="list" tabindex="0" aria-label="{{ section.settings.titulo | escape }}" data-sl-fav-pista>{{ tarjetas }}</ul>
     </div>
   </section>
   <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
@@ -268,6 +318,7 @@
     { "type": "text", "id": "texto_agregar", "label": "Botón agregar", "default": "Agregar +" },
     { "type": "text", "id": "texto_ver", "label": "Botón si tiene varias versiones", "default": "Ver opciones" },
     { "type": "text", "id": "texto_agotado", "label": "Botón de producto agotado", "default": "Agotado" },
+    { "type": "text", "id": "texto_deslizar", "label": "Indicación de deslizamiento (mobile)", "default": "Desliza para ver más" },
     { "type": "text", "id": "texto_anterior", "label": "Flecha anterior (accesibilidad)", "default": "Anterior" },
     { "type": "text", "id": "texto_siguiente", "label": "Flecha siguiente (accesibilidad)", "default": "Siguiente" },
     { "type": "text", "id": "aviso_editor", "label": "Aviso en el editor", "info": "Solo se ve en el editor cuando no hay productos disponibles.", "default": "Esta sección se oculta: elige una colección con productos disponibles." }
