@@ -122,11 +122,10 @@
     "rutinas": {
       "type": "sl-campana-rutinas",
       "settings": {
-        "coleccion": "",
-        "ojo": "REGALOS QUE CUIDAN",
-        "titulo": "El regalo que sí van a usar.",
-        "bajada": "Descubre nuestros kits y rutinas de skincare para cada tipo de piel y necesidad.",
-        "maximo": 12,
+        "orden_productos": "precio_asc",
+        "ojo": "SANTA LOVES SKINCARE",
+        "titulo": "El regalo perfecto sí existe.",
+        "bajada": "Descubre nuestros kits y rutinas de skincare coreano.",
         "mostrar_beneficio": true,
         "mostrar_ahorro": true,
         "mostrar_por_separado": true,
@@ -136,6 +135,7 @@
         "texto_agotado": "Agotado",
         "texto_desliza": "",
         "mostrar_quiz": true,
+        "quiz_posicion": 3,
         "quiz_titulo": "¿No sabes qué regalar?",
         "quiz_bajada": "Te ayudamos a encontrar la rutina ideal según su tipo de piel y necesidades.",
         "quiz_boton": "Hacer el quiz",
