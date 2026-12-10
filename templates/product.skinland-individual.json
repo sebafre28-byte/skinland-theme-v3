@@ -266,12 +266,14 @@
         "express",
         "esencial"
       ],
+      "disabled": true,
       "settings": {
         "titulo": "Tu rutina según tu piel"
       }
     },
     "kit": {
       "type": "sl-kit-destacado",
+      "disabled": true,
       "settings": {
         "kit": "kit-anti-acne",
         "coleccion": "kits",
