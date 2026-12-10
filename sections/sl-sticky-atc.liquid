@@ -61,7 +61,7 @@
       data-texto-agotado="{{ section.settings.agotado_texto | escape }}"
       {% unless disponible %}disabled{% endunless %}
     >
-      <span{% if hay_pack %} data-sl-pack-texto data-texto1="{{ cta | escape }}" data-texto2="{{ settings.sl_pack_boton | replace: '[precio]', pack_t | escape }}"{% endif %}>{% if disponible %}{{ cta }}{% else %}{{ section.settings.agotado_texto }}{% endif %}</span>
+      <span data-sl-opc="boton" data-texto1="{{ cta | escape }}"{% if hay_pack %} data-sl-pack-texto data-texto2="{{ settings.sl_pack_boton | replace: '[precio]', pack_t | escape }}"{% endif %}>{% if disponible %}{{ cta }}{% else %}{{ section.settings.agotado_texto }}{% endif %}</span>
       {%- render 'loading-spinner' -%}
     </button>
   </div>
