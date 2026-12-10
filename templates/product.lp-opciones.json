@@ -22,7 +22,7 @@
         "resenas_minimo_promedio": 3,
         "cta_texto_defecto": "Comenzar mi rutina",
         "pack_activo": true,
-        "sl_pack_default": "2",
+        "sl_pack_default": "1",
         "pack_titulo": "Elige tu opción",
         "pack_nota": "Precio pack aplicado en el carrito",
         "pack_una": "1 unidad",

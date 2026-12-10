@@ -235,6 +235,9 @@
             <h1 class="sl-h1 sl-buybox__titulo{% if pasos == 0 %} sl-buybox__titulo--suelto{% endif %}">{{ product.title }}</h1>
           {%- endif -%}
 
+          {%- if section.settings.opciones_arriba and mf.cro_hook.value != blank -%}
+            <p class="sl-buybox__bajada-hook">{{ mf.cro_hook.value }}</p>
+          {%- endif -%}
           {%- if rating_n >= 1 -%}
             {%- liquid
               capture n_txt
@@ -355,11 +358,43 @@
             {%- render 'sl-cuotas', monto: precio -%}
           </div>
 
+          {%- capture bloque_compra -%}
+          <product-form class="sl-form" data-section-id="{{ section.id }}">
+            <div class="product-form__error-message-wrapper sl-form__error" role="alert" hidden>
+              <span class="product-form__error-message"></span>
+            </div>
+            {%- form 'product', product, id: form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+              <input type="hidden" name="id" value="{{ variante.id }}" class="product-variant-id" {% unless disponible %}disabled{% endunless %}>
+              {%- if hay_pack -%}<input type="hidden" name="quantity" value="1">{%- endif -%}
+              <button
+                id="ProductSubmitButton-{{ section.id }}"
+                type="submit"
+                name="add"
+                class="sl-btn sl-btn--compra sl-btn--block product-form__submit"
+                {% unless disponible %}disabled{% endunless %}
+              >
+                <span{% if hay_opciones %} data-sl-pack-texto data-sl-opc="boton" data-texto1="{{ cta | append: ' · ' | append: precio_texto | escape }}"{% if hay_pack %} data-texto2="{{ settings.sl_pack_boton | replace: '[precio]', pack_t | escape }}"{% endif %}{% endif %}>
+                  {%- if disponible -%}
+                    {{ cta }} · {{ precio_texto }}
+                  {%- else -%}
+                    {{ section.settings.agotado_texto }}
+                  {%- endif -%}
+                </span>
+                {%- render 'loading-spinner' -%}
+              </button>
+            {%- endform -%}
+          </product-form>
+          {% render 'sl-confianza', solo_pagos: true %}
+          {%- endcapture -%}
+
           {%- if hay_opciones and section.settings.opciones_arriba -%}
             {% render 'sl-pack-selector', producto: product, variante: variante, form_id: form_id, ajustes: section.settings, color: color_necesidad, con_pack: hay_pack, kit: kit, kit_suma: kit_suma, kit_ahorro: kit_ahorro %}
           {%- endif -%}
+          {%- if section.settings.opciones_arriba -%}
+            {{ bloque_compra }}
+          {%- endif -%}
 
-          {%- if mf.cro_hook.value != blank -%}
+          {%- if mf.cro_hook.value != blank and section.settings.opciones_arriba != true -%}
             <p class="sl-promesa">{{ mf.cro_hook.value }}</p>
           {%- endif -%}
 
@@ -387,32 +422,9 @@
             {% render 'sl-pack-selector', producto: product, variante: variante, form_id: form_id, ajustes: section.settings, color: color_necesidad, con_pack: hay_pack, kit: kit, kit_suma: kit_suma, kit_ahorro: kit_ahorro %}
           {%- endif -%}
 
-          <product-form class="sl-form" data-section-id="{{ section.id }}">
-            <div class="product-form__error-message-wrapper sl-form__error" role="alert" hidden>
-              <span class="product-form__error-message"></span>
-            </div>
-            {%- form 'product', product, id: form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
-              <input type="hidden" name="id" value="{{ variante.id }}" class="product-variant-id" {% unless disponible %}disabled{% endunless %}>
-              {%- if hay_pack -%}<input type="hidden" name="quantity" value="1">{%- endif -%}
-              <button
-                id="ProductSubmitButton-{{ section.id }}"
-                type="submit"
-                name="add"
-                class="sl-btn sl-btn--compra sl-btn--block product-form__submit"
-                {% unless disponible %}disabled{% endunless %}
-              >
-                <span{% if hay_opciones %} data-sl-pack-texto data-sl-opc="boton" data-texto1="{{ cta | append: ' · ' | append: precio_texto | escape }}"{% if hay_pack %} data-texto2="{{ settings.sl_pack_boton | replace: '[precio]', pack_t | escape }}"{% endif %}{% endif %}>
-                  {%- if disponible -%}
-                    {{ cta }} · {{ precio_texto }}
-                  {%- else -%}
-                    {{ section.settings.agotado_texto }}
-                  {%- endif -%}
-                </span>
-                {%- render 'loading-spinner' -%}
-              </button>
-            {%- endform -%}
-          </product-form>
-          {% render 'sl-confianza', solo_pagos: true %}
+          {%- unless section.settings.opciones_arriba -%}
+            {{ bloque_compra }}
+          {%- endunless -%}
           {% render 'sl-upsell-serum', producto: product, id_unico: 'ficha', ficha: true, form_id: form_id %}
           {%- unless disponible -%}
             <p class="sl-aviso">{% render 'sl-aviso-stock', producto: product, clase: 'sl-btn sl-btn--block' %}</p>
@@ -635,7 +647,7 @@
     { "type": "header", "content": "Selector 1 unidad / Pack x2" },
     { "type": "checkbox", "id": "pack_activo", "label": "Mostrar el selector de pack", "default": false, "info": "Solo aparece en productos con el metacampo «Pack x2 · precio» y un ahorro real. El descuento lo aplica Shopify con un descuento automático; el tema solo muestra el precio y agrega 2 unidades." },
     { "type": "select", "id": "sl_pack_default", "label": "Opción preseleccionada", "default": "2", "options": [{ "value": "2", "label": "Pack x2" }, { "value": "1", "label": "1 unidad" }, { "value": "kit", "label": "Kit o rutina" }] },
-    { "type": "checkbox", "id": "opciones_arriba", "label": "Selector de opciones justo bajo el precio", "default": false, "info": "Si está apagado, va después de los beneficios y la ficha." },
+    { "type": "checkbox", "id": "opciones_arriba", "label": "Compra compacta: opciones y botón justo bajo el precio", "default": false, "info": "Pensado para landings. La frase del producto (cro_hook) pasa a texto bajo el título. Si está apagado, todo queda como en la ficha." },
     { "type": "checkbox", "id": "opcion_kit", "label": "Ofrecer el kit o rutina que incluye el producto", "default": false, "info": "Tercera opción del selector. Usa el primer kit disponible y completo de la colección elegida que tenga este producto entre sus componentes. El ahorro se calcula con la suma real de los componentes." },
     { "type": "collection", "id": "coleccion_kits", "label": "Colección de kits y rutinas" },
     { "type": "text", "id": "kit_sub", "label": "Kit: bajada", "info": "Usa [productos]: este producto con su nombre corto y los demás abreviados.", "default": "Incluye: [productos]" },
