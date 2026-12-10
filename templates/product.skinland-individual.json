@@ -57,6 +57,9 @@
         "galeria_aria": "Fotos del producto",
         "carrusel_rol": "carrusel",
         "mostrar_puntos": true,
+        "texto_separado_corto": "por separado",
+        "texto_ahorro_linea": "Ahorras [ahorro] (−[pct]%)",
+        "chips_enlace": true,
         "beneficio_movil": true,
         "video_aria": "Ver video",
         "video_etiqueta": "Video",
@@ -67,6 +70,14 @@
         "ficha_pm": "En la noche",
         "ficha_ampm": "Mañana y noche",
         "ficha_dias": "~[dias] días"
+      }
+    },
+    "videos_producto": {
+      "type": "sl-videos-producto",
+      "settings": {
+        "titulo": "",
+        "chip_colab": "Colaboración",
+        "reproducir_aria": "Reproducir video: [titulo]"
       }
     },
     "cinta": {
@@ -299,10 +310,6 @@
         "agotado_texto": "Agotado",
         "etiqueta_aria": "Comprar"
       }
-    },
-    "videos_producto": {
-      "type": "sl-videos-producto",
-      "settings": {}
     }
   },
   "order": [
