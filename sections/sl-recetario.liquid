@@ -62,7 +62,8 @@
             {%- endfor -%}
           </ol>
           <div class="sl-receta__pie">
-            <a href="{{ r.url }}" class="sl-btn sl-btn--block sl-receta__boton">{{ section.settings.boton | replace: '[precio]', r.price | money_without_trailing_zeros }}</a>
+            {%- assign r_precio = r.price | money_without_trailing_zeros -%}
+            <a href="{{ r.url }}" class="sl-btn sl-btn--block sl-receta__boton">{{ section.settings.boton | replace: '[precio]', r_precio }}</a>
           </div>
         </article>
       {%- endfor -%}
