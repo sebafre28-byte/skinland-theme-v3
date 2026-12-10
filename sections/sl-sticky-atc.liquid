@@ -51,7 +51,7 @@
     {%- endif -%}
     <div class="sl-sticky__texto">
       <span class="sl-sticky__titulo">{{ product.metafields.custom.nombre_corto.value | default: product.title }}</span>
-      <span class="sl-sticky__precio"{% if hay_pack %} data-sl-pack-texto data-texto1="{{ precio_t | escape }}" data-texto2="{{ pack_t | escape }}"{% endif %}>{{ precio_t }}</span>
+      <span class="sl-sticky__precio" data-sl-opc="precio" data-texto1="{{ precio_t | escape }}"{% if hay_pack %} data-sl-pack-texto data-texto2="{{ pack_t | escape }}"{% endif %}>{{ precio_t }}</span>
     </div>
     <button
       type="submit"

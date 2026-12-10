@@ -21,3 +21,6 @@
 /* Precio anterior tachado con línea visible (anula la cajita punteada de .sl-scope s) */
 .sl-scope .sl-pack__tachado { display: inline; padding: 0; border: 0; background: none; color: var(--sl-texto-2); font-size: 14px; font-weight: 700; text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--sl-tinta); white-space: nowrap; }
 .sl-pack__ahorro { position: absolute; top: -13px; right: 16px; transform: rotate(-4deg); }
+
+/* Opción kit o rutina (landings) */
+.sl-pack__kit-img { width: 52px; height: 52px; flex: none; object-fit: cover; border: var(--sl-borde); border-radius: 10px; background: var(--sl-blanco); }

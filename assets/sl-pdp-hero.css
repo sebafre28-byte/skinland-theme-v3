@@ -250,3 +250,9 @@
 /* Precio simple de rutinas y kits: tachado con "por separado" y una sola línea de ahorro */
 .sl-precio-antes--separado .sl-precio-antes__label { text-transform: none; letter-spacing: 0; font-size: 13px; }
 .sl-buybox__ahorro { margin: 6px 0 0; }
+
+/* Landings: promesa del anuncio como título y frase por foto */
+.sl-buybox__producto { margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; opacity: .75; }
+.sl-buybox__titulo--promesa { font-size: 30px; }
+.sl-galeria__frase { position: absolute; top: 12px; left: 12px; right: 12px; width: fit-content; z-index: 2; padding: 6px 12px; border: var(--sl-borde); border-radius: 999px; background: var(--sl-lima); font-size: 14px; font-weight: 700; line-height: 1.2; }
+@media screen and (min-width: 990px) { .sl-buybox__titulo--promesa { font-size: 40px; } }

@@ -32,6 +32,35 @@
     endif
   endif
 
+  comment
+    Opción kit (landings): primer kit o rutina disponible de la colección elegida que incluye este producto.
+    Su "por separado" y su ahorro salen de sl-bundle-sum; solo se ofrece si el kit está completo y el ahorro es real.
+  endcomment
+  assign kit = nil
+  if section.settings.opcion_kit and section.settings.coleccion_kits != blank
+    for k in section.settings.coleccion_kits.products limit: 60
+      if k.id != product.id and k.available
+        assign k_handles = k.metafields.custom.routine_products.value | map: 'handle'
+        if k_handles contains product.handle
+          capture kbs_raw
+            render 'sl-bundle-sum', product: k
+          endcapture
+          assign kbs = kbs_raw | strip | split: '|'
+          if kbs[2] == 'true'
+            assign kit = k
+            assign kit_suma = kbs[0] | plus: 0
+            assign kit_ahorro = kbs[1] | plus: 0
+            break
+          endif
+        endif
+      endif
+    endfor
+  endif
+  assign hay_opciones = false
+  if hay_pack or kit != nil
+    assign hay_opciones = true
+  endif
+
   capture bs_raw
     render 'sl-bundle-sum', product: product
   endcapture
@@ -140,6 +169,10 @@
                     height="{{ imagen.height }}"
                     {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
                   >
+                  {%- if section.settings.frases_galeria -%}
+                    {%- assign frase = mf.frases_galeria.value[forloop.index0] -%}
+                    {%- if frase != blank -%}<span class="sl-galeria__frase">{{ frase }}</span>{%- endif -%}
+                  {%- endif -%}
                 </div>
               {%- endfor -%}
             </div>
@@ -193,7 +226,14 @@
             </div>
           {%- endif -%}
 
-          <h1 class="sl-h1 sl-buybox__titulo{% if pasos == 0 %} sl-buybox__titulo--suelto{% endif %}">{{ product.title }}</h1>
+          {%- assign promesa = '' -%}
+          {%- if section.settings.usar_promesa -%}{%- assign promesa = mf.promesa_anuncio.value | strip -%}{%- endif -%}
+          {%- if promesa != blank -%}
+            <p class="sl-buybox__producto">{{ product.title }}</p>
+            <h1 class="sl-h1 sl-buybox__titulo sl-buybox__titulo--suelto sl-buybox__titulo--promesa">{{ promesa }}</h1>
+          {%- else -%}
+            <h1 class="sl-h1 sl-buybox__titulo{% if pasos == 0 %} sl-buybox__titulo--suelto{% endif %}">{{ product.title }}</h1>
+          {%- endif -%}
 
           {%- if rating_n >= 1 -%}
             {%- liquid
@@ -339,8 +379,8 @@
             </dl>
           {%- endif -%}
 
-          {%- if hay_pack -%}
-            {% render 'sl-pack-selector', producto: product, variante: variante, form_id: form_id, ajustes: section.settings, color: color_necesidad %}
+          {%- if hay_opciones -%}
+            {% render 'sl-pack-selector', producto: product, variante: variante, form_id: form_id, ajustes: section.settings, color: color_necesidad, con_pack: hay_pack, kit: kit, kit_suma: kit_suma, kit_ahorro: kit_ahorro %}
           {%- endif -%}
 
           <product-form class="sl-form" data-section-id="{{ section.id }}">
@@ -357,7 +397,7 @@
                 class="sl-btn sl-btn--compra sl-btn--block product-form__submit"
                 {% unless disponible %}disabled{% endunless %}
               >
-                <span{% if hay_pack %} data-sl-pack-texto data-texto1="{{ cta | append: ' · ' | append: precio_texto | escape }}" data-texto2="{{ settings.sl_pack_boton | replace: '[precio]', pack_t | escape }}"{% endif %}>
+                <span{% if hay_opciones %} data-sl-pack-texto data-sl-opc="boton" data-texto1="{{ cta | append: ' · ' | append: precio_texto | escape }}"{% if hay_pack %} data-texto2="{{ settings.sl_pack_boton | replace: '[precio]', pack_t | escape }}"{% endif %}{% endif %}>
                   {%- if disponible -%}
                     {{ cta }} · {{ precio_texto }}
                   {%- else -%}
@@ -590,7 +630,13 @@
     },
     { "type": "header", "content": "Selector 1 unidad / Pack x2" },
     { "type": "checkbox", "id": "pack_activo", "label": "Mostrar el selector de pack", "default": false, "info": "Solo aparece en productos con el metacampo «Pack x2 · precio» y un ahorro real. El descuento lo aplica Shopify con un descuento automático; el tema solo muestra el precio y agrega 2 unidades." },
-    { "type": "select", "id": "sl_pack_default", "label": "Opción preseleccionada", "default": "2", "options": [{ "value": "2", "label": "Pack x2" }, { "value": "1", "label": "1 unidad" }] },
+    { "type": "select", "id": "sl_pack_default", "label": "Opción preseleccionada", "default": "2", "options": [{ "value": "2", "label": "Pack x2" }, { "value": "1", "label": "1 unidad" }, { "value": "kit", "label": "Kit o rutina" }] },
+    { "type": "checkbox", "id": "opcion_kit", "label": "Ofrecer el kit o rutina que incluye el producto", "default": false, "info": "Tercera opción del selector. Usa el primer kit disponible y completo de la colección elegida que tenga este producto entre sus componentes. El ahorro se calcula con la suma real de los componentes." },
+    { "type": "collection", "id": "coleccion_kits", "label": "Colección de kits y rutinas" },
+    { "type": "text", "id": "kit_sub", "label": "Kit: bajada", "info": "Usa [ahorro] y [separado].", "default": "Ahorras [ahorro] vs. [separado] por separado" },
+    { "type": "text", "id": "kit_boton", "label": "Kit: texto del botón", "info": "Usa [precio].", "default": "Agregar kit · [precio]" },
+    { "type": "checkbox", "id": "usar_promesa", "label": "Usar la «Promesa del anuncio» como título", "default": false, "info": "Sale del metacampo custom.promesa_anuncio. Si está vacío, el título es el nombre del producto." },
+    { "type": "checkbox", "id": "frases_galeria", "label": "Mostrar las «Frases de la galería» sobre las fotos", "default": false, "info": "Sale del metacampo custom.frases_galeria: una frase por foto, en orden." },
     { "type": "text", "id": "pack_titulo", "label": "Pack: título", "default": "Elige cuántas" },
     { "type": "text", "id": "pack_nota", "label": "Pack: nota", "default": "Precio pack aplicado en el carrito" },
     { "type": "text", "id": "pack_una", "label": "Pack: 1 unidad", "default": "1 unidad" },

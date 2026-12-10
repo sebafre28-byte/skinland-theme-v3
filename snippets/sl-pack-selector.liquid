@@ -1,11 +1,15 @@
 {%- comment -%}
   Selector "1 unidad / Pack x2" para la ficha de producto suelto.
-  Parámetros: producto, variante, form_id (formulario nativo de la ficha), ajustes (section.settings del hero), color.
-  Solo muestra el precio del pack y cambia la cantidad del formulario nativo (assets/sl-pack.js). Sin JS queda "1 unidad".
+  Parámetros: producto, variante, form_id (formulario nativo de la ficha), ajustes (section.settings del hero), color,
+  con_pack (false para no ofrecer el pack), kit (producto kit/rutina opcional), kit_suma y kit_ahorro (de sl-bundle-sum).
+  Solo muestra precios y cambia la cantidad (pack) o la variante (kit) del formulario nativo (assets/sl-pack.js).
+  Sin JS queda "1 unidad".
 {%- endcomment -%}
 {%- capture pack_raw -%}{% render 'sl-pack-datos', producto: producto, variante: variante %}{%- endcapture -%}
 {%- assign pk = pack_raw | strip | split: '|' -%}
-{%- if pk.size == 3 -%}
+{%- assign mostrar_pack = false -%}
+{%- if pk.size == 3 and con_pack != false -%}{%- assign mostrar_pack = true -%}{%- endif -%}
+{%- if mostrar_pack or kit != blank -%}
   {{ 'sl-pack.css' | asset_url | stylesheet_tag }}
   {%- liquid
     assign precio = variante.price
@@ -24,6 +28,17 @@
       assign antes_t = base | money_without_trailing_zeros
     endif
     assign stock_ok = pk[2]
+    unless mostrar_pack
+      assign stock_ok = 'false'
+    endunless
+    if kit != blank
+      assign kit_var = kit.selected_or_first_available_variant
+      assign kit_t = kit_var.price | money_without_trailing_zeros
+      assign kit_ahorro_t = kit_ahorro | money_without_trailing_zeros
+      assign kit_suma_t = kit_suma | money_without_trailing_zeros
+      assign kit_sub = ajustes.kit_sub | replace: '[ahorro]', kit_ahorro_t | replace: '[separado]', kit_suma_t
+      assign kit_boton = ajustes.kit_boton | replace: '[precio]', kit_t
+    endif
     assign umbral = settings.sl_envio_gratis_umbral | times: 100
     assign por_unidad = pack_c | divided_by: 2
     assign precio_t = precio | money_without_trailing_zeros
@@ -44,6 +59,11 @@
     data-form="{{ form_id }}"
     data-default="{{ ajustes.sl_pack_default | default: '2' }}"
     data-pack-ok="{{ stock_ok }}"
+    {%- if kit != blank %}
+      data-kit-variante="{{ kit_var.id }}"
+      data-kit-precio="{{ kit_t | escape }}"
+      data-kit-boton="{{ kit_boton | escape }}"
+    {%- endif %}
     data-sl-color="{{ color }}"
   >
     <div class="sl-pack__cab">
@@ -62,6 +82,7 @@
           {%- if antes_t != '' -%}<s class="sl-pack__tachado">{{ antes_t }}</s>{%- endif -%}
         </span>
       </button>
+      {%- if mostrar_pack -%}
       <button type="button" class="sl-pack__op" data-sl-pack-op="2" aria-pressed="false" {% unless stock_ok == 'true' %}disabled{% endunless %}>
         {%- if stock_ok == 'true' -%}
           <span class="sl-sticker sl-pack__ahorro">−{{ ahorro_t }}</span>
@@ -76,6 +97,24 @@
           {%- if stock_ok == 'true' -%}<s class="sl-pack__tachado">{{ dos_t }}</s>{%- endif -%}
         </span>
       </button>
+      {%- endif -%}
+      {%- if kit != blank -%}
+        <button type="button" class="sl-pack__op sl-pack__op--kit" data-sl-pack-op="kit" aria-pressed="false">
+          {%- if kit_ahorro > 0 -%}<span class="sl-sticker sl-pack__ahorro">−{{ kit_ahorro_t }}</span>{%- endif -%}
+          <span class="sl-pack__marca" aria-hidden="true">{% render 'sl-icon', name: 'check', size: 14 %}</span>
+          {%- if kit.featured_media -%}
+            {{ kit.featured_media | image_url: width: 120 | image_tag: width: 52, height: 52, alt: '', class: 'sl-pack__kit-img', loading: 'lazy' }}
+          {%- endif -%}
+          <span class="sl-pack__texto">
+            <strong class="sl-pack__nombre">{{ kit.title }}</strong>
+            {%- if kit_ahorro > 0 -%}<span class="sl-pack__sub">{{ kit_sub }}</span>{%- endif -%}
+          </span>
+          <span class="sl-pack__precios">
+            <span class="sl-pack__precio">{{ kit_t }}</span>
+            {%- if kit_ahorro > 0 -%}<s class="sl-pack__tachado">{{ kit_suma_t }}</s>{%- endif -%}
+          </span>
+        </button>
+      {%- endif -%}
     </div>
   </div>
   <script src="{{ 'sl-pack.js' | asset_url }}" defer="defer"></script>
