@@ -1,4 +1,5 @@
 /* sl-articulo · artículo del Diario de piel */
+.sl-art, .sl-art * { box-sizing: border-box; }
 .sl-art { padding: 20px 0 96px; background: var(--sl-blanco); color: var(--sl-tinta); }
 .sl-art__caja { max-width: 720px; margin: 0 auto; padding-inline: var(--sl-gutter); }
 .sl-art__etiqueta { display: inline-block; margin: 0; padding: 4px 10px; border: var(--sl-borde); border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
@@ -8,7 +9,7 @@
 .sl-art__lectura { opacity: .75; }
 .sl-art__avatar { flex: none; width: 44px; height: 44px; border: var(--sl-borde); border-radius: 50%; object-fit: cover; overflow: hidden; background: var(--sl-menta); }
 .sl-art__avatar--vacio { display: grid; place-items: center; }
-.sl-art__avatar--vacio svg, .sl-art__avatar--vacio img { width: 100%; height: 100%; }
+.sl-art__avatar--vacio .sl-aly__av { flex: none; width: 100%; height: 100%; border: 0; }
 .sl-art__imagen { margin: 0 0 20px; border: var(--sl-borde); border-radius: var(--sl-radio-l); overflow: hidden; background: var(--sl-crema, #f3efe7); }
 .sl-art__imagen img { display: block; width: 100%; height: auto; }
 
@@ -28,7 +29,7 @@
 .sl-art__reco { margin: 32px 0 16px; padding: 16px; border: var(--sl-borde); border-radius: var(--sl-radio-l); box-shadow: var(--sl-sombra); background: var(--sl-crema, #f3efe7); scroll-margin-top: 80px; }
 .sl-art__reco-etiqueta { display: inline-block; padding: 4px 10px; border: var(--sl-borde); border-radius: 999px; background: var(--sl-menta); font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
 .sl-art__reco-prod { display: flex; gap: 12px; align-items: center; margin: 12px 0; }
-.sl-art__reco-foto { flex: none; width: 96px; height: 96px; border: var(--sl-borde); border-radius: var(--sl-radio-m); overflow: hidden; background: var(--sl-blanco); }
+.sl-art__reco-foto { flex: none; display: block; color: var(--sl-tinta); width: 96px; height: 96px; border: var(--sl-borde); border-radius: var(--sl-radio-m); overflow: hidden; background: var(--sl-blanco); }
 .sl-art__reco-foto img { width: 100%; height: 100%; object-fit: cover; }
 .sl-art__reco-nombre { margin: 0; font-family: var(--sl-font-display); font-size: 19px; font-weight: 800; line-height: 1.1; }
 .sl-art__reco-frase { margin: 4px 0 0; font-size: 14px; line-height: 1.4; }
@@ -54,3 +55,4 @@
   .sl-art__barra { justify-content: center; }
   .sl-art__barra-texto { flex: none; }
 }
+.sl-art__reco-boton { white-space: normal; text-align: center; line-height: 1.2; padding-block: 10px; }

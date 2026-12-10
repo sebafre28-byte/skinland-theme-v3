@@ -15,15 +15,16 @@
 
   if p != blank
     assign pmf = p.metafields.custom
+    assign nombre = pmf.nombre_corto.value | default: p.title
     assign precio = p.price | money_without_trailing_zeros
     assign destino = p.url
     if section.settings.vista != blank
       assign destino = p.url | append: '?view=' | append: section.settings.vista
     endif
     if p.available
-      assign boton = section.settings.boton | replace: '[producto]', p.title | replace: '[precio]', precio
+      assign boton = section.settings.boton | replace: '[producto]', nombre | replace: '[precio]', precio
     else
-      assign boton = section.settings.boton_agotado | replace: '[producto]', p.title
+      assign boton = section.settings.boton_agotado | replace: '[producto]', nombre
     endif
     assign frase = pmf.cro_hook.value
     if frase == blank
@@ -48,6 +49,7 @@
       {%- if section.settings.foto != blank -%}
         {{ section.settings.foto | image_url: width: 96 | image_tag: loading: 'lazy', widths: '48, 96', sizes: '44px', class: 'sl-art__avatar', alt: '' }}
       {%- else -%}
+        {{ 'sl-aly.css' | asset_url | stylesheet_tag }}
         <span class="sl-art__avatar sl-art__avatar--vacio" aria-hidden="true">{%- render 'sl-aly-avatar' -%}</span>
       {%- endif -%}
       <div>
@@ -96,7 +98,7 @@
           </div>
         {%- endif -%}
 
-        <a href="{{ destino }}" class="sl-btn sl-btn--compra sl-btn--block sl-btn--lg">{{ boton }}</a>
+        <a href="{{ destino }}" class="sl-btn sl-btn--compra sl-btn--block sl-btn--lg sl-art__reco-boton">{{ boton }}</a>
       </aside>
     {%- endif -%}
 
@@ -107,7 +109,7 @@
 
   {%- if p != blank and section.settings.barra -%}
     <div class="sl-art__barra" data-sl-art-barra hidden>
-      <span class="sl-art__barra-texto">{{ section.settings.barra_texto | replace: '[producto]', p.title }}</span>
+      <span class="sl-art__barra-texto">{{ section.settings.barra_texto | replace: '[producto]', nombre }}</span>
       <a href="#sl-art-reco" class="sl-btn sl-btn--tinta sl-btn--sm">{{ section.settings.barra_boton }}</a>
     </div>
   {%- endif -%}
