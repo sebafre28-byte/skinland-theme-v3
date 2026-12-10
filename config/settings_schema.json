@@ -661,6 +661,13 @@
         "default": "Medios de pago"
       },
       {
+        "type": "text",
+        "id": "sl_conf_pagos_locales",
+        "label": "Medios de pago locales (van primero)",
+        "info": "Separados por coma. Se muestran como tarjetas antes de Visa y Mastercard; Amex y Diners van al final.",
+        "default": "Mercado Pago, Webpay"
+      },
+      {
         "type": "textarea",
         "id": "sl_conf_pagos_extra",
         "label": "Otros medios de pago (texto)",

@@ -3,7 +3,9 @@
   Textos en Ajustes del tema → Skinland · Sistema. El monto de envío gratis sale del mismo ajuste que la barra de envío;
   la asesoría solo aparece si hay WhatsApp; los íconos de pago son los medios activos de Shopify.
   Parámetros: pagos (false para ocultar la franja de medios de pago), sin_envio (true para no repetir el envío gratis
-  cuando la página ya lo muestra, como la ficha).
+  cuando la página ya lo muestra, como la ficha), compacta (true: una sola fila, solo títulos, íconos chicos).
+  Medios de pago: primero los locales del ajuste sl_conf_pagos_locales (tarjetas de texto), después Visa y Mastercard
+  y al final el resto de tarjetas activas en Shopify.
 {%- endcomment -%}
 {%- liquid
   capture wa_raw
@@ -17,7 +19,7 @@
     assign mostrar_envio = true
   endif
 -%}
-<div class="sl-confianza{% unless mostrar_envio %} sl-confianza--sin-envio{% endunless %}">
+<div class="sl-confianza{% unless mostrar_envio %} sl-confianza--sin-envio{% endunless %}{% if compacta %} sl-confianza--compacta{% endif %}">
   <ul class="sl-confianza__lista" role="list">
     {%- if settings.sl_conf_1_titulo != blank -%}
       <li class="sl-confianza__item" data-sl-color="menta">
@@ -44,18 +46,35 @@
       </li>
     {%- endif -%}
   </ul>
-  {%- assign hay_pagos = false -%}
-  {%- if shop.enabled_payment_types.size > 0 or settings.sl_conf_pagos_extra != blank -%}{%- assign hay_pagos = true -%}{%- endif -%}
+  {%- liquid
+    assign locales = settings.sl_conf_pagos_locales | split: ','
+    assign tipos = shop.enabled_payment_types
+    assign hay_pagos = false
+    if tipos.size > 0 or settings.sl_conf_pagos_extra != blank or settings.sl_conf_pagos_locales != blank
+      assign hay_pagos = true
+    endif
+  -%}
   {%- if hay_pagos and pagos != false -%}
     <div class="sl-pagos">
       <span class="sl-pagos__titulo">{{ settings.sl_conf_pagos_titulo }}</span>
-      {%- if shop.enabled_payment_types.size > 0 -%}
-        <ul class="sl-pagos__lista" role="list">
-          {%- for type in shop.enabled_payment_types -%}
+      <ul class="sl-pagos__lista" role="list">
+        {%- for local in locales -%}
+          {%- assign nombre = local | strip -%}
+          {%- if nombre != blank -%}
+            <li><span class="sl-pagos__local sl-pagos__local--{{ nombre | handleize }}">{{ nombre }}</span></li>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- for type in tipos -%}
+          {%- if type == 'visa' or type == 'master' -%}
             <li>{{ type | payment_type_svg_tag: class: 'sl-pagos__icono' }}</li>
-          {%- endfor -%}
-        </ul>
-      {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- for type in tipos -%}
+          {%- unless type == 'visa' or type == 'master' -%}
+            <li>{{ type | payment_type_svg_tag: class: 'sl-pagos__icono' }}</li>
+          {%- endunless -%}
+        {%- endfor -%}
+      </ul>
       {%- if settings.sl_conf_pagos_extra != blank -%}
         <span class="sl-pagos__extra">{{ settings.sl_conf_pagos_extra }}</span>
       {%- endif -%}

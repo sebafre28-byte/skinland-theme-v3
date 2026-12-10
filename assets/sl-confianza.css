@@ -22,3 +22,15 @@
 
 /* Sin el punto de envío (la ficha ya lo muestra arriba): el último punto ocupa el ancho completo */
 .sl-confianza--sin-envio .sl-confianza__item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* Ficha: una sola fila compacta (solo títulos) */
+.sl-confianza--compacta .sl-confianza__lista { display: flex; justify-content: space-between; gap: 8px; }
+.sl-confianza--compacta .sl-confianza__item { flex: 1 1 0; gap: 6px; }
+.sl-confianza--compacta .sl-confianza__icono { flex: 0 0 28px; width: 28px; height: 28px; border-width: 1.5px; }
+.sl-confianza--compacta .sl-confianza__icono svg { width: 15px; height: 15px; }
+.sl-confianza--compacta .sl-confianza__texto strong { font-size: 12px; line-height: 1.2; }
+.sl-confianza--compacta .sl-confianza__texto small { display: none; }
+/* Medios de pago locales como tarjetas del mismo tamaño que los íconos */
+.sl-pagos__local { display: inline-flex; align-items: center; height: 24px; padding: 0 7px; border: 1px solid rgba(0, 0, 0, .18); border-radius: 3px; background: #fff; font-size: 10px; font-weight: 800; white-space: nowrap; color: #1d1d1d; }
+.sl-pagos__local--mercado-pago { background: #00b1ea; border-color: #00b1ea; color: #fff; }
+.sl-pagos__local--webpay { color: #d5006d; }
