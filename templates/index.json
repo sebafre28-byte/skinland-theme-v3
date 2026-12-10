@@ -269,13 +269,23 @@
         "eyebrow": "Más vendidos",
         "titulo": "Lo más vendido en Skinland",
         "bajada": "Los productos que más se llevan.",
+        "mostrar_beneficio": true,
         "texto_destacado": "Más vendido",
         "texto_oferta": "Oferta −[porcentaje]%",
         "texto_antes": "Antes",
+        "mostrar_ahorro": true,
+        "texto_ahorro": "Ahorras",
         "texto_agregar": "Agregar",
         "texto_ver": "Ver opciones",
+        "texto_agotado": "Agotado",
+        "texto_deslizar": "Desliza para ver más",
         "texto_anterior": "Anterior",
         "texto_siguiente": "Siguiente",
+        "mostrar_ver_todos": true,
+        "titulo_ver_todos": "Mucho más para tu piel.",
+        "bajada_ver_todos": "Descubre todos nuestros productos de skincare.",
+        "boton_ver_todos": "Ver todos",
+        "enlace_ver_todos": "",
         "aviso_editor": "Esta sección se oculta: elige una colección con productos disponibles."
       }
     },
@@ -345,13 +355,6 @@
             "etiqueta": ""
           }
         },
-        "m3": {
-          "type": "marca",
-          "settings": {
-            "proveedor": "MIXSOON",
-            "etiqueta": ""
-          }
-        },
         "m4": {
           "type": "marca",
           "settings": {
@@ -362,7 +365,7 @@
         "m5": {
           "type": "marca",
           "settings": {
-            "proveedor": "Round Lab",
+            "proveedor": "NIDA",
             "etiqueta": ""
           }
         },
@@ -379,17 +382,24 @@
             "proveedor": "Centellian24",
             "etiqueta": ""
           }
+        },
+        "m3": {
+          "type": "marca",
+          "settings": {
+            "proveedor": "MIXSOON",
+            "etiqueta": ""
+          }
         }
       },
       "block_order": [
         "todo",
         "m1",
         "m2",
-        "m3",
         "m4",
         "m5",
         "m6",
-        "m7"
+        "m7",
+        "m3"
       ],
       "settings": {
         "eyebrow": "Marcas seleccionadas",
