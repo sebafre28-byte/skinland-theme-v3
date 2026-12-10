@@ -148,7 +148,9 @@
             </a>
           {%- endif -%}
           </div>
-          <ul class="sl-pack__kit-lista" role="list" data-sl-kit-lista hidden>
+          <div class="sl-pack__kit-lista" data-sl-kit-lista hidden>
+          <p class="sl-pack__kit-titulo">{{ ajustes.kit_titulo_lista | replace: '[n]', kit.metafields.custom.routine_products.value.size }}</p>
+          <ul class="sl-pack__kit-items" role="list">
             {%- for c in kit.metafields.custom.routine_products.value -%}
               {%- capture paso -%}{% render 'sl-paso', componente: c, nombre: true %}{%- endcapture -%}
               <li class="sl-pack__kit-item">
@@ -158,6 +160,7 @@
               </li>
             {%- endfor -%}
           </ul>
+          </div>
         </div>
       {%- endif -%}
     </div>
