@@ -1,0 +1,142 @@
+{%- comment -%}
+  sl-articulo · artículo "vender sin vender" del Diario de piel (plantilla article.diario).
+  Todo el texto del artículo viene del editor de Shopify. El producto sale del metacampo
+  custom.producto_recomendado; si no hay producto, no se muestran la caja ni la barra fija.
+  Lo de "es para ti / no es para ti" sale de custom.para_quien_es y custom.para_quien_no_es.
+{%- endcomment -%}
+{{ 'sl-articulo.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'sl-articulo.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign p = article.metafields.custom.producto_recomendado.value
+  assign palabras = article.content | strip_html | split: ' ' | size
+  assign minutos = palabras | divided_by: 200 | at_least: 1
+  assign lectura = section.settings.lectura | replace: '[min]', minutos
+
+  if p != blank
+    assign pmf = p.metafields.custom
+    assign precio = p.price | money_without_trailing_zeros
+    assign destino = p.url
+    if section.settings.vista != blank
+      assign destino = p.url | append: '?view=' | append: section.settings.vista
+    endif
+    if p.available
+      assign boton = section.settings.boton | replace: '[producto]', p.title | replace: '[precio]', precio
+    else
+      assign boton = section.settings.boton_agotado | replace: '[producto]', p.title
+    endif
+    assign frase = pmf.cro_hook.value
+    if frase == blank
+      assign frase = p.description | strip_html | truncatewords: 22
+    endif
+  endif
+
+  capture wa_raw
+    render 'sl-whatsapp-url'
+  endcapture
+  assign wa = wa_raw | strip
+-%}
+
+<article class="sl-art sl-scope{% if section.settings.numerar %} sl-art--numerado{% endif %}">
+  <div class="sl-art__caja">
+    {%- if section.settings.etiqueta != blank -%}
+      <p class="sl-art__etiqueta">{{ section.settings.etiqueta }}</p>
+    {%- endif -%}
+    <h1 class="sl-art__titulo">{{ article.title | escape }}</h1>
+
+    <div class="sl-art__firma">
+      {%- if section.settings.foto != blank -%}
+        {{ section.settings.foto | image_url: width: 96 | image_tag: loading: 'lazy', widths: '48, 96', sizes: '44px', class: 'sl-art__avatar', alt: '' }}
+      {%- else -%}
+        <span class="sl-art__avatar sl-art__avatar--vacio" aria-hidden="true">{%- render 'sl-aly-avatar' -%}</span>
+      {%- endif -%}
+      <div>
+        <strong>{{ section.settings.firma | default: article.author }}</strong>
+        <span class="sl-art__lectura">{{ lectura }}</span>
+      </div>
+    </div>
+
+    {%- if article.image -%}
+      <div class="sl-art__imagen">
+        {{ article.image | image_url: width: 1400 | image_tag: fetchpriority: 'high', loading: 'eager', widths: '390, 600, 800, 1100, 1400', sizes: '(min-width: 760px) 720px, calc(100vw - 40px)', alt: article.image.alt | default: article.title }}
+      </div>
+    {%- endif -%}
+
+    <div class="sl-art__cuerpo rte">{{ article.content }}</div>
+
+    {%- if p != blank -%}
+      <aside class="sl-art__reco" id="sl-art-reco" data-sl-art-reco aria-label="{{ section.settings.caja_etiqueta | escape }}">
+        {%- if section.settings.caja_etiqueta != blank -%}
+          <span class="sl-art__reco-etiqueta">{{ section.settings.caja_etiqueta }}</span>
+        {%- endif -%}
+        <div class="sl-art__reco-prod">
+          {%- if p.featured_image -%}
+            <a href="{{ destino }}" class="sl-art__reco-foto" tabindex="-1" aria-hidden="true">
+              {{ p.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120, 240', sizes: '96px', alt: '' }}
+            </a>
+          {%- endif -%}
+          <div>
+            <p class="sl-art__reco-nombre">{{ p.title | escape }}</p>
+            {%- if frase != blank -%}<p class="sl-art__reco-frase">{{ frase }}</p>{%- endif -%}
+          </div>
+        </div>
+
+        {%- assign si = pmf.para_quien_es.value -%}
+        {%- assign no = pmf.para_quien_no_es.value -%}
+        {%- if si != blank or no != blank -%}
+          <div class="sl-art__reco-para">
+            {%- if si != blank -%}
+              <p class="sl-art__reco-sub">{{ section.settings.si_titulo }}</p>
+              <ul class="sl-art__reco-lista sl-art__reco-lista--si">{% for i in si limit: 2 %}<li>{{ i }}</li>{% endfor %}</ul>
+            {%- endif -%}
+            {%- if no != blank -%}
+              <p class="sl-art__reco-sub">{{ section.settings.no_titulo }}</p>
+              <ul class="sl-art__reco-lista sl-art__reco-lista--no">{% for i in no limit: 2 %}<li>{{ i }}</li>{% endfor %}</ul>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        <a href="{{ destino }}" class="sl-btn sl-btn--compra sl-btn--block sl-btn--lg">{{ boton }}</a>
+      </aside>
+    {%- endif -%}
+
+    {%- if wa != blank and section.settings.whatsapp_texto != blank -%}
+      <p class="sl-art__wa"><a href="{{ wa }}" target="_blank" rel="noopener">{{ section.settings.whatsapp_texto }}</a></p>
+    {%- endif -%}
+  </div>
+
+  {%- if p != blank and section.settings.barra -%}
+    <div class="sl-art__barra" data-sl-art-barra hidden>
+      <span class="sl-art__barra-texto">{{ section.settings.barra_texto | replace: '[producto]', p.title }}</span>
+      <a href="#sl-art-reco" class="sl-btn sl-btn--tinta sl-btn--sm">{{ section.settings.barra_boton }}</a>
+    </div>
+  {%- endif -%}
+</article>
+
+{% schema %}
+{
+  "name": "Artículo Diario de piel",
+  "tag": "section",
+  "class": "sl-art-seccion",
+  "settings": [
+    { "type": "text", "id": "etiqueta", "label": "Aviso arriba del título", "default": "Contenido de Skinland", "info": "Deja claro que es contenido de la marca." },
+    { "type": "text", "id": "firma", "label": "Firma", "default": "Aly · Asesora de Skinland", "info": "Si lo dejas vacío, se usa el autor del artículo." },
+    { "type": "image_picker", "id": "foto", "label": "Foto de la firma" },
+    { "type": "text", "id": "lectura", "label": "Tiempo de lectura", "default": "Lectura de [min] min", "info": "[min] se calcula solo." },
+    { "type": "checkbox", "id": "numerar", "label": "Numerar los subtítulos del artículo", "default": true },
+    { "type": "header", "content": "Producto recomendado" },
+    { "type": "paragraph", "content": "Se elige en cada artículo, en el campo \"Producto recomendado\". Si está vacío, no se muestra." },
+    { "type": "text", "id": "caja_etiqueta", "label": "Etiqueta de la caja", "default": "Lo que recomienda Aly" },
+    { "type": "text", "id": "si_titulo", "label": "Título \"es para ti\"", "default": "Es para ti si:" },
+    { "type": "text", "id": "no_titulo", "label": "Título \"no es para ti\"", "default": "No es para ti si:" },
+    { "type": "text", "id": "boton", "label": "Botón", "default": "Ver [producto] · [precio]" },
+    { "type": "text", "id": "boton_agotado", "label": "Botón si está agotado", "default": "Ver [producto]" },
+    { "type": "text", "id": "vista", "label": "Abrir el producto con la plantilla", "info": "Ej.: lp-opciones. Vacío = ficha normal." },
+    { "type": "text", "id": "whatsapp_texto", "label": "Texto de WhatsApp", "default": "¿Dudas? Escríbele a Aly por WhatsApp antes de comprar." },
+    { "type": "header", "content": "Barra fija" },
+    { "type": "checkbox", "id": "barra", "label": "Mostrar barra fija al bajar", "default": true },
+    { "type": "text", "id": "barra_texto", "label": "Texto", "default": "Lo que recomienda Aly" },
+    { "type": "text", "id": "barra_boton", "label": "Botón", "default": "Verlo →" }
+  ]
+}
+{% endschema %}

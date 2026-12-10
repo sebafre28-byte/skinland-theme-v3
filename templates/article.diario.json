@@ -1,0 +1,12 @@
+{
+  "layout": "landing",
+  "sections": {
+    "main": {
+      "type": "sl-articulo",
+      "settings": {
+        "vista": "lp-opciones"
+      }
+    }
+  },
+  "order": ["main"]
+}
