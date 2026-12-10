@@ -131,9 +131,24 @@
   assign precio_texto = precio | money_without_trailing_zeros
 
   comment
-    Galería: solo imágenes (product.images). Los videos van en su propia sección.
+    Galería: imágenes (product.images). Con "video_primero", el primer video con permiso de uso
+    (custom.videos, metaobjetos skinland_video) va como primer elemento, en bucle y sin sonido.
   endcomment
   assign imagenes = product.images
+  assign video_g = nil
+  if section.settings.video_primero
+    for v in mf.videos.value
+      if v.permiso_uso.value == true and v.video.value != blank
+        assign video_g = v
+        break
+      endif
+    endfor
+  endif
+  assign vo = 0
+  if video_g != nil
+    assign vo = 1
+  endif
+  assign total_g = imagenes.size | plus: vo
 -%}
 
 <product-component view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}">
@@ -157,9 +172,19 @@
             {%- assign beneficio_chip = mf.beneficio_corto.value | default: mf.beneficios_clave.value.first -%}
           {%- endif -%}
           <div class="sl-galeria__escenario sl-galeria__escenario--{{ section.settings.imagen_ajuste }}{% if beneficio_chip != blank %} sl-galeria__escenario--con-beneficio{% unless section.settings.beneficio_movil %} sl-galeria__escenario--sin-beneficio-movil{% endunless %}{% endif %}">
-            <div class="sl-galeria__pista" data-sl-pista{% if imagenes.size > 1 %} tabindex="0" role="region" aria-roledescription="{{ section.settings.carrusel_rol | escape }}" aria-label="{{ section.settings.galeria_aria | escape }}"{% endif %}>
+            <div class="sl-galeria__pista" data-sl-pista{% if total_g > 1 %} tabindex="0" role="region" aria-roledescription="{{ section.settings.carrusel_rol | escape }}" aria-label="{{ section.settings.galeria_aria | escape }}"{% endif %}>
+              {%- if video_g != nil -%}
+                {%- assign portada_g = video_g.portada.value | default: video_g.video.value.preview_image -%}
+                <div class="sl-galeria__item sl-galeria__item--video" data-sl-item role="group" aria-label="{{ section.settings.foto_aria | replace: '[n]', 1 | escape }}">
+                  {{- video_g.video.value | video_tag: image_size: '900x', autoplay: true, loop: true, muted: true, playsinline: true, preload: 'metadata', class: 'sl-galeria__video', aria-hidden: 'true' -}}
+                  {%- if video_g.colaboracion_pagada.value == true -%}
+                    <span class="sl-galeria__colab">{{ section.settings.video_colab }}</span>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
               {%- for imagen in imagenes -%}
-                <div class="sl-galeria__item" data-sl-item{% if imagenes.size > 1 %} role="group" aria-label="{{ section.settings.foto_aria | replace: '[n]', forloop.index | escape }}"{% endif %}>
+                {%- assign n_g = forloop.index | plus: vo -%}
+                <div class="sl-galeria__item" data-sl-item{% if total_g > 1 %} role="group" aria-label="{{ section.settings.foto_aria | replace: '[n]', n_g | escape }}"{% endif %}>
                   <img
                     src="{{ imagen | image_url: width: 900 }}"
                     srcset="{{ imagen | image_url: width: 450 }} 450w, {{ imagen | image_url: width: 700 }} 700w, {{ imagen | image_url: width: 900 }} 900w, {{ imagen | image_url: width: 1200 }} 1200w"
@@ -167,7 +192,7 @@
                     alt="{{ imagen.alt | default: product.title | escape }}"
                     width="{{ imagen.width }}"
                     height="{{ imagen.height }}"
-                    {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+                    {% if forloop.first and vo == 0 %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
                   >
                   {%- if section.settings.frases_galeria -%}
                     {%- assign frase = mf.frases_galeria.value[forloop.index0] -%}
@@ -192,16 +217,26 @@
             {%- endif -%}
           </div>
 
-          {%- if imagenes.size > 1 -%}
+          {%- if total_g > 1 -%}
             {%- if section.settings.mostrar_puntos -%}
               <div class="sl-galeria__puntos" aria-hidden="true">
-                {%- for imagen in imagenes -%}<span class="sl-galeria__punto{% if forloop.first %} is-activo{% endif %}" data-sl-punto></span>{%- endfor -%}
+                {%- if vo == 1 -%}<span class="sl-galeria__punto is-activo" data-sl-punto></span>{%- endif -%}
+                {%- for imagen in imagenes -%}<span class="sl-galeria__punto{% if forloop.first and vo == 0 %} is-activo{% endif %}" data-sl-punto></span>{%- endfor -%}
               </div>
             {%- endif -%}
             <ul class="sl-galeria__minis" role="list" data-sl-minis>
-              {%- for imagen in imagenes -%}
+              {%- if vo == 1 -%}
                 <li>
-                  <button type="button" class="sl-galeria__mini" data-sl-thumb="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="{{ section.settings.foto_aria | replace: '[n]', forloop.index | escape }}"{% unless forloop.first %} tabindex="-1"{% endunless %}>
+                  <button type="button" class="sl-galeria__mini sl-galeria__mini--video" data-sl-thumb="0" aria-pressed="true" aria-label="{{ section.settings.foto_aria | replace: '[n]', 1 | escape }}">
+                    {%- render 'sl-icon', name: 'play', size: 22 -%}
+                  </button>
+                </li>
+              {%- endif -%}
+              {%- for imagen in imagenes -%}
+                {%- assign i_g = forloop.index0 | plus: vo -%}
+                {%- assign n_g = forloop.index | plus: vo -%}
+                <li>
+                  <button type="button" class="sl-galeria__mini" data-sl-thumb="{{ i_g }}" aria-pressed="{% if i_g == 0 %}true{% else %}false{% endif %}" aria-label="{{ section.settings.foto_aria | replace: '[n]', n_g | escape }}"{% if i_g > 0 %} tabindex="-1"{% endif %}>
                     <img src="{{ imagen | image_url: width: 160 }}" alt="" width="72" height="72" loading="lazy">
                   </button>
                 </li>
@@ -656,6 +691,8 @@
     { "type": "text", "id": "kit_ver", "label": "Kit: texto para lectores de pantalla de la foto", "info": "Usa [kit]. La foto abre el kit en otra pestaña.", "default": "Ver qué trae [kit]" },
     { "type": "text", "id": "kit_boton", "label": "Kit: texto del botón", "info": "Usa [precio].", "default": "Agregar kit · [precio]" },
     { "type": "checkbox", "id": "usar_promesa", "label": "Usar la «Promesa del anuncio» como título", "default": false, "info": "Sale del metacampo custom.promesa_anuncio. Si está vacío, el título es el nombre del producto." },
+    { "type": "checkbox", "id": "video_primero", "label": "Video del producto como primera imagen", "default": false, "info": "Usa el primer video con permiso de uso (custom.videos). Se reproduce solo, en bucle y sin sonido. Pensado para landings de anuncios." },
+    { "type": "text", "id": "video_colab", "label": "Etiqueta de colaboración pagada", "default": "Colaboración" },
     { "type": "checkbox", "id": "frases_galeria", "label": "Mostrar las «Frases de la galería» sobre las fotos", "default": false, "info": "Sale del metacampo custom.frases_galeria: una frase por foto, en orden." },
     { "type": "text", "id": "pack_titulo", "label": "Pack: título", "default": "Elige cuántas" },
     { "type": "text", "id": "pack_nota", "label": "Pack: nota", "default": "Precio pack aplicado en el carrito" },

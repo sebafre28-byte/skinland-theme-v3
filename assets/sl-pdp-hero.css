@@ -257,3 +257,6 @@
 .sl-galeria__frase { position: absolute; top: 12px; left: 12px; right: 12px; width: fit-content; z-index: 2; padding: 6px 12px; border: var(--sl-borde); border-radius: 999px; background: var(--sl-lima); font-size: 14px; font-weight: 700; line-height: 1.2; }
 @media screen and (min-width: 990px) { .sl-buybox__titulo--promesa { font-size: 40px; } }
 .sl-buybox__bajada-hook { margin: 6px 0 14px; font-size: 17px; font-weight: 500; line-height: 1.4; }
+.sl-galeria__item--video .sl-galeria__video { object-fit: cover; pointer-events: none; }
+.sl-galeria__colab { position: absolute; left: 10px; bottom: 10px; padding: 3px 9px; border: var(--sl-borde); border-radius: 999px; background: var(--sl-blanco); font-size: 12px; font-weight: 700; }
+.sl-galeria__mini--video { display: grid; place-items: center; }

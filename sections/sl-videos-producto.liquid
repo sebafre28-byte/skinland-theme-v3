@@ -8,12 +8,20 @@
 {%- liquid
   assign lista = product.metafields.custom.videos.value
   assign hay = false
+  assign saltar = 0
+  if section.settings.omitir_primero
+    assign saltar = 1
+  endif
+  assign validos = 0
   for v in lista
     if v.permiso_uso.value == true and v.video.value != blank
-      assign hay = true
-      break
+      assign validos = validos | plus: 1
     endif
   endfor
+  if validos > saltar
+    assign hay = true
+  endif
+  assign vistos = 0
   assign nombre = product.metafields.custom.nombre_corto.value | default: product.title
 -%}
 {%- if hay -%}
@@ -22,6 +30,8 @@
     <ul class="sl-vp__lista" role="list">
       {%- for v in lista -%}
         {%- if v.permiso_uso.value == true and v.video.value != blank -%}
+          {%- assign vistos = vistos | plus: 1 -%}
+          {%- if vistos <= saltar -%}{%- continue -%}{%- endif -%}
           {%- liquid
             assign portada = v.portada.value | default: v.video.value.preview_image
           -%}
@@ -58,7 +68,8 @@
   "class": "sl-videos-producto-section",
   "settings": [
     { "type": "paragraph", "content": "Muestra los videos del metacampo «Videos» del producto que tengan permiso de uso. Sin videos, la sección no aparece." },
-    { "type": "text", "id": "chip_colab", "label": "Etiqueta de colaboración pagada", "default": "Colaboración" }
+    { "type": "text", "id": "chip_colab", "label": "Etiqueta de colaboración pagada", "default": "Colaboración" },
+    { "type": "checkbox", "id": "omitir_primero", "label": "Omitir el primer video", "default": false, "info": "Úsalo cuando el primer video ya se muestra arriba, en la galería." }
   ],
   "presets": [{ "name": "Videos del producto" }],
   "enabled_on": { "templates": ["product"] }
