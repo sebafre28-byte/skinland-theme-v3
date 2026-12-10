@@ -54,6 +54,54 @@
         "sentido": "normal"
       }
     },
+    "aviso": {
+      "type": "sl-campana-aviso",
+      "blocks": {
+        "c20": {
+          "type": "chip",
+          "settings": {
+            "texto": "Amigo secreto · hasta $20.000",
+            "enlace": "shopify://collections/regalos-hasta-20000"
+          }
+        },
+        "c40": {
+          "type": "chip",
+          "settings": {
+            "texto": "Hasta $40.000",
+            "enlace": "shopify://collections/regalos-hasta-40000"
+          }
+        },
+        "c60": {
+          "type": "chip",
+          "settings": {
+            "texto": "Hasta $60.000",
+            "enlace": "shopify://collections/regalos-hasta-60000"
+          }
+        },
+        "sets": {
+          "type": "chip",
+          "settings": {
+            "texto": "Sets de regalo",
+            "enlace": "shopify://collections/sets-de-regalo"
+          }
+        }
+      },
+      "block_order": [
+        "c20",
+        "c40",
+        "c60",
+        "sets"
+      ],
+      "settings": {
+        "coleccion": "navidad",
+        "texto_descuento": "Navidad: hasta [max]% OFF",
+        "texto_envio": "Envío gratis desde [umbral]",
+        "fecha": "",
+        "texto_fecha": "Pide antes del [fecha] para que llegue antes del 24",
+        "texto_nav": "Regalos por presupuesto",
+        "aviso_editor": "Agrega al menos un texto o chip."
+      }
+    },
     "hero": {
       "type": "sl-campana-hero",
       "disabled": true,
@@ -140,6 +188,36 @@
         "quiz_bajada": "Te ayudamos a encontrar la rutina ideal según tipo de piel y necesidades.",
         "quiz_boton": "Hacer el quiz",
         "quiz_url": ""
+      }
+    },
+    "sets_regalo": {
+      "type": "sl-favoritos",
+      "disabled": true,
+      "name": "Skinland · Favoritos",
+      "settings": {
+        "coleccion": "sets-de-regalo",
+        "maximo": 8,
+        "eyebrow": "",
+        "titulo": "Sets de regalo",
+        "bajada": "",
+        "mostrar_beneficio": true,
+        "texto_destacado": "Destacado",
+        "texto_oferta": "Oferta −[porcentaje]%",
+        "texto_antes": "Antes",
+        "mostrar_ahorro": true,
+        "texto_ahorro": "Ahorras",
+        "texto_agregar": "Agregar",
+        "texto_ver": "Ver opciones",
+        "texto_agotado": "Agotado",
+        "texto_deslizar": "Desliza para ver más",
+        "texto_anterior": "Anterior",
+        "texto_siguiente": "Siguiente",
+        "mostrar_ver_todos": false,
+        "titulo_ver_todos": "Mucho más para tu piel.",
+        "bajada_ver_todos": "Descubre todos nuestros productos de skincare.",
+        "boton_ver_todos": "Ver todos",
+        "enlace_ver_todos": "",
+        "aviso_editor": "Esta sección se oculta: elige una colección con productos disponibles."
       }
     },
     "regalos": {
@@ -306,81 +384,6 @@
         "texto_enlace": "Ver bases completas",
         "abierto": true,
         "aviso_editor": "Faltan las bases de la promoción: vigencia, stock y condiciones."
-      }
-    },
-    "aviso": {
-      "type": "sl-campana-aviso",
-      "blocks": {
-        "c20": {
-          "type": "chip",
-          "settings": {
-            "texto": "Amigo secreto · hasta $20.000",
-            "enlace": "shopify://collections/regalos-hasta-20000"
-          }
-        },
-        "c40": {
-          "type": "chip",
-          "settings": {
-            "texto": "Hasta $40.000",
-            "enlace": "shopify://collections/regalos-hasta-40000"
-          }
-        },
-        "c60": {
-          "type": "chip",
-          "settings": {
-            "texto": "Hasta $60.000",
-            "enlace": "shopify://collections/regalos-hasta-60000"
-          }
-        },
-        "sets": {
-          "type": "chip",
-          "settings": {
-            "texto": "Sets de regalo",
-            "enlace": "shopify://collections/sets-de-regalo"
-          }
-        }
-      },
-      "block_order": [
-        "c20",
-        "c40",
-        "c60",
-        "sets"
-      ],
-      "settings": {
-        "coleccion": "navidad",
-        "texto_descuento": "Navidad: hasta [max]% OFF",
-        "texto_envio": "Envío gratis desde [umbral]",
-        "texto_fecha": "Pide antes del [fecha] para que llegue antes del 24",
-        "texto_nav": "Regalos por presupuesto"
-      }
-    },
-    "sets_regalo": {
-      "type": "sl-favoritos",
-      "name": "Skinland · Favoritos",
-      "settings": {
-        "coleccion": "sets-de-regalo",
-        "maximo": 8,
-        "eyebrow": "",
-        "titulo": "Sets de regalo",
-        "bajada": "",
-        "mostrar_beneficio": true,
-        "texto_destacado": "Destacado",
-        "texto_oferta": "Oferta −[porcentaje]%",
-        "texto_antes": "Antes",
-        "mostrar_ahorro": true,
-        "texto_ahorro": "Ahorras",
-        "texto_agregar": "Agregar",
-        "texto_ver": "Ver opciones",
-        "texto_agotado": "Agotado",
-        "texto_deslizar": "Desliza para ver más",
-        "texto_anterior": "Anterior",
-        "texto_siguiente": "Siguiente",
-        "mostrar_ver_todos": false,
-        "titulo_ver_todos": "Mucho más para tu piel.",
-        "bajada_ver_todos": "Descubre todos nuestros productos de skincare.",
-        "boton_ver_todos": "Ver todos",
-        "enlace_ver_todos": "",
-        "aviso_editor": "Esta sección se oculta: elige una colección con productos disponibles."
       }
     }
   },
