@@ -14,6 +14,8 @@
     "sl_test_url": "/pages/quiz-de-piel",
     "sl_nota_videos": "",
     "sl_conf_4_texto": "Mercado Pago, Webpay, crédito y débito",
+    "sl_conf_pago_img_1": "shopify://shop_images/Logo_2.jpg",
+    "sl_conf_pago_img_2": "shopify://shop_images/Logo_3.jpg",
     "sl_campana_etiqueta": "navidad-2026-precio",
     "sl_campana_vigencia": "Válido hasta el 31 de diciembre de 2026 o hasta agotar stock.",
     "sl_campana_pack": true,
