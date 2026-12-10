@@ -78,18 +78,10 @@
   endif
   assign precio_texto = precio | money_without_trailing_zeros
 
-  assign tiene_video = false
-  for v in mf.videos.value
-    if v.permiso_uso.value and v.video.value != blank and tiene_video == false
-      assign video = v
-      assign tiene_video = true
-    endif
-  endfor
+  comment
+    Galería: solo imágenes (product.images). Los videos van en su propia sección.
+  endcomment
   assign imagenes = product.images
-  assign total_items = imagenes.size
-  if tiene_video
-    assign total_items = total_items | plus: 1
-  endif
 -%}
 
 <product-component view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}">
@@ -112,34 +104,22 @@
           {%- if pasos == 0 -%}
             {%- assign beneficio_chip = mf.beneficio_corto.value | default: mf.beneficios_clave.value.first -%}
           {%- endif -%}
-          <div class="sl-galeria__escenario sl-galeria__escenario--{{ section.settings.imagen_ajuste }}{% if beneficio_chip != blank %} sl-galeria__escenario--con-beneficio{% endif %}">
-            {%- for imagen in imagenes -%}
-              {%- if forloop.index == 2 and tiene_video -%}
-                <div class="sl-galeria__item sl-galeria__item--video" data-sl-item hidden>
-                  <template data-sl-video>
-                    {{ video.video.value | video_tag: image_size: '600x', controls: true, preload: 'none', playsinline: true, class: 'sl-galeria__video' }}
-                  </template>
+          <div class="sl-galeria__escenario sl-galeria__escenario--{{ section.settings.imagen_ajuste }}{% if beneficio_chip != blank %} sl-galeria__escenario--con-beneficio{% unless section.settings.beneficio_movil %} sl-galeria__escenario--sin-beneficio-movil{% endunless %}{% endif %}">
+            <div class="sl-galeria__pista" data-sl-pista{% if imagenes.size > 1 %} tabindex="0" role="region" aria-roledescription="{{ section.settings.carrusel_rol | escape }}" aria-label="{{ section.settings.galeria_aria | escape }}"{% endif %}>
+              {%- for imagen in imagenes -%}
+                <div class="sl-galeria__item" data-sl-item{% if imagenes.size > 1 %} role="group" aria-label="{{ section.settings.foto_aria | replace: '[n]', forloop.index | escape }}"{% endif %}>
+                  <img
+                    src="{{ imagen | image_url: width: 900 }}"
+                    srcset="{{ imagen | image_url: width: 450 }} 450w, {{ imagen | image_url: width: 700 }} 700w, {{ imagen | image_url: width: 900 }} 900w, {{ imagen | image_url: width: 1200 }} 1200w"
+                    sizes="(min-width: 990px) 540px, calc(100vw - 64px)"
+                    alt="{{ imagen.alt | default: product.title | escape }}"
+                    width="{{ imagen.width }}"
+                    height="{{ imagen.height }}"
+                    {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+                  >
                 </div>
-              {%- endif -%}
-              <div class="sl-galeria__item" data-sl-item {% unless forloop.first %}hidden{% endunless %}>
-                <img
-                  src="{{ imagen | image_url: width: 900 }}"
-                  srcset="{{ imagen | image_url: width: 450 }} 450w, {{ imagen | image_url: width: 700 }} 700w, {{ imagen | image_url: width: 900 }} 900w, {{ imagen | image_url: width: 1200 }} 1200w"
-                  sizes="(min-width: 990px) 540px, calc(100vw - 32px)"
-                  alt="{{ imagen.alt | default: product.title | escape }}"
-                  width="{{ imagen.width }}"
-                  height="{{ imagen.height }}"
-                  {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
-                >
-              </div>
-            {%- endfor -%}
-            {%- if tiene_video and imagenes.size < 2 -%}
-              <div class="sl-galeria__item sl-galeria__item--video" data-sl-item {% if imagenes.size > 0 %}hidden{% endif %}>
-                <template data-sl-video>
-                  {{ video.video.value | video_tag: image_size: '600x', controls: true, preload: 'none', playsinline: true, class: 'sl-galeria__video' }}
-                </template>
-              </div>
-            {%- endif -%}
+              {%- endfor -%}
+            </div>
 
             {%- assign chip_pasos = section.settings.texto_pasos | replace: '[pasos]', pasos -%}
             {%- if pasos > 0 -%}
@@ -156,34 +136,20 @@
             {%- endif -%}
           </div>
 
-          {%- if total_items > 1 -%}
-            <ul class="sl-galeria__minis" role="list">
-              {%- assign idx = 0 -%}
+          {%- if imagenes.size > 1 -%}
+            {%- if section.settings.mostrar_puntos -%}
+              <div class="sl-galeria__puntos" aria-hidden="true">
+                {%- for imagen in imagenes -%}<span class="sl-galeria__punto{% if forloop.first %} is-activo{% endif %}" data-sl-punto></span>{%- endfor -%}
+              </div>
+            {%- endif -%}
+            <ul class="sl-galeria__minis" role="list" data-sl-minis>
               {%- for imagen in imagenes -%}
-                {%- if forloop.index == 2 and tiene_video -%}
-                  <li>
-                    <button type="button" class="sl-galeria__mini sl-galeria__mini--video" data-sl-thumb="{{ idx }}" aria-pressed="false" aria-label="{{ section.settings.video_aria }}">
-                      {% render 'sl-icon', name: 'play', size: 16 %}
-                      <span>{{ section.settings.video_etiqueta }}</span>
-                    </button>
-                  </li>
-                  {%- assign idx = idx | plus: 1 -%}
-                {%- endif -%}
                 <li>
-                  <button type="button" class="sl-galeria__mini" data-sl-thumb="{{ idx }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="{{ section.settings.foto_aria | replace: '[n]', forloop.index }}">
+                  <button type="button" class="sl-galeria__mini" data-sl-thumb="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="{{ section.settings.foto_aria | replace: '[n]', forloop.index | escape }}"{% unless forloop.first %} tabindex="-1"{% endunless %}>
                     <img src="{{ imagen | image_url: width: 160 }}" alt="" width="72" height="72" loading="lazy">
                   </button>
                 </li>
-                {%- assign idx = idx | plus: 1 -%}
               {%- endfor -%}
-              {%- if tiene_video and imagenes.size < 2 -%}
-                <li>
-                  <button type="button" class="sl-galeria__mini sl-galeria__mini--video" data-sl-thumb="{{ idx }}" aria-pressed="false" aria-label="{{ section.settings.video_aria }}">
-                    {% render 'sl-icon', name: 'play', size: 16 %}
-                    <span>{{ section.settings.video_etiqueta }}</span>
-                  </button>
-                </li>
-              {%- endif -%}
             </ul>
           {%- endif -%}
         </div>
@@ -698,6 +664,30 @@
       "label": "Foto",
       "info": "Usa [n].",
       "default": "Ver foto [n]"
+    },
+    {
+      "type": "text",
+      "id": "galeria_aria",
+      "label": "Nombre de la galería (accesibilidad)",
+      "default": "Fotos del producto"
+    },
+    {
+      "type": "text",
+      "id": "carrusel_rol",
+      "label": "Tipo de galería (accesibilidad)",
+      "default": "carrusel"
+    },
+    {
+      "type": "checkbox",
+      "id": "mostrar_puntos",
+      "label": "Mostrar puntos bajo la foto en celular",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "beneficio_movil",
+      "label": "Mostrar en celular la caja de beneficio bajo la foto",
+      "default": false
     },
     {
       "type": "text",
