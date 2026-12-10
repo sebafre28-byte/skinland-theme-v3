@@ -342,10 +342,17 @@
     "despacho": {
       "type": "sl-campana-despacho",
       "blocks": {
-        "rm": {
+        "fecha_pW8giJ": {
           "type": "fecha",
           "settings": {
             "etiqueta": "Compra en RM",
+            "valor": ""
+          }
+        },
+        "rm": {
+          "type": "fecha",
+          "settings": {
+            "etiqueta": "",
             "valor": ""
           }
         },
@@ -358,6 +365,7 @@
         }
       },
       "block_order": [
+        "fecha_pW8giJ",
         "rm",
         "regiones"
       ],
