@@ -10,7 +10,7 @@
 {%- liquid
   assign p = article.metafields.custom.producto_recomendado.value
   assign palabras = article.content | strip_html | split: ' ' | size
-  assign minutos = palabras | divided_by: 200 | at_least: 1
+  assign minutos = palabras | divided_by: 200.0 | round | at_least: 1
   assign lectura = section.settings.lectura | replace: '[min]', minutos
 
   if p != blank
@@ -125,7 +125,7 @@
     { "type": "text", "id": "firma", "label": "Firma", "default": "Aly · Asesora de Skinland", "info": "Si lo dejas vacío, se usa el autor del artículo." },
     { "type": "image_picker", "id": "foto", "label": "Foto de la firma" },
     { "type": "text", "id": "lectura", "label": "Tiempo de lectura", "default": "Lectura de [min] min", "info": "[min] se calcula solo." },
-    { "type": "checkbox", "id": "numerar", "label": "Numerar los subtítulos del artículo", "default": true },
+    { "type": "checkbox", "id": "numerar", "label": "Numerar los subtítulos chicos (Título 3) del artículo", "default": true },
     { "type": "header", "content": "Producto recomendado" },
     { "type": "paragraph", "content": "Se elige en cada artículo, en el campo \"Producto recomendado\". Si está vacío, no se muestra." },
     { "type": "text", "id": "caja_etiqueta", "label": "Etiqueta de la caja", "default": "Lo que recomienda Aly" },
