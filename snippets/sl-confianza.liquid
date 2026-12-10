@@ -64,11 +64,8 @@
             <li><span class="sl-pagos__local sl-pagos__local--{{ nombre | handleize }}">{{ nombre }}</span></li>
           {%- endif -%}
         {%- endfor -%}
-        {%- for type in tipos -%}
-          {%- if type == 'visa' or type == 'master' -%}
-            <li>{{ type | payment_type_svg_tag: class: 'sl-pagos__icono' }}</li>
-          {%- endif -%}
-        {%- endfor -%}
+        {%- if tipos contains 'visa' -%}<li>{{ 'visa' | payment_type_svg_tag: class: 'sl-pagos__icono' }}</li>{%- endif -%}
+        {%- if tipos contains 'master' -%}<li>{{ 'master' | payment_type_svg_tag: class: 'sl-pagos__icono' }}</li>{%- endif -%}
         {%- for type in tipos -%}
           {%- unless type == 'visa' or type == 'master' -%}
             <li>{{ type | payment_type_svg_tag: class: 'sl-pagos__icono' }}</li>
