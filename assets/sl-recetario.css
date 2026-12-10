@@ -1,0 +1,21 @@
+/* sl-recetario · rutinas reales que incluyen el producto */
+.sl-receta { padding: 24px 0 32px; }
+.sl-receta__titulo { margin: 0; }
+.sl-receta__bajada { margin: 6px 0 0; font-size: 15px; }
+.sl-receta__chips { display: flex; gap: 6px; margin: 14px calc(var(--sl-gutter) * -1) 0; padding: 0 var(--sl-gutter) 4px; overflow-x: auto; scrollbar-width: none; }
+.sl-receta__chips::-webkit-scrollbar { display: none; }
+.sl-receta__chip { flex: none; padding: 7px 13px; border: var(--sl-borde); border-radius: 999px; background: var(--sl-blanco); color: var(--sl-tinta); font: 700 13px/1 var(--sl-font-body); cursor: pointer; }
+.sl-receta__chip[aria-selected='true'] { background: var(--sl-tinta); color: var(--sl-blanco); }
+.sl-receta__card { max-width: 520px; margin-top: 14px; border: var(--sl-borde); border-radius: var(--sl-radio-xl); background: var(--sl-menta); box-shadow: var(--sl-sombra); overflow: hidden; }
+.sl-receta__card[hidden] { display: none; }
+.sl-receta__cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 14px 16px; border-bottom: var(--sl-borde); }
+.sl-receta__nombre { margin: 0; font-family: var(--sl-font-display); font-size: 21px; font-weight: 800; line-height: 1.05; }
+.sl-receta__pasos { margin: 0; text-align: center; font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+.sl-receta__pasos strong { display: block; font-family: var(--sl-font-display); font-size: 22px; letter-spacing: 0; }
+.sl-receta__lista { margin: 0; padding: 10px 16px; list-style: none; }
+.sl-receta__paso { display: flex; gap: 12px; align-items: center; padding: 7px 0; font-size: 15px; line-height: 1.25; }
+.sl-receta__paso small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; opacity: .7; }
+.sl-receta__paso--yo { margin: 4px -8px; padding: 8px; border: var(--sl-borde); border-radius: var(--sl-radio-m); background: var(--sl-blanco); font-weight: 700; }
+.sl-receta__foto { flex: none; width: 58px; height: 58px; border: var(--sl-borde); border-radius: 12px; object-fit: cover; background: var(--sl-blanco); }
+.sl-receta__pie { padding: 0 16px 16px; }
+.sl-receta__boton { white-space: normal; text-align: center; }

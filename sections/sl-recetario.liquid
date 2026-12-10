@@ -1,0 +1,88 @@
+{%- comment -%}
+  sl-recetario · "Una crema, muchas rutinas": las rutinas y kits reales (colecciones de los ajustes) que incluyen
+  este producto en custom.routine_products. Cada tarjeta muestra sus pasos en orden, con este producto destacado,
+  y lleva a la rutina. Con más de una rutina aparecen chips para cambiar entre ellas.
+  Solo rutinas disponibles. Sin rutinas, la sección no se muestra.
+{%- endcomment -%}
+{%- liquid
+  assign rutinas = ''
+  assign vistos = ','
+  for col in section.settings.colecciones
+    for r in col.products limit: 60
+      if r.available and r.id != product.id
+        assign ids = r.metafields.custom.routine_products.value | map: 'handle'
+        if ids contains product.handle
+          assign marca = ',' | append: r.id | append: ','
+          unless vistos contains marca
+            assign vistos = vistos | append: r.id | append: ','
+            assign rutinas = rutinas | append: r.handle | append: '|'
+          endunless
+        endif
+      endif
+    endfor
+  endfor
+  assign handles = rutinas | split: '|'
+  assign total = handles.size | at_most: section.settings.maximo
+-%}
+{%- if total > 0 -%}
+  {{ 'sl-recetario.css' | asset_url | stylesheet_tag }}
+  {%- if total > 1 -%}<script src="{{ 'sl-recetario.js' | asset_url }}" defer="defer"></script>{%- endif -%}
+  <section class="sl-receta sl-scope" aria-labelledby="sl-receta-{{ section.id }}" data-sl-receta>
+    <div class="sl-container">
+      <h2 class="sl-h2 sl-receta__titulo" id="sl-receta-{{ section.id }}">{{ section.settings.titulo | replace: '[producto]', product.metafields.custom.nombre_corto.value | default: product.title }}</h2>
+      {%- if section.settings.bajada != blank -%}<p class="sl-receta__bajada">{{ section.settings.bajada }}</p>{%- endif -%}
+
+      {%- if total > 1 -%}
+        <div class="sl-receta__chips" role="tablist">
+          {%- for h in handles limit: total -%}
+            {%- assign r = all_products[h] -%}
+            <button type="button" class="sl-receta__chip" role="tab" data-sl-receta-chip="{{ forloop.index0 }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{{ r.title | escape }}</button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- for h in handles limit: total -%}
+        {%- assign r = all_products[h] -%}
+        {%- assign pasos = r.metafields.custom.routine_products.value -%}
+        <article class="sl-receta__card" data-sl-receta-card{% unless forloop.first %} hidden{% endunless %}>
+          <div class="sl-receta__cab">
+            <h3 class="sl-receta__nombre">{{ r.title | escape }}</h3>
+            <p class="sl-receta__pasos"><strong>{{ pasos.size }}</strong>{{ section.settings.t_pasos }}</p>
+          </div>
+          <ol class="sl-receta__lista" role="list">
+            {%- for c in pasos -%}
+              {%- capture paso -%}{% render 'sl-paso', componente: c %}{%- endcapture -%}
+              <li class="sl-receta__paso{% if c.id == product.id %} sl-receta__paso--yo{% endif %}">
+                {%- if c.featured_media -%}{{ c.featured_media | image_url: width: 140 | image_tag: width: 58, height: 58, alt: '', loading: 'lazy', class: 'sl-receta__foto' }}{%- endif -%}
+                <div>
+                  <small>{{ forloop.index }}{% if paso != blank %} · {{ paso | strip }}{% endif %}</small>
+                  <span>{{ c.metafields.custom.nombre_corto.value | default: c.title | escape }}</span>
+                </div>
+              </li>
+            {%- endfor -%}
+          </ol>
+          <div class="sl-receta__pie">
+            <a href="{{ r.url }}" class="sl-btn sl-btn--block sl-receta__boton">{{ section.settings.boton | replace: '[precio]', r.price | money_without_trailing_zeros }}</a>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Recetario de rutinas",
+  "tag": "div",
+  "settings": [
+    { "type": "paragraph", "content": "Muestra las rutinas y kits (de estas colecciones) que incluyen el producto. Sin rutinas, no aparece." },
+    { "type": "collection_list", "id": "colecciones", "label": "Colecciones de rutinas y kits", "limit": 3 },
+    { "type": "range", "id": "maximo", "label": "Máximo de rutinas", "min": 1, "max": 6, "step": 1, "default": 4 },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "[producto] en tu rutina", "info": "Usa [producto] para el nombre corto." },
+    { "type": "text", "id": "bajada", "label": "Bajada (opcional)" },
+    { "type": "text", "id": "t_pasos", "label": "Texto junto al número de pasos", "default": "pasos" },
+    { "type": "text", "id": "boton", "label": "Botón", "default": "Ver esta rutina · [precio]" }
+  ],
+  "presets": [{ "name": "Recetario de rutinas" }]
+}
+{% endschema %}

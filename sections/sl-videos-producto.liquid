@@ -26,7 +26,10 @@
 -%}
 {%- if hay -%}
   {{ 'sl-videos-producto.css' | asset_url | stylesheet_tag }}
-  <section class="sl-vp sl-scope" aria-label="{{ nombre | escape }}" data-sl-vp>
+  <section class="sl-vp sl-scope{% if section.settings.fondo != 'ninguno' %} sl-vp--fondo{% endif %}" aria-label="{{ nombre | escape }}" data-sl-vp{% if section.settings.fondo != 'ninguno' %} data-sl-color="{{ section.settings.fondo }}"{% endif %}>
+    {%- if section.settings.titulo != blank -%}
+      <h2 class="sl-h2 sl-vp__titulo">{{ section.settings.titulo | replace: '[producto]', nombre }}</h2>
+    {%- endif -%}
     <ul class="sl-vp__lista" role="list">
       {%- for v in lista -%}
         {%- if v.permiso_uso.value == true and v.video.value != blank -%}
@@ -69,6 +72,10 @@
   "settings": [
     { "type": "paragraph", "content": "Muestra los videos del metacampo «Videos» del producto que tengan permiso de uso. Sin videos, la sección no aparece." },
     { "type": "text", "id": "chip_colab", "label": "Etiqueta de colaboración pagada", "default": "Colaboración" },
+    { "type": "text", "id": "titulo", "label": "Título (opcional)", "info": "Usa [producto]." },
+    { "type": "select", "id": "fondo", "label": "Fondo", "default": "ninguno", "options": [
+      { "value": "ninguno", "label": "Sin fondo" }, { "value": "celeste", "label": "Celeste" }, { "value": "lila", "label": "Lila" }, { "value": "menta", "label": "Menta" }
+    ] },
     { "type": "checkbox", "id": "omitir_primero", "label": "Omitir el primer video", "default": false, "info": "Úsalo cuando el primer video ya se muestra arriba, en la galería." }
   ],
   "presets": [{ "name": "Videos del producto" }],

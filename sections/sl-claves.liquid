@@ -1,0 +1,97 @@
+{%- comment -%}
+  sl-claves · 4 tarjetas con lo clave del producto, todo desde metacampos:
+  textura (custom.textura, hasta el primer punto o dos puntos), ingrediente estrella (custom.ing1_nombre + ing1_desc),
+  cuándo usarla (etiquetas uso-am / uso-pm / uso-am-pm) y cuánto dura (custom.duracion_dias).
+  Cada tarjeta se oculta si falta su dato; con menos de 2 tarjetas la sección no se muestra.
+{%- endcomment -%}
+{%- liquid
+  assign mf = product.metafields.custom
+  assign n = 0
+
+  assign textura = mf.textura.value | split: '.' | first | split: ':' | first | strip
+  if textura != blank
+    assign n = n | plus: 1
+  endif
+
+  assign ing = mf.ing1_nombre.value
+  if ing != blank
+    assign n = n | plus: 1
+  endif
+
+  assign momento = ''
+  if product.tags contains 'uso-am-pm'
+    assign momento = section.settings.t_ampm
+  elsif product.tags contains 'uso-am'
+    assign momento = section.settings.t_am
+  elsif product.tags contains 'uso-pm'
+    assign momento = section.settings.t_pm
+  endif
+  if momento != blank
+    assign n = n | plus: 1
+  endif
+
+  assign dias = mf.duracion_dias.value | default: 0
+  if dias > 0
+    assign n = n | plus: 1
+  endif
+-%}
+{%- if n >= 2 -%}
+  {{ 'sl-claves.css' | asset_url | stylesheet_tag }}
+  <section class="sl-claves sl-scope" aria-label="{{ section.settings.aria | escape }}">
+    <div class="sl-container">
+      {%- if section.settings.titulo != blank -%}
+        <h2 class="sl-h2 sl-claves__titulo">{{ section.settings.titulo }}</h2>
+      {%- endif -%}
+      <ul class="sl-claves__lista" role="list">
+        {%- if textura != blank -%}
+          <li class="sl-claves__item">
+            <span class="sl-claves__icono" data-sl-color="menta" aria-hidden="true">{% render 'sl-icon', name: 'gota', size: 20 %}</span>
+            <strong>{{ section.settings.t_textura }}</strong>
+            <span>{{ textura }}</span>
+          </li>
+        {%- endif -%}
+        {%- if ing != blank -%}
+          <li class="sl-claves__item">
+            <span class="sl-claves__icono" data-sl-color="lila" aria-hidden="true">{% render 'sl-icon', name: 'hoja', size: 20 %}</span>
+            <strong>{{ ing }}</strong>
+            {%- if mf.ing1_desc.value != blank -%}<span>{{ mf.ing1_desc.value }}</span>{%- endif -%}
+          </li>
+        {%- endif -%}
+        {%- if momento != blank -%}
+          <li class="sl-claves__item">
+            <span class="sl-claves__icono" data-sl-color="lima" aria-hidden="true">{% render 'sl-icon', name: 'reloj', size: 20 %}</span>
+            <strong>{{ momento }}</strong>
+            <span>{{ section.settings.t_momento_sub }}</span>
+          </li>
+        {%- endif -%}
+        {%- if dias > 0 -%}
+          <li class="sl-claves__item">
+            <span class="sl-claves__icono" data-sl-color="durazno" aria-hidden="true">{% render 'sl-icon', name: 'capas', size: 20 %}</span>
+            <strong>{{ section.settings.t_dias | replace: '[dias]', dias }}</strong>
+            <span>{{ section.settings.t_dias_sub }}</span>
+          </li>
+        {%- endif -%}
+      </ul>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Claves del producto",
+  "tag": "div",
+  "settings": [
+    { "type": "paragraph", "content": "Todo sale de los metacampos del producto. Si faltan datos, la tarjeta no aparece." },
+    { "type": "text", "id": "titulo", "label": "Título (opcional)" },
+    { "type": "text", "id": "aria", "label": "Nombre de la sección (lectores de pantalla)", "default": "Lo clave del producto" },
+    { "type": "text", "id": "t_textura", "label": "Título de la tarjeta de textura", "default": "Textura" },
+    { "type": "text", "id": "t_am", "label": "Uso: solo mañana", "default": "De mañana" },
+    { "type": "text", "id": "t_pm", "label": "Uso: solo noche", "default": "De noche" },
+    { "type": "text", "id": "t_ampm", "label": "Uso: mañana y noche", "default": "Mañana y noche" },
+    { "type": "text", "id": "t_momento_sub", "label": "Texto bajo el momento de uso", "default": "Cuándo usarla" },
+    { "type": "text", "id": "t_dias", "label": "Duración", "default": "~[dias] días" },
+    { "type": "text", "id": "t_dias_sub", "label": "Texto bajo la duración", "default": "Con el uso recomendado" }
+  ],
+  "presets": [{ "name": "Claves del producto" }]
+}
+{% endschema %}

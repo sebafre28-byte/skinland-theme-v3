@@ -1,0 +1,13 @@
+/* sl-claves · 4 tarjetas con lo clave del producto */
+.sl-claves { padding: 8px 0 28px; }
+.sl-claves__titulo { margin: 0 0 14px; }
+.sl-claves__lista { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.sl-claves__item { display: flex; flex-direction: column; gap: 2px; padding: 14px; border: var(--sl-borde); border-radius: var(--sl-radio-l); background: var(--sl-blanco); font-size: 13px; line-height: 1.35; }
+.sl-claves__item strong { margin-top: 8px; font-family: var(--sl-font-display); font-size: 17px; font-weight: 800; line-height: 1.1; }
+.sl-claves__icono { display: grid; place-items: center; width: 40px; height: 40px; border: var(--sl-borde); border-radius: 50%; background: var(--sl-menta); color: var(--sl-tinta); }
+.sl-claves__icono[data-sl-color='lila'] { background: var(--sl-lila); }
+.sl-claves__icono[data-sl-color='lima'] { background: var(--sl-lima); }
+.sl-claves__icono[data-sl-color='durazno'] { background: var(--sl-durazno); }
+@media (min-width: 750px) {
+  .sl-claves__lista { grid-template-columns: repeat(4, 1fr); max-width: 960px; }
+}
