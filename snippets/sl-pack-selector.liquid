@@ -36,7 +36,34 @@
       assign kit_t = kit_var.price | money_without_trailing_zeros
       assign kit_ahorro_t = kit_ahorro | money_without_trailing_zeros
       assign kit_suma_t = kit_suma | money_without_trailing_zeros
-      assign kit_sub = ajustes.kit_sub | replace: '[ahorro]', kit_ahorro_t | replace: '[separado]', kit_suma_t
+      comment
+        "Incluye": este producto con su nombre corto y los demás con su paso abreviado (ajuste kit_nombres: etiqueta=texto).
+      endcomment
+      assign pares = ajustes.kit_nombres | split: ','
+      assign incluye = ''
+      for c in kit.metafields.custom.routine_products.value
+        assign n = ''
+        if c.id == producto.id
+          assign n = c.metafields.custom.nombre_corto.value | default: c.title | prepend: '<strong>' | append: '</strong>'
+        else
+          for par in pares
+            assign kv = par | split: '='
+            assign etiqueta = kv[0] | strip
+            if kv[1] != blank and c.tags contains etiqueta
+              assign n = kv[1] | strip
+              break
+            endif
+          endfor
+          if n == blank
+            assign n = c.metafields.custom.nombre_corto.value | default: c.title
+          endif
+        endif
+        if incluye != ''
+          assign incluye = incluye | append: ' · '
+        endif
+        assign incluye = incluye | append: n
+      endfor
+      assign kit_sub = ajustes.kit_sub | replace: '[productos]', incluye
       assign kit_boton = ajustes.kit_boton | replace: '[precio]', kit_t
     endif
     assign umbral = settings.sl_envio_gratis_umbral | times: 100
@@ -99,21 +126,27 @@
       </button>
       {%- endif -%}
       {%- if kit != blank -%}
-        <button type="button" class="sl-pack__op sl-pack__op--kit" data-sl-pack-op="kit" aria-pressed="false">
-          {%- if kit_ahorro > 0 -%}<span class="sl-sticker sl-pack__ahorro">−{{ kit_ahorro_t }}</span>{%- endif -%}
-          <span class="sl-pack__marca" aria-hidden="true">{% render 'sl-icon', name: 'check', size: 14 %}</span>
+        <div class="sl-pack__kit">
+          <button type="button" class="sl-pack__op sl-pack__op--kit" data-sl-pack-op="kit" aria-pressed="false">
+            {%- if kit_ahorro > 0 -%}<span class="sl-sticker sl-pack__ahorro">−{{ kit_ahorro_t }}</span>{%- endif -%}
+            <span class="sl-pack__marca" aria-hidden="true">{% render 'sl-icon', name: 'check', size: 14 %}</span>
+            {%- if kit.featured_media -%}<span class="sl-pack__kit-hueco" aria-hidden="true"></span>{%- endif -%}
+            <span class="sl-pack__texto">
+              <strong class="sl-pack__nombre">{{ kit.title }}</strong>
+              {%- if incluye != '' -%}<span class="sl-pack__sub">{{ kit_sub }}</span>{%- endif -%}
+            </span>
+            <span class="sl-pack__precios">
+              <span class="sl-pack__precio">{{ kit_t }}</span>
+              {%- if kit_ahorro > 0 -%}<s class="sl-pack__tachado">{{ kit_suma_t }}</s>{%- endif -%}
+            </span>
+          </button>
           {%- if kit.featured_media -%}
-            {{ kit.featured_media | image_url: width: 120 | image_tag: width: 52, height: 52, alt: '', class: 'sl-pack__kit-img', loading: 'lazy' }}
+            <a class="sl-pack__kit-foto" href="{{ kit.url }}" target="_blank" rel="noopener" aria-label="{{ ajustes.kit_ver | replace: '[kit]', kit.title | escape }}">
+              {{ kit.featured_media | image_url: width: 120 | image_tag: width: 52, height: 52, alt: '', loading: 'lazy' }}
+              <span class="sl-pack__kit-lupa" aria-hidden="true">{% render 'sl-icon', name: 'search', size: 11 %}</span>
+            </a>
           {%- endif -%}
-          <span class="sl-pack__texto">
-            <strong class="sl-pack__nombre">{{ kit.title }}</strong>
-            {%- if kit_ahorro > 0 -%}<span class="sl-pack__sub">{{ kit_sub }}</span>{%- endif -%}
-          </span>
-          <span class="sl-pack__precios">
-            <span class="sl-pack__precio">{{ kit_t }}</span>
-            {%- if kit_ahorro > 0 -%}<s class="sl-pack__tachado">{{ kit_suma_t }}</s>{%- endif -%}
-          </span>
-        </button>
+        </div>
       {%- endif -%}
     </div>
   </div>
