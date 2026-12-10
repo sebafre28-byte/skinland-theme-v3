@@ -61,7 +61,19 @@
         {%- for local in locales -%}
           {%- assign nombre = local | strip -%}
           {%- if nombre != blank -%}
-            <li><span class="sl-pagos__local sl-pagos__local--{{ nombre | handleize }}">{{ nombre }}</span></li>
+            {%- liquid
+              assign logo = nil
+              if forloop.index == 1
+                assign logo = settings.sl_conf_pago_img_1
+              elsif forloop.index == 2
+                assign logo = settings.sl_conf_pago_img_2
+              endif
+            -%}
+            {%- if logo != blank -%}
+              <li>{{ logo | image_url: height: 48 | image_tag: height: 24, alt: nombre, class: 'sl-pagos__logo', loading: 'lazy' }}</li>
+            {%- else -%}
+              <li><span class="sl-pagos__local sl-pagos__local--{{ nombre | handleize }}">{{ nombre }}</span></li>
+            {%- endif -%}
           {%- endif -%}
         {%- endfor -%}
         {%- if tipos contains 'visa' -%}<li>{{ 'visa' | payment_type_svg_tag: class: 'sl-pagos__icono' }}</li>{%- endif -%}

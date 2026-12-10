@@ -668,6 +668,17 @@
         "default": "Mercado Pago, Webpay"
       },
       {
+        "type": "image_picker",
+        "id": "sl_conf_pago_img_1",
+        "label": "Logo del 1er medio local (Mercado Pago)",
+        "info": "PNG o SVG horizontal, ideal 120 × 76 px. Sin logo se muestra el nombre."
+      },
+      {
+        "type": "image_picker",
+        "id": "sl_conf_pago_img_2",
+        "label": "Logo del 2º medio local (Webpay)"
+      },
+      {
         "type": "textarea",
         "id": "sl_conf_pagos_extra",
         "label": "Otros medios de pago (texto)",
