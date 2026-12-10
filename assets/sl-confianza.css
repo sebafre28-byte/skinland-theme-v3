@@ -35,3 +35,10 @@
 .sl-pagos__local--mercado-pago { background: #00b1ea; border-color: #00b1ea; color: #fff; }
 .sl-pagos__local--webpay { color: #d5006d; }
 .sl-pagos__logo { display: block; width: auto; height: 24px; border-radius: 3px; }
+
+/* Solo logos de pago, bajo el botón de compra: sin línea ni título, centrados y más chicos */
+.sl-confianza--solo-pagos { margin: 10px 0 0; }
+.sl-confianza--solo-pagos .sl-pagos { justify-content: center; padding-top: 0; border-top: 0; }
+.sl-confianza--solo-pagos .sl-pagos__lista { justify-content: center; gap: 5px; }
+.sl-confianza--solo-pagos .sl-pagos__icono { width: 32px; height: 20px; }
+.sl-confianza--solo-pagos .sl-pagos__logo, .sl-confianza--solo-pagos .sl-pagos__local { height: 20px; }

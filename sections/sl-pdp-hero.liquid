@@ -368,6 +368,7 @@
               </button>
             {%- endform -%}
           </product-form>
+          {% render 'sl-confianza', solo_pagos: true %}
           {% render 'sl-upsell-serum', producto: product, id_unico: 'ficha', ficha: true, form_id: form_id %}
           {%- unless disponible -%}
             <p class="sl-aviso">{% render 'sl-aviso-stock', producto: product, clase: 'sl-btn sl-btn--block' %}</p>
@@ -432,7 +433,7 @@
             {%- endif -%}
           </div>
 
-          {% render 'sl-confianza', sin_envio: true, compacta: true %}
+          {% render 'sl-confianza', sin_envio: true, compacta: true, pagos: false %}
         </div>
       </div>
     </div>

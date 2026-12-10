@@ -3,7 +3,8 @@
   Textos en Ajustes del tema → Skinland · Sistema. El monto de envío gratis sale del mismo ajuste que la barra de envío;
   la asesoría solo aparece si hay WhatsApp; los íconos de pago son los medios activos de Shopify.
   Parámetros: pagos (false para ocultar la franja de medios de pago), sin_envio (true para no repetir el envío gratis
-  cuando la página ya lo muestra, como la ficha), compacta (true: una sola fila, solo títulos, íconos chicos).
+  cuando la página ya lo muestra, como la ficha), compacta (true: una sola fila, solo títulos, íconos chicos),
+  solo_pagos (true: solo la fila de logos de pago, sin título ni puntos de confianza; la ficha la usa bajo el botón).
   Medios de pago: primero los locales del ajuste sl_conf_pagos_locales (tarjetas de texto), después Visa y Mastercard
   y al final el resto de tarjetas activas en Shopify.
 {%- endcomment -%}
@@ -19,7 +20,8 @@
     assign mostrar_envio = true
   endif
 -%}
-<div class="sl-confianza{% unless mostrar_envio %} sl-confianza--sin-envio{% endunless %}{% if compacta %} sl-confianza--compacta{% endif %}">
+<div class="sl-confianza{% unless mostrar_envio %} sl-confianza--sin-envio{% endunless %}{% if compacta %} sl-confianza--compacta{% endif %}{% if solo_pagos %} sl-confianza--solo-pagos{% endif %}">
+  {%- unless solo_pagos -%}
   <ul class="sl-confianza__lista" role="list">
     {%- if settings.sl_conf_1_titulo != blank -%}
       <li class="sl-confianza__item" data-sl-color="menta">
@@ -46,6 +48,7 @@
       </li>
     {%- endif -%}
   </ul>
+  {%- endunless -%}
   {%- liquid
     assign locales = settings.sl_conf_pagos_locales | split: ','
     assign tipos = shop.enabled_payment_types
@@ -56,7 +59,7 @@
   -%}
   {%- if hay_pagos and pagos != false -%}
     <div class="sl-pagos">
-      <span class="sl-pagos__titulo">{{ settings.sl_conf_pagos_titulo }}</span>
+      {%- unless solo_pagos -%}<span class="sl-pagos__titulo">{{ settings.sl_conf_pagos_titulo }}</span>{%- endunless -%}
       <ul class="sl-pagos__lista" role="list">
         {%- for local in locales -%}
           {%- assign nombre = local | strip -%}
