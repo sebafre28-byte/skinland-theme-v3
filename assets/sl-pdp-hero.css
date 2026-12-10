@@ -246,3 +246,7 @@
 .sl-chip--enlace { color: inherit; text-decoration: none; cursor: pointer; }
 .sl-chip--enlace::after { content: '›'; margin-left: 6px; font-weight: 800; }
 @media (hover: hover) { .sl-chip--enlace:hover { box-shadow: 2px 2px 0 var(--sl-tinta); } }
+
+/* Precio simple de rutinas y kits: tachado con "por separado" y una sola línea de ahorro */
+.sl-precio-antes--separado .sl-precio-antes__label { text-transform: none; letter-spacing: 0; font-size: 13px; }
+.sl-buybox__ahorro { margin: 6px 0 0; }

@@ -280,10 +280,21 @@
           {%- endif -%}
 
           <div class="sl-buybox__precio">
+            {%- comment -%}
+              Precio simple: precio + un tachado + una línea de ahorro + cuotas.
+              Rutinas y kits (con componentes): el tachado es la suma real de sus productos, con la etiqueta "por separado"; nunca el compare-at.
+              Productos sueltos: tachado solo con un precio anterior real (compare-at) de la campaña.
+            {%- endcomment -%}
             <div class="sl-buybox__precio-fila">
               <span class="sl-precio">{{ precio_texto }}</span>
-              {%- comment -%} Tachado solo con un precio anterior real cargado en Shopify (compare_at_price). El % se redondea hacia abajo. {%- endcomment -%}
-              {%- if variante.compare_at_price > precio -%}
+              {%- if bs_suma > 0 -%}
+                {%- if bs_ahorro > 0 -%}
+                  <span class="sl-precio-antes sl-precio-antes--separado">
+                    <s>{{ bs_suma | money_without_trailing_zeros }}</s>
+                    <span class="sl-precio-antes__label">{{ section.settings.texto_separado_corto }}</span>
+                  </span>
+                {%- endif -%}
+              {%- elsif variante.compare_at_price > precio -%}
                 {%- assign dcto_pct = variante.compare_at_price | minus: precio | times: 100 | divided_by: variante.compare_at_price | floor -%}
                 <span class="sl-precio-antes">
                   {%- if section.settings.texto_antes != blank -%}<span class="sl-precio-antes__label">{{ section.settings.texto_antes }}</span>{%- endif -%}
@@ -293,15 +304,13 @@
                   <span class="sl-sticker sl-sticker--dcto">{{ section.settings.texto_descuento | replace: '[pct]', dcto_pct }}</span>
                 {%- endif -%}
               {%- endif -%}
-              {%- if bs_ahorro > 0 -%}
-                {%- assign ahorro_monto = bs_ahorro | money_without_trailing_zeros -%}
-                {%- assign ahorro_menos = '−' | append: ahorro_monto -%}
-                <span class="sl-sticker">{{ section.settings.texto_ahorras | default: '[ahorro]' | replace: '[ahorro]', ahorro_menos }}</span>
-              {%- endif -%}
             </div>
-            {%- render 'sl-costo-dia', precio: precio, dias: dias, texto_costo: section.settings.texto_costo_dia, texto_dura: section.settings.texto_dura -%}
-            {%- if bs_ahorro > 0 -%}
-              <p class="sl-buybox__separado">{{ section.settings.texto_por_separado }} <s>{{ bs_suma | money_without_trailing_zeros }}</s></p>
+            {%- if bs_suma > 0 and bs_ahorro > 0 -%}
+              {%- assign ahorro_monto = bs_ahorro | money_without_trailing_zeros -%}
+              {%- assign ahorro_pct = bs_ahorro | times: 100 | divided_by: bs_suma | floor -%}
+              <p class="sl-buybox__ahorro">
+                <span class="sl-sticker">{{ section.settings.texto_ahorro_linea | replace: '[ahorro]', ahorro_monto | replace: '[pct]', ahorro_pct }}</span>
+              </p>
             {%- endif -%}
             {%- render 'sl-cuotas', monto: precio -%}
           </div>
@@ -703,6 +712,20 @@
       "id": "mostrar_puntos",
       "label": "Mostrar puntos bajo la foto en celular",
       "default": true
+    },
+    {
+      "type": "text",
+      "id": "texto_separado_corto",
+      "label": "Rutinas y kits: etiqueta del tachado",
+      "info": "El tachado es la suma real de sus productos.",
+      "default": "por separado"
+    },
+    {
+      "type": "text",
+      "id": "texto_ahorro_linea",
+      "label": "Rutinas y kits: línea de ahorro",
+      "info": "Usa [ahorro] y [pct]; se calculan con la suma de sus productos.",
+      "default": "Ahorras [ahorro] (−[pct]%)"
     },
     {
       "type": "checkbox",
