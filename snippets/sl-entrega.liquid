@@ -1,8 +1,6 @@
 {%- comment -%}
-  Promesa de entrega: título de despacho (hoy / mañana / fecha según la hora de corte), líneas Santiago y regiones,
-  y los pasos Compra → Despacho → Entrega con fechas. Se calcula en el navegador en hora de Chile, solo días hábiles
-  (sin sábado, domingo ni los feriados de los ajustes). Plazos y textos: Ajustes del tema → Promesa de entrega;
-  la ficha y el carrito usan los mismos. Sin JavaScript queda oculta.
+  Promesa de entrega: Compra → Preparación → Entrega, con fechas calculadas en el navegador (hora de Chile, lunes a viernes).
+  Los plazos y textos salen de los ajustes del tema (Skinland · Sistema → Promesa de entrega). Sin JavaScript queda oculta.
   Parámetros: ninguno.
 {%- endcomment -%}
 {%- if settings.sl_entrega_activa and settings.sl_entrega_entrega_max > 0 -%}
@@ -13,24 +11,8 @@
     data-prep-max="{{ settings.sl_entrega_prep_max }}"
     data-entrega-min="{{ settings.sl_entrega_entrega_min | default: 0 }}"
     data-entrega-max="{{ settings.sl_entrega_entrega_max }}"
-    data-reg-min="{{ settings.sl_entrega_reg_min | default: 0 }}"
-    data-reg-max="{{ settings.sl_entrega_reg_max | default: 0 }}"
-    data-corte="{{ settings.sl_entrega_corte | escape }}"
-    data-feriados="{{ settings.sl_entrega_feriados | strip_newlines | escape }}"
-    data-t-hoy="{{ settings.sl_entrega_titulo_hoy | escape }}"
-    data-t-manana="{{ settings.sl_entrega_titulo_manana | escape }}"
-    data-t-fecha="{{ settings.sl_entrega_titulo_fecha | escape }}"
-    data-t-rm="{{ settings.sl_entrega_rm_texto | escape }}"
-    data-t-rm-uno="{{ settings.sl_entrega_rm_un_dia | escape }}"
-    data-t-reg="{{ settings.sl_entrega_reg_texto | escape }}"
-    data-t-reg-uno="{{ settings.sl_entrega_reg_un_dia | escape }}"
     hidden
   >
-    <p class="sl-entrega__titulo" data-sl-titulo></p>
-    <ul class="sl-entrega__lineas" role="list">
-      <li data-sl-linea="rm" hidden></li>
-      <li data-sl-linea="reg" hidden></li>
-    </ul>
     <ol class="sl-entrega__pasos">
       <li class="sl-entrega__paso">
         <svg class="sl-entrega__icono" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
@@ -39,7 +21,7 @@
       </li>
       <li class="sl-entrega__paso">
         <svg class="sl-entrega__icono" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/></svg>
-        <strong class="sl-entrega__fecha" data-sl-fecha="despacho"></strong>
+        <strong class="sl-entrega__fecha" data-sl-fecha="preparacion"></strong>
         <span class="sl-entrega__etiqueta">{{ settings.sl_entrega_preparacion }}</span>
       </li>
       <li class="sl-entrega__paso">
