@@ -104,10 +104,15 @@
         "agotado_texto": "Agotado",
         "etiqueta_aria": "Comprar"
       }
+    },
+    "info": {
+      "type": "sl-info-producto",
+      "settings": {}
     }
   },
   "order": [
     "hero",
+    "info",
     "videos_producto",
     "resenas",
     "faq",

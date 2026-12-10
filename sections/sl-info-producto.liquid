@@ -1,0 +1,159 @@
+{%- comment -%}
+  Info del producto en desplegables con ícono (landings). Solo usa metacampos que ya existen; cada fila se oculta si
+  le falta su dato y la sección completa no aparece si no hay ninguna.
+  Filas: cómo se usa (modo_uso), para quién es (para_quien_es / para_quien_no_es), ingredientes clave (ing1..3 e INCI),
+  textura (textura), cuánto dura (duracion_dias), con qué combinarlo (compatible_con) y envío y cambios (ajustes del tema).
+{%- endcomment -%}
+{%- liquid
+  assign mf = product.metafields.custom
+  assign nombre = mf.nombre_corto.value | default: product.title
+  assign uso = mf.modo_uso.value | replace: '[producto]', nombre
+  assign si_lista = mf.para_quien_es.value
+  assign no_lista = mf.para_quien_no_es.value
+  assign hay_ing = false
+  if mf.ing1_nombre.value != blank or mf.ingredientes_inci.value != blank
+    assign hay_ing = true
+  endif
+  assign dias = mf.duracion_dias.value | default: 0
+  assign umbral = settings.sl_envio_gratis_umbral | times: 100 | money_without_trailing_zeros
+  assign envio = section.settings.envio_texto | replace: '[umbral]', umbral
+  assign hay = false
+  if section.settings.mostrar_uso and uso != blank
+    assign hay = true
+  elsif section.settings.mostrar_para_ti and si_lista != blank
+    assign hay = true
+  elsif section.settings.mostrar_ingredientes and hay_ing
+    assign hay = true
+  elsif section.settings.mostrar_textura and mf.textura.value != blank
+    assign hay = true
+  elsif section.settings.mostrar_dura and dias > 0
+    assign hay = true
+  elsif section.settings.mostrar_combina and mf.compatible_con.value != blank
+    assign hay = true
+  endif
+-%}
+{%- if hay -%}
+  {{ 'sl-info-producto.css' | asset_url | stylesheet_tag }}
+  <section class="sl-info sl-scope" aria-label="{{ section.settings.aria | escape }}">
+    <div class="sl-container sl-info__caja">
+      {%- if section.settings.titulo != blank -%}
+        <h2 class="sl-h2 sl-info__titulo">{{ section.settings.titulo | replace: '[producto]', nombre }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.mostrar_uso and uso != blank -%}
+        <details class="sl-info__fila"{% if section.settings.abrir_primera %} open{% endif %}>
+          <summary><span class="sl-info__icono" data-sl-color="menta">{% render 'sl-icon', name: 'gota', size: 18 %}</span><span class="sl-info__pregunta">{{ section.settings.t_uso | replace: '[producto]', nombre }}</span><span class="sl-info__mas" aria-hidden="true">{% render 'sl-icon', name: 'mas', size: 18 %}</span></summary>
+          <ol class="sl-info__pasos">
+            {%- assign lineas = uso | escape | newline_to_br | split: '<br />' -%}
+            {%- for l in lineas -%}{%- assign t = l | strip -%}{%- if t != blank -%}<li>{{ t }}</li>{%- endif -%}{%- endfor -%}
+          </ol>
+        </details>
+      {%- endif -%}
+
+      {%- if section.settings.mostrar_para_ti and si_lista != blank -%}
+        <details class="sl-info__fila">
+          <summary><span class="sl-info__icono" data-sl-color="lila">{% render 'sl-icon', name: 'persona', size: 18 %}</span><span class="sl-info__pregunta">{{ section.settings.t_para_ti | replace: '[producto]', nombre }}</span><span class="sl-info__mas" aria-hidden="true">{% render 'sl-icon', name: 'mas', size: 18 %}</span></summary>
+          <div class="sl-info__cuerpo">
+            <ul class="sl-info__lista sl-info__lista--si">{%- for l in si_lista -%}<li>{{ l }}</li>{%- endfor -%}</ul>
+            {%- if no_lista != blank -%}
+              <p class="sl-info__sub">{{ section.settings.t_no_es }}</p>
+              <ul class="sl-info__lista sl-info__lista--no">{%- for l in no_lista -%}<li>{{ l }}</li>{%- endfor -%}</ul>
+            {%- endif -%}
+          </div>
+        </details>
+      {%- endif -%}
+
+      {%- if section.settings.mostrar_ingredientes and hay_ing -%}
+        <details class="sl-info__fila">
+          <summary><span class="sl-info__icono" data-sl-color="lima">{% render 'sl-icon', name: 'hoja', size: 18 %}</span><span class="sl-info__pregunta">{{ section.settings.t_ingredientes }}</span><span class="sl-info__mas" aria-hidden="true">{% render 'sl-icon', name: 'mas', size: 18 %}</span></summary>
+          <div class="sl-info__cuerpo">
+            <ul class="sl-info__ing">
+              {%- for i in (1..3) -%}
+                {%- liquid
+                  assign k_n = 'ing' | append: i | append: '_nombre'
+                  assign k_d = 'ing' | append: i | append: '_detalle'
+                  assign k_c = 'ing' | append: i | append: '_desc'
+                  assign n = mf[k_n].value
+                  assign d = mf[k_d].value | default: mf[k_c].value
+                -%}
+                {%- if n != blank -%}<li><strong>{{ n }}</strong>{% if d != blank %}<span>{{ d }}</span>{% endif %}</li>{%- endif -%}
+              {%- endfor -%}
+            </ul>
+            {%- if mf.ingredientes_inci.value != blank -%}
+              <p class="sl-info__sub">{{ section.settings.t_inci }}</p>
+              <p class="sl-info__inci">{{ mf.ingredientes_inci.value | escape }}</p>
+            {%- endif -%}
+          </div>
+        </details>
+      {%- endif -%}
+
+      {%- if section.settings.mostrar_textura and mf.textura.value != blank -%}
+        <details class="sl-info__fila">
+          <summary><span class="sl-info__icono" data-sl-color="rosa">{% render 'sl-icon', name: 'gota', size: 18 %}</span><span class="sl-info__pregunta">{{ section.settings.t_textura }}</span><span class="sl-info__mas" aria-hidden="true">{% render 'sl-icon', name: 'mas', size: 18 %}</span></summary>
+          <div class="sl-info__cuerpo"><p>{{ mf.textura.value | escape | newline_to_br }}</p></div>
+        </details>
+      {%- endif -%}
+
+      {%- if section.settings.mostrar_dura and dias > 0 -%}
+        <details class="sl-info__fila">
+          <summary><span class="sl-info__icono" data-sl-color="durazno">{% render 'sl-icon', name: 'reloj', size: 18 %}</span><span class="sl-info__pregunta">{{ section.settings.t_dura }}</span><span class="sl-info__mas" aria-hidden="true">{% render 'sl-icon', name: 'mas', size: 18 %}</span></summary>
+          <div class="sl-info__cuerpo"><p>{{ section.settings.r_dura | replace: '[dias]', dias | replace: '[producto]', nombre }}</p></div>
+        </details>
+      {%- endif -%}
+
+      {%- if section.settings.mostrar_combina and mf.compatible_con.value != blank -%}
+        <details class="sl-info__fila">
+          <summary><span class="sl-info__icono" data-sl-color="menta">{% render 'sl-icon', name: 'capas', size: 18 %}</span><span class="sl-info__pregunta">{{ section.settings.t_combina }}</span><span class="sl-info__mas" aria-hidden="true">{% render 'sl-icon', name: 'mas', size: 18 %}</span></summary>
+          <div class="sl-info__cuerpo"><p>{{ mf.compatible_con.value | escape | newline_to_br }}</p></div>
+        </details>
+      {%- endif -%}
+
+      {%- if section.settings.mostrar_envio and envio != blank -%}
+        <details class="sl-info__fila">
+          <summary><span class="sl-info__icono" data-sl-color="lima">{% render 'sl-icon', name: 'truck', size: 18 %}</span><span class="sl-info__pregunta">{{ section.settings.t_envio }}</span><span class="sl-info__mas" aria-hidden="true">{% render 'sl-icon', name: 'mas', size: 18 %}</span></summary>
+          <div class="sl-info__cuerpo">
+            <p>{{ envio }}</p>
+            {%- if shop.refund_policy.url != blank and section.settings.t_politica != blank -%}
+              <p><a href="{{ shop.refund_policy.url }}" target="_blank" rel="noopener">{{ section.settings.t_politica }}</a></p>
+            {%- endif -%}
+          </div>
+        </details>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Info del producto",
+  "tag": "div",
+  "class": "sl-info-producto-section",
+  "settings": [
+    { "type": "paragraph", "content": "Desplegables con ícono armados con los metacampos del producto. Cada fila se oculta si le falta su dato." },
+    { "type": "text", "id": "titulo", "label": "Título (opcional)", "info": "Usa [producto]." },
+    { "type": "text", "id": "aria", "label": "Nombre de la sección (lectores de pantalla)", "default": "Información del producto" },
+    { "type": "checkbox", "id": "abrir_primera", "label": "Primera fila abierta", "default": false },
+    { "type": "checkbox", "id": "mostrar_uso", "label": "Cómo se usa (custom.modo_uso)", "default": true },
+    { "type": "text", "id": "t_uso", "label": "Cómo se usa: pregunta", "default": "¿Cómo se usa?" },
+    { "type": "checkbox", "id": "mostrar_para_ti", "label": "Para quién es (custom.para_quien_es / para_quien_no_es)", "default": true },
+    { "type": "text", "id": "t_para_ti", "label": "Para quién es: pregunta", "default": "¿Es para mi piel?" },
+    { "type": "text", "id": "t_no_es", "label": "Para quién es: subtítulo de «no es para ti»", "default": "Mejor otra opción si…" },
+    { "type": "checkbox", "id": "mostrar_ingredientes", "label": "Ingredientes (custom.ing1..3 e INCI)", "default": true },
+    { "type": "text", "id": "t_ingredientes", "label": "Ingredientes: pregunta", "default": "¿Qué tiene?" },
+    { "type": "text", "id": "t_inci", "label": "Ingredientes: subtítulo de la lista completa", "default": "Lista completa (INCI)" },
+    { "type": "checkbox", "id": "mostrar_textura", "label": "Textura (custom.textura)", "default": true },
+    { "type": "text", "id": "t_textura", "label": "Textura: pregunta", "default": "¿Cómo se siente en la piel?" },
+    { "type": "checkbox", "id": "mostrar_dura", "label": "Cuánto dura (custom.duracion_dias)", "default": true },
+    { "type": "text", "id": "t_dura", "label": "Cuánto dura: pregunta", "default": "¿Cuánto me dura?" },
+    { "type": "text", "id": "r_dura", "label": "Cuánto dura: respuesta", "info": "Usa [dias] y [producto].", "default": "Con el uso recomendado, rinde unos [dias] días." },
+    { "type": "checkbox", "id": "mostrar_combina", "label": "Con qué combinarlo (custom.compatible_con)", "default": true },
+    { "type": "text", "id": "t_combina", "label": "Combinar: pregunta", "default": "¿Con qué lo combino?" },
+    { "type": "checkbox", "id": "mostrar_envio", "label": "Envío y cambios", "default": true },
+    { "type": "text", "id": "t_envio", "label": "Envío: pregunta", "default": "Envío y cambios" },
+    { "type": "textarea", "id": "envio_texto", "label": "Envío: respuesta", "info": "Usa [umbral] (envío gratis desde Ajustes del tema).", "default": "Despachamos a todo Chile. Envío gratis sobre [umbral]. Tienes derecho a retracto y garantía legal según nuestras políticas." },
+    { "type": "text", "id": "t_politica", "label": "Envío: texto del link a la política de reembolso", "default": "Ver política de cambios y devoluciones" }
+  ],
+  "presets": [{ "name": "Info del producto" }],
+  "enabled_on": { "templates": ["product"] }
+}
+{% endschema %}

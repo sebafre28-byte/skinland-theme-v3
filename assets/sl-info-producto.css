@@ -1,0 +1,31 @@
+/* sl-info-producto · desplegables con ícono (landings) */
+.sl-info { padding: 8px 0 28px; }
+.sl-info__titulo { margin: 0 0 12px; }
+.sl-info__caja { max-width: 760px; }
+.sl-info__fila { border-bottom: 2px solid color-mix(in srgb, var(--sl-tinta) 14%, transparent); }
+.sl-info__fila:first-of-type { border-top: 2px solid color-mix(in srgb, var(--sl-tinta) 14%, transparent); }
+.sl-info__fila summary { display: flex; align-items: center; gap: 12px; padding: 14px 2px; cursor: pointer; list-style: none; }
+.sl-info__fila summary::-webkit-details-marker { display: none; }
+.sl-info__icono { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border: var(--sl-borde); border-radius: 50%; background: var(--sl-menta); color: var(--sl-tinta); }
+.sl-info__icono[data-sl-color='lila'] { background: var(--sl-lila); }
+.sl-info__icono[data-sl-color='lima'] { background: var(--sl-lima); }
+.sl-info__icono[data-sl-color='rosa'] { background: var(--sl-rosa); }
+.sl-info__icono[data-sl-color='durazno'] { background: var(--sl-durazno); }
+.sl-info__pregunta { flex: 1; font-size: 16px; font-weight: 700; line-height: 1.25; }
+.sl-info__mas { flex: none; display: grid; transition: transform .2s ease; }
+.sl-info__fila[open] .sl-info__mas { transform: rotate(45deg); }
+.sl-info__cuerpo, .sl-info__pasos { padding: 0 2px 16px 48px; font-size: 15px; line-height: 1.5; }
+.sl-info__cuerpo p { margin: 0 0 8px; }
+.sl-info__cuerpo a { color: inherit; font-weight: 700; }
+.sl-info__pasos { margin: 0; padding-left: 66px; }
+.sl-info__pasos li + li { margin-top: 6px; }
+.sl-info__lista { margin: 0 0 10px; padding: 0; list-style: none; }
+.sl-info__lista li { position: relative; padding-left: 22px; }
+.sl-info__lista li + li { margin-top: 4px; }
+.sl-info__lista--si li::before { content: '✓'; position: absolute; left: 0; font-weight: 800; }
+.sl-info__lista--no li::before { content: '–'; position: absolute; left: 2px; font-weight: 800; }
+.sl-info__sub { margin: 6px 0 4px !important; font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+.sl-info__ing { display: grid; gap: 8px; margin: 0 0 10px; padding: 0; list-style: none; }
+.sl-info__ing strong { display: block; }
+.sl-info__inci { font-size: 12px; opacity: .8; }
+@media (prefers-reduced-motion: reduce) { .sl-info__mas { transition: none; } }
