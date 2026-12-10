@@ -545,24 +545,27 @@
 
           <p class="sl-cart__aviso" data-sl-aviso role="status" hidden></p>
 
-          {%- if cart != empty -%}
+          {%- comment -%} Subtotal y envío solo si se activan en ajustes; los descuentos del carrito siempre se muestran. {%- endcomment -%}
+          {%- if cart != empty and settings.sl_cart_resumen or cart != empty and cart.cart_level_discount_applications.size > 0 -%}
             <dl class="sl-cart__resumen">
-              <div class="sl-cart__fila">
-                <dt>{{ settings.sl_cart_subtotal }}</dt>
-                <dd>{{ cart.items_subtotal_price | money_without_trailing_zeros }}</dd>
-              </div>
-              {%- if cart.cart_level_discount_applications.size > 0 -%}
-                {%- for discount in cart.cart_level_discount_applications -%}
-                  <div class="sl-cart__fila sl-cart__fila--descuento">
-                    <dt>{{ discount.title | escape }}</dt>
-                    <dd>−{{ discount.total_allocated_amount | money_without_trailing_zeros }}</dd>
-                  </div>
-                {%- endfor -%}
+              {%- if settings.sl_cart_resumen -%}
+                <div class="sl-cart__fila">
+                  <dt>{{ settings.sl_cart_subtotal }}</dt>
+                  <dd>{{ cart.items_subtotal_price | money_without_trailing_zeros }}</dd>
+                </div>
               {%- endif -%}
-              <div class="sl-cart__fila">
-                <dt>{{ settings.sl_cart_envio_linea }}</dt>
-                <dd>{% if umbral > 0 and falta == 0 %}{{ settings.sl_cart_envio_gratis }}{% else %}{{ settings.sl_cart_envio_calc }}{% endif %}</dd>
-              </div>
+              {%- for discount in cart.cart_level_discount_applications -%}
+                <div class="sl-cart__fila sl-cart__fila--descuento">
+                  <dt>{{ discount.title | escape }}</dt>
+                  <dd>−{{ discount.total_allocated_amount | money_without_trailing_zeros }}</dd>
+                </div>
+              {%- endfor -%}
+              {%- if settings.sl_cart_resumen -%}
+                <div class="sl-cart__fila">
+                  <dt>{{ settings.sl_cart_envio_linea }}</dt>
+                  <dd>{% if umbral > 0 and falta == 0 %}{{ settings.sl_cart_envio_gratis }}{% else %}{{ settings.sl_cart_envio_calc }}{% endif %}</dd>
+                </div>
+              {%- endif -%}
             </dl>
           {%- endif -%}
 

@@ -460,6 +460,13 @@
         "default": "Listo: cambiaste tu rutina por el kit."
       },
       {
+        "type": "checkbox",
+        "id": "sl_cart_resumen",
+        "label": "Carrito lateral: mostrar subtotal y envío",
+        "info": "Apagado: el total ya va en el botón de pago. Los descuentos aplicados se muestran igual.",
+        "default": false
+      },
+      {
         "type": "text",
         "id": "sl_cart_subtotal",
         "label": "Subtotal",
