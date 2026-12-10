@@ -127,6 +127,7 @@
       {%- endif -%}
       {%- if kit != blank -%}
         <div class="sl-pack__kit">
+          <div class="sl-pack__kit-cab">
           <button type="button" class="sl-pack__op sl-pack__op--kit" data-sl-pack-op="kit" aria-pressed="false">
             {%- if kit_ahorro > 0 -%}<span class="sl-sticker sl-pack__ahorro">−{{ kit_ahorro_t }}</span>{%- endif -%}
             <span class="sl-pack__marca" aria-hidden="true">{% render 'sl-icon', name: 'check', size: 14 %}</span>
@@ -146,6 +147,17 @@
               <span class="sl-pack__kit-lupa" aria-hidden="true">{% render 'sl-icon', name: 'search', size: 11 %}</span>
             </a>
           {%- endif -%}
+          </div>
+          <ul class="sl-pack__kit-lista" role="list" data-sl-kit-lista hidden>
+            {%- for c in kit.metafields.custom.routine_products.value -%}
+              {%- capture paso -%}{% render 'sl-paso', componente: c, nombre: true %}{%- endcapture -%}
+              <li class="sl-pack__kit-item">
+                {%- if c.featured_media -%}{{ c.featured_media | image_url: width: 96 | image_tag: width: 40, height: 40, alt: '', loading: 'lazy', class: 'sl-pack__kit-mini' }}{%- endif -%}
+                <span class="sl-pack__kit-nombre">{{ c.metafields.custom.nombre_corto.value | default: c.title }}</span>
+                {%- if paso != blank -%}<span class="sl-pack__kit-paso">{{ paso | strip }}</span>{%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
         </div>
       {%- endif -%}
     </div>

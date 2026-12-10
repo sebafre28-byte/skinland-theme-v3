@@ -27,6 +27,7 @@
       else t = el.dataset['texto' + op];
       if (t) el.textContent = t;
     });
+    raiz.querySelectorAll('[data-sl-kit-lista]').forEach(function (el) { el.hidden = !esKit; });
     document.querySelectorAll('[data-sl-pack-envio]').forEach(function (el) {
       el.hidden = esKit || el.dataset.slPackEnvio !== op;
     });
