@@ -28,7 +28,7 @@
           <li class="sl-vp__item">
             <div class="sl-vp__marco" data-sl-vp-marco>
               {%- if portada != blank -%}
-                {{ portada | image_url: width: 540 | image_tag: width: 270, height: 480, alt: '', class: 'sl-vp__portada', loading: 'lazy', sizes: '(min-width: 750px) 220px, 46vw' }}
+                {{ portada | image_url: width: 540 | image_tag: width: 270, height: 480, alt: '', class: 'sl-vp__portada', loading: 'lazy', sizes: '(min-width: 750px) 240px, 56vw' }}
               {%- endif -%}
               {%- if v.tipo.value != blank -%}
                 <span class="sl-vp__tipo">{{ v.tipo.value }}</span>
