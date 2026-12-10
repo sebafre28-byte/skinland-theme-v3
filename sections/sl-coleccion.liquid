@@ -1,7 +1,15 @@
 {{ 'sl-coleccion.css' | asset_url | stylesheet_tag }}
 {{ 'sl-tarjeta.css' | asset_url | stylesheet_tag }}
-{{ 'component-facets.css' | asset_url | stylesheet_tag }}
+{%- if section.settings.filtros or section.settings.orden -%}
+  {{ 'component-facets.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
 
+{%- comment -%}
+  Colección con filtros Skinland: tipo de piel, problema y tipo de producto (etiquetas mapeadas en ajustes),
+  marca (proveedor) y precio (rangos en ajustes). Filtran y ordenan en el navegador las tarjetas de la página
+  y guardan la selección en la URL (?piel=Sensible&tipo=Crema), para poder enlazar a una colección ya filtrada.
+  Sin JS se ve la grilla completa.
+{%- endcomment -%}
 <collection-component
   view-event-payload="{{ collection | standard_event_data: 'view' | escape }}"
   data-collection-id="{{ collection.id }}"
@@ -10,6 +18,9 @@
     <div class="sl-container">
       <header class="sl-coleccion__cab">
         <h1 class="sl-h1 sl-coleccion__titulo">{{ collection.title | escape }}</h1>
+        {%- if section.settings.mostrar_conteo and collection.products_count > 0 -%}
+          <p class="sl-coleccion__conteo" data-sl-conteo aria-live="polite">{{ section.settings.filtros_t_conteo | replace: '[n]', collection.products_count }}</p>
+        {%- endif -%}
         {%- if section.settings.mostrar_descripcion and collection.description != blank -%}
           <div class="sl-coleccion__descripcion rte">{{ collection.description }}</div>
         {%- endif -%}
@@ -17,7 +28,9 @@
     </div>
 
     {%- paginate collection.products by section.settings.productos_por_pagina -%}
-      <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+      {%- if section.settings.filtros or section.settings.orden -%}
+        <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+      {%- endif -%}
       <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
 
       {%- if section.settings.filtros or section.settings.orden -%}
@@ -37,31 +50,64 @@
         </aside>
       {%- endif -%}
 
-      {%- if section.settings.filtros_tema -%}
-        <div
-          class="sl-filtros sl-scope"
-          data-sl-filtros
-          data-t-piel="{{ section.settings.filtros_t_piel | escape }}"
-          data-t-necesidad="{{ section.settings.filtros_t_necesidad | escape }}"
-          data-t-categoria="{{ section.settings.filtros_t_categoria | escape }}"
-          data-t-marca="{{ section.settings.filtros_t_marca | escape }}"
-          data-t-conteo="{{ section.settings.filtros_t_conteo | escape }}"
-        >
-          <details class="sl-filtros__detalle" data-sl-detalle>
-            <summary class="sl-filtros__abrir">{{ section.settings.filtros_t_abrir }}</summary>
-            <div class="sl-filtros__grupos" data-sl-grupos></div>
-          </details>
-          <div class="sl-filtros__pie">
-            <button type="button" class="sl-filtros__limpiar" data-sl-limpiar hidden>{{ section.settings.filtros_t_limpiar }}</button>
-          </div>
-          <p class="sl-coleccion__vacio" data-sl-vacio hidden>{{ section.settings.texto_vacio }}</p>
-        </div>
-        <script src="{{ 'sl-coleccion-filtros.js' | asset_url }}" defer="defer"></script>
+      {%- assign con_filtros = false -%}
+      {%- if section.settings.filtros_tema and collection.products.size > 1 -%}
+        {%- assign con_filtros = true -%}
+        {%- assign pares_piel = section.settings.filtros_mapa_piel | split: ',' -%}
         {%- assign pares_cat = section.settings.filtros_mapa_categorias | split: ',' -%}
         {%- assign pares_nec = section.settings.filtros_mapa_necesidades | split: ',' -%}
+        <script src="{{ 'sl-coleccion-filtros.js' | asset_url }}" defer="defer"></script>
       {%- endif -%}
 
-      <div class="sl-container">
+      <div class="sl-container{% if con_filtros %} sl-coleccion__cuerpo{% endif %}">
+        {%- if con_filtros -%}
+          <div
+            class="sl-fx"
+            data-sl-filtros
+            data-t-piel="{{ section.settings.filtros_t_piel | escape }}"
+            data-t-necesidad="{{ section.settings.filtros_t_necesidad | escape }}"
+            data-t-categoria="{{ section.settings.filtros_t_categoria | escape }}"
+            data-t-marca="{{ section.settings.filtros_t_marca | escape }}"
+            data-t-precio="{{ section.settings.filtros_t_precio | escape }}"
+            data-t-conteo="{{ section.settings.filtros_t_conteo | escape }}"
+            data-t-ver="{{ section.settings.filtros_t_ver | escape }}"
+            data-rangos="{{ section.settings.filtros_rangos_precio | escape }}"
+            hidden
+          >
+            <div class="sl-fx__barra">
+              <button type="button" class="sl-fx__abrir" data-sl-abrir aria-controls="SlFx-{{ section.id }}" aria-expanded="false">
+                <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M10 18h4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+                <span>{{ section.settings.filtros_t_abrir | escape }}</span>
+                <span class="sl-fx__badge" data-sl-badge hidden></span>
+              </button>
+              <label class="sl-fx__orden">
+                <span class="visually-hidden">{{ section.settings.orden_t | escape }}</span>
+                <select data-sl-orden>
+                  <option value="">{{ section.settings.orden_t_destacados | escape }}</option>
+                  <option value="precio-asc">{{ section.settings.orden_t_menor | escape }}</option>
+                  <option value="precio-desc">{{ section.settings.orden_t_mayor | escape }}</option>
+                  <option value="nombre">{{ section.settings.orden_t_nombre | escape }}</option>
+                </select>
+              </label>
+            </div>
+            <div class="sl-fx__activos" data-sl-activos hidden></div>
+            <div class="sl-fx__fondo" data-sl-cerrar hidden></div>
+            <div class="sl-fx__panel" id="SlFx-{{ section.id }}" role="dialog" aria-modal="true" aria-labelledby="SlFxT-{{ section.id }}" data-sl-panel>
+              <div class="sl-fx__cab">
+                <p class="sl-fx__titulo" id="SlFxT-{{ section.id }}">{{ section.settings.filtros_t_panel | escape }}</p>
+                <button type="button" class="sl-fx__x" data-sl-cerrar aria-label="{{ section.settings.filtros_t_cerrar | escape }}">
+                  <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+              <div class="sl-fx__grupos" data-sl-grupos></div>
+              <div class="sl-fx__pie">
+                <button type="button" class="sl-fx__limpiar" data-sl-limpiar>{{ section.settings.filtros_t_limpiar | escape }}</button>
+                <button type="button" class="sl-fx__ver" data-sl-cerrar data-sl-ver></button>
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+
         <div class="product-grid-container" id="ProductGridContainer">
           {%- if collection.products.size == 0 -%}
             <div class="collection collection--empty" id="product-grid" data-id="{{ section.id }}">
@@ -74,6 +120,12 @@
           {%- else -%}
             <div class="collection">
               <div class="loading-overlay gradient"></div>
+              {%- if con_filtros -%}
+                <p class="sl-coleccion__vacio" data-sl-vacio hidden>
+                  {{ section.settings.texto_vacio }}
+                  <button type="button" class="sl-coleccion__limpiar" data-sl-limpiar>{{ section.settings.texto_limpiar }}</button>
+                </p>
+              {%- endif -%}
               <ul id="product-grid" data-id="{{ section.id }}" class="sl-coleccion__grid" role="list">
                 {%- for product in collection.products -%}
                   {%- assign form_id = 'sl-col-' | append: section.id | append: '-' | append: product.id -%}
@@ -81,9 +133,17 @@
                     assign d_piel = '|'
                     assign d_cat = '|'
                     assign d_nec = '|'
-                    if section.settings.filtros_tema
-                      for tp in product.metafields.custom.tipo_piel.value
-                        assign d_piel = d_piel | append: tp | append: '|'
+                    if con_filtros
+                      for par in pares_piel
+                        assign kv = par | split: '='
+                        assign k = kv[0] | strip
+                        assign v = kv[1] | strip
+                        if product.tags contains k and v != blank
+                          assign marca_v = '|' | append: v | append: '|'
+                          unless d_piel contains marca_v
+                            assign d_piel = d_piel | append: v | append: '|'
+                          endunless
+                        endif
                       endfor
                       for par in pares_cat
                         assign kv = par | split: '='
@@ -109,7 +169,7 @@
                       endfor
                     endif
                   -%}
-                  <li{% if section.settings.filtros_tema %} data-sl-tarjeta data-piel="{{ d_piel | escape }}" data-necesidad="{{ d_nec | escape }}" data-categoria="{{ d_cat | escape }}" data-marca="{{ product.vendor | escape }}"{% endif %}>
+                  <li{% if con_filtros %} data-sl-tarjeta data-i="{{ forloop.index0 }}" data-precio="{{ product.price | divided_by: 100 }}" data-nombre="{{ product.title | escape }}" data-piel="{{ d_piel | escape }}" data-necesidad="{{ d_nec | escape }}" data-categoria="{{ d_cat | escape }}" data-marca="{{ product.vendor | escape }}"{% endif %}>
                     {% render 'sl-tarjeta-producto',
                       product: product,
                       form_id: form_id,
@@ -138,26 +198,216 @@
   "tag": "section",
   "class": "sl-coleccion-section",
   "settings": [
-    { "type": "range", "id": "productos_por_pagina", "label": "Productos por página", "min": 8, "max": 60, "step": 4, "default": 48, "info": "Con los filtros del tema conviene mostrar todos en una página." },
-    { "type": "checkbox", "id": "mostrar_descripcion", "label": "Mostrar la descripción de la colección", "default": true },
-    { "type": "checkbox", "id": "filtros", "label": "Activar filtros", "default": true, "info": "Los filtros se configuran en Navegación → Filtros de búsqueda y de colección." },
-    { "type": "checkbox", "id": "orden", "label": "Activar orden", "default": true },
-    { "type": "header", "content": "Filtros del tema (por tipo de piel, necesidad, tipo de producto y marca)" },
-    { "type": "checkbox", "id": "filtros_tema", "label": "Mostrar filtros del tema", "default": true, "info": "Funcionan con las etiquetas y metacampos que ya tienen los productos, sin configurar Search & Discovery. Un grupo sin opciones no aparece." },
-    { "type": "text", "id": "filtros_t_piel", "label": "Título: tipo de piel", "default": "Tu tipo de piel" },
-    { "type": "text", "id": "filtros_t_necesidad", "label": "Título: necesidad", "default": "Qué necesita tu piel" },
-    { "type": "text", "id": "filtros_t_categoria", "label": "Título: tipo de producto", "default": "Tipo de producto" },
-    { "type": "text", "id": "filtros_t_marca", "label": "Título: marca", "default": "Marca" },
-    { "type": "text", "id": "filtros_t_abrir", "label": "Texto para abrir los filtros (celular)", "default": "Filtrar productos" },
-    { "type": "text", "id": "filtros_t_conteo", "label": "Texto del contador", "info": "Usa [n].", "default": "[n] productos" },
-    { "type": "text", "id": "filtros_t_limpiar", "label": "Botón para limpiar", "default": "Limpiar filtros" },
-    { "type": "textarea", "id": "filtros_mapa_categorias", "label": "Etiquetas → tipo de producto", "info": "Formato: etiqueta=Nombre, separado por comas. Etiquetas con el mismo nombre se unen.", "default": "categoria-limpiador=Limpiador, categoria-crema=Crema, categoria-hidratante=Crema, categoria-serum=Sérum, categoria-protector-solar=Protector solar, categoria-spf=Protector solar, categoria-spot-patch=Parche" },
-    { "type": "textarea", "id": "filtros_mapa_necesidades", "label": "Etiquetas → necesidad", "info": "Mismo formato. Un producto puede tener varias necesidades.", "default": "objetivo-antiacne=Granitos, objetivo-manchas=Manchas, objetivo-antiedad=Líneas y firmeza, objetivo-firmeza=Líneas y firmeza, objetivo-hidratar=Hidratación, objetivo-calmar=Calmar rojeces, objetivo-irritacion=Calmar rojeces, objetivo-poros=Brillo y poros, objetivo-control-sebo=Brillo y poros, objetivo-luminosidad=Luminosidad, objetivo-reparar-barrera=Cuidar la barrera, objetivo-barrera=Cuidar la barrera, objetivo-textura=Textura, objetivo-proteccion-solar=Protección solar" },
-    { "type": "text", "id": "texto_agregar", "label": "Botón agregar", "default": "Agregar" },
-    { "type": "text", "id": "texto_ver", "label": "Botón de productos con variantes", "default": "Ver opciones" },
-    { "type": "text", "id": "texto_agotado", "label": "Texto de agotado", "default": "Agotado" },
-    { "type": "text", "id": "texto_vacio", "label": "Texto sin productos", "default": "No hay productos con esos filtros." },
-    { "type": "text", "id": "texto_limpiar", "label": "Enlace para quitar filtros", "default": "Quitar filtros" }
+    {
+      "type": "range",
+      "id": "productos_por_pagina",
+      "label": "Productos por página",
+      "min": 8,
+      "max": 60,
+      "step": 4,
+      "default": 48,
+      "info": "Con los filtros del tema conviene mostrar todos en una página."
+    },
+    {
+      "type": "checkbox",
+      "id": "mostrar_descripcion",
+      "label": "Mostrar la descripción de la colección",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "mostrar_conteo",
+      "label": "Mostrar cantidad de productos bajo el título",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Filtros y orden"
+    },
+    {
+      "type": "checkbox",
+      "id": "filtros_tema",
+      "label": "Mostrar filtros Skinland",
+      "default": true,
+      "info": "Tipo de piel, problema, tipo de producto, marca y precio. Salen de las etiquetas y la marca de cada producto. Un grupo con menos de 2 opciones no aparece. Filtran los productos de la página: deja 'Productos por página' sobre el total."
+    },
+    {
+      "type": "text",
+      "id": "filtros_t_abrir",
+      "label": "Botón para abrir los filtros",
+      "default": "Filtrar"
+    },
+    {
+      "type": "text",
+      "id": "filtros_t_panel",
+      "label": "Título del panel",
+      "default": "Filtros"
+    },
+    {
+      "type": "text",
+      "id": "filtros_t_piel",
+      "label": "Título: tipo de piel",
+      "default": "Tipo de piel"
+    },
+    {
+      "type": "text",
+      "id": "filtros_t_necesidad",
+      "label": "Título: problema",
+      "default": "Qué quieres mejorar"
+    },
+    {
+      "type": "text",
+      "id": "filtros_t_categoria",
+      "label": "Título: tipo de producto",
+      "default": "Tipo de producto"
+    },
+    {
+      "type": "text",
+      "id": "filtros_t_marca",
+      "label": "Título: marca",
+      "default": "Marca"
+    },
+    {
+      "type": "text",
+      "id": "filtros_t_precio",
+      "label": "Título: precio",
+      "default": "Precio"
+    },
+    {
+      "type": "text",
+      "id": "filtros_t_conteo",
+      "label": "Texto del contador",
+      "default": "[n] productos",
+      "info": "Usa [n]."
+    },
+    {
+      "type": "text",
+      "id": "filtros_t_ver",
+      "label": "Botón para ver resultados (celular)",
+      "default": "Ver [n] productos",
+      "info": "Usa [n]."
+    },
+    {
+      "type": "text",
+      "id": "filtros_t_limpiar",
+      "label": "Botón para limpiar",
+      "default": "Limpiar filtros"
+    },
+    {
+      "type": "text",
+      "id": "filtros_t_cerrar",
+      "label": "Texto del botón cerrar (lectores de pantalla)",
+      "default": "Cerrar filtros"
+    },
+    {
+      "type": "textarea",
+      "id": "filtros_mapa_piel",
+      "label": "Etiquetas → tipo de piel",
+      "info": "Formato: etiqueta=Nombre, separado por comas.",
+      "default": "tipo-piel-grasa=Grasa, tipo-piel-mixta=Mixta, tipo-piel-seca=Seca, tipo-piel-sensible=Sensible, tipo-piel-acneica=Con granitos, tipo-piel-deshidratada=Deshidratada, tipo-piel-madura=Madura, tipo-piel-normal=Normal"
+    },
+    {
+      "type": "textarea",
+      "id": "filtros_mapa_necesidades",
+      "label": "Etiquetas → problema",
+      "info": "Mismo formato. Un producto puede tener varias necesidades.",
+      "default": "objetivo-antiacne=Granitos, objetivo-manchas=Manchas, objetivo-antiedad=Líneas y firmeza, objetivo-firmeza=Líneas y firmeza, objetivo-hidratar=Hidratación, objetivo-calmar=Calmar rojeces, objetivo-irritacion=Calmar rojeces, objetivo-poros=Brillo y poros, objetivo-control-sebo=Brillo y poros, objetivo-luminosidad=Luminosidad, objetivo-reparar-barrera=Cuidar la barrera, objetivo-barrera=Cuidar la barrera, objetivo-textura=Textura, objetivo-proteccion-solar=Protección solar"
+    },
+    {
+      "type": "textarea",
+      "id": "filtros_mapa_categorias",
+      "label": "Etiquetas → tipo de producto",
+      "info": "Formato: etiqueta=Nombre, separado por comas. Etiquetas con el mismo nombre se unen.",
+      "default": "categoria-limpiador=Limpiador, categoria-crema=Crema, categoria-hidratante=Crema, categoria-serum=Sérum, categoria-protector-solar=Protector solar, categoria-spf=Protector solar, categoria-spot-patch=Parche, rutina-3-pasos=Rutina, rutina-4-pasos=Rutina, producto-kit=Kit, set-regalo=Set de regalo"
+    },
+    {
+      "type": "textarea",
+      "id": "filtros_rangos_precio",
+      "label": "Rangos de precio",
+      "info": "Formato: desde-hasta=Nombre, en pesos, separado por comas. Deja 'hasta' vacío para el último.",
+      "default": "0-15000=Hasta $15.000, 15000-25000=$15.000 a $25.000, 25000-50000=$25.000 a $50.000, 50000-=Más de $50.000"
+    },
+    {
+      "type": "text",
+      "id": "orden_t",
+      "label": "Título del orden",
+      "default": "Ordenar"
+    },
+    {
+      "type": "text",
+      "id": "orden_t_destacados",
+      "label": "Orden: destacados",
+      "default": "Destacados"
+    },
+    {
+      "type": "text",
+      "id": "orden_t_menor",
+      "label": "Orden: precio menor",
+      "default": "Menor precio"
+    },
+    {
+      "type": "text",
+      "id": "orden_t_mayor",
+      "label": "Orden: precio mayor",
+      "default": "Mayor precio"
+    },
+    {
+      "type": "text",
+      "id": "orden_t_nombre",
+      "label": "Orden: nombre",
+      "default": "Nombre: A-Z"
+    },
+    {
+      "type": "header",
+      "content": "Filtros nativos de Shopify"
+    },
+    {
+      "type": "checkbox",
+      "id": "filtros",
+      "label": "Mostrar filtros de Search & Discovery",
+      "default": false,
+      "info": "Apagado: se usan los filtros Skinland. Si lo prendes, configúralos en español en la app Search & Discovery."
+    },
+    {
+      "type": "checkbox",
+      "id": "orden",
+      "label": "Mostrar orden nativo",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Tarjetas"
+    },
+    {
+      "type": "text",
+      "id": "texto_agregar",
+      "label": "Botón agregar",
+      "default": "Agregar"
+    },
+    {
+      "type": "text",
+      "id": "texto_ver",
+      "label": "Botón de productos con variantes",
+      "default": "Ver opciones"
+    },
+    {
+      "type": "text",
+      "id": "texto_agotado",
+      "label": "Texto de agotado",
+      "default": "Agotado"
+    },
+    {
+      "type": "text",
+      "id": "texto_vacio",
+      "label": "Texto sin productos",
+      "default": "No hay productos con esos filtros."
+    },
+    {
+      "type": "text",
+      "id": "texto_limpiar",
+      "label": "Enlace para quitar filtros",
+      "default": "Quitar filtros"
+    }
   ]
 }
 {% endschema %}
