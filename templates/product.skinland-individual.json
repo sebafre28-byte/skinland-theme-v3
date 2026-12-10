@@ -75,9 +75,7 @@
     "videos_producto": {
       "type": "sl-videos-producto",
       "settings": {
-        "titulo": "",
-        "chip_colab": "Colaboración",
-        "reproducir_aria": "Reproducir video: [titulo]"
+        "chip_colab": "Colaboración"
       }
     },
     "cinta": {
