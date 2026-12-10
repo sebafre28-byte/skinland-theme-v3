@@ -64,6 +64,29 @@
     assign paso_nombre = ''
   endif
   assign insignia = mf.routine_badge.value
+  comment
+    Enlaces de las pastillas: llevan a todos los productos con ese filtro (ver sl-coleccion, ?tipo= y ?piel= aceptan etiquetas).
+  endcomment
+  assign url_paso = ''
+  assign url_piel = ''
+  if section.settings.chips_enlace
+    for etq in product.tags
+      if etq contains 'categoria-' and url_paso == blank
+        assign url_paso = routes.all_products_collection_url | append: '?tipo=' | append: etq
+      endif
+    endfor
+    if tipo_piel != blank
+      assign piel_h = tipo_piel | handleize
+      for etq in product.tags
+        if etq contains 'tipo-piel-' and url_piel == blank
+          assign piel_sufijo = etq | remove_first: 'tipo-'
+          if piel_h == piel_sufijo
+            assign url_piel = routes.all_products_collection_url | append: '?piel=' | append: etq
+          endif
+        endif
+      endfor
+    endif
+  endif
   assign versiones = mf.versiones.value
   assign beneficios = mf.beneficios_clave.value
   capture rs_raw
@@ -159,10 +182,10 @@
           {%- if paso_nombre != blank or tipo_piel != blank or insignia != blank -%}
             <div class="sl-buybox__chips">
               {%- if paso_nombre != blank -%}
-                <span class="sl-chip sl-chip--color">{{ paso_nombre }}</span>
+                {%- if url_paso != blank -%}<a href="{{ url_paso }}" class="sl-chip sl-chip--color sl-chip--enlace">{{ paso_nombre }}</a>{%- else -%}<span class="sl-chip sl-chip--color">{{ paso_nombre }}</span>{%- endif -%}
               {%- endif -%}
               {%- if tipo_piel != blank -%}
-                <span class="sl-chip{% if paso_nombre == blank %} sl-chip--color{% endif %}">{{ tipo_piel }}</span>
+                {%- if url_piel != blank -%}<a href="{{ url_piel }}" class="sl-chip sl-chip--enlace{% if paso_nombre == blank %} sl-chip--color{% endif %}">{{ tipo_piel }}</a>{%- else -%}<span class="sl-chip{% if paso_nombre == blank %} sl-chip--color{% endif %}">{{ tipo_piel }}</span>{%- endif -%}
               {%- endif -%}
               {%- if insignia != blank -%}
                 <span class="sl-chip{% if tipo_piel == blank and paso_nombre == blank %} sl-chip--color{% endif %}">{{ insignia }}</span>
@@ -679,6 +702,13 @@
       "type": "checkbox",
       "id": "mostrar_puntos",
       "label": "Mostrar puntos bajo la foto en celular",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "chips_enlace",
+      "label": "Pastillas de tipo de producto y tipo de piel como enlace",
+      "info": "Llevan a todos los productos con ese filtro puesto.",
       "default": true
     },
     {

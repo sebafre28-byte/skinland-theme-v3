@@ -241,3 +241,8 @@
   .sl-galeria__escenario { flex: none; aspect-ratio: auto; }
   .sl-galeria__minis { flex: none; flex-direction: row; gap: 10px; }
 }
+
+/* Pastillas con enlace a la colección filtrada */
+.sl-chip--enlace { color: inherit; text-decoration: none; cursor: pointer; }
+.sl-chip--enlace::after { content: '›'; margin-left: 6px; font-weight: 800; }
+@media (hover: hover) { .sl-chip--enlace:hover { box-shadow: 2px 2px 0 var(--sl-tinta); } }

@@ -45,8 +45,17 @@
 
   // Estado inicial desde la URL.
   var q = new URLSearchParams(location.search);
+  // Acepta nombres (?tipo=Crema) o etiquetas (?tipo=categoria-crema), que se traducen con el mapa de ajustes.
+  function mapa(texto) {
+    var m = {};
+    (texto || '').split(',').forEach(function (par) { var kv = par.split('='); if (kv[1]) m[kv[0].trim()] = kv[1].trim(); });
+    return m;
+  }
+  var mapas = { piel: mapa(d.mapaPiel), necesidad: mapa(d.mapaNecesidad), categoria: mapa(d.mapaCategoria) };
   grupos.forEach(function (g) {
-    sel[g.clave] = (q.get(g.url) || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+    var m = mapas[g.clave] || {};
+    sel[g.clave] = (q.get(g.url) || '').split(',').map(function (x) { x = x.trim(); return m[x] || x; })
+      .filter(function (x, i, a) { return x && a.indexOf(x) === i; });
   });
   if (q.get('orden')) orden.value = q.get('orden');
 
