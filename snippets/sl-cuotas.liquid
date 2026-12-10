@@ -1,0 +1,15 @@
+{%- comment -%}
+  Línea de cuotas sin interés: "o 3 cuotas sin interés de $X". La cuota se calcula (monto / n, redondeada hacia arriba).
+  Solo aparece si el texto no está vacío y el monto llega al mínimo (Ajustes del tema → Cuotas).
+  Parámetros: monto (centavos), clase (opcional).
+{%- endcomment -%}
+{%- liquid
+  assign n = settings.sl_cuotas_n | default: 0
+  assign minimo = settings.sl_cuotas_minimo | default: 0 | times: 100
+  if settings.sl_cuotas_texto != blank and n > 1 and monto >= minimo and monto > 0
+    assign divisor = n | times: 100
+    assign cuota = monto | plus: divisor | minus: 1 | divided_by: divisor | times: 100
+    assign cuota_txt = cuota | money_without_trailing_zeros | prepend: '<strong>' | append: '</strong>'
+    echo '<p class="sl-cuotas ' | append: clase | append: '">' | append: settings.sl_cuotas_texto | replace: '[cuota]', cuota_txt | append: '</p>'
+  endif
+-%}

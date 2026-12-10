@@ -64,13 +64,7 @@
                 </div>
 
 
-{%- if cart != empty and settings.sl_texto_cuotas != blank -%}
-  {%- assign cuota = cart.total_price | divided_by: 300.0 | round | times: 100 -%}
-
-  <p style="text-align:center; font-size:14px; font-weight:600; color:#3D5A4F; margin:8px 0;">
-    💳 Hasta 3 cuotas sin interés de ≈ {{ cuota | money_without_trailing_zeros }}
-  </p>
-{%- endif -%}
+{%- if cart != empty -%}{% render 'sl-cuotas', monto: cart.total_price, clase: 'sl-cuotas--centro' %}{%- endif -%}
 
 
                 <small class="tax-note caption-large rte">

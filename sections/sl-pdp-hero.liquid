@@ -280,9 +280,7 @@
             {%- if bs_ahorro > 0 -%}
               <p class="sl-buybox__separado">{{ section.settings.texto_por_separado }} <s>{{ bs_suma | money_without_trailing_zeros }}</s></p>
             {%- endif -%}
-            {%- if settings.sl_texto_cuotas != blank -%}
-              <p class="sl-texto-chico">{{ settings.sl_texto_cuotas }}</p>
-            {%- endif -%}
+            {%- render 'sl-cuotas', monto: precio -%}
           </div>
 
           {%- if mf.cro_hook.value != blank -%}

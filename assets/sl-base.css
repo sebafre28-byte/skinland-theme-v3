@@ -185,3 +185,8 @@ body {
 .sl-foto-enlace { display: contents; }
 .sl-enlace-prod { color: inherit; font-weight: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 .sl-enlace-prod:hover { text-decoration-thickness: 2px; }
+
+/* Cuotas sin interés (snippet sl-cuotas) */
+.sl-cuotas { margin: 4px 0 0; font-size: 14px; line-height: 1.35; color: var(--sl-tinta, #17261F); }
+.sl-cuotas strong { font-weight: 800; }
+.sl-cuotas--centro { margin: 6px 0 8px; text-align: center; font-size: 13px; }

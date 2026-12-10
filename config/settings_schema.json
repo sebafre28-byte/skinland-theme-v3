@@ -99,6 +99,12 @@
         "default": true
       },
       {
+        "type": "checkbox",
+        "id": "sl_entrega_carrito",
+        "label": "Mostrar también en el carrito",
+        "default": false
+      },
+      {
         "type": "number",
         "id": "sl_entrega_prep_min",
         "label": "Preparación: días hábiles mínimos",
@@ -144,9 +150,23 @@
       },
       {
         "type": "text",
-        "id": "sl_texto_cuotas",
-        "label": "Texto de cuotas",
-        "info": "Solo con cuotas reales con Mercado Pago. Vacío = no se muestra nada."
+        "id": "sl_cuotas_texto",
+        "label": "Cuotas sin interés",
+        "info": "Solo si están configuradas en Mercado Pago. Usa [cuota]: el valor de cada cuota, calculado. Vacío = no se muestra.",
+        "default": "o 3 cuotas sin interés de [cuota]"
+      },
+      {
+        "type": "number",
+        "id": "sl_cuotas_n",
+        "label": "Número de cuotas sin interés",
+        "default": 3
+      },
+      {
+        "type": "number",
+        "id": "sl_cuotas_minimo",
+        "label": "Mostrar cuotas desde (CLP)",
+        "info": "En la ficha según el precio; en el carrito según el total.",
+        "default": 30000
       },
       {
         "type": "header",
