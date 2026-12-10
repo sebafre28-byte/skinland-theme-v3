@@ -95,34 +95,107 @@
         "type": "checkbox",
         "id": "sl_entrega_activa",
         "label": "Mostrar la promesa de entrega",
-        "info": "Línea de tiempo Compra, Preparación y Entrega en la ficha y en el carrito.",
+        "info": "Línea de tiempo Compra, Despacho y Entrega en la ficha y en el carrito (usan estos mismos ajustes). Todo en días hábiles: sin sábado, domingo ni feriados.",
         "default": true
       },
       {
         "type": "number",
         "id": "sl_entrega_prep_min",
-        "label": "Preparación: días hábiles mínimos",
-        "info": "Según la política de envío: 1 a 2 días hábiles.",
-        "default": 1
+        "label": "Preparación: días hábiles mínimos antes del despacho",
+        "info": "0 = se despacha el mismo día hábil si compras antes de la hora de corte.",
+        "default": 0
       },
       {
         "type": "number",
         "id": "sl_entrega_prep_max",
-        "label": "Preparación: días hábiles máximos",
-        "default": 2
+        "label": "Preparación: días hábiles máximos antes del despacho",
+        "default": 0
       },
       {
         "type": "number",
         "id": "sl_entrega_entrega_min",
-        "label": "Entrega en Región Metropolitana: días hábiles mínimos desde el despacho",
-        "info": "Según la política de envío: 1 a 3 días hábiles.",
+        "label": "Entrega en Santiago: días hábiles mínimos desde el despacho",
         "default": 1
       },
       {
         "type": "number",
         "id": "sl_entrega_entrega_max",
-        "label": "Entrega en Región Metropolitana: días hábiles máximos desde el despacho",
-        "default": 3
+        "label": "Entrega en Santiago: días hábiles máximos desde el despacho",
+        "default": 2
+      },
+      {
+        "type": "number",
+        "id": "sl_entrega_reg_min",
+        "label": "Entrega en regiones: días hábiles mínimos desde el despacho",
+        "default": 2
+      },
+      {
+        "type": "number",
+        "id": "sl_entrega_reg_max",
+        "label": "Entrega en regiones: días hábiles máximos desde el despacho",
+        "default": 4
+      },
+      {
+        "type": "text",
+        "id": "sl_entrega_corte",
+        "label": "Hora de corte (hora de Chile, HH:MM)",
+        "info": "Antes de esta hora, un día hábil se despacha ese mismo día; después, al siguiente día hábil.",
+        "default": "14:00"
+      },
+      {
+        "type": "textarea",
+        "id": "sl_entrega_feriados",
+        "label": "Feriados (no cuentan como días hábiles)",
+        "info": "Una fecha por línea, formato AAAA-MM-DD.",
+        "default": "2026-12-25\n2027-01-01"
+      },
+      {
+        "type": "text",
+        "id": "sl_entrega_titulo_hoy",
+        "label": "Título si se despacha hoy",
+        "info": "Usa [hora].",
+        "default": "Despacho hoy si compras antes de las [hora]"
+      },
+      {
+        "type": "text",
+        "id": "sl_entrega_titulo_manana",
+        "label": "Título si se despacha mañana",
+        "default": "Despacho mañana"
+      },
+      {
+        "type": "text",
+        "id": "sl_entrega_titulo_fecha",
+        "label": "Título si se despacha otro día",
+        "info": "Usa [dia].",
+        "default": "Despacho el [dia]"
+      },
+      {
+        "type": "text",
+        "id": "sl_entrega_rm_texto",
+        "label": "Línea Santiago",
+        "info": "Usa [dia1] y [dia2].",
+        "default": "Santiago: llega [dia1] o [dia2]"
+      },
+      {
+        "type": "text",
+        "id": "sl_entrega_rm_un_dia",
+        "label": "Línea Santiago si es un solo día",
+        "info": "Usa [dia].",
+        "default": "Santiago: llega [dia]"
+      },
+      {
+        "type": "text",
+        "id": "sl_entrega_reg_texto",
+        "label": "Línea regiones",
+        "info": "Usa [dia1] y [dia2].",
+        "default": "Regiones: llega entre [dia1] y [dia2]"
+      },
+      {
+        "type": "text",
+        "id": "sl_entrega_reg_un_dia",
+        "label": "Línea regiones si es un solo día",
+        "info": "Usa [dia].",
+        "default": "Regiones: llega [dia]"
       },
       {
         "type": "text",
@@ -133,8 +206,8 @@
       {
         "type": "text",
         "id": "sl_entrega_preparacion",
-        "label": "Etiqueta de la preparación",
-        "default": "Preparación"
+        "label": "Etiqueta del despacho",
+        "default": "Despacho"
       },
       {
         "type": "text",
