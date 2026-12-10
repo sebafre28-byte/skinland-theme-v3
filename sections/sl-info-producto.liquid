@@ -41,7 +41,7 @@
       {%- endif -%}
 
       {%- if section.settings.mostrar_uso and uso != blank -%}
-        <details class="sl-info__fila"{% if section.settings.abrir_primera %} open{% endif %}>
+        <details name="sl-info-{{ section.id }}" class="sl-info__fila"{% if section.settings.abrir_primera %} open{% endif %}>
           <summary><span class="sl-info__icono" data-sl-color="menta">{% render 'sl-icon', name: 'gota', size: 18 %}</span><span class="sl-info__pregunta">{{ section.settings.t_uso | replace: '[producto]', nombre }}</span><span class="sl-info__mas" aria-hidden="true">{% render 'sl-icon', name: 'mas', size: 18 %}</span></summary>
           <ol class="sl-info__pasos">
             {%- assign lineas = uso | escape | newline_to_br | split: '<br />' -%}
@@ -51,7 +51,7 @@
       {%- endif -%}
 
       {%- if section.settings.mostrar_para_ti and si_lista != blank -%}
-        <details class="sl-info__fila">
+        <details name="sl-info-{{ section.id }}" class="sl-info__fila">
           <summary><span class="sl-info__icono" data-sl-color="lila">{% render 'sl-icon', name: 'persona', size: 18 %}</span><span class="sl-info__pregunta">{{ section.settings.t_para_ti | replace: '[producto]', nombre }}</span><span class="sl-info__mas" aria-hidden="true">{% render 'sl-icon', name: 'mas', size: 18 %}</span></summary>
           <div class="sl-info__cuerpo">
             <ul class="sl-info__lista sl-info__lista--si">{%- for l in si_lista -%}<li>{{ l }}</li>{%- endfor -%}</ul>
@@ -64,7 +64,7 @@
       {%- endif -%}
 
       {%- if section.settings.mostrar_ingredientes and hay_ing -%}
-        <details class="sl-info__fila">
+        <details name="sl-info-{{ section.id }}" class="sl-info__fila">
           <summary><span class="sl-info__icono" data-sl-color="lima">{% render 'sl-icon', name: 'hoja', size: 18 %}</span><span class="sl-info__pregunta">{{ section.settings.t_ingredientes }}</span><span class="sl-info__mas" aria-hidden="true">{% render 'sl-icon', name: 'mas', size: 18 %}</span></summary>
           <div class="sl-info__cuerpo">
             <ul class="sl-info__ing">
@@ -88,28 +88,28 @@
       {%- endif -%}
 
       {%- if section.settings.mostrar_textura and mf.textura.value != blank -%}
-        <details class="sl-info__fila">
+        <details name="sl-info-{{ section.id }}" class="sl-info__fila">
           <summary><span class="sl-info__icono" data-sl-color="rosa">{% render 'sl-icon', name: 'gota', size: 18 %}</span><span class="sl-info__pregunta">{{ section.settings.t_textura }}</span><span class="sl-info__mas" aria-hidden="true">{% render 'sl-icon', name: 'mas', size: 18 %}</span></summary>
           <div class="sl-info__cuerpo"><p>{{ mf.textura.value | escape | newline_to_br }}</p></div>
         </details>
       {%- endif -%}
 
       {%- if section.settings.mostrar_dura and dias > 0 -%}
-        <details class="sl-info__fila">
+        <details name="sl-info-{{ section.id }}" class="sl-info__fila">
           <summary><span class="sl-info__icono" data-sl-color="durazno">{% render 'sl-icon', name: 'reloj', size: 18 %}</span><span class="sl-info__pregunta">{{ section.settings.t_dura }}</span><span class="sl-info__mas" aria-hidden="true">{% render 'sl-icon', name: 'mas', size: 18 %}</span></summary>
           <div class="sl-info__cuerpo"><p>{{ section.settings.r_dura | replace: '[dias]', dias | replace: '[producto]', nombre }}</p></div>
         </details>
       {%- endif -%}
 
       {%- if section.settings.mostrar_combina and mf.compatible_con.value != blank -%}
-        <details class="sl-info__fila">
+        <details name="sl-info-{{ section.id }}" class="sl-info__fila">
           <summary><span class="sl-info__icono" data-sl-color="menta">{% render 'sl-icon', name: 'capas', size: 18 %}</span><span class="sl-info__pregunta">{{ section.settings.t_combina }}</span><span class="sl-info__mas" aria-hidden="true">{% render 'sl-icon', name: 'mas', size: 18 %}</span></summary>
           <div class="sl-info__cuerpo"><p>{{ mf.compatible_con.value | escape | newline_to_br }}</p></div>
         </details>
       {%- endif -%}
 
       {%- if section.settings.mostrar_envio and envio != blank -%}
-        <details class="sl-info__fila">
+        <details name="sl-info-{{ section.id }}" class="sl-info__fila">
           <summary><span class="sl-info__icono" data-sl-color="lima">{% render 'sl-icon', name: 'truck', size: 18 %}</span><span class="sl-info__pregunta">{{ section.settings.t_envio }}</span><span class="sl-info__mas" aria-hidden="true">{% render 'sl-icon', name: 'mas', size: 18 %}</span></summary>
           <div class="sl-info__cuerpo">
             <p>{{ envio }}</p>
@@ -121,6 +121,7 @@
       {%- endif -%}
     </div>
   </section>
+  <script src="{{ 'sl-info-producto.js' | asset_url }}" defer="defer"></script>
 {%- endif -%}
 
 {% schema %}

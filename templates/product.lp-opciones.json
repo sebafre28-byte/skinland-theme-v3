@@ -107,7 +107,18 @@
     },
     "info": {
       "type": "sl-info-producto",
-      "settings": {}
+      "settings": {
+        "mostrar_ingredientes": false
+      }
+    },
+    "ingredientes": {
+      "type": "sl-ingredientes",
+      "settings": {
+        "titulo": "Ingredientes de [producto]",
+        "texto_inci": "Ver ingredientes completos (INCI)",
+        "titulo_inci": "Ingredientes completos (INCI)",
+        "cerrar_aria": "Cerrar"
+      }
     }
   },
   "order": [
@@ -115,6 +126,7 @@
     "info",
     "videos_producto",
     "resenas",
+    "ingredientes",
     "faq",
     "sticky"
   ]
