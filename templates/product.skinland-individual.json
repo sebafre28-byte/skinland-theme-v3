@@ -299,10 +299,15 @@
         "agotado_texto": "Agotado",
         "etiqueta_aria": "Comprar"
       }
+    },
+    "videos_producto": {
+      "type": "sl-videos-producto",
+      "settings": {}
     }
   },
   "order": [
     "hero",
+    "videos_producto",
     "cinta",
     "resenas",
     "uso",

@@ -1,0 +1,22 @@
+/* sl-videos-producto · carrusel de videos 9:16 del producto, reproducción en el lugar */
+.sl-vp { padding: 32px 0 36px; }
+.sl-vp__titulo { margin: 0 0 16px; }
+.sl-vp__lista { display: flex; gap: 12px; margin: 0; padding: 0 var(--sl-gutter) 6px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--sl-gutter); scrollbar-width: none; }
+.sl-vp__lista::-webkit-scrollbar { display: none; }
+.sl-vp__item { flex: 0 0 62%; max-width: 260px; scroll-snap-align: start; }
+.sl-vp__marco { position: relative; aspect-ratio: 9 / 16; overflow: hidden; border: var(--sl-borde); border-radius: var(--sl-radio-l); background: var(--sl-tinta); box-shadow: var(--sl-sombra); }
+.sl-vp__portada, .sl-vp__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.sl-vp__video { z-index: 2; background: #000; }
+.sl-vp__tipo { position: absolute; top: 10px; left: 10px; z-index: 1; padding: 4px 10px; border: var(--sl-borde); border-radius: 999px; background: var(--sl-lima); color: var(--sl-tinta); font-size: 12px; font-weight: 800; }
+.sl-vp__play { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; width: 100%; border: 0; background: linear-gradient(transparent 55%, rgba(0, 0, 0, .35)); color: var(--sl-tinta); cursor: pointer; }
+.sl-vp__play svg { box-sizing: content-box; padding: 16px; border: var(--sl-borde); border-radius: 50%; background: var(--sl-blanco, #fff); }
+.sl-vp__marco.is-activo .sl-vp__play, .sl-vp__marco.is-activo .sl-vp__tipo { display: none; }
+.sl-vp__pie { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 10px 2px 0; font-size: 14px; font-weight: 700; }
+.sl-vp__colab { padding: 2px 8px; border: 1.5px solid var(--sl-tinta); border-radius: 999px; font-size: 11px; font-weight: 700; }
+@media screen and (min-width: 750px) {
+  .sl-vp__item { flex-basis: 240px; }
+}
+@media screen and (min-width: 990px) {
+  .sl-vp { padding: 48px 0; }
+  .sl-vp__lista { max-width: calc(var(--sl-contenedor) + var(--sl-gutter) * 2); margin: 0 auto; gap: 18px; }
+}

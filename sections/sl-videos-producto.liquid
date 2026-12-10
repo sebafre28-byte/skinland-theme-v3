@@ -1,0 +1,75 @@
+{%- comment -%}
+  Videos del producto: lee custom.videos (metaobjetos skinland_video) y muestra solo los que tienen permiso_uso.
+  Carrusel 9:16 con scroll-snap. Solo se carga la portada; el video se inserta al tocar y suena (uno a la vez).
+  Si el video es colaboración pagada, se indica junto a la autora. Sin videos con permiso, la sección no se renderiza.
+  No reemplaza a sl-videos ("Skinland, en la vida real"), que sigue con sus videos generales.
+{%- endcomment -%}
+{%- liquid
+  assign lista = product.metafields.custom.videos.value
+  assign hay = false
+  for v in lista
+    if v.permiso_uso.value == true and v.video.value != blank
+      assign hay = true
+      break
+    endif
+  endfor
+  assign nombre = product.metafields.custom.nombre_corto.value | default: product.title
+-%}
+{%- if hay -%}
+  {{ 'sl-videos-producto.css' | asset_url | stylesheet_tag }}
+  <section class="sl-vp sl-scope" aria-labelledby="sl-vp-{{ section.id }}" data-sl-vp>
+    <div class="sl-container">
+      <h2 class="sl-h2 sl-vp__titulo" id="sl-vp-{{ section.id }}">{{ section.settings.titulo | replace: '[nombre_corto]', nombre }}</h2>
+    </div>
+    <ul class="sl-vp__lista" role="list">
+      {%- for v in lista -%}
+        {%- if v.permiso_uso.value == true and v.video.value != blank -%}
+          {%- liquid
+            assign portada = v.portada.value | default: v.video.value.preview_image
+            assign v_titulo = v.titulo.value | default: nombre
+            assign aria = section.settings.reproducir_aria | replace: '[titulo]', v_titulo
+          -%}
+          <li class="sl-vp__item">
+            <div class="sl-vp__marco" data-sl-vp-marco>
+              {%- if portada != blank -%}
+                {{ portada | image_url: width: 540 | image_tag: width: 270, height: 480, alt: '', class: 'sl-vp__portada', loading: 'lazy', sizes: '(min-width: 990px) 240px, 62vw' }}
+              {%- endif -%}
+              {%- if v.tipo.value != blank -%}
+                <span class="sl-vp__tipo">{{ v.tipo.value }}</span>
+              {%- endif -%}
+              <button type="button" class="sl-vp__play" data-sl-vp-play aria-label="{{ aria | escape }}">
+                {% render 'sl-icon', name: 'play', size: 22 %}
+              </button>
+              <template data-sl-vp-fuente>
+                {{- v.video.value | video_tag: image_size: '540x', controls: true, preload: 'none', playsinline: true, class: 'sl-vp__video' -}}
+              </template>
+            </div>
+            {%- if v.autora.value != blank or v.colaboracion_pagada.value == true -%}
+              <p class="sl-vp__pie">
+                {%- if v.autora.value != blank -%}<span class="sl-vp__autora">{{ v.autora.value }}</span>{%- endif -%}
+                {%- if v.colaboracion_pagada.value == true -%}<span class="sl-vp__colab">{{ section.settings.chip_colab }}</span>{%- endif -%}
+              </p>
+            {%- endif -%}
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </section>
+  <script src="{{ 'sl-videos-producto.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Videos del producto",
+  "tag": "div",
+  "class": "sl-videos-producto-section",
+  "settings": [
+    { "type": "paragraph", "content": "Muestra los videos del metacampo «Videos» del producto que tengan permiso de uso. Sin videos, la sección no aparece." },
+    { "type": "text", "id": "titulo", "label": "Título", "info": "Usa [nombre_corto]: sale del nombre corto del producto.", "default": "Así se ve [nombre_corto] en la vida real" },
+    { "type": "text", "id": "chip_colab", "label": "Etiqueta de colaboración pagada", "default": "Colaboración" },
+    { "type": "text", "id": "reproducir_aria", "label": "Texto del botón de reproducir (lectores de pantalla)", "info": "Usa [titulo].", "default": "Reproducir video: [titulo]" }
+  ],
+  "presets": [{ "name": "Videos del producto" }],
+  "enabled_on": { "templates": ["product"] }
+}
+{% endschema %}
