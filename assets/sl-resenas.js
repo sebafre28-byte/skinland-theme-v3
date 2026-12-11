@@ -2,7 +2,8 @@
 if (!customElements.get('sl-resenas')) {
   customElements.define('sl-resenas', class extends HTMLElement {
     connectedCallback() {
-      this.max = parseInt(this.dataset.max, 10) || 6;
+      const movil = window.matchMedia('(max-width: 749px)').matches;
+      this.max = parseInt(movil ? this.dataset.maxMovil : this.dataset.max, 10) || 3;
       this.visibles = this.max;
       this.filtro = '';
       this.lista = this.querySelector('[data-lista]');
@@ -18,6 +19,7 @@ if (!customElements.get('sl-resenas')) {
       const orden = this.querySelector('[data-orden]');
       if (orden) orden.addEventListener('change', () => { this.ordenar(orden.value); this.pintar(); });
       if (this.mas) this.mas.addEventListener('click', () => { this.visibles += this.max; this.pintar(); });
+      this.pintar();
     }
     ordenar(por) {
       const clave = por === 'nota' ? 'nota' : 'fecha';

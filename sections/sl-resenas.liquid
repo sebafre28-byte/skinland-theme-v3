@@ -187,7 +187,7 @@
           {%- endif -%}
 
           {%- if n_lista >= 1 -%}
-            <sl-resenas class="sl-resenas__cuerpo" data-max="{{ section.settings.maximo }}">
+            <sl-resenas class="sl-resenas__cuerpo" data-max="{{ section.settings.maximo }}" data-max-movil="{{ section.settings.maximo_movil }}">
               {%- if hay_foto or pieles.size > 0 -%}
                 <div class="sl-resenas__filtros" role="group" aria-label="{{ section.settings.filtros_aria }}">
                   <button type="button" class="sl-resenas__filtro" data-filtro="" aria-pressed="true">{{ section.settings.filtro_todas }}</button>
@@ -241,7 +241,7 @@
                     endif
                     assign foto_alt = section.settings.foto_alt | replace: '[autora]', r.autora.value | escape
                     assign oculto = false
-                    if forloop.index > section.settings.maximo
+                    if forloop.index > section.settings.maximo_movil
                       assign oculto = true
                     endif
                   -%}
@@ -261,9 +261,7 @@
                     </div>
                     <p class="sl-resena__quien">
                       {%- if r.autora.value != blank -%}<b>{{ r.autora.value | escape }}</b>{%- endif -%}
-                      {%- if es_int -%}
-                        <span class="sl-resena__sello sl-resena__sello--int">{{ section.settings.autora_anonima }}</span>
-                      {%- elsif r.compra_verificada.value == true -%}
+                      {%- if es_int == false and r.compra_verificada.value == true -%}
                         <span class="sl-resena__sello">✓ {{ section.settings.chip_verificada }}</span>
                       {%- endif -%}
                       {%- if r.colaboracion_pagada.value == true -%}
@@ -279,7 +277,7 @@
                   </li>
                 {%- endfor -%}
               </ul>
-              {%- if n_lista > section.settings.maximo -%}
+              {%- if n_lista > section.settings.maximo_movil -%}
                 <button type="button" class="sl-resenas__mas" data-mas>{{ section.settings.texto_ver_mas }}</button>
               {%- endif -%}
               {%- if lista_int != blank and section.settings.nota_int != blank -%}
@@ -313,11 +311,20 @@
     {
       "type": "range",
       "id": "maximo",
-      "label": "Reseñas visibles antes de \"Ver más\"",
+      "label": "Reseñas visibles antes de \"Ver más\" en computador",
       "min": 3,
       "max": 20,
       "step": 1,
       "default": 6
+    },
+    {
+      "type": "range",
+      "id": "maximo_movil",
+      "label": "Reseñas visibles antes de \"Ver más\" en el teléfono",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 3
     },
     {
       "type": "header",
@@ -416,7 +423,7 @@
     {
       "type": "text",
       "id": "autora_anonima",
-      "label": "Sello de reseña internacional",
+      "label": "Sello de reseña internacional (ya no se muestra)",
       "default": "Reseña internacional"
     },
     {

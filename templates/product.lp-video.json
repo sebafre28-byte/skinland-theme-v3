@@ -81,7 +81,7 @@
       "type": "sl-resenas",
       "settings": {
         "titulo": "Lo que dicen de [producto]",
-        "maximo": 12,
+        "maximo": 6,
         "texto_int_cantidad": "[n] reseñas",
         "texto_traducida": "Traducida · ver original",
         "autora_anonima": "Reseña internacional",
