@@ -192,7 +192,7 @@
               {%- endif -%}
               {%- for imagen in imagenes -%}
                 {%- assign n_g = forloop.index | plus: vo -%}
-                <div class="sl-galeria__item" data-sl-item{% if total_g > 1 %} role="group" aria-label="{{ section.settings.foto_aria | replace: '[n]', n_g | escape }}"{% endif %}>
+                <div class="sl-galeria__item{% if section.settings.zoom_activo %} sl-galeria__item--zoom{% endif %}" data-sl-item{% if section.settings.zoom_activo %} data-sl-zoom-abrir="{{ forloop.index0 }}"{% endif %}{% if total_g > 1 %} role="group" aria-label="{{ section.settings.foto_aria | replace: '[n]', n_g | escape }}"{% endif %}>
                   <img
                     src="{{ imagen | image_url: width: 900 }}"
                     srcset="{{ imagen | image_url: width: 450 }} 450w, {{ imagen | image_url: width: 700 }} 700w, {{ imagen | image_url: width: 900 }} 900w, {{ imagen | image_url: width: 1200 }} 1200w"
@@ -252,6 +252,32 @@
             </ul>
           {%- endif -%}
         </div>
+
+        {%- if section.settings.zoom_activo and imagenes.size > 0 -%}
+          <dialog class="sl-zoom sl-scope" data-sl-zoom aria-label="{{ section.settings.galeria_aria | escape }}">
+            <button type="button" class="sl-zoom__cerrar" data-sl-zoom-cerrar aria-label="{{ section.settings.zoom_cerrar | escape }}">{% render 'sl-icon', name: 'close', size: 22 %}</button>
+            <div class="sl-zoom__pista" data-sl-zoom-pista tabindex="0">
+              {%- for imagen in imagenes -%}
+                <figure class="sl-zoom__item" data-sl-zoom-item>
+                  <img
+                    src="{{ imagen | image_url: width: 1400 }}"
+                    srcset="{{ imagen | image_url: width: 800 }} 800w, {{ imagen | image_url: width: 1400 }} 1400w, {{ imagen | image_url: width: 2000 }} 2000w"
+                    sizes="100vw"
+                    alt="{{ imagen.alt | default: product.title | escape }}"
+                    width="{{ imagen.width }}"
+                    height="{{ imagen.height }}"
+                    loading="lazy"
+                  >
+                </figure>
+              {%- endfor -%}
+            </div>
+            {%- if imagenes.size > 1 -%}
+              <button type="button" class="sl-zoom__flecha sl-zoom__flecha--ant" data-sl-zoom-paso="-1" aria-label="{{ section.settings.zoom_anterior | escape }}">{% render 'sl-icon', name: 'arrow', size: 20 %}</button>
+              <button type="button" class="sl-zoom__flecha sl-zoom__flecha--sig" data-sl-zoom-paso="1" aria-label="{{ section.settings.zoom_siguiente | escape }}">{% render 'sl-icon', name: 'arrow', size: 20 %}</button>
+              <p class="sl-zoom__contador" data-sl-zoom-contador aria-live="polite">1 / {{ imagenes.size }}</p>
+            {%- endif -%}
+          </dialog>
+        {%- endif -%}
 
         {%- comment -%} Caja de compra {%- endcomment -%}
         <div class="sl-buybox">
@@ -583,6 +609,10 @@
 
 <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'sl-pdp-hero.js' | asset_url }}" defer="defer"></script>
+{%- if section.settings.zoom_activo -%}
+  {{ 'sl-zoom.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'sl-zoom.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
 
 <script type="application/ld+json">
   {{ product | structured_data }}
@@ -868,6 +898,10 @@
       "info": "Usa [n].",
       "default": "Ver foto [n]"
     },
+    { "type": "checkbox", "id": "zoom_activo", "label": "Galería: abrir la foto en grande al tocarla", "default": true },
+    { "type": "text", "id": "zoom_cerrar", "label": "Galería: botón cerrar (lectores de pantalla)", "default": "Cerrar" },
+    { "type": "text", "id": "zoom_anterior", "label": "Galería: foto anterior (lectores de pantalla)", "default": "Foto anterior" },
+    { "type": "text", "id": "zoom_siguiente", "label": "Galería: foto siguiente (lectores de pantalla)", "default": "Foto siguiente" },
     {
       "type": "text",
       "id": "galeria_aria",
