@@ -283,28 +283,6 @@
           {%- if section.settings.opciones_arriba and mf.cro_hook.value != blank -%}
             <p class="sl-buybox__bajada-hook">{{ mf.cro_hook.value }}</p>
           {%- endif -%}
-          {%- if chips_piel != blank -%}
-            <div class="sl-para-quien">
-              {%- if section.settings.texto_para_quien != blank -%}<p class="sl-para-quien__titulo">{{ section.settings.texto_para_quien }}</p>{%- endif -%}
-              <ul class="sl-para-quien__lista" role="list">
-                {%- for chip in chips_piel limit: 3 -%}
-                  {%- liquid
-                    assign partes = chip | split: '|'
-                    if partes.size > 1
-                      assign chip_icono = partes.first | strip
-                      assign chip_texto = partes.last | strip
-                    else
-                      assign chip_icono = ''
-                      assign chip_texto = chip | strip
-                    endif
-                  -%}
-                  {%- if chip_texto != blank -%}
-                    <li class="sl-para-quien__chip">{% render 'sl-icono-piel', nombre: chip_icono %}<span>{{ chip_texto }}</span></li>
-                  {%- endif -%}
-                {%- endfor -%}
-              </ul>
-            </div>
-          {%- endif -%}
           {%- if rating_n >= 1 -%}
             {%- liquid
               capture n_txt
@@ -480,6 +458,29 @@
 
           {%- if mf.cro_hook.value != blank and section.settings.opciones_arriba != true -%}
             <p class="sl-promesa">{{ mf.cro_hook.value }}</p>
+          {%- endif -%}
+
+          {%- if chips_piel != blank -%}
+            <div class="sl-para-quien">
+              {%- if section.settings.texto_para_quien != blank -%}<p class="sl-para-quien__titulo">{{ section.settings.texto_para_quien }}</p>{%- endif -%}
+              <ul class="sl-para-quien__lista" role="list">
+                {%- for chip in chips_piel limit: 3 -%}
+                  {%- liquid
+                    assign partes = chip | split: '|'
+                    if partes.size > 1
+                      assign chip_icono = partes.first | strip
+                      assign chip_texto = partes.last | strip
+                    else
+                      assign chip_icono = ''
+                      assign chip_texto = chip | strip
+                    endif
+                  -%}
+                  {%- if chip_texto != blank -%}
+                    <li class="sl-para-quien__chip">{% render 'sl-icono-piel', nombre: chip_icono %}<span>{{ chip_texto }}</span></li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            </div>
           {%- endif -%}
 
           {%- if beneficios.size > 0 -%}
