@@ -136,7 +136,7 @@
       <h2 class="sl-pack__titulo" id="{{ titulo_id }}">{{ ajustes.pack_titulo }}</h2>
       <span class="sl-pack__nota">{{ ajustes.pack_nota }}</span>
     </div>
-    {%- if desb -%}
+    {%- if desb and ajustes.pack_barra -%}
       <div class="sl-pack__barra" aria-live="polite">
         <p class="sl-pack__barra-txt" data-sl-pack-msg="1">{{ ajustes.barra_1 }}</p>
         <p class="sl-pack__barra-txt" data-sl-pack-msg="2" hidden>{% if hay3 %}{{ ajustes.barra_2 }}{% else %}{{ ajustes.barra_listo }}{% endif %}</p>
@@ -162,7 +162,7 @@
           <span class="sl-pack__perks">
             {%- if envio1 -%}<span class="sl-pack__perk">{{ ajustes.perk_envio }}</span>{%- endif -%}
             {%- if dias > 0 -%}<span class="sl-pack__perk">{{ ajustes.perk_meses | replace: '[meses]', meses1 }}</span>{%- endif -%}
-            <span class="sl-pack__perk sl-pack__perk--lock">{{ ajustes.perk_lock2 }}</span>
+            <span class="sl-pack__lock">{% render 'sl-icon', name: 'candado', size: 16 %}<span>{{ ajustes.perk_lock2 | replace: '[precio]', por_unidad_t }}</span></span>
           </span>
         {%- endif -%}
       </button>
@@ -185,7 +185,7 @@
             {%- if envio2 -%}<span class="sl-pack__perk">{{ ajustes.perk_envio }}</span>{%- endif -%}
             <span class="sl-pack__perk">{{ ajustes.perk_ahorro | replace: '[monto]', ahorro_t }}</span>
             {%- if dias > 0 -%}<span class="sl-pack__perk">{{ ajustes.perk_meses | replace: '[meses]', meses2 }}</span>{%- endif -%}
-            {%- if hay3 -%}<span class="sl-pack__perk sl-pack__perk--lock">{{ ajustes.perk_lock3 }}</span>{%- endif -%}
+            {%- if hay3 -%}<span class="sl-pack__lock">{% render 'sl-icon', name: 'candado', size: 16 %}<span>{{ ajustes.perk_lock3 | replace: '[precio]', por_unidad3_t }}</span></span>{%- endif -%}
           </span>
         {%- endif -%}
       </button>

@@ -55,7 +55,7 @@
         "ficha_pm": "En la noche",
         "ficha_ampm": "Mañana y noche",
         "ficha_dias": "~[dias] días",
-        "opcion_kit": true,
+        "opcion_kit": false,
         "coleccion_kits": "kits",
         "kit_sub": "Incluye: [productos]",
         "kit_boton": "Agregar kit · [precio]",

@@ -47,11 +47,15 @@
     /* Refleja el estado del botón del hero: agotado, cargando */
     if (heroBtn && boton) {
       var texto = boton.querySelector('span');
-      var original = texto ? texto.textContent : '';
+      var original = '';
+      var eraAgotado = false;
       var copiar = function () {
-        var agotado = heroBtn.disabled || heroBtn.querySelector('.sold-out-message:not(.hidden)');
-        boton.disabled = !!agotado;
-        if (texto) texto.textContent = agotado ? (boton.dataset.textoAgotado || original) : original;
+        var agotado = !!(heroBtn.disabled || heroBtn.querySelector('.sold-out-message:not(.hidden)'));
+        boton.disabled = agotado;
+        /* Solo toca el texto al entrar o salir de agotado: así no pisa el texto del pack elegido (sl-pack.js). */
+        if (texto && agotado && !eraAgotado) { original = texto.textContent; texto.textContent = boton.dataset.textoAgotado || original; }
+        if (texto && !agotado && eraAgotado) texto.textContent = original;
+        eraAgotado = agotado;
         boton.classList.toggle('loading', heroBtn.classList.contains('loading'));
       };
       new MutationObserver(copiar).observe(heroBtn, { attributes: true, attributeFilter: ['disabled', 'aria-disabled', 'class'] });
