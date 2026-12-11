@@ -19,8 +19,8 @@
 .sl-carrito__vacio { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; margin: 16px 0 48px; padding: 24px; border: var(--sl-borde); border-radius: var(--sl-radio-l); background: var(--sl-blanco); }
 .sl-carrito__vacio p { margin: 0; font-size: 18px; }
 .sl-carrito__pie.is-empty { display: none; }
-.sl-carrito .quantity { display: flex; }
-.sl-carrito .quantity__button { flex: 0 0 40px; }
+.sl-carrito .quantity { display: flex; width: 132px; }
+.sl-carrito .quantity__button { flex: 0 0 40px; width: 40px; min-width: 0; }
 .sl-carrito .quantity__input { flex: 1 1 auto; width: auto; min-width: 32px; padding: 0; text-align: center; opacity: 1; }
 /* El resumen de la página va en filas, también en el teléfono (el carrito lateral lo compacta en columnas). */
 .sl-carrito .sl-cart__resumen { flex-direction: column; flex-wrap: nowrap; gap: 6px; font-size: 14px; }
