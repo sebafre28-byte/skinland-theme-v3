@@ -1,3 +1,12 @@
+{%- comment -%}
+  Reseñas del producto en una sola lista.
+  - Resumen: nota y cantidad de sl-resenas-datos (base internacional manual + compras en Skinland).
+    Barras: custom.resenas_int_5 … custom.resenas_int_1 más las estrellas de las reseñas de Skinland; sin esos metacampos, no hay barras.
+  - Lista: metaobjeto skinland_resena. Fuente Skinland/Klaviyo: deben pasar sl-resena-valida (permiso de uso, compra verificada…).
+    Fuente Internacional: texto y link a la original obligatorios; se rotulan como internacionales y traducidas.
+  - Con una app de reseñas (reviews.*) y su bloque agregado, manda la app.
+  - Sin datos, la sección no se muestra.
+{%- endcomment -%}
 {%- assign nombre = product.metafields.custom.nombre_corto.value | default: product.title | escape -%}
 {%- liquid
   capture rs_raw
@@ -5,6 +14,7 @@
   endcapture
   assign rs = rs_raw | strip | split: '|'
   assign origen = rs[2]
+  assign total = rs[0] | plus: 0
 
   assign hay_app = false
   for block in section.blocks
@@ -13,14 +23,93 @@
     endif
   endfor
 
+  comment
+    Reseñas a listar: primero las de compras en Skinland, después las internacionales. Tope de 60.
+  endcomment
+  assign lista_sk = ''
+  assign lista_int = ''
+  assign n_lista = 0
+  assign hay_foto = false
+  assign pieles = ''
+  assign b5 = 0
+  assign b4 = 0
+  assign b3 = 0
+  assign b2 = 0
+  assign b1 = 0
+  for r in shop.metaobjects.skinland_resena.values
+    if r.producto.value.id == product.id and n_lista < 60
+      if r.fuente.value == 'Internacional'
+        if r.texto.value != blank and r.link_original.value != blank
+          assign lista_int = lista_int | append: r.system.handle | append: ','
+          assign n_lista = n_lista | plus: 1
+        endif
+      else
+        capture ok
+          render 'sl-resena-valida', resena: r, product: product
+        endcapture
+        if ok contains '1'
+          assign lista_sk = lista_sk | append: r.system.handle | append: ','
+          assign n_lista = n_lista | plus: 1
+          case r.estrellas.value
+            when 5
+              assign b5 = b5 | plus: 1
+            when 4
+              assign b4 = b4 | plus: 1
+            when 3
+              assign b3 = b3 | plus: 1
+            when 2
+              assign b2 = b2 | plus: 1
+            when 1
+              assign b1 = b1 | plus: 1
+          endcase
+        else
+          continue
+        endif
+      endif
+      if r.foto.value != blank
+        assign hay_foto = true
+      endif
+      if r.tipo_piel.value != blank
+        assign clave_piel = r.tipo_piel.value | append: '|'
+        unless pieles contains clave_piel
+          assign pieles = pieles | append: clave_piel
+        endunless
+      endif
+    endif
+  endfor
+  assign handles = lista_sk | append: lista_int | split: ','
+
   assign modo = 'ninguno'
   if origen == 'app' and hay_app
     assign modo = 'app'
-  elsif origen == 'manual'
-    assign modo = 'manual'
-  elsif origen == 'int'
-    assign modo = 'int'
+  elsif total >= 1 or n_lista >= 1
+    assign modo = 'lista'
   endif
+
+  comment
+    Barras: solo si están los metacampos de distribución (o si no hay base internacional y todo es de Skinland).
+  endcomment
+  assign mf = product.metafields.custom
+  assign i5 = mf.resenas_int_5.value | default: 0 | plus: 0
+  assign i4 = mf.resenas_int_4.value | default: 0 | plus: 0
+  assign i3 = mf.resenas_int_3.value | default: 0 | plus: 0
+  assign i2 = mf.resenas_int_2.value | default: 0 | plus: 0
+  assign i1 = mf.resenas_int_1.value | default: 0 | plus: 0
+  assign suma_int = i5 | plus: i4 | plus: i3 | plus: i2 | plus: i1
+  assign ver_barras = false
+  if suma_int > 0 or origen == 'manual'
+    assign ver_barras = true
+    assign c5 = i5 | plus: b5
+    assign c4 = i4 | plus: b4
+    assign c3 = i3 | plus: b3
+    assign c2 = i2 | plus: b2
+    assign c1 = i1 | plus: b1
+    assign c_total = c5 | plus: c4 | plus: c3 | plus: c2 | plus: c1
+    if c_total < 1
+      assign ver_barras = false
+    endif
+  endif
+  assign pieles = pieles | split: '|'
 -%}
 
 {%- if modo != 'ninguno' -%}
@@ -29,59 +118,7 @@
     <div class="sl-par__inner">
       <h2 class="sl-h2" id="sl-resenas-{{ section.id }}">{{ section.settings.titulo | replace: '[producto]', nombre }}</h2>
 
-      {%- if modo == 'int' -%}
-        {%- comment -%}
-          Calificación y reseñas de compradores en tiendas de otros países (no son compras en Skinland).
-          Nota y cantidad: custom.resenas_int_nota / custom.resenas_int_cantidad. Reseñas: metaobjeto skinland_resena_ext
-          (producto, autora, texto, url de la reseña original; país, estrellas y fecha opcionales). Siempre con link a la original.
-        {%- endcomment -%}
-        {%- liquid
-          capture n_txt
-            render 'sl-miles', numero: rs[0]
-          endcapture
-          assign n_txt = n_txt | strip
-          assign nota = rs[1] | times: 1.0
-          assign nota_txt = rs[1] | replace: '.', ','
-          assign llenas = nota | round
-        -%}
-        <div class="sl-resenas__resumen">
-          <span class="sl-resenas__nota">{{ nota_txt }}</span>
-          <span class="sl-resenas__resumen-txt">
-            <span class="sl-resenas__estrellas" role="img" aria-label="{{ section.settings.estrellas_aria | replace: '[n]', nota_txt }}">
-              {%- for i in (1..5) -%}{% if i <= llenas %}★{% else %}☆{% endif %}{%- endfor -%}
-            </span>
-            <span class="sl-resenas__cantidad">{{ section.settings.texto_int_cantidad | replace: '[n]', n_txt }}</span>
-          </span>
-        </div>
-        <ul class="sl-resenas__carrusel" role="list">
-          {%- assign mostradas = 0 -%}
-          {%- for r in shop.metaobjects.skinland_resena_ext.values -%}
-            {%- if r.producto.value.id == product.id and r.texto.value != blank and r.url.value != blank and mostradas < section.settings.maximo -%}
-              {%- liquid
-                assign mostradas = mostradas | plus: 1
-                assign e = r.estrellas.value | default: 0 | plus: 0
-                assign pie = r.autora.value | default: section.settings.autora_anonima
-                if r.pais.value != blank
-                  assign pie = pie | append: ' · ' | append: r.pais.value
-                endif
-              -%}
-              <li class="sl-resena sl-resena--ext">
-                {%- if e >= 1 and e <= 5 -%}
-                  <span class="sl-resena__estrellas" role="img" aria-label="{{ section.settings.estrellas_aria | replace: '[n]', e }}">
-                    {%- for i in (1..5) -%}{% if i <= e %}★{% else %}☆{% endif %}{%- endfor -%}
-                  </span>
-                {%- endif -%}
-                <p class="sl-resena__texto">“{{ r.texto.value | escape }}”</p>
-                <p class="sl-resena__autora">{{ pie | escape }}</p>
-                <a class="sl-resena__fuente" href="{{ r.url.value }}" target="_blank" rel="nofollow noopener">{{ section.settings.texto_traducida }}</a>
-              </li>
-            {%- endif -%}
-          {%- endfor -%}
-        </ul>
-        {%- if section.settings.nota_int != blank -%}
-          <p class="sl-resenas__legal">{{ section.settings.nota_int }}</p>
-        {%- endif -%}
-      {%- elsif modo == 'app' -%}
+      {%- if modo == 'app' -%}
         <div class="sl-resenas__app">
           {%- for block in section.blocks -%}
             {%- case block.type -%}
@@ -91,41 +128,167 @@
           {%- endfor -%}
         </div>
       {%- else -%}
-        <ul class="sl-resenas__lista" role="list">
-          {%- assign mostradas = 0 -%}
-          {%- for r in shop.metaobjects.skinland_resena.values -%}
-            {%- capture ok -%}{% render 'sl-resena-valida', resena: r, product: product %}{%- endcapture -%}
-            {%- if ok contains '1' and mostradas < section.settings.maximo -%}
-              {%- liquid
-                assign mostradas = mostradas | plus: 1
-                assign e = r.estrellas.value | plus: 0
-                assign pie = r.autora.value
-                if r.tipo_piel.value != blank
-                  assign pie = pie | append: ' · ' | append: r.tipo_piel.value
-                endif
-                if r.fecha.value != blank
-                  assign fecha_txt = r.fecha.value | date: '%d/%m/%Y'
-                  assign pie = pie | append: ' · ' | append: fecha_txt
-                endif
-              -%}
-              <li class="sl-resena">
-                <div class="sl-resena__cabecera">
-                  <span class="sl-resena__estrellas" role="img" aria-label="{{ section.settings.estrellas_aria | replace: '[n]', e }}">
-                    {%- for i in (1..5) -%}{% if i <= e %}★{% else %}☆{% endif %}{%- endfor -%}
+        <div class="sl-resenas__grid">
+          {%- if total >= 1 -%}
+            {%- liquid
+              capture n_txt
+                render 'sl-miles', numero: total
+              endcapture
+              assign n_txt = n_txt | strip
+              assign nota = rs[1] | times: 1.0
+              assign nota_txt = rs[1] | replace: '.', ','
+              assign llenas = nota | round
+              if total == 1
+                assign cantidad_txt = section.settings.texto_una | replace: '[n]', n_txt
+              else
+                assign cantidad_txt = section.settings.texto_int_cantidad | replace: '[n]', n_txt
+              endif
+            -%}
+            <div class="sl-resenas__resumen">
+              <div class="sl-resenas__resumen-top">
+                <span class="sl-resenas__nota">{{ nota_txt }}</span>
+                <span class="sl-resenas__resumen-txt">
+                  <span class="sl-resenas__estrellas" role="img" aria-label="{{ section.settings.estrellas_aria | replace: '[n]', nota_txt }}">
+                    {%- for i in (1..5) -%}{% if i <= llenas %}★{% else %}☆{% endif %}{%- endfor -%}
                   </span>
-                  {%- if r.compra_verificada.value == true -%}
-                    <span class="sl-chip sl-resena__chip">{{ section.settings.chip_verificada }}</span>
+                  <span class="sl-resenas__cantidad">{{ cantidad_txt }}</span>
+                </span>
+              </div>
+              {%- if ver_barras -%}
+                <ul class="sl-resenas__barras" role="list">
+                  {%- for e in (1..5) reversed -%}
+                    {%- liquid
+                      case e
+                        when 5
+                          assign c = c5
+                        when 4
+                          assign c = c4
+                        when 3
+                          assign c = c3
+                        when 2
+                          assign c = c2
+                        else
+                          assign c = c1
+                      endcase
+                      assign pct = c | times: 100 | divided_by: c_total
+                    -%}
+                    <li class="sl-resenas__barra">
+                      <span>{{ e }}</span>
+                      <i style="--p: {{ pct }}%" aria-hidden="true"></i>
+                      <span>{% render 'sl-miles', numero: c %}</span>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+              {%- if section.settings.link_escribir != blank -%}
+                <a class="sl-resenas__escribir" href="{{ section.settings.link_escribir }}">{{ section.settings.texto_escribir }}</a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
+          {%- if n_lista >= 1 -%}
+            <sl-resenas class="sl-resenas__cuerpo" data-max="{{ section.settings.maximo }}">
+              {%- if hay_foto or pieles.size > 0 -%}
+                <div class="sl-resenas__filtros" role="group" aria-label="{{ section.settings.filtros_aria }}">
+                  <button type="button" class="sl-resenas__filtro" data-filtro="" aria-pressed="true">{{ section.settings.filtro_todas }}</button>
+                  {%- if hay_foto -%}
+                    <button type="button" class="sl-resenas__filtro" data-filtro="foto" aria-pressed="false">{{ section.settings.filtro_foto }}</button>
                   {%- endif -%}
+                  {%- for p in pieles -%}
+                    <button type="button" class="sl-resenas__filtro" data-filtro="{{ p | escape }}" aria-pressed="false">{{ p | escape }}</button>
+                  {%- endfor -%}
                 </div>
-                <p class="sl-resena__texto">{{ r.texto.value | escape | newline_to_br }}</p>
-                {%- if r.foto.value != blank -%}
-                  <img class="sl-resena__foto" src="{{ r.foto.value | image_url: width: 500 }}" alt="{{ section.settings.foto_alt | replace: '[autora]', r.autora.value | escape }}" width="250" height="250" loading="lazy">
+              {%- endif -%}
+              <div class="sl-resenas__barra-orden">
+                <span class="sl-resenas__conteo" data-conteo data-texto="{{ section.settings.texto_conteo | escape }}">{{ section.settings.texto_conteo | replace: '[n]', n_lista }}</span>
+                {%- if n_lista > 1 -%}
+                  <label class="sl-resenas__orden">
+                    {{ section.settings.orden_label }}
+                    <select data-orden>
+                      <option value="">{{ section.settings.orden_recientes }}</option>
+                      <option value="nota">{{ section.settings.orden_nota }}</option>
+                    </select>
+                  </label>
                 {%- endif -%}
-                <p class="sl-resena__autora">{{ pie | escape }}</p>
-              </li>
-            {%- endif -%}
-          {%- endfor -%}
-        </ul>
+              </div>
+
+              <ul class="sl-resenas__lista" role="list" data-lista>
+                {%- for h in handles -%}
+                  {%- if h == blank -%}{%- continue -%}{%- endif -%}
+                  {%- liquid
+                    assign r = shop.metaobjects.skinland_resena[h]
+                    assign es_int = false
+                    if r.fuente.value == 'Internacional'
+                      assign es_int = true
+                    endif
+                    assign e = r.estrellas.value | default: 0 | plus: 0
+                    assign meta = ''
+                    if es_int and r.pais.value != blank
+                      assign meta = r.pais.value
+                    endif
+                    if r.tipo_piel.value != blank
+                      if meta != blank
+                        assign meta = meta | append: ' · '
+                      endif
+                      assign meta = meta | append: r.tipo_piel.value
+                    endif
+                    if r.fecha.value != blank
+                      if meta != blank
+                        assign meta = meta | append: ' · '
+                      endif
+                      assign fecha_txt = r.fecha.value | date: '%m/%Y'
+                      assign meta = meta | append: fecha_txt
+                    endif
+                    assign foto_alt = section.settings.foto_alt | replace: '[autora]', r.autora.value | escape
+                    assign oculto = false
+                    if forloop.index > section.settings.maximo
+                      assign oculto = true
+                    endif
+                  -%}
+                  <li class="sl-resena{% if es_int %} sl-resena--int{% endif %}" data-piel="{{ r.tipo_piel.value | escape }}" data-foto="{% if r.foto.value != blank %}1{% endif %}" data-fecha="{{ r.fecha.value | date: '%Y%m%d' | default: '0' }}" data-nota="{{ e }}"{% if oculto %} hidden{% endif %}>
+                    <div class="sl-resena__cuerpo">
+                      <div class="sl-resena__principal">
+                        {%- if e >= 1 and e <= 5 -%}
+                          <span class="sl-resena__estrellas" role="img" aria-label="{{ section.settings.estrellas_aria | replace: '[n]', e }}">
+                            {%- for i in (1..5) -%}{% if i <= e %}★{% else %}☆{% endif %}{%- endfor -%}
+                          </span>
+                        {%- endif -%}
+                        <p class="sl-resena__texto">{{ r.texto.value | escape | newline_to_br }}</p>
+                      </div>
+                      {%- if r.foto.value != blank -%}
+                        {{ r.foto.value | image_url: width: 300 | image_tag: class: 'sl-resena__foto', width: 150, height: 150, loading: 'lazy', alt: foto_alt }}
+                      {%- endif -%}
+                    </div>
+                    <p class="sl-resena__quien">
+                      {%- if r.autora.value != blank -%}<b>{{ r.autora.value | escape }}</b>{%- endif -%}
+                      {%- if es_int -%}
+                        <span class="sl-resena__sello sl-resena__sello--int">{{ section.settings.autora_anonima }}</span>
+                      {%- elsif r.compra_verificada.value == true -%}
+                        <span class="sl-resena__sello">✓ {{ section.settings.chip_verificada }}</span>
+                      {%- endif -%}
+                      {%- if r.colaboracion_pagada.value == true -%}
+                        <span class="sl-resena__sello sl-resena__sello--pagada">{{ section.settings.chip_pagada }}</span>
+                      {%- endif -%}
+                    </p>
+                    {%- if meta != blank -%}
+                      <p class="sl-resena__meta">{{ meta | escape }}</p>
+                    {%- endif -%}
+                    {%- if es_int -%}
+                      <a class="sl-resena__fuente" href="{{ r.link_original.value }}" target="_blank" rel="nofollow noopener">{{ section.settings.texto_traducida }}</a>
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+              </ul>
+              {%- if n_lista > section.settings.maximo -%}
+                <button type="button" class="sl-resenas__mas" data-mas>{{ section.settings.texto_ver_mas }}</button>
+              {%- endif -%}
+              {%- if lista_int != blank and section.settings.nota_int != blank -%}
+                <p class="sl-resenas__legal">{{ section.settings.nota_int }}</p>
+              {%- endif -%}
+            </sl-resenas>
+            <script src="{{ 'sl-resenas.js' | asset_url }}" defer></script>
+          {%- endif -%}
+        </div>
       {%- endif -%}
     </div>
   </section>
@@ -144,23 +307,123 @@
       "type": "text",
       "id": "titulo",
       "label": "Título",
+      "info": "Usa [producto] para el nombre corto.",
       "default": "Lo que dicen quienes la usan"
     },
     {
       "type": "range",
       "id": "maximo",
-      "label": "Máximo de reseñas a mostrar",
+      "label": "Reseñas visibles antes de \"Ver más\"",
       "min": 3,
       "max": 20,
       "step": 1,
       "default": 6
     },
     {
+      "type": "header",
+      "content": "Resumen"
+    },
+    {
       "type": "text",
       "id": "texto_int_cantidad",
-      "label": "Cantidad de reseñas internacionales",
-      "info": "Usa [n]. Debe dejar claro que no son compras en Skinland.",
-      "default": "[n] reseñas internacionales"
+      "label": "Cantidad de reseñas",
+      "info": "Usa [n]. Suma la base internacional (custom.resenas_int_cantidad) y las reseñas de compras en Skinland.",
+      "default": "[n] reseñas"
+    },
+    {
+      "type": "text",
+      "id": "texto_una",
+      "label": "Cantidad cuando hay una sola",
+      "info": "Usa [n].",
+      "default": "[n] reseña"
+    },
+    {
+      "type": "url",
+      "id": "link_escribir",
+      "label": "Link para escribir una reseña",
+      "info": "Si está vacío, el botón no se muestra."
+    },
+    {
+      "type": "text",
+      "id": "texto_escribir",
+      "label": "Botón para escribir una reseña",
+      "default": "Escribir una reseña"
+    },
+    {
+      "type": "header",
+      "content": "Filtros y orden"
+    },
+    {
+      "type": "text",
+      "id": "filtro_todas",
+      "label": "Filtro: todas",
+      "default": "Todas"
+    },
+    {
+      "type": "text",
+      "id": "filtro_foto",
+      "label": "Filtro: con foto",
+      "info": "Aparece solo si alguna reseña tiene foto. Los filtros de tipo de piel salen solos de las reseñas cargadas.",
+      "default": "Con foto"
+    },
+    {
+      "type": "text",
+      "id": "filtros_aria",
+      "label": "Filtros (accesible)",
+      "default": "Filtrar reseñas"
+    },
+    {
+      "type": "text",
+      "id": "texto_conteo",
+      "label": "Reseñas en la lista",
+      "info": "Usa [n].",
+      "default": "[n] comentarios"
+    },
+    {
+      "type": "text",
+      "id": "orden_label",
+      "label": "Ordenar",
+      "default": "Ordenar:"
+    },
+    {
+      "type": "text",
+      "id": "orden_recientes",
+      "label": "Orden: más recientes",
+      "default": "Más recientes"
+    },
+    {
+      "type": "text",
+      "id": "orden_nota",
+      "label": "Orden: mejor calificadas",
+      "default": "Mejor calificadas"
+    },
+    {
+      "type": "text",
+      "id": "texto_ver_mas",
+      "label": "Botón ver más",
+      "default": "Ver más reseñas"
+    },
+    {
+      "type": "header",
+      "content": "Tarjetas"
+    },
+    {
+      "type": "text",
+      "id": "chip_verificada",
+      "label": "Sello de compra en Skinland",
+      "default": "Compra en Skinland"
+    },
+    {
+      "type": "text",
+      "id": "autora_anonima",
+      "label": "Sello de reseña internacional",
+      "default": "Reseña internacional"
+    },
+    {
+      "type": "text",
+      "id": "chip_pagada",
+      "label": "Sello de colaboración pagada",
+      "default": "Colaboración pagada"
     },
     {
       "type": "text",
@@ -169,22 +432,11 @@
       "default": "Traducida · ver original"
     },
     {
-      "type": "text",
-      "id": "autora_anonima",
-      "label": "Autora cuando no hay nombre",
-      "default": "Reseña internacional"
-    },
-    {
       "type": "textarea",
       "id": "nota_int",
-      "label": "Aclaración de reseñas internacionales",
-      "default": "Calificación y reseñas de compradores de este producto en tiendas de otros países, traducidas al español. No son compras hechas en Skinland."
-    },
-    {
-      "type": "text",
-      "id": "chip_verificada",
-      "label": "Chip de compra verificada",
-      "default": "Compra verificada"
+      "label": "Aclaración bajo la lista",
+      "info": "Se muestra solo si hay reseñas internacionales en la lista.",
+      "default": "Incluye reseñas de compras en Skinland y de compradores de este producto en otros países, traducidas al español."
     },
     {
       "type": "text",
@@ -205,7 +457,7 @@
       "id": "aviso_editor",
       "label": "Aviso en el editor",
       "info": "Solo se ve dentro del editor del tema, no en la tienda.",
-      "default": "Reseñas ocultas: se muestran con una app de reseñas, con reseñas manuales válidas (Skinland · Reseña) o con la calificación internacional del producto (custom.resenas_int_*)."
+      "default": "Reseñas ocultas: carga reseñas en Contenido › Metaobjetos › Reseña, o la base internacional en los metacampos del producto (custom.resenas_int_*)."
     }
   ],
   "blocks": [

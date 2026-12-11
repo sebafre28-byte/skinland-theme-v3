@@ -1,8 +1,11 @@
 {%- comment -%}
   Cantidad y promedio de reseñas de un producto. Parámetro: product.
-  Devuelve "cantidad|promedio|origen". origen = app (metacampos reviews.* de una app), manual (skinland_resena),
-  int (calificación de tiendas de otros países: custom.resenas_int_nota y custom.resenas_int_cantidad) o none.
-  Orden: app, luego manuales válidas, luego la calificación internacional. La internacional siempre se rotula como tal.
+  Devuelve "cantidad|promedio|origen".
+  - app: metacampos reviews.* de una app de reseñas (manda la app).
+  - Si no hay app: base internacional escrita a mano (custom.resenas_int_cantidad y custom.resenas_int_nota)
+    más las reseñas de compras en Skinland válidas (metaobjeto skinland_resena, fuente Skinland o Klaviyo).
+    Cantidad = base + Skinland. Promedio = ponderado. origen = mixto, int, manual o none.
+  Las reseñas de fuente Internacional del metaobjeto no suman: son ejemplos que ya están dentro de la base.
 
   Uso:
     {%- capture rs_raw -%}{% render 'sl-resenas-datos', product: product %}{%- endcapture -%}
@@ -24,17 +27,27 @@
         assign suma = suma | plus: r.estrellas.value
       endif
     endfor
-    if n > 0
+
+    assign int_n = product.metafields.custom.resenas_int_cantidad.value | default: 0 | plus: 0
+    assign int_nota = product.metafields.custom.resenas_int_nota.value | default: 0 | times: 1.0
+    assign int_ok = false
+    if int_n >= 1 and int_nota > 0 and int_nota <= 5
+      assign int_ok = true
+    endif
+
+    if int_ok
+      assign total = int_n | plus: n
+      assign promedio = int_nota | times: int_n | plus: suma | divided_by: total | round: 1
+      if n > 0
+        echo total | append: '|' | append: promedio | append: '|mixto'
+      else
+        echo total | append: '|' | append: promedio | append: '|int'
+      endif
+    elsif n > 0
       assign promedio = suma | times: 1.0 | divided_by: n | round: 1
       echo n | append: '|' | append: promedio | append: '|manual'
     else
-      assign int_n = product.metafields.custom.resenas_int_cantidad.value | default: 0
-      assign int_nota = product.metafields.custom.resenas_int_nota.value | default: 0 | times: 1.0 | round: 1
-      if int_n >= 1 and int_nota > 0 and int_nota <= 5
-        echo int_n | append: '|' | append: int_nota | append: '|int'
-      else
-        echo '0|0|none'
-      endif
+      echo '0|0|none'
     endif
   endif
 -%}

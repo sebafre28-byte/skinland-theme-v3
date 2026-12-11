@@ -1,35 +1,59 @@
-/* sl-resenas · reseñas manuales verificadas o bloque de una app. Referencia: FichaDesktop.html */
+/* sl-resenas · reseñas del producto en una sola lista (Skinland, Klaviyo e internacionales) o bloque de una app. */
 .sl-resenas { padding: 0 0 30px; }
-.sl-resenas .sl-par__inner { display: flex; flex-direction: column; gap: 12px; }
+.sl-resenas .sl-par__inner { display: flex; flex-direction: column; gap: 14px; }
 .sl-resenas__aviso { margin: 16px; padding: 12px; border: 2px dashed var(--sl-tinta); border-radius: var(--sl-radio-m); font-size: 13px; }
 .sl-resenas__app { color: var(--sl-tinta); font-family: var(--sl-font-body); }
-.sl-resenas__lista { align-items: start; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
-.sl-resena { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: var(--sl-borde); border-radius: var(--sl-radio-l); background: var(--sl-blanco); }
-.sl-resena__cabecera { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.sl-resena__estrellas { font-size: 16px; letter-spacing: 2px; color: var(--sl-tinta); }
-.sl-resena__chip { background: var(--sl-lima); font-size: 11px; padding: 3px 9px; }
-.sl-resena__texto { margin: 0; font-size: 15px; line-height: 1.45; }
-.sl-resena__foto { width: 100%; max-width: 250px; height: auto; border: var(--sl-borde); border-radius: var(--sl-radio-m); object-fit: cover; }
-.sl-resena__autora { margin: auto 0 0; font-size: 12px; color: var(--sl-texto-2); }
+.sl-resenas__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+
+/* Resumen */
+.sl-resenas__resumen { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 14px 16px; border: var(--sl-borde); border-radius: var(--sl-radio-l); background: var(--sl-lima); box-shadow: 4px 4px 0 var(--sl-tinta); }
+.sl-resenas__resumen-top { display: flex; align-items: center; gap: 12px; }
+.sl-resenas__nota { font-family: var(--sl-font-display); font-size: 46px; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+.sl-resenas__resumen-txt { display: flex; flex-direction: column; gap: 3px; }
+.sl-resenas__resumen .sl-resenas__estrellas { font-size: 20px; letter-spacing: 2px; line-height: 1; }
+.sl-resenas__cantidad { font-size: 14px; font-weight: 700; }
+.sl-resenas__barras { flex: 1 1 150px; display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.sl-resenas__barra { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: 12px; font-weight: 700; }
+.sl-resenas__barra i { display: block; height: 8px; border: 1.5px solid var(--sl-tinta); border-radius: 9px; background: linear-gradient(90deg, var(--sl-tinta) var(--p), var(--sl-blanco) var(--p)); }
+.sl-resenas__escribir { flex: 1 1 100%; display: block; padding: 11px 14px; border: var(--sl-borde); border-radius: var(--sl-radio-m); background: var(--sl-tinta); color: var(--sl-blanco); font-family: var(--sl-font-display); font-weight: 700; text-align: center; text-decoration: none; }
+
+/* Filtros y orden */
+.sl-resenas__cuerpo { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.sl-resenas__filtros { display: flex; gap: 6px; margin: 0 calc(-1 * var(--sl-gutter, 16px)); padding: 2px var(--sl-gutter, 16px) 4px; overflow-x: auto; scrollbar-width: none; }
+.sl-resenas__filtros::-webkit-scrollbar { display: none; }
+.sl-resenas__filtro { flex: none; min-height: 34px; padding: 5px 13px; border: var(--sl-borde); border-radius: 99px; background: var(--sl-blanco); color: var(--sl-tinta); font: 700 13px/1 var(--sl-font-body); cursor: pointer; }
+.sl-resenas__filtro[aria-pressed="true"] { background: var(--sl-tinta); color: var(--sl-blanco); }
+.sl-resenas__barra-orden { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; font-size: 13px; color: var(--sl-texto-2); }
+.sl-resenas__orden { display: inline-flex; align-items: center; gap: 6px; }
+.sl-resenas__orden select { border: 0; border-bottom: 2px solid var(--sl-tinta); border-radius: 0; background: transparent; color: var(--sl-tinta); font: 700 13px var(--sl-font-body); padding: 2px 0; }
+
+/* Tarjetas */
+.sl-resenas__lista { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0; padding: 0 6px 6px 0; list-style: none; }
+.sl-resena { display: flex; flex-direction: column; gap: 6px; padding: 14px; border: var(--sl-borde); border-radius: var(--sl-radio-l); background: var(--sl-blanco); box-shadow: 4px 4px 0 var(--sl-tinta); min-width: 0; }
+.sl-resena[hidden] { display: none; }
+.sl-resena__cuerpo { display: flex; gap: 12px; align-items: flex-start; }
+.sl-resena__principal { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.sl-resena__estrellas { font-size: 16px; letter-spacing: 2px; color: var(--sl-tinta); line-height: 1; }
+.sl-resena__texto { margin: 0; font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; }
+.sl-resena__foto { flex: none; width: 72px; height: 72px; border: var(--sl-borde); border-radius: var(--sl-radio-m); object-fit: cover; }
+.sl-resena__quien { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 4px 0 0; font-size: 13px; }
+.sl-resena__quien b { font-weight: 700; overflow-wrap: anywhere; }
+.sl-resena__sello { padding: 2px 8px; border: 1.5px solid var(--sl-tinta); border-radius: 99px; background: var(--sl-menta); font-size: 11px; font-weight: 700; white-space: nowrap; }
+.sl-resena__sello--int { background: var(--sl-celeste); }
+.sl-resena__sello--pagada { background: var(--sl-amarillo); }
+.sl-resena__meta { margin: 0; font-size: 12px; color: var(--sl-texto-2); }
+.sl-resena__fuente { font-size: 12px; color: var(--sl-texto-2); text-decoration: underline; }
+.sl-resenas__mas { align-self: flex-start; width: 100%; padding: 12px 18px; border: var(--sl-borde); border-radius: var(--sl-radio-m); background: var(--sl-blanco); box-shadow: 3px 3px 0 var(--sl-tinta); color: var(--sl-tinta); font: 700 15px var(--sl-font-display); cursor: pointer; }
+.sl-resenas__legal { margin: 0; font-size: 12px; line-height: 1.4; color: var(--sl-texto-2); }
+
+@media screen and (min-width: 750px) {
+  .sl-resenas__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .sl-resenas__mas { width: auto; min-width: 260px; }
+  .sl-resenas__filtros { flex-wrap: wrap; margin: 0; padding: 0; overflow: visible; }
+}
 @media screen and (min-width: 990px) {
   .sl-resenas { padding: 64px 0; }
-}
-
-/* Calificación internacional (tiendas de otros países). Siempre rotulada como tal y con link a la reseña original. */
-.sl-resenas__resumen { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: var(--sl-borde); border-radius: var(--sl-radio-l); background: var(--sl-lima); box-shadow: 4px 4px 0 var(--sl-tinta); }
-.sl-resenas__nota { font-family: var(--sl-font-display); font-size: 46px; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
-.sl-resenas__resumen-txt { display: flex; flex-direction: column; gap: 2px; }
-.sl-resenas__resumen .sl-resenas__estrellas { font-size: 22px; letter-spacing: 2px; line-height: 1; }
-.sl-resenas__cantidad { font-size: 14px; font-weight: 600; }
-.sl-resenas__carrusel { display: flex; gap: 12px; margin: 4px -16px 0; padding: 6px 16px 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; list-style: none; -webkit-overflow-scrolling: touch; }
-.sl-resenas__carrusel > .sl-resena { flex: 0 0 82%; scroll-snap-align: start; box-shadow: 4px 4px 0 var(--sl-tinta); }
-.sl-resena--ext .sl-resena__texto { font-size: 16px; }
-.sl-resena__fuente { margin-top: 2px; font-size: 12px; color: var(--sl-texto-2); text-decoration: underline; }
-.sl-resenas__legal { margin: 0; font-size: 12px; line-height: 1.4; color: var(--sl-texto-2); }
-@media screen and (min-width: 750px) {
-  .sl-resenas__carrusel > .sl-resena { flex-basis: 46%; }
-}
-@media screen and (min-width: 990px) {
-  .sl-resenas__carrusel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 4px 0 0; padding: 0 6px 6px 0; overflow: visible; }
-  .sl-resenas__resumen { align-self: flex-start; }
+  .sl-resenas__grid { grid-template-columns: 280px minmax(0, 1fr); gap: 24px; }
+  .sl-resenas__resumen { position: sticky; top: 90px; flex-direction: column; align-items: stretch; }
+  .sl-resenas__barras { flex: none; }
 }
