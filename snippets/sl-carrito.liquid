@@ -1,0 +1,504 @@
+{%- comment -%}
+  Contenido del carrito de Skinland V3, compartido por el carrito lateral (cart-drawer) y la página /cart (sl-carrito-pagina).
+  Uso:
+  {% render 'sl-carrito', parte: 'envio' %}     barra de envío gratis y entrega
+  {% render 'sl-carrito', parte: 'lineas' %}    productos (pagina: true usa los IDs de la página que espera cart.js)
+  {% render 'sl-carrito', parte: 'cruzada' %}   carrusel de venta cruzada
+  {% render 'sl-carrito', parte: 'extras' %}    sérum o franja, complemento de envío y subir al kit
+  {% render 'sl-carrito', parte: 'resumen' %}   subtotal, descuentos del carrito y envío (texto_ahorro: agrega la fila de ahorro total)
+{%- endcomment -%}
+{%- liquid
+  assign umbral = settings.sl_envio_gratis_umbral | times: 100
+  assign falta = 0
+  if umbral > 0 and cart.total_price < umbral
+    assign falta = umbral | minus: cart.total_price
+  endif
+  assign ver_resumen = settings.sl_cart_resumen
+  if pagina
+    assign ver_resumen = true
+    assign p_item = 'CartItem-'
+    assign p_qty = 'Quantity-'
+    assign p_rem = 'Remove-'
+    assign p_err = 'Line-item-error-'
+  else
+    assign p_item = 'CartDrawer-Item-'
+    assign p_qty = 'Drawer-quantity-'
+    assign p_rem = 'CartDrawer-Remove-'
+    assign p_err = 'CartDrawer-LineItemError-'
+  endif
+-%}
+{%- case parte -%}
+{%- when 'envio' -%}
+          {%- if cart != empty -%}
+            {%- liquid
+              assign falta = 0
+              if umbral > 0 and cart.total_price < umbral
+                assign falta = umbral | minus: cart.total_price
+              endif
+            -%}
+            {%- if umbral > 0 -%}
+              {%- liquid
+                assign progreso = 100
+                if falta > 0
+                  assign progreso = cart.total_price | times: 100 | divided_by: umbral
+                endif
+              -%}
+              <div class="sl-cart__envio{% if falta == 0 %} sl-cart__envio--ok{% endif %}">
+                {%- assign falta_t = falta | money_without_trailing_zeros -%}
+                <p class="sl-cart__envio-texto">
+                  {%- if falta == 0 -%}
+                    {% render 'sl-icon', name: 'check', size: 16 %}
+                    <strong>{{ settings.sl_cart_envio_ok }}</strong>
+                  {%- else -%}
+                    <strong>{{ settings.sl_cart_envio_falta | replace: '[falta]', falta_t }}</strong>
+                  {%- endif -%}
+                </p>
+                <div class="sl-cart__ruta">
+                  <div class="sl-cart__barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progreso }}"><span style="width: {{ progreso }}%"></span></div>
+                  <span class="sl-cart__camion" style="--sl-p: {{ progreso }}%" aria-hidden="true">{% render 'sl-icon', name: 'truck', size: 26 %}</span>
+                </div>
+              </div>
+            {%- endif -%}
+            {%- if settings.sl_entrega_carrito -%}{% render 'sl-entrega' %}{%- endif -%}
+          {%- endif -%}
+{%- when 'lineas' -%}
+            {%- if cart != empty -%}
+              <ul class="sl-cart__lista" role="list">
+                {%- for item in cart.items -%}
+                  {%- liquid
+                    assign linea = item.index | plus: 1
+                    assign comps = item.product.metafields.custom.routine_products.value
+                    assign nombres = ''
+                    for c in comps
+                      assign n = c.metafields.custom.nombre_corto.value | default: c.title
+                      if nombres == ''
+                        assign nombres = n
+                      else
+                        assign nombres = nombres | append: ' · ' | append: n
+                      endif
+                    endfor
+
+                    capture sl_ah
+                      render 'sl-ahorro-linea', item: item
+                    endcapture
+                    assign sl_ah = sl_ah | strip | split: '|'
+                    assign tachado_linea = sl_ah[0] | plus: 0
+                    assign ahorro_linea = sl_ah[1] | plus: 0
+                  -%}
+                  <li
+                    id="{{ p_item }}{{ linea }}"
+                    class="cart-item sl-cart-item{% if item.parent_relationship.parent != null %} cart-item__nested-line{% endif %}"
+                    data-variant-id="{{ item.variant.id }}"
+                    data-sl-ahorro="{{ ahorro_linea }}"
+                  >
+                    <div class="sl-cart-item__foto cart-item__media">
+                      {%- if item.image -%}
+                        <img
+                          class="cart-item__image"
+                          src="{{ item.image | image_url: width: 240 }}"
+                          alt="{{ item.image.alt | escape }}"
+                          loading="lazy"
+                          width="96"
+                          height="{{ 96 | divided_by: item.image.aspect_ratio | ceil }}"
+                        >
+                      {%- endif -%}
+                    </div>
+
+                    <div class="sl-cart-item__cuerpo cart-item__details">
+                      <a href="{{ item.url }}" class="cart-item__name sl-cart-item__titulo break">
+                        {{- item.product.title | escape -}}
+                      </a>
+                      {%- if item.product.has_only_default_variant == false -%}
+                        <p class="sl-cart-item__meta">
+                          {%- for option in item.options_with_values -%}
+                            {{ option.value }}{% unless forloop.last %}, {% endunless %}
+                          {%- endfor -%}
+                        </p>
+                      {%- endif -%}
+                      {%- if nombres != blank -%}
+                        <p class="sl-cart-item__incluye"><span>{{ settings.sl_cart_incluye }}</span> {{ nombres }}</p>
+                      {%- endif -%}
+                      {%- for discount in item.line_level_discount_allocations -%}
+                        <p class="sl-cart-item__descuento">{{ discount.discount_application.title }}{% if ahorro_linea == 0 %} · −{{ discount.amount | money_without_trailing_zeros }}{% endif %}</p>
+                      {%- endfor -%}
+                      {%- if ahorro_linea > 0 -%}
+                        {%- assign ahorro_monto = ahorro_linea | money_without_trailing_zeros -%}
+                        {%- assign ahorro_t = '−' | append: ahorro_monto -%}
+                        <p class="sl-cart-item__ahorro">{{ settings.sl_cart_ahorras | replace: '[ahorro]', ahorro_t }}</p>
+                      {%- endif -%}
+
+                      <div class="sl-cart-item__acciones">
+                        <quantity-input class="quantity cart-quantity">
+                          <button
+                            class="quantity__button"
+                            name="minus"
+                            type="button"
+                            {% if item.instructions and item.instructions.can_update_quantity == false %}
+                              disabled
+                            {% endif %}
+                          >
+                            <span class="visually-hidden">
+                              {{- 'products.product.quantity.decrease' | t: product: item.product.title | escape -}}
+                            </span>
+                            <span class="svg-wrapper">
+                              {{- 'icon-minus.svg' | inline_asset_content -}}
+                            </span>
+                          </button>
+                          <input
+                            class="quantity__input"
+                            type="number"
+                            data-quantity-variant-id="{{ item.variant.id }}"
+                            data-quantity-line-key="{{ item.key }}"
+                            name="updates[]"
+                            value="{{ item.quantity }}"
+                            {% # theme-check-disable %}
+                            data-cart-quantity="{{ cart | item_count_for_variant: item.variant.id }}"
+                            min="0"
+                            data-min="{{ item.variant.quantity_rule.min }}"
+                            {% if item.variant.quantity_rule.max != null %}
+                              max="{{ item.variant.quantity_rule.max }}"
+                            {% endif %}
+                            step="{{ item.variant.quantity_rule.increment }}"
+                            {% # theme-check-enable %}
+                            aria-label="{{ 'products.product.quantity.input_label' | t: product: item.product.title | escape }}"
+                            id="{{ p_qty }}{{ linea }}"
+                            data-index="{{ linea }}"
+                            {% if item.instructions and item.instructions.can_update_quantity == false %}
+                              disabled
+                            {% endif %}
+                          >
+                          <button
+                            class="quantity__button"
+                            name="plus"
+                            type="button"
+                            {% if item.instructions and item.instructions.can_update_quantity == false %}
+                              disabled
+                            {% endif %}
+                          >
+                            <span class="visually-hidden">
+                              {{- 'products.product.quantity.increase' | t: product: item.product.title | escape -}}
+                            </span>
+                            <span class="svg-wrapper">
+                              {{- 'icon-plus.svg' | inline_asset_content -}}
+                            </span>
+                          </button>
+                        </quantity-input>
+
+                        <cart-remove-button id="{{ p_rem }}{{ linea }}" data-index="{{ linea }}">
+                          <button
+                            type="button"
+                            class="sl-cart-item__quitar"
+                            aria-label="{{ 'sections.cart.remove_title' | t: title: item.title | escape }}"
+                            data-variant-id="{{ item.variant.id }}"
+                            {% if item.instructions and item.instructions.can_remove == false %}
+                              hidden
+                            {% endif %}
+                          >
+                            {{- settings.sl_cart_quitar -}}
+                          </button>
+                        </cart-remove-button>
+                      </div>
+
+                      <div
+                        id="{{ p_err }}{{ linea }}"
+                        class="cart-item__error"
+                        role="alert"
+                      >
+                        <small class="cart-item__error-text"></small>
+                      </div>
+                    </div>
+
+                    <div class="sl-cart-item__precio cart-item__totals">
+                      {%- render 'loading-spinner' -%}
+                      {%- if tachado_linea != item.final_line_price -%}
+                        <s class="sl-cart-item__tachado">{{ tachado_linea | money_without_trailing_zeros }}</s>
+                        <strong>{{ item.final_line_price | money_without_trailing_zeros }}</strong>
+                      {%- else -%}
+                        <strong>{{ item.original_line_price | money_without_trailing_zeros }}</strong>
+                      {%- endif -%}
+                    </div>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+{%- when 'cruzada', 'extras' -%}
+          {%- if cart != empty -%}
+          {%- liquid
+            assign ahorro_total = 0
+            for item in cart.items
+              assign comps_f = item.product.metafields.custom.routine_products.value
+              if comps_f != blank
+                capture bs_raw_f
+                  render 'sl-bundle-sum', product: item.product
+                endcapture
+                assign bsf = bs_raw_f | strip | split: '|'
+                if bsf[2] == 'true'
+                  assign suma_f = bsf[0] | plus: 0
+                  if suma_f > item.final_price
+                    assign ahorro_total = suma_f | minus: item.final_price | times: item.quantity | plus: ahorro_total
+                  endif
+                endif
+              endif
+            endfor
+
+            # Tarjeta de envío gratis: el complemento de los ajustes, si no está ya en el carrito
+            # (ni como producto ni dentro de una rutina) y alcanza para llegar al umbral.
+            assign comp = settings.sl_complemento_envio
+            assign mostrar_comp = false
+            if umbral > 0 and cart.total_price < umbral and comp != blank and comp.available
+              assign comp_var = comp.selected_or_first_available_variant
+              assign falta_f = umbral | minus: cart.total_price
+              if comp_var.price >= falta_f
+                assign mostrar_comp = true
+                for item in cart.items
+                  if item.product.id == comp.id
+                    assign mostrar_comp = false
+                  endif
+                  for c in item.product.metafields.custom.routine_products.value
+                    if c.id == comp.id
+                      assign mostrar_comp = false
+                    endif
+                  endfor
+                endfor
+              endif
+            endif
+
+            # Subir al kit: primera línea cuyo producto tiene custom.upgrade disponible y que aún no está en el carrito.
+            assign up = null
+            for item in cart.items
+              if up == null
+                assign cand = item.product.metafields.custom.upgrade.value
+                if cand != blank and cand.available
+                  assign ya = false
+                  for otro in cart.items
+                    if otro.product.id == cand.id
+                      assign ya = true
+                    endif
+                  endfor
+                  unless ya
+                    assign cand_var = cand.selected_or_first_available_variant
+                    if cand_var.price > item.variant.price
+                      assign up = cand
+                      assign up_linea = item
+                    endif
+                  endunless
+                endif
+              endif
+            endfor
+          -%}
+          {%- endif -%}
+        {%- if cart != empty -%}
+          {%- comment -%} Venta cruzada: hasta 2 complementos de los productos del carrito (los propios o los automáticos de sl-complementos), disponibles y que aún no estén en el carrito. {%- endcomment -%}
+          {%- liquid
+            assign xs_n = 0
+            assign xs_max = settings.sl_cart_cross_max | default: 4
+            assign xs_pares = settings.sl_cart_cross_etiquetas | split: ','
+            assign xs_ids = '|'
+            assign en_carrito = '|'
+            assign hay_rutina = false
+            for item in cart.items
+              if item.product.metafields.custom.routine_products.value != blank
+                assign hay_rutina = true
+              endif
+            endfor
+            for item in cart.items
+              assign en_carrito = en_carrito | append: item.product.id | append: '|'
+              for rc in item.product.metafields.custom.routine_products.value
+                assign en_carrito = en_carrito | append: rc.id | append: '|'
+              endfor
+            endfor
+          -%}
+          {%- assign xs_tarjetas = '' -%}
+          {%- assign xs_strip = '' -%}
+          {%- comment -%} La primera recomendación va en una franja fija sobre el total (siempre visible); las demás, en el carrusel bajo los productos. {%- endcomment -%}
+            {%- unless mostrar_comp -%}
+              {%- for item in cart.items -%}
+                {%- comment -%} Con una rutina o kit en el carrito solo se recomienda lo que esa rutina o kit define (su complemento o sérum); los productos sueltos no disparan más recomendaciones. {%- endcomment -%}
+                {%- if xs_n < xs_max and hay_rutina and item.product.metafields.custom.routine_products.value == blank -%}
+                  {%- assign xs_lista = '' | split: '|' -%}
+                {%- elsif xs_n < xs_max -%}
+                  {%- assign xs_excluir = en_carrito | append: xs_ids -%}
+                  {%- capture xs_handles -%}{% render 'sl-complementos', producto: item.product, maximo: 3, excluir: xs_excluir %}{%- endcapture -%}
+                  {%- assign xs_lista = xs_handles | strip | split: '|' -%}
+                {%- else -%}
+                  {%- assign xs_lista = '' | split: '|' -%}
+                {%- endif -%}
+                {%- for xs_h in xs_lista -%}
+                  {%- assign c = all_products[xs_h] -%}
+                  {%- if xs_n < xs_max and c.available -%}
+                    {%- assign xs_marca = '|' | append: c.id | append: '|' -%}
+                    {%- unless xs_ids contains xs_marca -%}
+                      {%- assign xs_n = xs_n | plus: 1 -%}
+                      {%- assign xs_ids = xs_ids | append: c.id | append: '|' -%}
+                      {%- assign xs_var = c.selected_or_first_available_variant -%}
+                      {%- assign xs_precio_t = xs_var.price | money_without_trailing_zeros -%}
+                      {%- assign xs_form_id = 'sl-cart-cross-' | append: c.id -%}
+                      {%- assign xs_etq = '' -%}
+                      {%- for par in xs_pares -%}
+                        {%- assign kv = par | split: '=' -%}
+                        {%- assign xs_k = kv[0] | strip -%}
+                        {%- if xs_etq == blank and c.tags contains xs_k -%}{%- assign xs_etq = kv[1] | strip -%}{%- endif -%}
+                      {%- endfor -%}
+                      {%- capture xs_nombre -%}<a class="sl-enlace-prod" href="{{ c.url }}" target="_blank" rel="noopener">{{ c.title | escape }}</a>{%- endcapture -%}
+                      {%- capture xs_card -%}
+                      <div class="sl-cart__cross-card">
+                        {%- if c.featured_image -%}
+                          <a class="sl-foto-enlace" href="{{ c.url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="sl-cart__cross-foto" src="{{ c.featured_image | image_url: width: 160 }}" alt="" width="64" height="64" loading="lazy"></a>
+                        {%- endif -%}
+                        <div class="sl-cart__cross-info">
+                          {%- if xs_etq != blank -%}<span class="sl-cart__cross-etiqueta">{{ xs_etq }}</span>{%- endif -%}
+                          <p class="sl-cart__cross-texto">{{ settings.sl_cart_cross_texto | replace: '[precio]', xs_precio_t | replace: '[producto]', xs_nombre }}</p>
+                        </div>
+                        {%- if c.variants.size > 1 -%}
+                          <a class="sl-btn sl-btn--sm sl-cart__cross-boton" href="{{ c.url }}">{{ settings.sl_cart_cross_ver }}</a>
+                        {%- else -%}
+                          <product-form class="sl-cart__form sl-cart__cross-boton" data-hide-errors="true">
+                            {%- form 'product', c, id: xs_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                              <input type="hidden" name="id" value="{{ xs_var.id }}" class="product-variant-id">
+                              <button type="submit" name="add" class="sl-btn sl-btn--sm">
+                                <span>{{ settings.sl_cart_agregar }}</span>
+                                {%- render 'loading-spinner' -%}
+                              </button>
+                            {%- endform -%}
+                          </product-form>
+                        {%- endif -%}
+                      </div>
+                      {%- endcapture -%}
+                      {%- capture xs_mini -%}
+                        <div class="sl-cart__strip">
+                          {%- if c.featured_image -%}
+                            <a class="sl-foto-enlace" href="{{ c.url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="sl-cart__strip-foto" src="{{ c.featured_image | image_url: width: 120 }}" alt="" width="44" height="44" loading="lazy"></a>
+                          {%- endif -%}
+                          <div class="sl-cart__strip-info">
+                            <span class="sl-cart__strip-titulo">{% if xs_etq != blank %}<em class="sl-upsell__chip">{{ xs_etq }}</em>{% endif %}{{ settings.sl_cart_cross_titulo }}</span>
+                            <span class="sl-cart__strip-prod"><strong>{{ xs_precio_t }}</strong> · {{ xs_nombre }}</span>
+                            {%- if settings.sl_upsell_bajada != blank -%}<span class="sl-upsell__bajada">{{ settings.sl_upsell_bajada }}</span>{%- endif -%}
+                          </div>
+                          {%- if c.variants.size > 1 -%}
+                            <a class="sl-btn sl-btn--sm sl-cart__strip-boton" href="{{ c.url }}">{{ settings.sl_cart_cross_ver }}</a>
+                          {%- else -%}
+                            <product-form class="sl-cart__form sl-cart__strip-boton" data-hide-errors="true">
+                              {%- form 'product', c, id: xs_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                                <input type="hidden" name="id" value="{{ xs_var.id }}" class="product-variant-id">
+                                <button type="submit" name="add" class="sl-btn sl-btn--sm">
+                                  <span>{{ settings.sl_cart_agregar }}</span>
+                                  {%- render 'loading-spinner' -%}
+                                </button>
+                              {%- endform -%}
+                            </product-form>
+                          {%- endif -%}
+                        </div>
+                      {%- endcapture -%}
+                      {%- if xs_n == 1 -%}
+                        {%- assign xs_strip = xs_mini -%}
+                      {%- else -%}
+                        {%- assign xs_tarjetas = xs_tarjetas | append: xs_card -%}
+                      {%- endif -%}
+                    {%- endunless -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endfor -%}
+            {%- endunless -%}
+          {%- if parte == 'cruzada' and xs_tarjetas != blank -%}
+            <div class="sl-cart__cross">
+              <div class="sl-cart__cross-cab">
+                <p class="sl-cart__cross-titulo">{{ settings.sl_cart_cross_titulo_mas }}</p>
+                {%- if settings.sl_cart_cross_bajada != blank -%}<p class="sl-cart__cross-bajada">{{ settings.sl_cart_cross_bajada }}</p>{%- endif -%}
+              </div>
+              <div class="sl-cart__cross-lista" tabindex="0" role="region" aria-label="{{ settings.sl_cart_cross_titulo_mas | escape }}">{{ xs_tarjetas }}</div>
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+{%- if parte == 'extras' -%}
+        {%- if cart != empty -%}
+          {%- capture sl_upsell -%}{% render 'sl-upsell-serum', carrito: true, id_unico: 'carrito' %}{%- endcapture -%}
+          {%- if sl_upsell contains 'sl-upsell' -%}{{ sl_upsell }}{%- else -%}{{ xs_strip }}{%- endif -%}
+
+          {%- if mostrar_comp -%}
+            {%- assign comp_precio_t = comp_var.price | money_without_trailing_zeros -%}
+            <div class="sl-cart__complemento">
+              {%- if comp.featured_image -%}
+                <a class="sl-foto-enlace" href="{{ comp.url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="sl-cart__complemento-foto" src="{{ comp.featured_image | image_url: width: 120 }}" alt="" width="52" height="52" loading="lazy"></a>
+              {%- endif -%}
+              {%- capture comp_nombre -%}<a class="sl-enlace-prod" href="{{ comp.url }}" target="_blank" rel="noopener">{{ comp.title | escape }}</a>{%- endcapture -%}
+              <p class="sl-cart__complemento-texto">{{ settings.sl_cart_comp | replace: '[precio]', comp_precio_t | replace: '[producto]', comp_nombre }}</p>
+              <product-form class="sl-cart__form" data-hide-errors="true">
+                {%- form 'product', comp, id: 'sl-cart-comp-form', class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                  <input type="hidden" name="id" value="{{ comp_var.id }}" class="product-variant-id">
+                  <button type="submit" name="add" class="sl-btn sl-btn--sm">
+                    <span>{{ settings.sl_cart_agregar }}</span>
+                    {%- render 'loading-spinner' -%}
+                  </button>
+                {%- endform -%}
+              </product-form>
+            </div>
+          {%- endif -%}
+
+
+          {%- if up != null -%}
+            {%- assign up_var = up.selected_or_first_available_variant -%}
+            {%- assign dif = up_var.price | minus: up_linea.variant.price -%}
+            {%- assign dif_t = dif | money_without_trailing_zeros -%}
+            <div class="sl-cart__upgrade" data-sl-reemplaza="{{ up_linea.variant.id }}">
+              {%- if up_linea.product.metafields.custom.upgrade_texto.value != blank -%}
+                <p class="sl-cart__upgrade-pregunta">{{ up_linea.product.metafields.custom.upgrade_texto.value }}</p>
+              {%- endif -%}
+              <product-form class="sl-cart__form" data-hide-errors="true">
+                {%- form 'product', up, id: 'sl-cart-up-form', class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                  <input type="hidden" name="id" value="{{ up_var.id }}" class="product-variant-id">
+                  <button type="submit" name="add" class="sl-cart__upgrade-boton" data-sl-upgrade>
+                    <span>{{ settings.sl_cart_upgrade | replace: '[titulo]', up.title | replace: '[diferencia]', dif_t }}</span>
+                    {%- render 'loading-spinner' -%}
+                  </button>
+                {%- endform -%}
+              </product-form>
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+{%- endif -%}
+{%- when 'resumen' -%}
+          {%- comment -%} Subtotal y envío solo si se activan en ajustes; los descuentos del carrito siempre se muestran. {%- endcomment -%}
+          {%- if cart != empty and ver_resumen or cart != empty and cart.cart_level_discount_applications.size > 0 -%}
+            <dl class="sl-cart__resumen">
+              {%- if ver_resumen -%}
+                <div class="sl-cart__fila">
+                  <dt>{{ settings.sl_cart_subtotal }}</dt>
+                  <dd>{{ cart.items_subtotal_price | money_without_trailing_zeros }}</dd>
+                </div>
+              {%- endif -%}
+              {%- for discount in cart.cart_level_discount_applications -%}
+                <div class="sl-cart__fila sl-cart__fila--descuento">
+                  <dt>{{ discount.title | escape }}</dt>
+                  <dd>−{{ discount.total_allocated_amount | money_without_trailing_zeros }}</dd>
+                </div>
+              {%- endfor -%}
+              {%- if ver_resumen -%}
+                <div class="sl-cart__fila">
+                  <dt>{{ settings.sl_cart_envio_linea }}</dt>
+                  <dd>{% if umbral > 0 and falta == 0 %}{{ settings.sl_cart_envio_gratis }}{% else %}{{ settings.sl_cart_envio_calc }}{% endif %}</dd>
+                </div>
+              {%- endif -%}
+              {%- if texto_ahorro != blank -%}
+                {%- liquid
+                  assign ahorro_total = 0
+                  for item in cart.items
+                    capture sl_ah
+                      render 'sl-ahorro-linea', item: item
+                    endcapture
+                    assign sl_ah = sl_ah | strip | split: '|'
+                    assign ahorro_total = sl_ah[1] | plus: ahorro_total
+                  endfor
+                  for discount in cart.cart_level_discount_applications
+                    assign ahorro_total = ahorro_total | plus: discount.total_allocated_amount
+                  endfor
+                -%}
+                {%- if ahorro_total > 0 -%}
+                  <div class="sl-cart__fila sl-cart__fila--ahorro">
+                    <dt>{{ texto_ahorro }}</dt>
+                    <dd>−{{ ahorro_total | money_without_trailing_zeros }}</dd>
+                  </div>
+                {%- endif -%}
+              {%- endif -%}
+            </dl>
+          {%- endif -%}
+{%- endcase -%}

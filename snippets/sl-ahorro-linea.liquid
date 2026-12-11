@@ -1,0 +1,30 @@
+{%- comment -%}
+  Ahorro calculado de una línea del carrito. Devuelve "tachado|ahorro" en centavos.
+  - Rutina o kit (custom.routine_products): ahorro = suma real de sus componentes − precio cobrado; tachado = precio original de la línea.
+  - Producto suelto con precio normal real en Shopify (compare-at): tachado = precio normal × cantidad; ahorro = tachado − lo cobrado (incluye los descuentos aplicados).
+  - Sin precio normal: tachado = precio original de la línea; ahorro = 0 (los descuentos se muestran aparte).
+  Uso:
+  {% render 'sl-ahorro-linea', item: item %}
+{%- endcomment -%}
+{%- liquid
+  assign tachado = item.original_line_price
+  assign ahorro = 0
+  assign comps = item.product.metafields.custom.routine_products.value
+  if comps == blank and item.variant.compare_at_price > item.variant.price
+    assign tachado = item.variant.compare_at_price | times: item.quantity
+    assign ahorro = tachado | minus: item.final_line_price
+  endif
+  if comps != blank
+    capture bs_raw
+      render 'sl-bundle-sum', product: item.product
+    endcapture
+    assign bs = bs_raw | strip | split: '|'
+    if bs[2] == 'true'
+      assign suma = bs[0] | plus: 0
+      if suma > item.final_price
+        assign ahorro = suma | minus: item.final_price | times: item.quantity
+      endif
+    endif
+  endif
+  echo tachado | append: '|' | append: ahorro
+-%}

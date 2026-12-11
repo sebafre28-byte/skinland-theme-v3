@@ -1,0 +1,60 @@
+{%- comment -%}
+  Página /cart de Skinland V3: resumen, total y botón de pago, más las recomendaciones del carrito lateral.
+  Conserva lo que espera cart.js de Dawn: #main-cart-footer con data-id y .js-contents.
+{%- endcomment -%}
+<div
+  id="main-cart-footer"
+  data-id="{{ section.id }}"
+  class="sl-cart sl-carrito sl-carrito__pie{% if cart == empty %} is-empty{% endif %}"
+  data-sl-texto-cambio="{{ settings.sl_cart_cambio_ok | escape }}"
+>
+  <div class="js-contents">
+    {%- if cart != empty -%}
+      <div class="sl-carrito__caja sl-carrito__resumen">
+        {%- if section.settings.titulo != blank -%}
+          <h2 class="sl-carrito__subtitulo">{{ section.settings.titulo }}</h2>
+        {%- endif -%}
+        {%- render 'sl-carrito', parte: 'resumen', pagina: true, texto_ahorro: section.settings.texto_ahorro -%}
+        <div class="sl-carrito__total">
+          <span>{{ section.settings.texto_total }}</span>
+          <strong>{{ cart.total_price | money_without_trailing_zeros }}</strong>
+        </div>
+        {%- if section.settings.texto_iva != blank -%}
+          <p class="sl-carrito__iva">{{ section.settings.texto_iva }}</p>
+        {%- endif -%}
+        <button
+          type="submit"
+          id="checkout"
+          class="cart__checkout-button sl-btn sl-btn--tinta sl-btn--block"
+          name="checkout"
+          form="cart"
+        >
+          {{ settings.sl_cart_pagar }} · {{ cart.total_price | money_without_trailing_zeros }}
+        </button>
+        {% render 'sl-cuotas', monto: cart.total_price, clase: 'sl-cuotas--centro' %}
+        {%- if settings.sl_cart_pie != blank -%}
+          <p class="sl-cart__pie">{{ settings.sl_cart_pie }}</p>
+        {%- endif -%}
+      </div>
+      <p class="sl-cart__aviso" data-sl-aviso role="status" hidden></p>
+      <div class="sl-carrito__extras">
+        {%- render 'sl-carrito', parte: 'extras' -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "SL · Carrito: resumen",
+  "tag": "section",
+  "class": "sl-carrito-seccion sl-carrito-seccion--pie",
+  "enabled_on": { "templates": ["cart"] },
+  "settings": [
+    { "type": "text", "id": "titulo", "label": "Título del resumen", "default": "Resumen de tu compra" },
+    { "type": "text", "id": "texto_ahorro", "label": "Fila de ahorro total", "default": "Ahorras en total", "info": "Suma el ahorro calculado de cada producto y los descuentos del carrito. Se muestra solo si hay ahorro." },
+    { "type": "text", "id": "texto_total", "label": "Texto del total", "default": "Total" },
+    { "type": "text", "id": "texto_iva", "label": "Nota bajo el total", "default": "IVA incluido. Envío y descuentos finales se confirman en el pago." }
+  ]
+}
+{% endschema %}

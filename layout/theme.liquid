@@ -301,7 +301,8 @@
       {{ 'accessibility.skip_to_text' | t }}
     </a>
 
-    {%- if settings.cart_type == 'drawer' -%}
+    {%- comment -%} En /cart no va el carrito lateral: la página ya es el carrito y el product-form vuelve a /cart al agregar. {%- endcomment -%}
+    {%- if settings.cart_type == 'drawer' and template.name != 'cart' -%}
       {%- render 'cart-drawer' -%}
     {%- endif -%}
 

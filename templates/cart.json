@@ -1,36 +1,18 @@
 {
   "sections": {
     "cart-items": {
-      "type": "main-cart-items",
+      "type": "sl-carrito-items",
       "settings": {
-        "color_scheme": "scheme-1",
-        "padding_top": 36,
-        "padding_bottom": 36
       }
     },
     "cart-footer": {
-      "type": "main-cart-footer",
+      "type": "sl-carrito-pie",
       "settings": {
-        "color_scheme": "scheme-1",
-        "padding_top": 20,
-        "padding_bottom": 40
-      },
-      "blocks": {
-        "subtotal": {
-          "type": "subtotal",
-          "settings": {
-          }
-        },
-        "buttons": {
-          "type": "buttons",
-          "settings": {
-          }
-        }
-      },
-      "block_order": [
-        "subtotal",
-        "buttons"
-      ]
+        "titulo": "Resumen de tu compra",
+        "texto_ahorro": "Ahorras en total",
+        "texto_total": "Total",
+        "texto_iva": "IVA incluido. Envío y descuentos finales se confirman en el pago."
+      }
     }
   },
   "order": [

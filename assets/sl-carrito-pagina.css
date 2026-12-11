@@ -1,0 +1,47 @@
+/* Página /cart · Skinland V3. Reutiliza los estilos del carrito lateral (sl-cart-drawer.css) y solo ordena la página. */
+.sl-carrito-seccion { background: var(--sl-crema); color: var(--sl-tinta); font-family: var(--sl-font-body); }
+.sl-carrito { display: block; max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+.sl-carrito__items { padding-top: 24px; }
+.sl-carrito__pie { padding-bottom: 40px; }
+.sl-carrito__titulo { margin: 0 0 4px; font-family: var(--sl-font-display); font-size: 32px; line-height: 1.05; letter-spacing: -.02em; }
+.sl-carrito__subtitulo { margin: 0 0 12px; font-family: var(--sl-font-display); font-size: 20px; line-height: 1.15; }
+.sl-carrito__caja { margin-top: 14px; padding: 4px 16px; border: var(--sl-borde); border-radius: var(--sl-radio-l); background: var(--sl-blanco); }
+.sl-carrito__resumen { padding: 18px 16px; box-shadow: 4px 4px 0 var(--sl-tinta); }
+.sl-carrito__total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 12px; padding-top: 12px; border-top: var(--sl-borde); font-family: var(--sl-font-display); font-size: 22px; }
+.sl-carrito__iva { margin: 4px 0 14px; font-size: 12px; opacity: .8; }
+.sl-carrito .cart__checkout-button { width: 100%; }
+.sl-carrito .sl-cuotas { margin: 10px 0 0; }
+.sl-carrito .sl-cart__pie { padding: 8px 0 0; }
+.sl-carrito__extras { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.sl-carrito__extras:empty { display: none; }
+.sl-carrito .sl-cart__aviso { margin-top: 14px; }
+.sl-carrito .sl-cart__cross-lista { margin-inline: -16px; padding-inline: 16px; }
+.sl-carrito__vacio { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; margin: 16px 0 48px; padding: 24px; border: var(--sl-borde); border-radius: var(--sl-radio-l); background: var(--sl-blanco); }
+.sl-carrito__vacio p { margin: 0; font-size: 18px; }
+.sl-carrito__pie.is-empty { display: none; }
+
+@media screen and (min-width: 990px) {
+  /* Dos columnas: productos a la izquierda y resumen fijo a la derecha. */
+  #MainContent:has(> .sl-carrito-seccion--items) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    column-gap: 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 32px 64px;
+    background: var(--sl-crema);
+  }
+  #MainContent:has(> .sl-carrito-seccion--items) > * { grid-column: 1 / -1; }
+  #MainContent:has(> .sl-carrito-seccion--items) > .sl-carrito-seccion--items { grid-column: 1; grid-row: 1; }
+  #MainContent:has(> .sl-carrito-seccion--items) > .sl-carrito-seccion--pie { grid-column: 2; grid-row: 1; align-self: start; position: sticky; top: 24px; }
+  .sl-carrito { max-width: none; padding: 0; }
+  .sl-carrito__items { padding-top: 0; }
+  .sl-carrito__pie { padding-bottom: 0; }
+  .sl-carrito__titulo { font-size: 40px; }
+  .sl-carrito__caja { padding: 8px 24px; }
+  .sl-carrito__resumen { margin-top: 0; padding: 24px; }
+  .sl-carrito .sl-cart-item { grid-template-columns: 96px 1fr auto; gap: 16px; }
+  .sl-carrito .sl-cart-item__foto { width: 96px; height: 96px; }
+  .sl-carrito .sl-cart__cross-lista { margin-inline: 0; padding-inline: 0; }
+  .sl-carrito .sl-cart__cross-card { flex-basis: calc(50% - 5px); max-width: none; }
+}

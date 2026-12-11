@@ -1,0 +1,64 @@
+{%- comment -%}
+  Página /cart de Skinland V3: productos, envío gratis y venta cruzada.
+  Usa el contenido compartido de snippets/sl-carrito.liquid (el mismo del carrito lateral).
+  Conserva lo que espera cart.js de Dawn: <cart-items id="main-cart-items">, .js-contents, #cart,
+  #cart-live-region-text y los IDs CartItem-, Quantity-, Remove- y Line-item-error-.
+{%- endcomment -%}
+{{ 'sl-cart-drawer.css' | asset_url | stylesheet_tag }}
+{{ 'sl-upsell.css' | asset_url | stylesheet_tag }}
+{{ 'sl-carrito-pagina.css' | asset_url | stylesheet_tag }}
+
+<script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'sl-carrito-pagina.js' | asset_url }}" defer="defer"></script>
+
+<cart-items
+  id="main-cart-items"
+  data-id="{{ section.id }}"
+  class="sl-cart sl-carrito sl-carrito__items{% if cart == empty %} is-empty{% endif %}"
+  view-event-payload="{{ cart | standard_event_data: 'view', context: 'page' | escape }}"
+>
+  <div class="js-contents">
+    <h1 class="sl-carrito__titulo">
+      {{- settings.sl_cart_titulo }}{% if cart.item_count > 0 %} <span class="sl-cart__cuenta">({{ cart.item_count }})</span>{% endif -%}
+    </h1>
+    {%- if cart == empty -%}
+      <div class="sl-carrito__vacio">
+        <p>{{ 'sections.cart.empty' | t }}</p>
+        <a href="{{ section.settings.link_vacio | default: routes.all_products_collection_url }}" class="sl-btn sl-btn--tinta">
+          {{- 'general.continue_shopping' | t -}}
+        </a>
+      </div>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" id="cart" class="cart__contents sl-carrito__form" method="post">
+        {%- render 'sl-carrito', parte: 'envio' -%}
+        <div class="sl-carrito__caja">
+          {%- render 'sl-carrito', parte: 'lineas', pagina: true -%}
+        </div>
+        <div id="cart-errors" role="alert"></div>
+      </form>
+      {%- render 'sl-carrito', parte: 'cruzada' -%}
+    {%- endif -%}
+  </div>
+  <p class="visually-hidden" id="cart-live-region-text" aria-live="polite" role="status"></p>
+  <p class="visually-hidden" id="shopping-cart-line-item-status" aria-live="polite" aria-hidden="true" role="status">
+    {{ 'accessibility.loading' | t }}
+  </p>
+</cart-items>
+
+{% schema %}
+{
+  "name": "SL · Carrito: productos",
+  "tag": "section",
+  "class": "sl-carrito-seccion sl-carrito-seccion--items",
+  "enabled_on": { "templates": ["cart"] },
+  "settings": [
+    {
+      "type": "url",
+      "id": "link_vacio",
+      "label": "Enlace del botón con el carrito vacío",
+      "info": "Si lo dejas vacío, lleva a todos los productos."
+    }
+  ]
+}
+{% endschema %}
