@@ -261,9 +261,17 @@
 .sl-galeria__colab { position: absolute; left: 10px; bottom: 10px; padding: 3px 9px; border: var(--sl-borde); border-radius: 999px; background: var(--sl-blanco); font-size: 12px; font-weight: 700; }
 .sl-galeria__mini--video { display: grid; place-items: center; }
 
-/* Para piel con: chips con ícono bajo el título (custom.para_quien_chips) */
+/* Para que tu piel se sienta: chips con ícono en una línea deslizable (custom.para_quien_chips) */
 .sl-para-quien { margin: 18px 0 6px; }
-.sl-para-quien__titulo { margin: 0 0 6px; font-size: 14px; font-weight: 700; }
-.sl-para-quien__lista { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.sl-para-quien__chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 5px; border: var(--sl-borde); border-radius: 999px; background: #fff; font-size: 13px; font-weight: 700; line-height: 1.2; color: var(--sl-tinta); }
-.sl-icono-piel { flex: none; }
+.sl-para-quien__titulo { margin: 0 0 8px; font-size: 14px; font-weight: 700; }
+.sl-para-quien__lista {
+  display: flex; flex-wrap: nowrap; gap: 8px; margin: 0 calc(var(--sl-gutter) * -1) 0 0; padding: 2px var(--sl-gutter) 4px 0; list-style: none;
+  overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
+}
+.sl-para-quien__lista::-webkit-scrollbar { display: none; }
+.sl-para-quien__chip { flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 5px; border: 1.5px solid var(--sl-tinta); border-radius: 999px; background: #fff; font-size: 13.5px; font-weight: 600; line-height: 1.2; color: var(--sl-tinta); white-space: nowrap; }
+.sl-icono-piel { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--sl-icono-fondo, var(--sl-menta)); color: var(--sl-tinta); }
+@media screen and (min-width: 990px) {
+  .sl-para-quien__lista { margin-right: 0; padding-right: 0; flex-wrap: wrap; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+}

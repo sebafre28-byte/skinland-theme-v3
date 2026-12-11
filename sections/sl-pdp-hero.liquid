@@ -464,7 +464,7 @@
             <div class="sl-para-quien">
               {%- if section.settings.texto_para_quien != blank -%}<p class="sl-para-quien__titulo">{{ section.settings.texto_para_quien }}</p>{%- endif -%}
               <ul class="sl-para-quien__lista" role="list">
-                {%- for chip in chips_piel limit: 3 -%}
+                {%- for chip in chips_piel limit: 5 -%}
                   {%- liquid
                     assign partes = chip | split: '|'
                     if partes.size > 1
@@ -754,6 +754,7 @@
     { "type": "text", "id": "pack_chip", "label": "Pack: etiqueta", "default": "Mejor precio" },
     { "type": "text", "id": "pack_cu", "label": "Pack: bajada", "info": "Usa [precio] (por unidad).", "default": "[precio] c/u · una para ti y otra de repuesto" },
     { "type": "text", "id": "pack_envio", "label": "Pack: texto si llega al envío gratis", "default": "· envío gratis" },
+    { "type": "text", "id": "pack_sticker", "label": "Pack: sticker de ahorro", "info": "Usa [ahorro] (monto calculado). Se ve cuando «Packs con lo que incluyen» está apagado.", "default": "Ahorra [ahorro]" },
     { "type": "text", "id": "pack_sin_stock", "label": "Pack: sin stock", "default": "Sin stock para pack" },
     { "type": "text", "id": "pack_tres", "label": "Pack x3: nombre", "default": "Pack x3", "info": "Solo aparece si el producto tiene «Pack x3 · precio» y stock para 3." },
     { "type": "text", "id": "pack_tres_cu", "label": "Pack x3: bajada", "info": "Usa [precio] (por unidad).", "default": "[precio] c/u · el mejor precio por unidad" },
