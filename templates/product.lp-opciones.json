@@ -64,7 +64,8 @@
         "kit_nombres": "paso-limpieza=Limpiador, paso-serum=Sérum, paso-crema=Crema, paso-spf=SPF, paso-proteccion-solar=SPF, paso-tratamiento-local=Parches",
         "kit_ver": "Ver qué trae [kit]",
         "kit_titulo_lista": "Lo que incluye · [n] productos",
-        "opciones_arriba": true
+        "opciones_arriba": true,
+        "pack_desbloqueos": true
       }
     },
     "videos_producto": {
@@ -109,7 +110,8 @@
     "info": {
       "type": "sl-info-producto",
       "settings": {
-        "mostrar_ingredientes": false
+        "mostrar_ingredientes": false,
+        "mostrar_no_es": false
       }
     },
     "ingredientes": {

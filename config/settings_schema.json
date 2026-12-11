@@ -554,6 +554,13 @@
       },
       {
         "type": "text",
+        "id": "sl_pack3_boton",
+        "label": "Botón con pack x3 elegido",
+        "info": "Usa [precio] (total del pack). Se usa en la ficha, la barra fija y el cierre.",
+        "default": "Agregar pack x3 · [precio]"
+      },
+      {
+        "type": "text",
         "id": "sl_cta_individual",
         "label": "Botón de compra de un producto suelto",
         "default": "Agregar al carrito",

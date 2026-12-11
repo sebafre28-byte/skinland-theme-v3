@@ -36,6 +36,14 @@
     assign hay_pack = true
     assign pack_t = pk[0] | plus: 0 | money_without_trailing_zeros
   endif
+  assign pack3_c = 0
+  if hay_pack and pk[2] == 'true'
+    capture pack3_raw
+      render 'sl-pack3-datos', producto: product, variante: variante
+    endcapture
+    assign pack3_c = pack3_raw | strip | plus: 0
+    assign pack3_t = pack3_c | money_without_trailing_zeros
+  endif
   assign precio_t = precio | money_without_trailing_zeros
 -%}
 
@@ -51,7 +59,7 @@
     {%- endif -%}
     <div class="sl-sticky__texto">
       <span class="sl-sticky__titulo">{{ product.metafields.custom.nombre_corto.value | default: product.title }}</span>
-      <span class="sl-sticky__precio" data-sl-opc="precio" data-texto1="{{ precio_t | escape }}"{% if hay_pack %} data-sl-pack-texto data-texto2="{{ pack_t | escape }}"{% endif %}>{{ precio_t }}</span>
+      <span class="sl-sticky__precio" data-sl-opc="precio" data-texto1="{{ precio_t | escape }}"{% if hay_pack %} data-sl-pack-texto data-texto2="{{ pack_t | escape }}"{% if pack3_c > 0 %} data-texto3="{{ pack3_t | escape }}"{% endif %}{% endif %}>{{ precio_t }}</span>
     </div>
     <button
       type="submit"
@@ -61,7 +69,7 @@
       data-texto-agotado="{{ section.settings.agotado_texto | escape }}"
       {% unless disponible %}disabled{% endunless %}
     >
-      <span data-sl-opc="boton" data-texto1="{{ cta | escape }}"{% if hay_pack %} data-sl-pack-texto data-texto2="{{ settings.sl_pack_boton | replace: '[precio]', pack_t | escape }}"{% endif %}>{% if disponible %}{{ cta }}{% else %}{{ section.settings.agotado_texto }}{% endif %}</span>
+      <span data-sl-opc="boton" data-texto1="{{ cta | escape }}"{% if hay_pack %} data-sl-pack-texto data-texto2="{{ settings.sl_pack_boton | replace: '[precio]', pack_t | escape }}"{% if pack3_c > 0 %} data-texto3="{{ settings.sl_pack3_boton | replace: '[precio]', pack3_t | escape }}"{% endif %}{% endif %}>{% if disponible %}{{ cta }}{% else %}{{ section.settings.agotado_texto }}{% endif %}</span>
       {%- render 'loading-spinner' -%}
     </button>
   </div>

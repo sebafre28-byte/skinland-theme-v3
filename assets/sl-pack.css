@@ -39,3 +39,22 @@
 .sl-pack__kit-nombre { flex: 1; font-weight: 700; }
 .sl-pack__kit-paso { flex: none; padding: 2px 8px; border: 1.5px solid var(--sl-tinta); border-radius: 999px; font-size: 11px; font-weight: 700; }
 .sl-pack__op--kit[aria-pressed='true'] { padding-top: 24px; }
+
+/* Pack x3 y desbloqueos (barra 1 · 2 · 3 y lo que gana cada opción) */
+.sl-pack__barra { padding: 12px 14px 10px; border: var(--sl-borde); border-radius: 16px; background: var(--sl-blanco); }
+.sl-pack__barra-txt { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.3; }
+.sl-pack__barra-txt[hidden] { display: none; }
+.sl-pack__pista { position: relative; display: block; height: 10px; margin: 10px 4px 6px; border: 1.5px solid var(--sl-tinta); border-radius: 999px; background: var(--sl-crema); overflow: hidden; }
+.sl-pack__relleno { position: absolute; inset: 0 auto 0 0; width: 8%; background: var(--sl-compra); transition: width .25s ease; }
+.sl-pack[data-sel='2'] .sl-pack__relleno { width: 100%; }
+.sl-pack[data-sel='2'] .sl-pack__pista--3 .sl-pack__relleno { width: 50%; }
+.sl-pack[data-sel='3'] .sl-pack__relleno { width: 100%; }
+.sl-pack__hitos { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; opacity: .75; }
+.sl-pack__op:has(.sl-pack__perks) { flex-wrap: wrap; row-gap: 8px; }
+.sl-pack__perks { flex-basis: 100%; display: flex; flex-direction: column; gap: 5px; margin-left: 36px; padding-top: 8px; border-top: 1.5px dashed color-mix(in srgb, var(--sl-tinta) 30%, transparent); }
+.sl-pack__perk { position: relative; padding-left: 26px; font-size: 13.5px; font-weight: 600; line-height: 1.3; }
+.sl-pack__perk::before { content: ''; position: absolute; left: 0; top: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--sl-tinta); }
+.sl-pack__perk::after { content: ''; position: absolute; left: 6px; top: 3px; width: 5px; height: 9px; border: solid var(--sl-blanco); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.sl-pack__perk--lock { opacity: .45; }
+.sl-pack__perk--lock::before { background: none; border: 1.5px solid var(--sl-tinta); box-sizing: border-box; }
+.sl-pack__perk--lock::after { left: 5px; top: 7px; width: 8px; height: 6px; border: 0; border-radius: 1px; background: var(--sl-tinta); transform: none; box-shadow: 0 -3px 0 -1px transparent; }

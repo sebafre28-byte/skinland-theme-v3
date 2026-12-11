@@ -1,0 +1,20 @@
+{%- comment -%}
+  Datos del pack x3 de un producto suelto. Parámetros: producto, variante.
+  Imprime el precio del pack en centavos (como product.price) o nada si no hay pack x3 válido o no hay stock para 3.
+  El pack viene de custom.pack_x3_precio (CLP, número entero). El descuento real lo aplica Shopify con un descuento automático
+  (mínimo 3 unidades); aquí solo se muestra el precio.
+{%- endcomment -%}
+{%- liquid
+  assign pack_clp = producto.metafields.custom.pack_x3_precio.value | plus: 0
+  assign pack_c = pack_clp | times: 100
+  assign ahorro_c = variante.price | times: 3 | minus: pack_c
+  if pack_clp > 0 and ahorro_c > 0 and variante.available
+    assign ok = true
+    if variante.inventory_management == 'shopify' and variante.inventory_policy == 'deny' and variante.inventory_quantity < 3
+      assign ok = false
+    endif
+    if ok
+      echo pack_c
+    endif
+  endif
+-%}

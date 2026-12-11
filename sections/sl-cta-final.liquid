@@ -24,6 +24,14 @@
     assign hay_pack = true
     assign pack_t = pk[0] | plus: 0 | money_without_trailing_zeros
   endif
+  assign pack3_c = 0
+  if hay_pack and pk[2] == 'true'
+    capture pack3_raw
+      render 'sl-pack3-datos', producto: product, variante: variante
+    endcapture
+    assign pack3_c = pack3_raw | strip | plus: 0
+    assign pack3_t = pack3_c | money_without_trailing_zeros
+  endif
   assign precio_t = precio | money_without_trailing_zeros
 
   capture bs_raw
@@ -83,7 +91,7 @@
     <div class="sl-cta__texto">
       <h2 class="sl-cta__titulo" id="sl-cta-{{ section.id }}">{{ titulo }}</h2>
       <div class="sl-cta__precio">
-        <span class="sl-cta__monto"{% if hay_pack %} data-sl-pack-texto data-texto1="{{ precio_t | escape }}" data-texto2="{{ pack_t | escape }}"{% endif %}>{{ precio_t }}</span>
+        <span class="sl-cta__monto"{% if hay_pack %} data-sl-pack-texto data-texto1="{{ precio_t | escape }}" data-texto2="{{ pack_t | escape }}"{% if pack3_c > 0 %} data-texto3="{{ pack3_t | escape }}"{% endif %}{% endif %}>{{ precio_t }}</span>
         {%- if bs_ahorro > 0 and suelto == false -%}
           {%- assign ahorro_monto = bs_ahorro | money_without_trailing_zeros -%}
           {%- assign ahorro_menos = '−' | append: ahorro_monto -%}
@@ -99,7 +107,7 @@
       data-sl-externo
       {% unless disponible %}disabled{% endunless %}
     >
-      <span{% if hay_pack %} data-sl-pack-texto data-texto1="{{ cta | escape }}" data-texto2="{{ settings.sl_pack_boton | replace: '[precio]', pack_t | escape }}"{% endif %}>{% if disponible %}{{ cta }}{% else %}{{ section.settings.agotado_texto }}{% endif %}</span>
+      <span{% if hay_pack %} data-sl-pack-texto data-texto1="{{ cta | escape }}" data-texto2="{{ settings.sl_pack_boton | replace: '[precio]', pack_t | escape }}"{% if pack3_c > 0 %} data-texto3="{{ settings.sl_pack3_boton | replace: '[precio]', pack3_t | escape }}"{% endif %}{% endif %}>{% if disponible %}{{ cta }}{% else %}{{ section.settings.agotado_texto }}{% endif %}</span>
       {%- render 'loading-spinner' -%}
     </button>
     {%- if hay_enlace -%}

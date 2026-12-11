@@ -1,7 +1,7 @@
 {%- comment -%}
   Selector "1 unidad / Pack x2" para la ficha de producto suelto.
   Parámetros: producto, variante, form_id (formulario nativo de la ficha), ajustes (section.settings del hero), color,
-  con_pack (false para no ofrecer el pack), kit (producto kit/rutina opcional), kit_suma y kit_ahorro (de sl-bundle-sum).
+  con_pack (false para no ofrecer el pack), pack3 (precio del pack x3 en centavos, de sl-pack3-datos; 0 = sin pack x3), kit (producto kit/rutina opcional), kit_suma y kit_ahorro (de sl-bundle-sum).
   Solo muestra precios y cambia la cantidad (pack) o la variante (kit) del formulario nativo (assets/sl-pack.js).
   Sin JS queda "1 unidad".
 {%- endcomment -%}
@@ -75,10 +75,48 @@
     assign por_unidad_t = por_unidad | money_without_trailing_zeros
     assign sub_pack = ajustes.pack_cu | replace: '[precio]', por_unidad_t
     assign acumulado = pack_c | plus: cart.total_price
-    if umbral > 0 and acumulado >= umbral
+    if umbral > 0 and acumulado >= umbral and ajustes.pack_desbloqueos != true
       assign sub_pack = sub_pack | append: ' ' | append: ajustes.pack_envio
     endif
     assign titulo_id = 'sl-pack-titulo-' | append: producto.id
+
+    comment
+      Pack x3: solo si el pack x2 se muestra con stock. Se compara contra la misma base que el x2.
+    endcomment
+    assign pack3_c = pack3 | plus: 0
+    assign hay3 = false
+    if mostrar_pack and stock_ok == 'true' and pack3_c > 0
+      assign hay3 = true
+      assign tres_t = base | times: 3 | money_without_trailing_zeros
+      assign pack3_t = pack3_c | money_without_trailing_zeros
+      assign ahorro3_t = base | times: 3 | minus: pack3_c | money_without_trailing_zeros
+      assign por_unidad3_t = pack3_c | divided_by: 3 | money_without_trailing_zeros
+      assign sub_pack3 = ajustes.pack_tres_cu | replace: '[precio]', por_unidad3_t
+    endif
+
+    comment
+      Desbloqueos: todo calculado (umbral de envío del tema, ahorro del pack, días de custom.duracion_dias).
+    endcomment
+    assign desb = false
+    if ajustes.pack_desbloqueos and mostrar_pack and stock_ok == 'true'
+      assign desb = true
+    endif
+    assign dias = producto.metafields.custom.duracion_dias.value | plus: 0
+    assign meses1 = dias | divided_by: 30
+    assign meses2 = dias | times: 2 | divided_by: 30
+    assign meses3 = dias | times: 3 | divided_by: 30
+    assign envio1 = false
+    if umbral > 0 and precio >= umbral
+      assign envio1 = true
+    endif
+    assign envio2 = false
+    if umbral > 0 and pack_c >= umbral
+      assign envio2 = true
+    endif
+    assign envio3 = false
+    if umbral > 0 and pack3_c >= umbral
+      assign envio3 = true
+    endif
   -%}
   <div
     class="sl-pack"
@@ -86,6 +124,7 @@
     data-form="{{ form_id }}"
     data-default="{{ ajustes.sl_pack_default | default: '2' }}"
     data-pack-ok="{{ stock_ok }}"
+    data-pack3-ok="{{ hay3 }}"
     {%- if kit != blank %}
       data-kit-variante="{{ kit_var.id }}"
       data-kit-precio="{{ kit_t | escape }}"
@@ -97,6 +136,17 @@
       <h2 class="sl-pack__titulo" id="{{ titulo_id }}">{{ ajustes.pack_titulo }}</h2>
       <span class="sl-pack__nota">{{ ajustes.pack_nota }}</span>
     </div>
+    {%- if desb -%}
+      <div class="sl-pack__barra" aria-live="polite">
+        <p class="sl-pack__barra-txt" data-sl-pack-msg="1">{{ ajustes.barra_1 }}</p>
+        <p class="sl-pack__barra-txt" data-sl-pack-msg="2" hidden>{% if hay3 %}{{ ajustes.barra_2 }}{% else %}{{ ajustes.barra_listo }}{% endif %}</p>
+        {%- if hay3 -%}<p class="sl-pack__barra-txt" data-sl-pack-msg="3" hidden>{{ ajustes.barra_listo }}</p>{%- endif -%}
+        <span class="sl-pack__pista{% if hay3 %} sl-pack__pista--3{% endif %}" aria-hidden="true"><span class="sl-pack__relleno"></span></span>
+        <span class="sl-pack__hitos" aria-hidden="true">
+          <span>{{ ajustes.pack_una }}</span><span>{{ ajustes.pack_dos }}</span>{% if hay3 %}<span>{{ ajustes.pack_tres }}</span>{% endif %}
+        </span>
+      </div>
+    {%- endif -%}
     <div class="sl-pack__opciones" role="group" aria-labelledby="{{ titulo_id }}">
       <button type="button" class="sl-pack__op" data-sl-pack-op="1" aria-pressed="true">
         <span class="sl-pack__marca" aria-hidden="true">{% render 'sl-icon', name: 'check', size: 14 %}</span>
@@ -108,6 +158,13 @@
           <span class="sl-pack__precio">{{ precio_t }}</span>
           {%- if antes_t != '' -%}<s class="sl-pack__tachado">{{ antes_t }}</s>{%- endif -%}
         </span>
+        {%- if desb -%}
+          <span class="sl-pack__perks">
+            {%- if envio1 -%}<span class="sl-pack__perk">{{ ajustes.perk_envio }}</span>{%- endif -%}
+            {%- if dias > 0 -%}<span class="sl-pack__perk">{{ ajustes.perk_meses | replace: '[meses]', meses1 }}</span>{%- endif -%}
+            <span class="sl-pack__perk sl-pack__perk--lock">{{ ajustes.perk_lock2 }}</span>
+          </span>
+        {%- endif -%}
       </button>
       {%- if mostrar_pack -%}
       <button type="button" class="sl-pack__op" data-sl-pack-op="2" aria-pressed="false" {% unless stock_ok == 'true' %}disabled{% endunless %}>
@@ -116,13 +173,42 @@
         {%- endif -%}
         <span class="sl-pack__marca" aria-hidden="true">{% render 'sl-icon', name: 'check', size: 14 %}</span>
         <span class="sl-pack__texto">
-          <span class="sl-pack__linea"><strong class="sl-pack__nombre">{{ ajustes.pack_dos }}</strong>{% if stock_ok == 'true' %}<span class="sl-pack__chip">{{ ajustes.pack_chip }}</span>{% endif %}</span>
+          <span class="sl-pack__linea"><strong class="sl-pack__nombre">{{ ajustes.pack_dos }}</strong>{% if stock_ok == 'true' and hay3 == false %}<span class="sl-pack__chip">{{ ajustes.pack_chip }}</span>{% endif %}</span>
           <span class="sl-pack__sub">{% if stock_ok == 'true' %}{{ sub_pack }}{% else %}{{ ajustes.pack_sin_stock }}{% endif %}</span>
         </span>
         <span class="sl-pack__precios">
           <span class="sl-pack__precio">{{ pack_t }}</span>
           {%- if stock_ok == 'true' -%}<s class="sl-pack__tachado">{{ dos_t }}</s>{%- endif -%}
         </span>
+        {%- if desb -%}
+          <span class="sl-pack__perks">
+            {%- if envio2 -%}<span class="sl-pack__perk">{{ ajustes.perk_envio }}</span>{%- endif -%}
+            <span class="sl-pack__perk">{{ ajustes.perk_ahorro | replace: '[monto]', ahorro_t }}</span>
+            {%- if dias > 0 -%}<span class="sl-pack__perk">{{ ajustes.perk_meses | replace: '[meses]', meses2 }}</span>{%- endif -%}
+            {%- if hay3 -%}<span class="sl-pack__perk sl-pack__perk--lock">{{ ajustes.perk_lock3 }}</span>{%- endif -%}
+          </span>
+        {%- endif -%}
+      </button>
+      {%- endif -%}
+      {%- if hay3 -%}
+      <button type="button" class="sl-pack__op" data-sl-pack-op="3" aria-pressed="false">
+        <span class="sl-sticker sl-pack__ahorro">−{{ ahorro3_t }}</span>
+        <span class="sl-pack__marca" aria-hidden="true">{% render 'sl-icon', name: 'check', size: 14 %}</span>
+        <span class="sl-pack__texto">
+          <span class="sl-pack__linea"><strong class="sl-pack__nombre">{{ ajustes.pack_tres }}</strong><span class="sl-pack__chip">{{ ajustes.pack_chip }}</span></span>
+          <span class="sl-pack__sub">{{ sub_pack3 }}</span>
+        </span>
+        <span class="sl-pack__precios">
+          <span class="sl-pack__precio">{{ pack3_t }}</span>
+          <s class="sl-pack__tachado">{{ tres_t }}</s>
+        </span>
+        {%- if desb -%}
+          <span class="sl-pack__perks">
+            {%- if envio3 -%}<span class="sl-pack__perk">{{ ajustes.perk_envio }}</span>{%- endif -%}
+            <span class="sl-pack__perk">{{ ajustes.perk_ahorro | replace: '[monto]', ahorro3_t }}</span>
+            {%- if dias > 0 -%}<span class="sl-pack__perk">{{ ajustes.perk_meses | replace: '[meses]', meses3 }}</span>{%- endif -%}
+          </span>
+        {%- endif -%}
       </button>
       {%- endif -%}
       {%- if kit != blank -%}

@@ -31,6 +31,14 @@
       assign pack_envio_c = pack_c
     endif
   endif
+  assign pack3_c = 0
+  if hay_pack and pk[2] == 'true'
+    capture pack3_raw
+      render 'sl-pack3-datos', producto: product, variante: variante
+    endcapture
+    assign pack3_c = pack3_raw | strip | plus: 0
+    assign pack3_t = pack3_c | money_without_trailing_zeros
+  endif
 
   comment
     Opción kit (landings): primer kit o rutina disponible de la colección elegida que incluye este producto.
@@ -408,7 +416,7 @@
                 class="sl-btn sl-btn--compra sl-btn--block product-form__submit"
                 {% unless disponible %}disabled{% endunless %}
               >
-                <span{% if hay_opciones %} data-sl-pack-texto data-sl-opc="boton" data-texto1="{{ cta | append: ' · ' | append: precio_texto | escape }}"{% if hay_pack %} data-texto2="{{ settings.sl_pack_boton | replace: '[precio]', pack_t | escape }}"{% endif %}{% endif %}>
+                <span{% if hay_opciones %} data-sl-pack-texto data-sl-opc="boton" data-texto1="{{ cta | append: ' · ' | append: precio_texto | escape }}"{% if hay_pack %} data-texto2="{{ settings.sl_pack_boton | replace: '[precio]', pack_t | escape }}"{% endif %}{% if pack3_c > 0 %} data-texto3="{{ settings.sl_pack3_boton | replace: '[precio]', pack3_t | escape }}"{% endif %}{% endif %}>
                   {%- if disponible -%}
                     {{ cta }} · {{ precio_texto }}
                   {%- else -%}
@@ -423,7 +431,7 @@
           {%- endcapture -%}
 
           {%- if hay_opciones and section.settings.opciones_arriba -%}
-            {% render 'sl-pack-selector', producto: product, variante: variante, form_id: form_id, ajustes: section.settings, color: color_necesidad, con_pack: hay_pack, kit: kit, kit_suma: kit_suma, kit_ahorro: kit_ahorro %}
+            {% render 'sl-pack-selector', producto: product, variante: variante, form_id: form_id, ajustes: section.settings, color: color_necesidad, con_pack: hay_pack, pack3: pack3_c, kit: kit, kit_suma: kit_suma, kit_ahorro: kit_ahorro %}
           {%- endif -%}
           {%- if section.settings.opciones_arriba -%}
             {{ bloque_compra }}
@@ -454,7 +462,7 @@
           {%- endif -%}
 
           {%- if hay_opciones and section.settings.opciones_arriba != true -%}
-            {% render 'sl-pack-selector', producto: product, variante: variante, form_id: form_id, ajustes: section.settings, color: color_necesidad, con_pack: hay_pack, kit: kit, kit_suma: kit_suma, kit_ahorro: kit_ahorro %}
+            {% render 'sl-pack-selector', producto: product, variante: variante, form_id: form_id, ajustes: section.settings, color: color_necesidad, con_pack: hay_pack, pack3: pack3_c, kit: kit, kit_suma: kit_suma, kit_ahorro: kit_ahorro %}
           {%- endif -%}
 
           {%- unless section.settings.opciones_arriba -%}
@@ -703,6 +711,17 @@
     { "type": "text", "id": "pack_cu", "label": "Pack: bajada", "info": "Usa [precio] (por unidad).", "default": "[precio] c/u · una para ti y otra de repuesto" },
     { "type": "text", "id": "pack_envio", "label": "Pack: texto si llega al envío gratis", "default": "· envío gratis" },
     { "type": "text", "id": "pack_sin_stock", "label": "Pack: sin stock", "default": "Sin stock para pack" },
+    { "type": "text", "id": "pack_tres", "label": "Pack x3: nombre", "default": "Pack x3", "info": "Solo aparece si el producto tiene «Pack x3 · precio» y stock para 3." },
+    { "type": "text", "id": "pack_tres_cu", "label": "Pack x3: bajada", "info": "Usa [precio] (por unidad).", "default": "[precio] c/u · el mejor precio por unidad" },
+    { "type": "checkbox", "id": "pack_desbloqueos", "label": "Mostrar lo que desbloquea cada opción", "default": false, "info": "Barra 1 · 2 · 3 y, en cada opción, envío gratis, ahorro y duración (custom.duracion_dias). Todo calculado." },
+    { "type": "text", "id": "perk_envio", "label": "Desbloqueos: envío gratis", "default": "Envío gratis" },
+    { "type": "text", "id": "perk_ahorro", "label": "Desbloqueos: ahorro", "info": "Usa [monto].", "default": "Ahorras [monto]" },
+    { "type": "text", "id": "perk_meses", "label": "Desbloqueos: duración", "info": "Usa [meses]. Se calcula con custom.duracion_dias.", "default": "Para [meses] meses" },
+    { "type": "text", "id": "perk_lock2", "label": "Desbloqueos: bloqueado en 1 unidad", "default": "Precio pack desde 2" },
+    { "type": "text", "id": "perk_lock3", "label": "Desbloqueos: bloqueado en pack x2", "default": "Mejor precio con 3" },
+    { "type": "text", "id": "barra_1", "label": "Desbloqueos: barra con 1 unidad", "default": "Suma 1 más y desbloqueas el precio pack" },
+    { "type": "text", "id": "barra_2", "label": "Desbloqueos: barra con pack x2", "default": "Lleva 3 y desbloqueas el mejor precio" },
+    { "type": "text", "id": "barra_listo", "label": "Desbloqueos: barra con todo desbloqueado", "default": "¡Desbloqueaste el mejor precio!" },
     {
       "type": "text",
       "id": "agotado_texto",
