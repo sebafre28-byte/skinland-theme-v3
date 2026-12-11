@@ -16,7 +16,7 @@
   function limpiar() { botones().forEach(function (b) { cargando(b, false); }); }
 
   document.addEventListener('submit', function (e) {
-    var id = e.target && e.target.id;
+    var id = e.target && e.target.getAttribute && e.target.getAttribute('id');
     if (!id || id.indexOf('sl-form-') !== 0) return;
     botones().forEach(function (b) { if (b.getAttribute('form') === id) cargando(b, true); });
   }, true);
