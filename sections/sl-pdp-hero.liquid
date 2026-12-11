@@ -372,7 +372,8 @@
               Productos sueltos: tachado solo con un precio anterior real (compare-at) de la campaña.
             {%- endcomment -%}
             <div class="sl-buybox__precio-fila">
-              <span class="sl-precio">{{ precio_texto }}</span>
+              {%- comment -%} Con el selector de pack, el precio, el tachado y el % cambian según el pack elegido (sl-pack.js). {%- endcomment -%}
+              <span class="sl-precio"{% if hay_pack %} data-sl-pack-texto data-texto1="{{ precio_texto | escape }}" data-texto2="{{ pack_t | escape }}"{% if pack3_c > 0 %} data-texto3="{{ pack3_t | escape }}"{% endif %}{% endif %}>{{ precio_texto }}</span>
               {%- if bs_suma > 0 -%}
                 {%- if bs_ahorro > 0 -%}
                   <span class="sl-precio-antes sl-precio-antes--separado">
@@ -381,13 +382,29 @@
                   </span>
                 {%- endif -%}
               {%- elsif variante.compare_at_price > precio -%}
-                {%- assign dcto_pct = variante.compare_at_price | minus: precio | times: 100 | divided_by: variante.compare_at_price | floor -%}
+                {%- liquid
+                  assign dcto_pct = variante.compare_at_price | minus: precio | times: 100 | divided_by: variante.compare_at_price | floor
+                  assign antes1_t = variante.compare_at_price | money_without_trailing_zeros
+                  if hay_pack
+                    assign antes2_c = variante.compare_at_price | times: 2
+                    assign antes2_t = antes2_c | money_without_trailing_zeros
+                    assign dcto2 = antes2_c | minus: pack_c | times: 100 | divided_by: antes2_c | floor
+                    assign dcto2_t = section.settings.texto_descuento | replace: '[pct]', dcto2
+                  endif
+                  if pack3_c > 0
+                    assign antes3_c = variante.compare_at_price | times: 3
+                    assign antes3_t = antes3_c | money_without_trailing_zeros
+                    assign dcto3 = antes3_c | minus: pack3_c | times: 100 | divided_by: antes3_c | floor
+                    assign dcto3_t = section.settings.texto_descuento | replace: '[pct]', dcto3
+                  endif
+                -%}
                 <span class="sl-precio-antes">
                   {%- if section.settings.texto_antes != blank -%}<span class="sl-precio-antes__label">{{ section.settings.texto_antes }}</span>{%- endif -%}
-                  <s>{{ variante.compare_at_price | money_without_trailing_zeros }}</s>
+                  <s{% if hay_pack %} data-sl-pack-texto data-texto1="{{ antes1_t | escape }}" data-texto2="{{ antes2_t | escape }}"{% if pack3_c > 0 %} data-texto3="{{ antes3_t | escape }}"{% endif %}{% endif %}>{{ antes1_t }}</s>
                 </span>
                 {%- if dcto_pct >= 1 -%}
-                  <span class="sl-sticker sl-sticker--dcto">{{ section.settings.texto_descuento | replace: '[pct]', dcto_pct }}</span>
+                  {%- assign dcto1_t = section.settings.texto_descuento | replace: '[pct]', dcto_pct -%}
+                  <span class="sl-sticker sl-sticker--dcto"{% if hay_pack %} data-sl-pack-texto data-texto1="{{ dcto1_t | escape }}" data-texto2="{{ dcto2_t | escape }}"{% if pack3_c > 0 %} data-texto3="{{ dcto3_t | escape }}"{% endif %}{% endif %}>{{ dcto1_t }}</span>
                 {%- endif -%}
               {%- endif -%}
             </div>
