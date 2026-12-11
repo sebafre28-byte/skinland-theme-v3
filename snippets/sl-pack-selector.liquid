@@ -70,7 +70,8 @@
     assign por_unidad = pack_c | divided_by: 2
     assign precio_t = precio | money_without_trailing_zeros
     assign pack_t = pack_c | money_without_trailing_zeros
-    assign dos_t = base | times: 2 | money_without_trailing_zeros
+    assign dos_c = base | times: 2
+    assign dos_t = dos_c | money_without_trailing_zeros
     assign ahorro_t = ahorro_c | money_without_trailing_zeros
     assign por_unidad_t = por_unidad | money_without_trailing_zeros
     assign sub_pack = ajustes.pack_cu | replace: '[precio]', por_unidad_t
@@ -87,7 +88,8 @@
     assign hay3 = false
     if mostrar_pack and stock_ok == 'true' and pack3_c > 0
       assign hay3 = true
-      assign tres_t = base | times: 3 | money_without_trailing_zeros
+      assign tres_c = base | times: 3
+      assign tres_t = tres_c | money_without_trailing_zeros
       assign pack3_t = pack3_c | money_without_trailing_zeros
       assign ahorro3_t = base | times: 3 | minus: pack3_c | money_without_trailing_zeros
       assign por_unidad3_t = pack3_c | divided_by: 3 | money_without_trailing_zeros
@@ -159,7 +161,8 @@
         {%- if stock_ok == 'true' and desb == false -%}
           <span class="sl-sticker sl-pack__ahorro">−{{ ahorro_t }}</span>
         {%- elsif stock_ok == 'true' and ajustes.pack_dos_cinta != blank -%}
-          <span class="sl-pack__cinta">{{ ajustes.pack_dos_cinta }}</span>
+          {%- assign pct2 = ahorro_c | times: 100 | divided_by: dos_c | floor -%}
+          <span class="sl-pack__cinta">{{ ajustes.pack_dos_cinta | replace: '[pct]', pct2 }}</span>
         {%- endif -%}
         <span class="sl-pack__marca" aria-hidden="true">{% render 'sl-icon', name: 'check', size: 14 %}</span>
         <span class="sl-pack__texto">
@@ -193,7 +196,7 @@
       {%- endif -%}
       {%- if hay3 -%}
       <button type="button" class="sl-pack__op" data-sl-pack-op="3" aria-pressed="false">
-        {%- if desb == false -%}<span class="sl-sticker sl-pack__ahorro">−{{ ahorro3_t }}</span>{%- elsif ajustes.pack_tres_cinta != blank -%}<span class="sl-pack__cinta">{{ ajustes.pack_tres_cinta }}</span>{%- endif -%}
+        {%- if desb == false -%}<span class="sl-sticker sl-pack__ahorro">−{{ ahorro3_t }}</span>{%- elsif ajustes.pack_tres_cinta != blank -%}{%- assign pct3 = base | times: 3 | minus: pack3_c | times: 100 | divided_by: tres_c | floor -%}<span class="sl-pack__cinta">{{ ajustes.pack_tres_cinta | replace: '[pct]', pct3 }}</span>{%- endif -%}
         <span class="sl-pack__marca" aria-hidden="true">{% render 'sl-icon', name: 'check', size: 14 %}</span>
         <span class="sl-pack__texto">
           <span class="sl-pack__linea"><strong class="sl-pack__nombre">{{ ajustes.pack_tres }}</strong>{% if desb %}<span class="sl-pack__chip sl-pack__chip--ahorro">{{ ajustes.perk_ahorro | replace: '[monto]', ahorro3_t }}</span>{% else %}<span class="sl-pack__chip">{{ ajustes.pack_chip }}</span>{% endif %}</span>
