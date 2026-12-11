@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "layout": "landing",
   "sections": {
@@ -6,6 +15,8 @@
       "settings": {
         "imagen_ajuste": "contain",
         "mostrar_migas": false,
+        "mostrar_para_quien": true,
+        "texto_para_quien": "Para piel con:",
         "texto_pasos": "[pasos] pasos",
         "texto_dura": "dura ~[dias] días",
         "sticker_ahorro": "Ahorras",
@@ -23,6 +34,18 @@
         "cta_texto_defecto": "Comenzar mi rutina",
         "pack_activo": true,
         "sl_pack_default": "1",
+        "opciones_arriba": true,
+        "opcion_kit": false,
+        "coleccion_kits": "kits",
+        "kit_sub": "Incluye: [productos]",
+        "kit_nombres": "paso-limpieza=Limpiador, paso-serum=Sérum, paso-crema=Crema, paso-spf=SPF, paso-proteccion-solar=SPF, paso-tratamiento-local=Parches",
+        "kit_titulo_lista": "Lo que incluye · [n] productos",
+        "kit_ver": "Ver qué trae [kit]",
+        "kit_boton": "Agregar kit · [precio]",
+        "usar_promesa": true,
+        "video_primero": false,
+        "video_colab": "Colaboración",
+        "frases_galeria": true,
         "pack_titulo": "Elige tu opción",
         "pack_nota": "Precio pack aplicado en el carrito",
         "pack_una": "1 unidad",
@@ -32,6 +55,22 @@
         "pack_cu": "[precio] c/u · una para ti y otra de repuesto",
         "pack_envio": "· envío gratis",
         "pack_sin_stock": "Sin stock para pack",
+        "pack_tres": "Pack x3",
+        "pack_tres_cu": "[precio] c/u · el mejor precio por unidad",
+        "pack_desbloqueos": true,
+        "pack_dos_nota": "Una para ti y otra de repuesto",
+        "pack_dos_cinta": "Recomendado · [pct]% OFF",
+        "pack_tres_cinta": "Mayor ahorro · [pct]% OFF",
+        "pack_tres_nota": "El mejor precio por unidad",
+        "perk_ahorro": "Ahorra [monto]",
+        "perk_unidades": "+ [n] unidades",
+        "perk_meses": "para [meses] meses",
+        "perk_envio": "+ Envío gratis",
+        "perk_precio": "+ Precio pack: [precio] c/u",
+        "pack_barra": false,
+        "barra_1": "Suma 1 más y desbloqueas el precio pack",
+        "barra_2": "Lleva 3 y desbloqueas el mejor precio",
+        "barra_listo": "¡Desbloqueaste el mejor precio!",
         "agotado_texto": "Agotado",
         "ayuda_intro": "¿No sabes si es para ti?",
         "ayuda_test": "Test de 1 min",
@@ -46,6 +85,13 @@
         "migas_aria": "Ruta",
         "migas_inicio": "Inicio",
         "foto_aria": "Ver foto [n]",
+        "galeria_aria": "Fotos del producto",
+        "carrusel_rol": "carrusel",
+        "mostrar_puntos": true,
+        "texto_separado_corto": "por separado",
+        "texto_ahorro_linea": "Ahorras [ahorro] (−[pct]%)",
+        "chips_enlace": true,
+        "beneficio_movil": false,
         "video_aria": "Ver video",
         "video_etiqueta": "Video",
         "ficha_paso": "Es un/a",
@@ -54,74 +100,35 @@
         "ficha_am": "En la mañana",
         "ficha_pm": "En la noche",
         "ficha_ampm": "Mañana y noche",
-        "ficha_dias": "~[dias] días",
-        "opcion_kit": false,
-        "coleccion_kits": "kits",
-        "kit_sub": "Incluye: [productos]",
-        "kit_boton": "Agregar kit · [precio]",
-        "usar_promesa": true,
-        "frases_galeria": true,
-        "kit_nombres": "paso-limpieza=Limpiador, paso-serum=Sérum, paso-crema=Crema, paso-spf=SPF, paso-proteccion-solar=SPF, paso-tratamiento-local=Parches",
-        "kit_ver": "Ver qué trae [kit]",
-        "kit_titulo_lista": "Lo que incluye · [n] productos",
-        "opciones_arriba": true,
-        "pack_desbloqueos": true,
-        "mostrar_para_quien": true
-      }
-    },
-    "videos_producto": {
-      "type": "sl-videos-producto",
-      "settings": {
-        "chip_colab": "Colaboración"
-      }
-    },
-    "resenas": {
-      "type": "sl-resenas",
-      "settings": {
-        "titulo": "Lo que dicen de [producto]",
-        "maximo": 6,
-        "texto_int_cantidad": "[n] reseñas",
-        "texto_traducida": "Traducida · ver original",
-        "autora_anonima": "Reseña internacional",
-        "nota_int": "Calificación y reseñas de compradores de este producto en tiendas del mundo.",
-        "chip_verificada": "Compra verificada",
-        "estrellas_aria": "[n] de 5 estrellas",
-        "foto_alt": "Foto de [autora]",
-        "aviso_editor": "Reseñas ocultas: se muestran con reseñas manuales válidas de este producto (metaobjeto Skinland · Reseña) o con una app de reseñas y su bloque agregado aquí."
-      }
-    },
-    "faq": {
-      "type": "sl-faq",
-      "settings": {
-        "titulo": "Preguntas sobre [producto]",
-        "globales": [],
-        "texto_aly": "¿Otra duda? Pregúntale a Aly →",
-        "texto_whatsapp": "¿Otra duda? Escríbenos por WhatsApp →"
-      }
-    },
-    "sticky": {
-      "type": "sl-sticky-atc",
-      "settings": {
-        "texto_ahorras": "Ahorras [ahorro]",
-        "cta_texto_defecto": "Comenzar mi rutina",
-        "agotado_texto": "Agotado",
-        "etiqueta_aria": "Comprar"
+        "ficha_dias": "~[dias] días"
       }
     },
     "info": {
       "type": "sl-info-producto",
       "settings": {
+        "titulo": "",
+        "aria": "Información del producto",
+        "abrir_primera": false,
+        "mostrar_uso": true,
+        "t_uso": "¿Cómo se usa?",
+        "mostrar_para_ti": true,
+        "t_para_ti": "¿Es para mi piel?",
+        "mostrar_no_es": false,
+        "t_no_es": "Mejor otra opción si…",
         "mostrar_ingredientes": false,
-        "mostrar_no_es": false
-      }
-    },
-    "ingredientes": {
-      "type": "sl-ingredientes",
-      "settings": {
-        "titulo": "Ingredientes de [producto]",
-        "texto_inci": "Ver ingredientes completos (INCI)",
-        "titulo_inci": "Ingredientes completos (INCI)",
-        "cerrar_aria": "Cerrar"
+        "t_ingredientes": "¿Qué tiene?",
+        "t_inci": "Lista completa (INCI)",
+        "mostrar_textura": true,
+        "t_textura": "¿Cómo se siente en la piel?",
+        "mostrar_dura": true,
+        "t_dura": "¿Cuánto me dura?",
+        "r_dura": "Con el uso recomendado, rinde unos [dias] días.",
+        "mostrar_combina": true,
+        "t_combina": "¿Con qué lo combino?",
+        "mostrar_envio": true,
+        "t_envio": "Envío y cambios",
+        "envio_texto": "Despachamos a todo Chile. Envío gratis sobre [umbral]. Tienes derecho a retracto y garantía legal según nuestras políticas.",
+        "t_politica": "Ver política de cambios y devoluciones"
       }
     },
     "que_esperar": {
@@ -145,11 +152,17 @@
         "aviso_editor": "Esta sección se oculta: el producto no tiene complementos recomendados disponibles."
       }
     },
+    "videos_producto": {
+      "type": "sl-videos-producto",
+      "settings": {
+        "chip_colab": "Colaboración",
+        "titulo": "",
+        "fondo": "ninguno",
+        "omitir_primero": false
+      }
+    },
     "por_que": {
       "type": "sl-por-que",
-      "settings": {
-        "titulo": "Por qué comprar en Skinland"
-      },
       "blocks": {
         "originales": {
           "type": "fila",
@@ -157,6 +170,7 @@
             "icono": "shield",
             "color": "menta",
             "titulo": "Productos coreanos 100% originales",
+            "texto": "",
             "whatsapp": false,
             "texto_whatsapp": "Escribir por WhatsApp"
           }
@@ -188,18 +202,76 @@
         "originales",
         "despacho",
         "persona"
-      ]
+      ],
+      "settings": {
+        "titulo": "Por qué comprar en Skinland"
+      }
+    },
+    "resenas": {
+      "type": "sl-resenas",
+      "settings": {
+        "titulo": "Lo que dicen de [producto]",
+        "maximo": 6,
+        "maximo_movil": 3,
+        "texto_int_cantidad": "[n] reseñas",
+        "texto_una": "[n] reseña",
+        "link_escribir": "",
+        "texto_escribir": "Escribir una reseña",
+        "filtro_todas": "Todas",
+        "filtro_foto": "Con foto",
+        "filtros_aria": "Filtrar reseñas",
+        "texto_conteo": "[n] comentarios",
+        "orden_label": "Ordenar:",
+        "orden_recientes": "Más recientes",
+        "orden_nota": "Mejor calificadas",
+        "texto_ver_mas": "Ver más reseñas",
+        "chip_verificada": "Compra verificada",
+        "autora_anonima": "Reseña internacional",
+        "chip_pagada": "Colaboración pagada",
+        "texto_traducida": "Traducida · ver original",
+        "nota_int": "Calificación y reseñas de compradores de este producto en tiendas del mundo.",
+        "estrellas_aria": "[n] de 5 estrellas",
+        "foto_alt": "Foto de [autora]",
+        "aviso_editor": "Reseñas ocultas: se muestran con reseñas manuales válidas de este producto (metaobjeto Skinland · Reseña) o con una app de reseñas y su bloque agregado aquí."
+      }
+    },
+    "ingredientes": {
+      "type": "sl-ingredientes",
+      "settings": {
+        "titulo": "Ingredientes de [producto]",
+        "texto_inci": "Ver ingredientes completos (INCI)",
+        "titulo_inci": "Ingredientes completos (INCI)",
+        "cerrar_aria": "Cerrar"
+      }
+    },
+    "faq": {
+      "type": "sl-faq",
+      "settings": {
+        "titulo": "Preguntas sobre [producto]",
+        "globales": [],
+        "texto_aly": "¿Otra duda? Pregúntale a Aly →",
+        "texto_whatsapp": "¿Otra duda? Escríbenos por WhatsApp →"
+      }
+    },
+    "sticky": {
+      "type": "sl-sticky-atc",
+      "settings": {
+        "texto_ahorras": "Ahorras [ahorro]",
+        "cta_texto_defecto": "Comenzar mi rutina",
+        "agotado_texto": "Agotado",
+        "etiqueta_aria": "Comprar"
+      }
     }
   },
   "order": [
     "hero",
     "info",
     "que_esperar",
-    "complementa",
-    "por_que",
     "videos_producto",
+    "complementa",
     "resenas",
     "ingredientes",
+    "por_que",
     "faq",
     "sticky"
   ]
