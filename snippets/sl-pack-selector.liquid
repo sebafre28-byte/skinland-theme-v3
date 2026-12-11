@@ -157,12 +157,14 @@
         </span>
       </button>
       {%- if mostrar_pack -%}
+      {%- comment -%} Cinta del pack x2: la del producto (custom.pack_x2_cinta, solo si los pedidos la respaldan) o la del ajuste. {%- endcomment -%}
+      {%- assign cinta_dos = producto.metafields.custom.pack_x2_cinta.value | default: ajustes.pack_dos_cinta -%}
       <button type="button" class="sl-pack__op" data-sl-pack-op="2" aria-pressed="false" {% unless stock_ok == 'true' %}disabled{% endunless %}>
         {%- if stock_ok == 'true' and desb == false -%}
           <span class="sl-sticker sl-pack__ahorro">−{{ ahorro_t }}</span>
-        {%- elsif stock_ok == 'true' and ajustes.pack_dos_cinta != blank -%}
+        {%- elsif stock_ok == 'true' and cinta_dos != blank -%}
           {%- assign pct2 = ahorro_c | times: 100 | divided_by: dos_c | floor -%}
-          <span class="sl-pack__cinta">{{ ajustes.pack_dos_cinta | replace: '[pct]', pct2 }}</span>
+          <span class="sl-pack__cinta">{{ cinta_dos | replace: '[pct]', pct2 }}</span>
         {%- endif -%}
         <span class="sl-pack__marca" aria-hidden="true">{% render 'sl-icon', name: 'check', size: 14 %}</span>
         <span class="sl-pack__texto">
