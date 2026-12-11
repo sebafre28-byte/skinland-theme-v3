@@ -255,7 +255,7 @@
 
         {%- comment -%} Caja de compra {%- endcomment -%}
         <div class="sl-buybox">
-          {%- assign chips_piel = mf.para_quien_chips.value -%}
+          {%- assign chips_piel = '' -%}{%- if section.settings.mostrar_para_quien -%}{%- assign chips_piel = mf.para_quien_chips.value -%}{%- endif -%}
           {%- if chips_piel != blank -%}{%- assign tipo_piel = '' -%}{%- endif -%}
           {%- if paso_nombre != blank or tipo_piel != blank or insignia != blank -%}
             <div class="sl-buybox__chips">
@@ -619,6 +619,7 @@
       "label": "Mostrar migas de pan (escritorio)",
       "default": true
     },
+    { "type": "checkbox", "id": "mostrar_para_quien", "label": "Mostrar chips «Para piel con:»", "default": false },
     { "type": "text", "id": "texto_para_quien", "label": "Para quién es: título de los chips", "info": "Chips del metacampo custom.para_quien_chips (formato «ícono | texto»; íconos: rojeces, granitos, sensible, grasa, seca, poros, manchas, opacidad). Reemplazan al chip de tipo de piel.", "default": "Para piel con:" },
     {
       "type": "text",

@@ -65,7 +65,8 @@
         "kit_ver": "Ver qué trae [kit]",
         "kit_titulo_lista": "Lo que incluye · [n] productos",
         "opciones_arriba": true,
-        "pack_desbloqueos": true
+        "pack_desbloqueos": true,
+        "mostrar_para_quien": true
       }
     },
     "videos_producto": {
@@ -122,11 +123,80 @@
         "titulo_inci": "Ingredientes completos (INCI)",
         "cerrar_aria": "Cerrar"
       }
+    },
+    "que_esperar": {
+      "type": "sl-que-esperar",
+      "settings": {
+        "titulo": "Qué esperar",
+        "nota": "Referencial: cada piel es distinta. No reemplaza un tratamiento médico.",
+        "aviso_editor": "Esta sección se oculta: el producto no tiene el metacampo «Qué esperar»."
+      }
+    },
+    "complementa": {
+      "type": "sl-complementa",
+      "settings": {
+        "maximo": 3,
+        "eyebrow": "Para sacarle más partido",
+        "titulo": "Completa tu rutina con [producto]",
+        "bajada": "Productos de otros pasos que se llevan bien con [producto].",
+        "texto_agregar": "Agregar",
+        "texto_ver": "Ver opciones",
+        "texto_agotado": "Agotado",
+        "aviso_editor": "Esta sección se oculta: el producto no tiene complementos recomendados disponibles."
+      }
+    },
+    "por_que": {
+      "type": "sl-por-que",
+      "settings": {
+        "titulo": "Por qué comprar en Skinland"
+      },
+      "blocks": {
+        "originales": {
+          "type": "fila",
+          "settings": {
+            "icono": "shield",
+            "color": "menta",
+            "titulo": "Productos coreanos 100% originales",
+            "whatsapp": false,
+            "texto_whatsapp": "Escribir por WhatsApp"
+          }
+        },
+        "despacho": {
+          "type": "fila",
+          "settings": {
+            "icono": "truck",
+            "color": "celeste",
+            "titulo": "Despachamos desde Santiago",
+            "texto": "Con Blue Express a todo Chile.",
+            "whatsapp": false,
+            "texto_whatsapp": "Escribir por WhatsApp"
+          }
+        },
+        "persona": {
+          "type": "fila",
+          "settings": {
+            "icono": "chat",
+            "color": "lima",
+            "titulo": "Te responde una persona",
+            "texto": "Escríbele a Aly por WhatsApp antes o después de comprar.",
+            "whatsapp": true,
+            "texto_whatsapp": "Escribir por WhatsApp"
+          }
+        }
+      },
+      "block_order": [
+        "originales",
+        "despacho",
+        "persona"
+      ]
     }
   },
   "order": [
     "hero",
     "info",
+    "que_esperar",
+    "complementa",
+    "por_que",
     "videos_producto",
     "resenas",
     "ingredientes",
