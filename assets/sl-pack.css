@@ -50,9 +50,9 @@
 .sl-pack[data-sel='2'] .sl-pack__pista--3 .sl-pack__relleno { width: 50%; }
 .sl-pack[data-sel='3'] .sl-pack__relleno { width: 100%; }
 .sl-pack__hitos { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; opacity: .75; }
-.sl-pack__op:has(.sl-pack__extras) { flex-wrap: wrap; row-gap: 12px; padding-bottom: 0; overflow: hidden; }
+.sl-pack__op:has(.sl-pack__extras) { flex-wrap: wrap; row-gap: 12px; padding-bottom: 0; }
 .sl-pack__chip--ahorro { background: var(--sl-lima); color: var(--sl-tinta); border: 1.5px solid var(--sl-tinta); }
-.sl-pack__extras { flex-basis: calc(100% + 26px); display: flex; flex-direction: column; margin: 0 -14px 0 -12px; border-top: var(--sl-borde); background: var(--sl-crema); }
+.sl-pack__extras { flex-basis: calc(100% + 26px); display: flex; flex-direction: column; margin: 0 -14px 0 -12px; border-top: var(--sl-borde); border-radius: 0 0 16px 16px; background: var(--sl-crema); overflow: hidden; }
 .sl-pack__extra { display: flex; align-items: center; gap: 12px; padding: 9px 14px; font-size: 14px; font-weight: 700; line-height: 1.25; }
 .sl-pack__extra + .sl-pack__extra { border-top: 1px solid color-mix(in srgb, var(--sl-tinta) 15%, transparent); }
 .sl-pack__extra-ico { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; background: var(--sl-blanco); color: var(--sl-tinta); overflow: hidden; }
@@ -61,3 +61,5 @@
 .sl-scope .sl-pack__extra-antes { padding: 0; border: 0; background: none; color: inherit; font-weight: 700; text-decoration: line-through; text-decoration-thickness: 2px; opacity: .8; white-space: nowrap; }
 .sl-pack__op[aria-pressed='true'] .sl-pack__extras { background: var(--sl-compra); color: var(--sl-blanco); }
 .sl-pack__op[aria-pressed='true'] .sl-pack__extra + .sl-pack__extra { border-top-color: color-mix(in srgb, var(--sl-blanco) 25%, transparent); }
+.sl-pack__cinta { position: absolute; top: -13px; right: 14px; z-index: 1; padding: 3px 10px; border: 2px solid var(--sl-tinta); border-radius: 8px; background: var(--sl-tinta); color: var(--sl-blanco); font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.sl-pack__op:has(.sl-pack__cinta) { margin-top: 6px; }
