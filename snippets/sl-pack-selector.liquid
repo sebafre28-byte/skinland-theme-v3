@@ -161,7 +161,7 @@
       {%- assign cinta_dos = producto.metafields.custom.pack_x2_cinta.value | default: ajustes.pack_dos_cinta -%}
       <button type="button" class="sl-pack__op" data-sl-pack-op="2" aria-pressed="false" {% unless stock_ok == 'true' %}disabled{% endunless %}>
         {%- if stock_ok == 'true' and desb == false -%}
-          <span class="sl-sticker sl-pack__ahorro">−{{ ahorro_t }}</span>
+          <span class="sl-sticker sl-pack__ahorro">{{ ajustes.pack_sticker | default: '−[ahorro]' | replace: '[ahorro]', ahorro_t }}</span>
         {%- elsif stock_ok == 'true' and cinta_dos != blank -%}
           {%- assign pct2 = ahorro_c | times: 100 | divided_by: dos_c | floor -%}
           <span class="sl-pack__cinta">{{ cinta_dos | replace: '[pct]', pct2 }}</span>
@@ -198,7 +198,7 @@
       {%- endif -%}
       {%- if hay3 -%}
       <button type="button" class="sl-pack__op" data-sl-pack-op="3" aria-pressed="false">
-        {%- if desb == false -%}<span class="sl-sticker sl-pack__ahorro">−{{ ahorro3_t }}</span>{%- elsif ajustes.pack_tres_cinta != blank -%}{%- assign pct3 = base | times: 3 | minus: pack3_c | times: 100 | divided_by: tres_c | floor -%}<span class="sl-pack__cinta">{{ ajustes.pack_tres_cinta | replace: '[pct]', pct3 }}</span>{%- endif -%}
+        {%- if desb == false -%}<span class="sl-sticker sl-pack__ahorro">{{ ajustes.pack_sticker | default: '−[ahorro]' | replace: '[ahorro]', ahorro3_t }}</span>{%- elsif ajustes.pack_tres_cinta != blank -%}{%- assign pct3 = base | times: 3 | minus: pack3_c | times: 100 | divided_by: tres_c | floor -%}<span class="sl-pack__cinta">{{ ajustes.pack_tres_cinta | replace: '[pct]', pct3 }}</span>{%- endif -%}
         <span class="sl-pack__marca" aria-hidden="true">{% render 'sl-icon', name: 'check', size: 14 %}</span>
         <span class="sl-pack__texto">
           <span class="sl-pack__linea"><strong class="sl-pack__nombre">{{ ajustes.pack_tres }}</strong>{% if desb %}<span class="sl-pack__chip sl-pack__chip--ahorro">{{ ajustes.perk_ahorro | replace: '[monto]', ahorro3_t }}</span>{% else %}<span class="sl-pack__chip">{{ ajustes.pack_chip }}</span>{% endif %}</span>
@@ -233,7 +233,7 @@
         <div class="sl-pack__kit">
           <div class="sl-pack__kit-cab">
           <button type="button" class="sl-pack__op sl-pack__op--kit" data-sl-pack-op="kit" aria-pressed="false">
-            {%- if kit_ahorro > 0 -%}<span class="sl-sticker sl-pack__ahorro">−{{ kit_ahorro_t }}</span>{%- endif -%}
+            {%- if kit_ahorro > 0 -%}<span class="sl-sticker sl-pack__ahorro">{{ ajustes.pack_sticker | default: '−[ahorro]' | replace: '[ahorro]', kit_ahorro_t }}</span>{%- endif -%}
             <span class="sl-pack__marca" aria-hidden="true">{% render 'sl-icon', name: 'check', size: 14 %}</span>
             {%- if kit.featured_media -%}<span class="sl-pack__kit-hueco" aria-hidden="true"></span>{%- endif -%}
             <span class="sl-pack__texto">
