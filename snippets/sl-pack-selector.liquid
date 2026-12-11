@@ -102,13 +102,8 @@
       assign desb = true
     endif
     assign dias = producto.metafields.custom.duracion_dias.value | plus: 0
-    assign meses1 = dias | divided_by: 30
     assign meses2 = dias | times: 2 | divided_by: 30
     assign meses3 = dias | times: 3 | divided_by: 30
-    assign envio1 = false
-    if umbral > 0 and precio >= umbral
-      assign envio1 = true
-    endif
     assign envio2 = false
     if umbral > 0 and pack_c >= umbral
       assign envio2 = true
@@ -158,55 +153,71 @@
           <span class="sl-pack__precio">{{ precio_t }}</span>
           {%- if antes_t != '' -%}<s class="sl-pack__tachado">{{ antes_t }}</s>{%- endif -%}
         </span>
-        {%- if desb -%}
-          <span class="sl-pack__perks">
-            {%- if envio1 -%}<span class="sl-pack__perk">{{ ajustes.perk_envio }}</span>{%- endif -%}
-            {%- if dias > 0 -%}<span class="sl-pack__perk">{{ ajustes.perk_meses | replace: '[meses]', meses1 }}</span>{%- endif -%}
-            <span class="sl-pack__lock">{% render 'sl-icon', name: 'candado', size: 16 %}<span>{{ ajustes.perk_lock2 | replace: '[precio]', por_unidad_t }}</span></span>
-          </span>
-        {%- endif -%}
       </button>
       {%- if mostrar_pack -%}
       <button type="button" class="sl-pack__op" data-sl-pack-op="2" aria-pressed="false" {% unless stock_ok == 'true' %}disabled{% endunless %}>
-        {%- if stock_ok == 'true' -%}
+        {%- if stock_ok == 'true' and desb == false -%}
           <span class="sl-sticker sl-pack__ahorro">−{{ ahorro_t }}</span>
         {%- endif -%}
         <span class="sl-pack__marca" aria-hidden="true">{% render 'sl-icon', name: 'check', size: 14 %}</span>
         <span class="sl-pack__texto">
-          <span class="sl-pack__linea"><strong class="sl-pack__nombre">{{ ajustes.pack_dos }}</strong>{% if stock_ok == 'true' and hay3 == false %}<span class="sl-pack__chip">{{ ajustes.pack_chip }}</span>{% endif %}</span>
-          <span class="sl-pack__sub">{% if stock_ok == 'true' %}{{ sub_pack }}{% else %}{{ ajustes.pack_sin_stock }}{% endif %}</span>
+          <span class="sl-pack__linea"><strong class="sl-pack__nombre">{{ ajustes.pack_dos }}</strong>{% if desb %}<span class="sl-pack__chip sl-pack__chip--ahorro">{{ ajustes.perk_ahorro | replace: '[monto]', ahorro_t }}</span>{% elsif stock_ok == 'true' and hay3 == false %}<span class="sl-pack__chip">{{ ajustes.pack_chip }}</span>{% endif %}</span>
+          <span class="sl-pack__sub">{% if stock_ok != 'true' %}{{ ajustes.pack_sin_stock }}{% elsif desb %}{{ ajustes.pack_dos_nota }}{% else %}{{ sub_pack }}{% endif %}</span>
         </span>
         <span class="sl-pack__precios">
           <span class="sl-pack__precio">{{ pack_t }}</span>
           {%- if stock_ok == 'true' -%}<s class="sl-pack__tachado">{{ dos_t }}</s>{%- endif -%}
         </span>
         {%- if desb -%}
-          <span class="sl-pack__perks">
-            {%- if envio2 -%}<span class="sl-pack__perk">{{ ajustes.perk_envio }}</span>{%- endif -%}
-            <span class="sl-pack__perk">{{ ajustes.perk_ahorro | replace: '[monto]', ahorro_t }}</span>
-            {%- if dias > 0 -%}<span class="sl-pack__perk">{{ ajustes.perk_meses | replace: '[meses]', meses2 }}</span>{%- endif -%}
-            {%- if hay3 -%}<span class="sl-pack__lock">{% render 'sl-icon', name: 'candado', size: 16 %}<span>{{ ajustes.perk_lock3 | replace: '[precio]', por_unidad3_t }}</span></span>{%- endif -%}
+          <span class="sl-pack__extras">
+            <span class="sl-pack__extra">
+              <span class="sl-pack__extra-ico">{%- if producto.featured_media -%}{{ producto.featured_media | image_url: width: 80 | image_tag: width: 32, height: 32, alt: '', loading: 'lazy' }}{%- else -%}{% render 'sl-icon', name: 'check', size: 16 %}{%- endif -%}</span>
+              <span class="sl-pack__extra-txt">{{ ajustes.perk_unidades | replace: '[n]', '2' }}{%- if dias > 0 %} · {{ ajustes.perk_meses | replace: '[meses]', meses2 }}{%- endif -%}</span>
+            </span>
+            {%- if envio2 -%}
+            <span class="sl-pack__extra">
+              <span class="sl-pack__extra-ico">{% render 'sl-icon', name: 'truck', size: 18 %}</span>
+              <span class="sl-pack__extra-txt">{{ ajustes.perk_envio }}</span>
+            </span>
+            {%- endif -%}
+            <span class="sl-pack__extra">
+              <span class="sl-pack__extra-ico">{% render 'sl-icon', name: 'card', size: 18 %}</span>
+              <span class="sl-pack__extra-txt">{{ ajustes.perk_precio | replace: '[precio]', por_unidad_t }}</span>
+              {%- if base > precio -%}<s class="sl-pack__extra-antes">{{ antes_t }}</s>{%- endif -%}
+            </span>
           </span>
         {%- endif -%}
       </button>
       {%- endif -%}
       {%- if hay3 -%}
       <button type="button" class="sl-pack__op" data-sl-pack-op="3" aria-pressed="false">
-        <span class="sl-sticker sl-pack__ahorro">−{{ ahorro3_t }}</span>
+        {%- unless desb -%}<span class="sl-sticker sl-pack__ahorro">−{{ ahorro3_t }}</span>{%- endunless -%}
         <span class="sl-pack__marca" aria-hidden="true">{% render 'sl-icon', name: 'check', size: 14 %}</span>
         <span class="sl-pack__texto">
-          <span class="sl-pack__linea"><strong class="sl-pack__nombre">{{ ajustes.pack_tres }}</strong><span class="sl-pack__chip">{{ ajustes.pack_chip }}</span></span>
-          <span class="sl-pack__sub">{{ sub_pack3 }}</span>
+          <span class="sl-pack__linea"><strong class="sl-pack__nombre">{{ ajustes.pack_tres }}</strong>{% if desb %}<span class="sl-pack__chip sl-pack__chip--ahorro">{{ ajustes.perk_ahorro | replace: '[monto]', ahorro3_t }}</span>{% else %}<span class="sl-pack__chip">{{ ajustes.pack_chip }}</span>{% endif %}</span>
+          <span class="sl-pack__sub">{% if desb %}{{ ajustes.pack_tres_nota }}{% else %}{{ sub_pack3 }}{% endif %}</span>
         </span>
         <span class="sl-pack__precios">
           <span class="sl-pack__precio">{{ pack3_t }}</span>
           <s class="sl-pack__tachado">{{ tres_t }}</s>
         </span>
         {%- if desb -%}
-          <span class="sl-pack__perks">
-            {%- if envio3 -%}<span class="sl-pack__perk">{{ ajustes.perk_envio }}</span>{%- endif -%}
-            <span class="sl-pack__perk">{{ ajustes.perk_ahorro | replace: '[monto]', ahorro3_t }}</span>
-            {%- if dias > 0 -%}<span class="sl-pack__perk">{{ ajustes.perk_meses | replace: '[meses]', meses3 }}</span>{%- endif -%}
+          <span class="sl-pack__extras">
+            <span class="sl-pack__extra">
+              <span class="sl-pack__extra-ico">{%- if producto.featured_media -%}{{ producto.featured_media | image_url: width: 80 | image_tag: width: 32, height: 32, alt: '', loading: 'lazy' }}{%- else -%}{% render 'sl-icon', name: 'check', size: 16 %}{%- endif -%}</span>
+              <span class="sl-pack__extra-txt">{{ ajustes.perk_unidades | replace: '[n]', '3' }}{%- if dias > 0 %} · {{ ajustes.perk_meses | replace: '[meses]', meses3 }}{%- endif -%}</span>
+            </span>
+            {%- if envio3 -%}
+            <span class="sl-pack__extra">
+              <span class="sl-pack__extra-ico">{% render 'sl-icon', name: 'truck', size: 18 %}</span>
+              <span class="sl-pack__extra-txt">{{ ajustes.perk_envio }}</span>
+            </span>
+            {%- endif -%}
+            <span class="sl-pack__extra">
+              <span class="sl-pack__extra-ico">{% render 'sl-icon', name: 'card', size: 18 %}</span>
+              <span class="sl-pack__extra-txt">{{ ajustes.perk_precio | replace: '[precio]', por_unidad3_t }}</span>
+              {%- if base > precio -%}<s class="sl-pack__extra-antes">{{ antes_t }}</s>{%- endif -%}
+            </span>
           </span>
         {%- endif -%}
       </button>
