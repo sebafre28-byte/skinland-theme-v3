@@ -2,86 +2,131 @@
   Complementos de un producto suelto para la venta cruzada (ficha y carrito).
   Parámetros: producto, maximo (por defecto 3), excluir (texto con ids entre barras, p. ej. "|123|456|").
   Imprime los handles separados por "|".
-  Orden: 1) los de custom.complementos_recomendados del producto, si los tiene; 2) si no, los calcula con las reglas
-  de los ajustes (paso de la rutina → pasos que lo siguen), de productos disponibles, que comparten algún tipo de piel,
-  uno por paso, rotando entre los candidatos para variar, y sin productos de intensidad alta (esos se curan a mano). Fuente: la colección de los ajustes o, si no hay, todos los productos.
+  1) Los de custom.complementos_recomendados del producto que estén disponibles.
+     Si uno está agotado, entra en su lugar otro producto del mismo paso (regla 2).
+  2) Si el producto no tiene recomendados, se calculan con los ajustes (paso de la rutina → pasos que lo siguen).
+  Candidatos de la regla 2: disponibles, individuales, sin intensidad alta (esos se curan a mano), y entre ellos
+  solo los que comparten MÁS tipos de piel con el producto (si el producto no tiene tipo de piel, todos).
+  Uno por paso, rotando entre los empatados para variar. Fuente: la colección de los ajustes o, si no hay, todos.
 {%- endcomment -%}
 {%- liquid
   assign limite = maximo | default: 3
   assign elegidos = ''
+  assign marcas = excluir | default: '|' | append: producto.id | append: '|'
   assign n = 0
+  assign pasos_pedidos = ''
   assign manuales = producto.metafields.custom.complementos_recomendados.value
+
   if manuales != blank
     for c in manuales
+      if n >= limite
+        break
+      endif
+      assign marca = '|' | append: c.id | append: '|'
+      if marcas contains marca
+        continue
+      endif
       capture c_disp
         render 'sl-disponible', producto: c
       endcapture
-      if n < limite and c_disp contains 'true' and c.id != producto.id
-        assign marca = '|' | append: c.id | append: '|'
-        unless excluir contains marca
-          assign n = n | plus: 1
-          assign elegidos = elegidos | append: c.handle | append: '|'
-        endunless
+      if c_disp contains 'true'
+        assign n = n | plus: 1
+        assign elegidos = elegidos | append: c.handle | append: '|'
+        assign marcas = marcas | append: c.id | append: '|'
+      else
+        if c.tags contains 'paso-limpieza'
+          assign pasos_pedidos = pasos_pedidos | append: 'limpieza,'
+        elsif c.tags contains 'paso-serum'
+          assign pasos_pedidos = pasos_pedidos | append: 'serum,'
+        elsif c.tags contains 'paso-crema'
+          assign pasos_pedidos = pasos_pedidos | append: 'crema,'
+        elsif c.tags contains 'paso-spf' or c.tags contains 'paso-proteccion-solar'
+          assign pasos_pedidos = pasos_pedidos | append: 'spf,'
+        elsif c.tags contains 'paso-tratamiento-local'
+          assign pasos_pedidos = pasos_pedidos | append: 'tratamiento-local,'
+        endif
       endif
     endfor
   elsif producto.metafields.custom.routine_products.value == blank
-    assign orden = ''
     if producto.tags contains 'paso-limpieza'
-      assign orden = settings.sl_cruzada_tras_limpieza
+      assign pasos_pedidos = settings.sl_cruzada_tras_limpieza
     elsif producto.tags contains 'paso-serum'
-      assign orden = settings.sl_cruzada_tras_serum
+      assign pasos_pedidos = settings.sl_cruzada_tras_serum
     elsif producto.tags contains 'paso-crema'
-      assign orden = settings.sl_cruzada_tras_crema
+      assign pasos_pedidos = settings.sl_cruzada_tras_crema
     elsif producto.tags contains 'paso-spf' or producto.tags contains 'paso-proteccion-solar'
-      assign orden = settings.sl_cruzada_tras_spf
+      assign pasos_pedidos = settings.sl_cruzada_tras_spf
     elsif producto.tags contains 'paso-tratamiento-local'
-      assign orden = settings.sl_cruzada_tras_local
+      assign pasos_pedidos = settings.sl_cruzada_tras_local
     endif
+  endif
+
+  if pasos_pedidos != blank and n < limite
+    assign pieles = ''
+    for t in producto.tags
+      if t contains 'tipo-piel-'
+        assign pieles = pieles | append: t | append: ','
+      endif
+    endfor
+    assign pieles = pieles | split: ','
     assign fuente = settings.sl_cruzada_coleccion | default: collections.all
-    assign pasos = orden | split: ','
+    assign pasos = pasos_pedidos | split: ','
     for paso in pasos
+      if n >= limite
+        break
+      endif
       assign etiqueta = paso | strip | prepend: 'paso-'
-      assign candidatos = ''
+      if etiqueta == 'paso-'
+        continue
+      endif
+      assign mejores = ''
+      assign ids_mejores = ''
+      assign mejor = 0
       for c in fuente.products
-        assign apto = false
-        if c.id != producto.id and c.available and c.tags contains 'producto-individual'
-          assign apto = true
-          if c.tags contains 'intensidad-alta'
-            assign apto = false
-          endif
+        if c.available == false or c.tags contains 'intensidad-alta'
+          continue
         endif
-        if apto
-          assign es_paso = false
-          if c.tags contains etiqueta
-            assign es_paso = true
-          elsif etiqueta == 'paso-spf' and c.tags contains 'paso-proteccion-solar'
-            assign es_paso = true
+        unless c.tags contains 'producto-individual'
+          continue
+        endunless
+        assign es_paso = false
+        if c.tags contains etiqueta
+          assign es_paso = true
+        elsif etiqueta == 'paso-spf' and c.tags contains 'paso-proteccion-solar'
+          assign es_paso = true
+        endif
+        unless es_paso
+          continue
+        endunless
+        assign marca = '|' | append: c.id | append: '|'
+        if marcas contains marca
+          continue
+        endif
+        assign comunes = 0
+        for t in pieles
+          if c.tags contains t
+            assign comunes = comunes | plus: 1
           endif
-          if es_paso
-            assign marca = '|' | append: c.id | append: '|'
-            unless excluir contains marca or elegidos contains c.handle
-              assign tiene_piel = false
-              assign comparte = false
-              for t in producto.tags
-                if t contains 'tipo-piel-'
-                  assign tiene_piel = true
-                  if c.tags contains t
-                    assign comparte = true
-                  endif
-                endif
-              endfor
-              if tiene_piel == false or comparte
-                assign candidatos = candidatos | append: c.handle | append: '|'
-              endif
-            endunless
-          endif
+        endfor
+        if pieles.size > 0 and comunes == 0
+          continue
+        endif
+        if comunes > mejor
+          assign mejor = comunes
+          assign mejores = c.handle | append: '|'
+          assign ids_mejores = c.id | append: '|'
+        elsif comunes == mejor
+          assign mejores = mejores | append: c.handle | append: '|'
+          assign ids_mejores = ids_mejores | append: c.id | append: '|'
         endif
       endfor
-      assign lista_c = candidatos | split: '|'
-      if lista_c.size > 0 and n < limite
+      assign lista_c = mejores | split: '|'
+      if lista_c.size > 0
         assign k = producto.id | modulo: lista_c.size
+        assign ids_c = ids_mejores | split: '|'
         assign n = n | plus: 1
         assign elegidos = elegidos | append: lista_c[k] | append: '|'
+        assign marcas = marcas | append: ids_c[k] | append: '|'
       endif
     endfor
   endif
