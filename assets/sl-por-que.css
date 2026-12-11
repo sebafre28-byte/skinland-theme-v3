@@ -1,0 +1,14 @@
+/* sl-por-que · filas de confianza */
+.sl-porque { padding: 8px 0 28px; }
+.sl-porque__caja { max-width: 760px; }
+.sl-porque__titulo { margin: 0 0 14px; }
+.sl-porque__lista { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.sl-porque__fila { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px; border: var(--sl-borde); border-radius: var(--sl-radio-l); background: #fff; }
+.sl-porque__icono { display: grid; place-items: center; width: 42px; height: 42px; border: var(--sl-borde); border-radius: var(--sl-radio-m); background: var(--sl-necesidad, var(--sl-menta)); color: var(--sl-tinta); }
+.sl-porque__fila strong { display: block; font-family: var(--sl-font-display); font-size: 16px; font-weight: 700; line-height: 1.2; }
+.sl-porque__fila span:not(.sl-porque__icono) { display: block; margin-top: 2px; font-size: 14px; line-height: 1.4; opacity: .85; }
+.sl-porque__enlace { display: inline-block; margin-top: 4px; font-size: 14px; font-weight: 700; color: inherit; }
+.sl-porque__foto figure { margin: 0; }
+.sl-porque__foto img { display: block; width: 100%; height: auto; border: var(--sl-borde); border-radius: var(--sl-radio-l); }
+.sl-porque__foto figcaption { margin-top: 6px; font-size: 13px; opacity: .8; }
+@media screen and (min-width: 750px) { .sl-porque__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sl-porque__foto { grid-column: 1 / -1; } }

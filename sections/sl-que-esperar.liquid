@@ -1,0 +1,59 @@
+{%- comment -%}
+  Qué esperar: línea de tiempo honesta del producto.
+  Dato: custom.que_esperar (texto de varias líneas). Cada línea: Momento — Título — Texto (como routine_results).
+  Se oculta si el producto no tiene el metacampo. La nota referencial es un ajuste de la sección.
+{%- endcomment -%}
+{%- liquid
+  assign nombre = product.metafields.custom.nombre_corto.value | default: product.title | escape
+  assign crudo = product.metafields.custom.que_esperar.value
+  assign lineas = crudo | newline_to_br | split: '<br />'
+  assign n = 0
+-%}
+{%- capture pasos -%}
+  {%- for linea in lineas -%}
+    {%- liquid
+      assign partes = linea | replace: ' – ', ' — ' | replace: ' - ', ' — ' | split: ' — '
+      assign momento = partes[0] | strip
+      assign titulo = partes[1] | strip
+      assign texto = partes[2] | strip
+    -%}
+    {%- if momento != blank and titulo != blank and n < 4 -%}
+      {%- assign n = n | plus: 1 -%}
+      <li class="sl-espera__paso">
+        <span class="sl-espera__momento">{{ momento | escape }}</span>
+        <div class="sl-espera__texto">
+          <strong>{{ titulo | escape }}</strong>
+          {%- if texto != blank -%}<p>{{ texto | escape }}</p>{%- endif -%}
+        </div>
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if n > 0 -%}
+  {{ 'sl-que-esperar.css' | asset_url | stylesheet_tag }}
+  <section class="sl-espera sl-scope" aria-labelledby="sl-espera-{{ section.id }}">
+    <div class="sl-container sl-espera__caja">
+      <h2 class="sl-h2 sl-espera__titulo" id="sl-espera-{{ section.id }}">{{ section.settings.titulo | replace: '[producto]', nombre }}</h2>
+      <ol class="sl-espera__lista" role="list">{{ pasos }}</ol>
+      {%- if section.settings.nota != blank -%}<p class="sl-espera__nota">{{ section.settings.nota }}</p>{%- endif -%}
+    </div>
+  </section>
+{%- elsif request.design_mode -%}
+  <p class="sl-scope sl-espera__aviso">{{ section.settings.aviso_editor }}</p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Skinland · Qué esperar",
+  "tag": "div",
+  "settings": [
+    { "type": "paragraph", "content": "Usa el metacampo custom.que_esperar del producto: una línea por momento, con el formato «Momento — Título — Texto». Máximo 4. Lenguaje cosmético: «se ve», «se siente», «ayuda a»." },
+    { "type": "text", "id": "titulo", "label": "Título", "info": "Usa [producto].", "default": "Qué esperar" },
+    { "type": "text", "id": "nota", "label": "Nota referencial", "default": "Referencial: cada piel es distinta. No reemplaza un tratamiento médico." },
+    { "type": "text", "id": "aviso_editor", "label": "Aviso en el editor", "default": "Esta sección se oculta: el producto no tiene el metacampo «Qué esperar»." }
+  ],
+  "presets": [{ "name": "Skinland · Qué esperar" }],
+  "enabled_on": { "templates": ["product"] }
+}
+{% endschema %}

@@ -1,0 +1,87 @@
+{%- comment -%}
+  Por qué comprar en Skinland: filas de confianza (ícono, título y texto) y una foto opcional (p. ej. el lote real).
+  Todo es texto de marca en bloques de la sección. Una fila sin título no se muestra; sin filas ni foto, la sección no aparece.
+{%- endcomment -%}
+{%- liquid
+  assign hay = false
+  for b in section.blocks
+    if b.type == 'fila' and b.settings.titulo != blank
+      assign hay = true
+    elsif b.type == 'foto' and b.settings.imagen != blank
+      assign hay = true
+    endif
+  endfor
+  capture wa_raw
+    render 'sl-whatsapp-url'
+  endcapture
+  assign wa = wa_raw | strip
+-%}
+{%- if hay -%}
+  {{ 'sl-por-que.css' | asset_url | stylesheet_tag }}
+  <section class="sl-porque sl-scope" aria-labelledby="sl-porque-{{ section.id }}">
+    <div class="sl-container sl-porque__caja">
+      {%- if section.settings.titulo != blank -%}<h2 class="sl-h2 sl-porque__titulo" id="sl-porque-{{ section.id }}">{{ section.settings.titulo }}</h2>{%- endif -%}
+      <ul class="sl-porque__lista" role="list">
+        {%- for b in section.blocks -%}
+          {%- if b.type == 'fila' and b.settings.titulo != blank -%}
+            <li class="sl-porque__fila" {{ b.shopify_attributes }}>
+              <span class="sl-porque__icono" data-sl-color="{{ b.settings.color }}">{% render 'sl-icon', name: b.settings.icono, size: 20 %}</span>
+              <div>
+                <strong>{{ b.settings.titulo }}</strong>
+                {%- if b.settings.texto != blank -%}<span>{{ b.settings.texto }}</span>{%- endif -%}
+                {%- if b.settings.whatsapp and wa != blank and b.settings.texto_whatsapp != blank -%}
+                  <a class="sl-porque__enlace" href="{{ wa }}" target="_blank" rel="noopener">{{ b.settings.texto_whatsapp }}</a>
+                {%- endif -%}
+              </div>
+            </li>
+          {%- elsif b.type == 'foto' and b.settings.imagen != blank -%}
+            <li class="sl-porque__foto" {{ b.shopify_attributes }}>
+              <figure>
+                {{ b.settings.imagen | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360, 540, 720, 900', sizes: '(min-width: 990px) 560px, calc(100vw - 40px)', alt: b.settings.imagen.alt }}
+                {%- if b.settings.pie != blank -%}<figcaption>{{ b.settings.pie }}</figcaption>{%- endif -%}
+              </figure>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Skinland · Por qué",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Por qué comprar en Skinland" }
+  ],
+  "blocks": [
+    {
+      "type": "fila",
+      "name": "Fila",
+      "settings": [
+        { "type": "select", "id": "icono", "label": "Ícono", "default": "check", "options": [
+          { "value": "check", "label": "Check" }, { "value": "shield", "label": "Escudo" }, { "value": "truck", "label": "Camión" },
+          { "value": "chat", "label": "Chat" }, { "value": "card", "label": "Tarjeta" }, { "value": "reloj", "label": "Reloj" } ] },
+        { "type": "select", "id": "color", "label": "Color del ícono", "default": "menta", "options": [
+          { "value": "menta", "label": "Menta" }, { "value": "lima", "label": "Lima" }, { "value": "celeste", "label": "Celeste" },
+          { "value": "rosa", "label": "Rosa" }, { "value": "lila", "label": "Lila" }, { "value": "durazno", "label": "Durazno" } ] },
+        { "type": "text", "id": "titulo", "label": "Título", "info": "Solo afirmaciones verificables y que estén en tus políticas." },
+        { "type": "text", "id": "texto", "label": "Texto" },
+        { "type": "checkbox", "id": "whatsapp", "label": "Agregar link a WhatsApp", "default": false },
+        { "type": "text", "id": "texto_whatsapp", "label": "Texto del link a WhatsApp", "default": "Escribir por WhatsApp" }
+      ]
+    },
+    {
+      "type": "foto",
+      "name": "Foto",
+      "settings": [
+        { "type": "image_picker", "id": "imagen", "label": "Imagen", "info": "Solo fotos reales (por ejemplo, el lote con código y vencimiento)." },
+        { "type": "text", "id": "pie", "label": "Pie de foto" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Skinland · Por qué" }],
+  "enabled_on": { "templates": ["product"] }
+}
+{% endschema %}

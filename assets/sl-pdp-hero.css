@@ -260,3 +260,10 @@
 .sl-galeria__item--video .sl-galeria__video { object-fit: cover; pointer-events: none; }
 .sl-galeria__colab { position: absolute; left: 10px; bottom: 10px; padding: 3px 9px; border: var(--sl-borde); border-radius: 999px; background: var(--sl-blanco); font-size: 12px; font-weight: 700; }
 .sl-galeria__mini--video { display: grid; place-items: center; }
+
+/* Para piel con: chips con ícono bajo el título (custom.para_quien_chips) */
+.sl-para-quien { margin: 10px 0 4px; }
+.sl-para-quien__titulo { margin: 0 0 6px; font-size: 14px; font-weight: 700; }
+.sl-para-quien__lista { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.sl-para-quien__chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 5px; border: var(--sl-borde); border-radius: 999px; background: #fff; font-size: 13px; font-weight: 700; line-height: 1.2; color: var(--sl-tinta); }
+.sl-icono-piel { flex: none; }

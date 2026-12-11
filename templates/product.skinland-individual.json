@@ -146,7 +146,8 @@
         "manana_noche": "Mañana y noche",
         "etiqueta_local": "Parche",
         "texto_local": "solo si aparece un granito"
-      }
+      },
+      "disabled": true
     },
     "para_ti": {
       "type": "sl-para-ti",
@@ -155,7 +156,8 @@
         "titulo_si": "Sí, si…",
         "titulo_otra": "Mejor otra opción, si…",
         "aviso_prefijo": "Importante:"
-      }
+      },
+      "disabled": true
     },
     "ingredientes": {
       "type": "sl-ingredientes",
@@ -164,7 +166,8 @@
         "texto_inci": "Ver ingredientes completos (INCI)",
         "titulo_inci": "Ingredientes completos (INCI)",
         "cerrar_aria": "Cerrar"
-      }
+      },
+      "disabled": true
     },
     "combina": {
       "type": "sl-combina",
@@ -308,21 +311,104 @@
         "agotado_texto": "Agotado",
         "etiqueta_aria": "Comprar"
       }
+    },
+    "info": {
+      "type": "sl-info-producto",
+      "settings": {
+        "aria": "Información del producto",
+        "abrir_primera": false,
+        "mostrar_uso": true,
+        "t_uso": "¿Cómo se usa?",
+        "mostrar_para_ti": true,
+        "t_para_ti": "¿Es para mi piel?",
+        "mostrar_no_es": true,
+        "t_no_es": "Mejor otra opción si…",
+        "mostrar_ingredientes": true,
+        "t_ingredientes": "Ingredientes",
+        "t_inci": "Lista completa (INCI)",
+        "mostrar_textura": true,
+        "t_textura": "¿Cómo se siente en la piel?",
+        "mostrar_dura": true,
+        "t_dura": "¿Cuánto me dura?",
+        "r_dura": "Con el uso recomendado, rinde unos [dias] días.",
+        "mostrar_combina": false,
+        "t_combina": "¿Con qué lo combino?",
+        "mostrar_envio": true,
+        "t_envio": "Envío y cambios",
+        "envio_texto": "Despachamos a todo Chile. Envío gratis sobre [umbral]. Tienes derecho a retracto y garantía legal según nuestras políticas.",
+        "t_politica": "Ver política de cambios y devoluciones"
+      }
+    },
+    "que_esperar": {
+      "type": "sl-que-esperar",
+      "settings": {
+        "titulo": "Qué esperar",
+        "nota": "Referencial: cada piel es distinta. No reemplaza un tratamiento médico.",
+        "aviso_editor": "Esta sección se oculta: el producto no tiene el metacampo «Qué esperar»."
+      }
+    },
+    "por_que": {
+      "type": "sl-por-que",
+      "settings": {
+        "titulo": "Por qué comprar en Skinland"
+      },
+      "blocks": {
+        "originales": {
+          "type": "fila",
+          "settings": {
+            "icono": "shield",
+            "color": "menta",
+            "titulo": "Productos coreanos 100% originales",
+            "whatsapp": false,
+            "texto_whatsapp": "Escribir por WhatsApp"
+          }
+        },
+        "despacho": {
+          "type": "fila",
+          "settings": {
+            "icono": "truck",
+            "color": "celeste",
+            "titulo": "Despachamos desde Santiago",
+            "texto": "Con Blue Express a todo Chile.",
+            "whatsapp": false,
+            "texto_whatsapp": "Escribir por WhatsApp"
+          }
+        },
+        "persona": {
+          "type": "fila",
+          "settings": {
+            "icono": "chat",
+            "color": "lima",
+            "titulo": "Te responde una persona",
+            "texto": "Escríbele a Aly por WhatsApp antes o después de comprar.",
+            "whatsapp": true,
+            "texto_whatsapp": "Escribir por WhatsApp"
+          }
+        }
+      },
+      "block_order": [
+        "originales",
+        "despacho",
+        "persona"
+      ]
     }
   },
   "order": [
     "hero",
-    "videos_producto",
+    "info",
+    "que_esperar",
+    "complementa",
+    "por_que",
     "cinta",
     "resenas",
-    "uso",
-    "para_ti",
-    "ingredientes",
+    "videos_producto",
     "combina",
-    "complementa",
     "videos",
     "faq",
     "cta_final",
+    "uso",
+    "para_ti",
+    "ingredientes",
     "rutinas",
     "kit",
     "sticky"
