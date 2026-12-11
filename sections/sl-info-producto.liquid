@@ -55,7 +55,7 @@
           <summary><span class="sl-info__icono" data-sl-color="lila">{% render 'sl-icon', name: 'persona', size: 18 %}</span><span class="sl-info__pregunta">{{ section.settings.t_para_ti | replace: '[producto]', nombre }}</span><span class="sl-info__mas" aria-hidden="true">{% render 'sl-icon', name: 'mas', size: 18 %}</span></summary>
           <div class="sl-info__cuerpo">
             <ul class="sl-info__lista sl-info__lista--si">{%- for l in si_lista -%}<li>{{ l }}</li>{%- endfor -%}</ul>
-            {%- if no_lista != blank -%}
+            {%- if no_lista != blank and section.settings.mostrar_no_es -%}
               <p class="sl-info__sub">{{ section.settings.t_no_es }}</p>
               <ul class="sl-info__lista sl-info__lista--no">{%- for l in no_lista -%}<li>{{ l }}</li>{%- endfor -%}</ul>
             {%- endif -%}
@@ -138,6 +138,7 @@
     { "type": "text", "id": "t_uso", "label": "Cómo se usa: pregunta", "default": "¿Cómo se usa?" },
     { "type": "checkbox", "id": "mostrar_para_ti", "label": "Para quién es (custom.para_quien_es / para_quien_no_es)", "default": true },
     { "type": "text", "id": "t_para_ti", "label": "Para quién es: pregunta", "default": "¿Es para mi piel?" },
+    { "type": "checkbox", "id": "mostrar_no_es", "label": "Mostrar «no es para ti» (custom.para_quien_no_es)", "default": true },
     { "type": "text", "id": "t_no_es", "label": "Para quién es: subtítulo de «no es para ti»", "default": "Mejor otra opción si…" },
     { "type": "checkbox", "id": "mostrar_ingredientes", "label": "Ingredientes (custom.ing1..3 e INCI)", "default": true },
     { "type": "text", "id": "t_ingredientes", "label": "Ingredientes: pregunta", "default": "¿Qué tiene?" },
