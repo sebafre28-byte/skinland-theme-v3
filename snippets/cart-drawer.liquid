@@ -214,6 +214,12 @@
                     endfor
 
                     assign ahorro_linea = 0
+                    assign tachado_linea = item.original_line_price
+                    if comps == blank and item.variant.compare_at_price > item.variant.price
+                      # Producto suelto con precio normal real en Shopify: el ahorro suma la rebaja de precio y los descuentos aplicados.
+                      assign tachado_linea = item.variant.compare_at_price | times: item.quantity
+                      assign ahorro_linea = tachado_linea | minus: item.final_line_price
+                    endif
                     if comps != blank
                       capture bs_raw
                         render 'sl-bundle-sum', product: item.product
@@ -262,7 +268,7 @@
                         <p class="sl-cart-item__incluye"><span>{{ settings.sl_cart_incluye }}</span> {{ nombres }}</p>
                       {%- endif -%}
                       {%- for discount in item.line_level_discount_allocations -%}
-                        <p class="sl-cart-item__descuento">{{ discount.discount_application.title }} · −{{ discount.amount | money_without_trailing_zeros }}</p>
+                        <p class="sl-cart-item__descuento">{{ discount.discount_application.title }}{% if ahorro_linea == 0 %} · −{{ discount.amount | money_without_trailing_zeros }}{% endif %}</p>
                       {%- endfor -%}
                       {%- if ahorro_linea > 0 -%}
                         {%- assign ahorro_monto = ahorro_linea | money_without_trailing_zeros -%}
@@ -353,8 +359,8 @@
 
                     <div class="sl-cart-item__precio cart-item__totals">
                       {%- render 'loading-spinner' -%}
-                      {%- if item.original_line_price != item.final_line_price -%}
-                        <s class="sl-cart-item__tachado">{{ item.original_line_price | money_without_trailing_zeros }}</s>
+                      {%- if tachado_linea != item.final_line_price -%}
+                        <s class="sl-cart-item__tachado">{{ tachado_linea | money_without_trailing_zeros }}</s>
                         <strong>{{ item.final_line_price | money_without_trailing_zeros }}</strong>
                       {%- else -%}
                         <strong>{{ item.original_line_price | money_without_trailing_zeros }}</strong>
