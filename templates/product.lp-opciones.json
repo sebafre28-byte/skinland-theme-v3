@@ -131,6 +131,15 @@
         "t_politica": "Ver política de cambios y devoluciones"
       }
     },
+    "videos_producto": {
+      "type": "sl-videos-producto",
+      "settings": {
+        "chip_colab": "Colaboración",
+        "titulo": "",
+        "fondo": "ninguno",
+        "omitir_primero": false
+      }
+    },
     "que_esperar": {
       "type": "sl-que-esperar",
       "settings": {
@@ -152,13 +161,41 @@
         "aviso_editor": "Esta sección se oculta: el producto no tiene complementos recomendados disponibles."
       }
     },
-    "videos_producto": {
-      "type": "sl-videos-producto",
+    "resenas": {
+      "type": "sl-resenas",
       "settings": {
-        "chip_colab": "Colaboración",
-        "titulo": "",
-        "fondo": "ninguno",
-        "omitir_primero": false
+        "titulo": "Lo que dicen de [producto]",
+        "maximo": 6,
+        "maximo_movil": 3,
+        "texto_int_cantidad": "[n] reseñas",
+        "texto_una": "[n] reseña",
+        "link_escribir": "",
+        "texto_escribir": "Escribir una reseña",
+        "filtro_todas": "Todas",
+        "filtro_foto": "Con foto",
+        "filtros_aria": "Filtrar reseñas",
+        "texto_conteo": "[n] comentarios",
+        "orden_label": "Ordenar:",
+        "orden_recientes": "Más recientes",
+        "orden_nota": "Mejor calificadas",
+        "texto_ver_mas": "Ver más reseñas",
+        "chip_verificada": "Compra verificada",
+        "autora_anonima": "Reseña internacional",
+        "chip_pagada": "Colaboración pagada",
+        "texto_traducida": "Traducida · ver original",
+        "nota_int": "Calificación y reseñas de compradores de este producto en tiendas del mundo.",
+        "estrellas_aria": "[n] de 5 estrellas",
+        "foto_alt": "Foto de [autora]",
+        "aviso_editor": "Reseñas ocultas: se muestran con reseñas manuales válidas de este producto (metaobjeto Skinland · Reseña) o con una app de reseñas y su bloque agregado aquí."
+      }
+    },
+    "ingredientes": {
+      "type": "sl-ingredientes",
+      "settings": {
+        "titulo": "Ingredientes de [producto]",
+        "texto_inci": "Ver ingredientes completos (INCI)",
+        "titulo_inci": "Ingredientes completos (INCI)",
+        "cerrar_aria": "Cerrar"
       }
     },
     "por_que": {
@@ -207,43 +244,6 @@
         "titulo": "Por qué comprar en Skinland"
       }
     },
-    "resenas": {
-      "type": "sl-resenas",
-      "settings": {
-        "titulo": "Lo que dicen de [producto]",
-        "maximo": 6,
-        "maximo_movil": 3,
-        "texto_int_cantidad": "[n] reseñas",
-        "texto_una": "[n] reseña",
-        "link_escribir": "",
-        "texto_escribir": "Escribir una reseña",
-        "filtro_todas": "Todas",
-        "filtro_foto": "Con foto",
-        "filtros_aria": "Filtrar reseñas",
-        "texto_conteo": "[n] comentarios",
-        "orden_label": "Ordenar:",
-        "orden_recientes": "Más recientes",
-        "orden_nota": "Mejor calificadas",
-        "texto_ver_mas": "Ver más reseñas",
-        "chip_verificada": "Compra verificada",
-        "autora_anonima": "Reseña internacional",
-        "chip_pagada": "Colaboración pagada",
-        "texto_traducida": "Traducida · ver original",
-        "nota_int": "Calificación y reseñas de compradores de este producto en tiendas del mundo.",
-        "estrellas_aria": "[n] de 5 estrellas",
-        "foto_alt": "Foto de [autora]",
-        "aviso_editor": "Reseñas ocultas: se muestran con reseñas manuales válidas de este producto (metaobjeto Skinland · Reseña) o con una app de reseñas y su bloque agregado aquí."
-      }
-    },
-    "ingredientes": {
-      "type": "sl-ingredientes",
-      "settings": {
-        "titulo": "Ingredientes de [producto]",
-        "texto_inci": "Ver ingredientes completos (INCI)",
-        "titulo_inci": "Ingredientes completos (INCI)",
-        "cerrar_aria": "Cerrar"
-      }
-    },
     "faq": {
       "type": "sl-faq",
       "settings": {
@@ -266,8 +266,8 @@
   "order": [
     "hero",
     "info",
-    "que_esperar",
     "videos_producto",
+    "que_esperar",
     "complementa",
     "resenas",
     "ingredientes",
