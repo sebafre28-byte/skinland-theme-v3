@@ -28,7 +28,10 @@
 
       dlg.querySelector('[data-sl-zoom-cerrar]').addEventListener('click', function () { dlg.close(); });
       dlg.addEventListener('close', function () { document.documentElement.classList.remove('sl-zoom-abierto'); });
-      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+      dlg.addEventListener('click', function (e) {
+        /* tocar fuera de la foto (fondo difuminado) cierra */
+        if (e.target === dlg || e.target === pista || e.target.hasAttribute('data-sl-zoom-item')) dlg.close();
+      });
       dlg.querySelectorAll('[data-sl-zoom-paso]').forEach(function (b) {
         b.addEventListener('click', function () { ir(actual + Number(b.dataset.slZoomPaso), true); });
       });
