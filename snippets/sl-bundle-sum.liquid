@@ -32,5 +32,9 @@
   if completo and suma > precio
     assign ahorro = suma | minus: precio
   endif
+  assign ahorro_min = settings.sl_ahorro_minimo | default: 0 | times: 100
+  if ahorro < ahorro_min
+    assign ahorro = 0
+  endif
 -%}
 {{ suma }}|{{ ahorro }}|{{ completo }}|{{ pasos }}

@@ -585,6 +585,13 @@
         "info": "Usa [ahorro]. Solo aparece si el ahorro es real."
       },
       {
+        "type": "number",
+        "id": "sl_ahorro_minimo",
+        "label": "Ahorro mínimo para mostrarlo (CLP)",
+        "default": 1000,
+        "info": "En kits y rutinas, si el ahorro calculado es menor a este monto no se muestra ni la etiqueta de ahorro ni el tachado \"Por separado\": solo el precio normal. 0 = mostrar cualquier ahorro."
+      },
+      {
         "type": "header",
         "content": "Aviso de stock"
       },

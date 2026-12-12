@@ -19,7 +19,8 @@
       render 'sl-bundle-sum', product: item.product
     endcapture
     assign bs = bs_raw | strip | split: '|'
-    if bs[2] == 'true'
+    assign bs_ahorro_min = bs[1] | plus: 0
+    if bs[2] == 'true' and bs_ahorro_min > 0
       assign suma = bs[0] | plus: 0
       if suma > item.final_price
         assign ahorro = suma | minus: item.final_price | times: item.quantity
