@@ -339,6 +339,8 @@
 
           {%- assign bajada = mf.routine_subtitle.value | default: mf.beneficio_corto.value -%}
           {%- if pasos == 0 and mf.cro_hook.value != blank -%}{%- assign bajada = '' -%}{%- endif -%}
+          {%- comment -%} Compra compacta: el cro_hook ya va bajo el título; no se repite una segunda bajada. {%- endcomment -%}
+          {%- if section.settings.opciones_arriba and mf.cro_hook.value != blank -%}{%- assign bajada = '' -%}{%- endif -%}
           {%- if bajada != blank -%}
             <p class="sl-buybox__bajada">{{ bajada }}</p>
           {%- endif -%}
