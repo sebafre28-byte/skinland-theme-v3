@@ -1,0 +1,253 @@
+{
+  "layout": "landing",
+  "sections": {
+    "hero": {
+      "type": "sl-pdp-hero",
+      "settings": {
+        "imagen_ajuste": "contain",
+        "mostrar_migas": false,
+        "mostrar_para_quien": true,
+        "texto_para_quien": "Para que tu piel se sienta:",
+        "texto_pasos": "[pasos] productos",
+        "texto_dura": "dura ~[dias] días",
+        "sticker_ahorro": "Ahorras",
+        "texto_versiones": "Elige tu versión",
+        "texto_version_pasos": "[nombre] · [pasos] pasos",
+        "texto_por_separado": "Si compras los productos por separado pagarías",
+        "texto_ahorras": "Ahorras [ahorro]",
+        "texto_costo_dia": "≈ [precio] al día",
+        "texto_resenas": "[n] reseñas",
+        "texto_resena_una": "[n] reseña",
+        "texto_resenas_int": "[n] reseñas",
+        "texto_antes": "Antes",
+        "texto_descuento": "−[pct]%",
+        "resenas_minimo_promedio": 3,
+        "cta_texto_defecto": "Lo quiero",
+        "pack_activo": false,
+        "sl_pack_default": "1",
+        "opciones_arriba": true,
+        "opcion_kit": false,
+        "coleccion_kits": "kits",
+        "kit_sub": "Incluye: [productos]",
+        "kit_nombres": "paso-limpieza=Limpiador, paso-serum=Sérum, paso-crema=Crema, paso-spf=SPF, paso-proteccion-solar=SPF, paso-tratamiento-local=Parches",
+        "kit_titulo_lista": "Lo que incluye · [n] productos",
+        "kit_ver": "Ver qué trae [kit]",
+        "kit_boton": "Agregar kit · [precio]",
+        "usar_promesa": true,
+        "video_primero": false,
+        "video_colab": "Colaboración",
+        "frases_galeria": true,
+        "pack_titulo": "Elige tu opción",
+        "pack_nota": "Precio pack aplicado en el carrito",
+        "pack_una": "1 unidad",
+        "pack_una_nota": "Para probarla",
+        "pack_dos": "Pack x2",
+        "pack_chip": "Mejor precio",
+        "pack_cu": "[precio] c/u · una para ti y otra de repuesto",
+        "pack_envio": "· envío gratis",
+        "pack_sin_stock": "Sin stock para pack",
+        "pack_tres": "Pack x3",
+        "pack_tres_cu": "[precio] c/u · el mejor precio por unidad",
+        "pack_desbloqueos": true,
+        "pack_dos_nota": "Una para ti y otra de repuesto",
+        "pack_dos_cinta": "Envío gratis + [pct]% OFF",
+        "pack_tres_cinta": "Mejor precio · [pct]% OFF",
+        "pack_tres_nota": "El mejor precio por unidad",
+        "perk_ahorro": "Ahorra [monto]",
+        "perk_unidades": "+ [n] unidades",
+        "perk_meses": "para [meses] meses",
+        "perk_envio": "+ Envío gratis",
+        "perk_precio": "+ Precio pack: [precio] c/u",
+        "pack_barra": false,
+        "barra_1": "Suma 1 más y desbloqueas el precio pack",
+        "barra_2": "Lleva 3 y desbloqueas el mejor precio",
+        "barra_listo": "¡Desbloqueaste el mejor precio!",
+        "agotado_texto": "Agotado",
+        "ayuda_intro": "¿No sabes si es para ti?",
+        "ayuda_test": "Test de 1 min",
+        "ayuda_aly": "Pregúntale a Aly",
+        "envio_incluido": "Envío gratis incluido",
+        "envio_pack": "Envío gratis llevando 2",
+        "envio_pack_sub": "Elige «Pack x2» arriba",
+        "envio_incluido_sub": "Se aplica solo al pagar · no incluye Magallanes",
+        "envio_falta": "Con este producto te faltan [falta] para envío gratis",
+        "envio_complemento": "Suma [producto] ([precio]) y tu envío queda gratis.",
+        "envio_agregar": "+ Agregar",
+        "migas_aria": "Ruta",
+        "migas_inicio": "Inicio",
+        "foto_aria": "Ver foto [n]",
+        "galeria_aria": "Fotos del producto",
+        "carrusel_rol": "carrusel",
+        "mostrar_puntos": true,
+        "texto_separado_corto": "por separado",
+        "texto_ahorro_linea": "Ahorras [ahorro] (−[pct]%)",
+        "chips_enlace": true,
+        "beneficio_movil": false,
+        "video_aria": "Ver video",
+        "video_etiqueta": "Video",
+        "ficha_paso": "Es un/a",
+        "ficha_cuando": "Úsalo",
+        "ficha_rinde": "Rinde",
+        "ficha_am": "En la mañana",
+        "ficha_pm": "En la noche",
+        "ficha_ampm": "Mañana y noche",
+        "ficha_dias": "~[dias] días"
+      }
+    },
+    "incluye": {
+      "type": "sl-incluye",
+      "settings": {
+        "titulo": "Qué trae tu set",
+        "bajada": "¿Prefieres solo uno? También los vendemos por separado.",
+        "fusionar_fondo": true,
+        "boton_solo": "+ Solo este",
+        "agotado_texto": "Agotado",
+        "texto_por_separado": "Si compras los productos por separado pagarías",
+        "texto_ahorras": "Ahorras [ahorro]",
+        "texto_en_rutina": "Comprándolos juntos pagas",
+        "upgrade_frase": "Es esta misma rutina + [extras].",
+        "upgrade_chip": "+[diferencia] · sumas [productos] en productos",
+        "upgrade_chip_corto": "+[diferencia]",
+        "upgrade_boton": "Ver [titulo] →"
+      }
+    },
+    "uso": {
+      "type": "sl-uso",
+      "settings": {
+        "titulo": "Cómo se usa",
+        "manana": "Mañana",
+        "noche": "Noche",
+        "manana_noche": "Mañana y noche",
+        "etiqueta_local": "Parche",
+        "texto_local": "solo si aparece un granito"
+      }
+    },
+    "que_esperar": {
+      "type": "sl-que-esperar",
+      "settings": {
+        "titulo": "Qué esperar",
+        "nota": "Referencial: cada piel es distinta. No reemplaza un tratamiento médico.",
+        "aviso_editor": "Esta sección se oculta: el producto no tiene el metacampo «Qué esperar»."
+      }
+    },
+    "para_ti": {
+      "type": "sl-para-ti",
+      "settings": {
+        "titulo": "¿Es para ti?",
+        "titulo_si": "Sí, si…",
+        "titulo_otra": "Mejor otra opción, si…",
+        "aviso_prefijo": "Importante:"
+      }
+    },
+    "ingredientes": {
+      "type": "sl-ingredientes",
+      "settings": {
+        "titulo": "Ingredientes clave",
+        "texto_inci": "Ver ingredientes completos (INCI)",
+        "titulo_inci": "Ingredientes completos (INCI)",
+        "cerrar_aria": "Cerrar"
+      }
+    },
+    "resenas": {
+      "type": "sl-resenas",
+      "settings": {
+        "titulo": "Lo que dicen quienes lo usan",
+        "maximo": 6,
+        "chip_verificada": "Compra verificada",
+        "estrellas_aria": "[n] de 5 estrellas",
+        "foto_alt": "Foto de [autora]",
+        "aviso_editor": "Reseñas ocultas: se muestran con reseñas manuales válidas de este producto (metaobjeto Skinland · Reseña) o con una app de reseñas y su bloque agregado aquí."
+      }
+    },
+    "por_que": {
+      "type": "sl-por-que",
+      "blocks": {
+        "originales": {
+          "type": "fila",
+          "settings": {
+            "icono": "shield",
+            "color": "menta",
+            "titulo": "Productos coreanos 100% originales",
+            "texto": "",
+            "whatsapp": false,
+            "texto_whatsapp": "Escribir por WhatsApp"
+          }
+        },
+        "despacho": {
+          "type": "fila",
+          "settings": {
+            "icono": "truck",
+            "color": "celeste",
+            "titulo": "Despachamos desde Santiago",
+            "texto": "Con Blue Express a todo Chile.",
+            "whatsapp": false,
+            "texto_whatsapp": "Escribir por WhatsApp"
+          }
+        },
+        "persona": {
+          "type": "fila",
+          "settings": {
+            "icono": "chat",
+            "color": "lima",
+            "titulo": "Te responde una persona",
+            "texto": "Escríbele a Aly por WhatsApp antes o después de comprar.",
+            "whatsapp": true,
+            "texto_whatsapp": "Escribir por WhatsApp"
+          }
+        }
+      },
+      "block_order": [
+        "originales",
+        "despacho",
+        "persona"
+      ],
+      "settings": {
+        "titulo": "Por qué comprar en Skinland"
+      }
+    },
+    "faq": {
+      "type": "sl-faq",
+      "settings": {
+        "titulo": "Preguntas frecuentes",
+        "globales": [],
+        "texto_aly": "¿Otra duda? Pregúntale a Aly →",
+        "texto_whatsapp": "¿Otra duda? Escríbenos por WhatsApp →"
+      }
+    },
+    "cta_final": {
+      "type": "sl-cta-final",
+      "settings": {
+        "texto_ahorras": "Ahorras [ahorro]",
+        "titulo": "Tu set, listo para usar o regalar.",
+        "titulo_alterno": "Tu set, listo para usar o regalar.",
+        "titulo_individual": "[producto], listo para sumar a tu rutina.",
+        "coleccion_rutinas": "",
+        "texto_ver_rutina": "Ver la rutina completa: [titulo] →",
+        "cta_texto_defecto": "Lo quiero",
+        "agotado_texto": "Agotado"
+      }
+    },
+    "sticky": {
+      "type": "sl-sticky-atc",
+      "settings": {
+        "texto_ahorras": "Ahorras [ahorro]",
+        "cta_texto_defecto": "Lo quiero",
+        "agotado_texto": "Agotado",
+        "etiqueta_aria": "Comprar"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "incluye",
+    "uso",
+    "que_esperar",
+    "para_ti",
+    "ingredientes",
+    "resenas",
+    "por_que",
+    "faq",
+    "cta_final",
+    "sticky"
+  ]
+}
