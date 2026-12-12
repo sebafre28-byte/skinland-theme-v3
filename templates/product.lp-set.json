@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "layout": "landing",
   "sections": {
@@ -45,6 +54,7 @@
         "pack_chip": "Mejor precio",
         "pack_cu": "[precio] c/u · una para ti y otra de repuesto",
         "pack_envio": "· envío gratis",
+        "pack_sticker": "Ahorra [ahorro]",
         "pack_sin_stock": "Sin stock para pack",
         "pack_tres": "Pack x3",
         "pack_tres_cu": "[precio] c/u · el mejor precio por unidad",
@@ -76,6 +86,10 @@
         "migas_aria": "Ruta",
         "migas_inicio": "Inicio",
         "foto_aria": "Ver foto [n]",
+        "zoom_activo": true,
+        "zoom_cerrar": "Cerrar",
+        "zoom_anterior": "Foto anterior",
+        "zoom_siguiente": "Foto siguiente",
         "galeria_aria": "Fotos del producto",
         "carrusel_rol": "carrusel",
         "mostrar_puntos": true,
@@ -92,6 +106,16 @@
         "ficha_pm": "En la noche",
         "ficha_ampm": "Mañana y noche",
         "ficha_dias": "~[dias] días"
+      }
+    },
+    "sl_videos_producto_wT9fjE": {
+      "type": "sl-videos-producto",
+      "name": "Videos del producto",
+      "settings": {
+        "chip_colab": "Colaboración",
+        "titulo": "",
+        "fondo": "ninguno",
+        "omitir_primero": false
       }
     },
     "incluye": {
@@ -136,7 +160,8 @@
         "titulo": "¿Es para ti?",
         "titulo_si": "Sí, si…",
         "titulo_otra": "Mejor otra opción, si…",
-        "aviso_prefijo": "Importante:"
+        "aviso_prefijo": "Importante:",
+        "aviso_etiqueta": "objetivo-antiacne"
       }
     },
     "ingredientes": {
@@ -153,7 +178,24 @@
       "settings": {
         "titulo": "Lo que dicen quienes lo usan",
         "maximo": 6,
+        "maximo_movil": 3,
+        "texto_int_cantidad": "[n] reseñas",
+        "texto_una": "[n] reseña",
+        "link_escribir": "",
+        "texto_escribir": "Escribir una reseña",
+        "filtro_todas": "Todas",
+        "filtro_foto": "Con foto",
+        "filtros_aria": "Filtrar reseñas",
+        "texto_conteo": "[n] comentarios",
+        "orden_label": "Ordenar:",
+        "orden_recientes": "Más recientes",
+        "orden_nota": "Mejor calificadas",
+        "texto_ver_mas": "Ver más reseñas",
         "chip_verificada": "Compra verificada",
+        "autora_anonima": "Reseña internacional",
+        "chip_pagada": "Colaboración pagada",
+        "texto_traducida": "Traducida · ver original",
+        "nota_int": "Incluye reseñas de compras en Skinland y de compradores de este producto en otros países, traducidas al español.",
         "estrellas_aria": "[n] de 5 estrellas",
         "foto_alt": "Foto de [autora]",
         "aviso_editor": "Reseñas ocultas: se muestran con reseñas manuales válidas de este producto (metaobjeto Skinland · Reseña) o con una app de reseñas y su bloque agregado aquí."
@@ -239,10 +281,11 @@
   },
   "order": [
     "hero",
-    "incluye",
+    "sl_videos_producto_wT9fjE",
     "uso",
     "que_esperar",
     "para_ti",
+    "incluye",
     "ingredientes",
     "resenas",
     "por_que",
