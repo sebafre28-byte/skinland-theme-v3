@@ -83,7 +83,7 @@
           "settings": {
             "texto": "Manchas",
             "coleccion": "anti-manchas",
-            "producto": "kit-anti-manchas-v1",
+            "producto": "kit-anti-manchas-v1-copia",
             "color": "amarillo"
           }
         },
@@ -92,7 +92,7 @@
           "settings": {
             "texto": "Piel tirante",
             "coleccion": "piel-seca",
-            "producto": "rutina-express-piel-seca-green-plum",
+            "producto": "rutina-express-piel-seca",
             "color": "durazno"
           }
         },
@@ -119,7 +119,7 @@
           "settings": {
             "texto": "Líneas",
             "coleccion": "anti-edad",
-            "producto": "kit-anti-edad-cyber",
+            "producto": "kit-anti-edad",
             "color": "rosa"
           }
         },
