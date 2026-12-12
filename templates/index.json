@@ -92,7 +92,7 @@
           "settings": {
             "texto": "Piel tirante",
             "coleccion": "piel-seca",
-            "producto": "rutina-express-piel-seca",
+            "producto": "rutina-express-piel-seca-green-plum",
             "color": "durazno"
           }
         },
@@ -212,7 +212,7 @@
           "settings": {
             "etiqueta": "Express · 3 pasos",
             "marcada": false,
-            "destacada": "rutina-express-piel-seca",
+            "destacada": "rutina-express-piel-seca-green-plum",
             "coleccion": "rutinas",
             "texto_productos": "[n] productos",
             "texto_por_separado": "Si compras los productos por separado pagarías",
