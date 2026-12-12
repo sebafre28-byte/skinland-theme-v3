@@ -61,7 +61,18 @@
         {%- endif -%}
       </div>
 
-      {%- if settings.sl_aviso_dermatologo != blank -%}
+      {%- liquid
+        assign aviso_ok = true
+        if settings.sl_aviso_dermatologo == blank
+          assign aviso_ok = false
+        elsif section.settings.aviso_etiqueta != blank
+          assign aviso_tag = section.settings.aviso_etiqueta | strip | downcase
+          unless product.tags contains aviso_tag
+            assign aviso_ok = false
+          endunless
+        endif
+      -%}
+      {%- if aviso_ok -%}
         <p class="sl-parati__aviso"><strong>{{ section.settings.aviso_prefijo }}</strong> {{ settings.sl_aviso_dermatologo }}</p>
       {%- endif -%}
     </div>
@@ -98,6 +109,13 @@
       "label": "Prefijo del aviso",
       "info": "El texto del aviso al dermatólogo está en los ajustes del tema.",
       "default": "Importante:"
+    },
+    {
+      "type": "text",
+      "id": "aviso_etiqueta",
+      "label": "Mostrar el aviso solo con esta etiqueta",
+      "info": "El aviso aparece solo en productos con esta etiqueta. Si lo dejas vacío, aparece en todos.",
+      "default": "objetivo-antiacne"
     }
   ]
 }
