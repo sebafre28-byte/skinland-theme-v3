@@ -290,9 +290,9 @@
 @media screen and (max-width: 749px) {
   /* Primera pantalla más aprovechada: foto algo más baja, miniaturas chicas y sin puntos */
   .sl-galeria--chips { gap: 8px; }
-  .sl-galeria--chips .sl-galeria__escenario { padding: 10px; }
-  .sl-galeria--chips .sl-galeria__pista .sl-galeria__item { aspect-ratio: 6 / 5; }
-  .sl-galeria--chips .sl-galeria__pista .sl-galeria__item img { aspect-ratio: auto; }
+  .sl-galeria--chips .sl-galeria__escenario { padding: 6px; }
+  .sl-galeria--chips .sl-galeria__pista { gap: 6px; border-radius: 18px; }
+  .sl-galeria--chips .sl-galeria__pista .sl-galeria__item { padding: 0; border-radius: 18px; }
   .sl-galeria--chips .sl-galeria__puntos { display: none; }
   .sl-galeria--chips .sl-galeria__mini { width: 46px; height: 46px; padding: 2px; border-radius: 11px; }
   .sl-galeria--chips .sl-galeria__mini img { border-radius: 8px; }
