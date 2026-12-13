@@ -282,3 +282,14 @@
 @media screen and (min-width: 990px) {
   .sl-para-quien__lista { margin-right: 0; padding-right: 0; flex-wrap: wrap; overflow: visible; -webkit-mask-image: none; mask-image: none; }
 }
+
+/* Chips bajo la foto (celular): categoría + «Para que tu piel se sienta» en una fila */
+.sl-galeria__chips { display: none; }
+.sl-galeria__cat { flex: none; display: flex; align-items: center; }
+.sl-galeria__cat .sl-chip { padding-block: 4px; font-size: 12.5px; }
+@media screen and (max-width: 749px) {
+  .sl-galeria--chips .sl-galeria__minis { display: none; }
+  .sl-galeria--chips .sl-galeria__chips { display: block; margin: 10px 0 0; }
+  .sl-galeria--chips .sl-galeria__chips .sl-para-quien__titulo { margin-bottom: 6px; }
+  .sl-solo-escritorio { display: none !important; }
+}
