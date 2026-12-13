@@ -324,3 +324,4 @@
 /* El ítem del video es cuadrado desde el primer pintado: el video vertical no estira el alto antes de cargar */
 .sl-galeria__pista .sl-galeria__item--video { aspect-ratio: 1 / 1; overflow: hidden; }
 .sl-galeria__pista .sl-galeria__item--video .sl-galeria__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sl-beneficios__titulo { margin: 0 0 -2px; font-family: var(--sl-font-display); font-size: 17px; font-weight: 800; line-height: 1.2; }

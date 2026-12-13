@@ -565,6 +565,9 @@
           {%- unless chips_arriba -%}{{ chips_html }}{%- endunless -%}
 
           {%- if beneficios.size > 0 -%}
+            {%- if section.settings.titulo_beneficios != blank -%}
+              <p class="sl-beneficios__titulo">{{ section.settings.titulo_beneficios }}</p>
+            {%- endif -%}
             <ol class="sl-beneficios" role="list">
               {%- for b in beneficios limit: 3 -%}
                 <li><span class="sl-beneficios__n sl-beneficios__n--{{ forloop.index }}" aria-hidden="true">{{ forloop.index }}</span><span>{{ b }}</span></li>
@@ -707,6 +710,7 @@
     },
     { "type": "checkbox", "id": "mostrar_para_quien", "label": "Mostrar chips «Para piel con:»", "default": false },
     { "type": "select", "id": "chips_posicion", "label": "Ubicación de los chips «Para que tu piel se sienta»", "options": [ { "value": "compra", "label": "Bajo el botón de compra" }, { "value": "arriba", "label": "Arriba, bajo la categoría (compactos)" }, { "value": "galeria", "label": "Bajo la foto (celular)" } ], "default": "compra" },
+    { "type": "text", "id": "titulo_beneficios", "label": "Título de los 3 beneficios", "info": "Va sobre la lista numerada (metacampo custom.beneficios_clave). Vacío: sin título.", "default": "Por qué te va a gustar" },
     { "type": "text", "id": "texto_para_quien", "label": "Para quién es: título de los chips", "info": "Chips del metacampo custom.para_quien_chips (formato «ícono | texto»; íconos: rojeces, granitos, sensible, grasa, seca, poros, manchas, opacidad). Reemplazan al chip de tipo de piel.", "default": "Para piel con:" },
     {
       "type": "text",
