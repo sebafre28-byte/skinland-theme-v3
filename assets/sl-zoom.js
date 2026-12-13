@@ -9,7 +9,7 @@
       var items = dlg.querySelectorAll('[data-sl-zoom-item]');
       var contador = dlg.querySelector('[data-sl-zoom-contador]');
       var actual = 0;
-      /* El video (si hay) va primero: suena y se reproduce solo cuando está a la vista; se pausa al salir o cerrar */
+      /* El video (si hay) va primero: sin controles ni sonido, se reproduce solo cuando está a la vista; se pausa al salir o cerrar */
       function videos() {
         items.forEach(function (it, i) {
           var v = it.querySelector('[data-sl-zoom-video]');

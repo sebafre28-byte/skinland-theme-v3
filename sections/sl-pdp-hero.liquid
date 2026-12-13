@@ -308,7 +308,7 @@
             <div class="sl-zoom__pista" data-sl-zoom-pista tabindex="0">
               {%- if video_g != nil -%}
                 <figure class="sl-zoom__item sl-zoom__item--video" data-sl-zoom-item>
-                  <video class="sl-zoom__video" controls playsinline loop preload="none"{% if video_g.portada.value != blank %} poster="{{ video_g.portada.value | image_url: width: 1000 }}"{% endif %} data-sl-zoom-video>
+                  <video class="sl-zoom__video" muted autoplay playsinline loop preload="none" aria-hidden="true"{% if video_g.portada.value != blank %} poster="{{ video_g.portada.value | image_url: width: 1000 }}"{% endif %} data-sl-zoom-video>
                     {%- for fuente in video_g.video.value.sources -%}{%- if fuente.format == 'm3u8' -%}<source src="{{ fuente.url }}" type="{{ fuente.mime_type }}">{%- endif -%}{%- endfor -%}
                     {%- for fuente in video_g.video.value.sources -%}{%- if fuente.mime_type == 'video/mp4' -%}<source src="{{ fuente.url }}" type="{{ fuente.mime_type }}">{%- endif -%}{%- endfor -%}
                   </video>
