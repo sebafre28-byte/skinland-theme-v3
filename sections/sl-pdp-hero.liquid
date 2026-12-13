@@ -216,10 +216,22 @@
                 {%- assign portada_g = video_g.portada.value | default: video_g.video.value.preview_image -%}
                 <div class="sl-galeria__item sl-galeria__item--video{% if section.settings.zoom_activo %} sl-galeria__item--zoom{% endif %}" data-sl-item{% if section.settings.zoom_activo %} data-sl-zoom-abrir="0"{% endif %} role="group" aria-label="{{ section.settings.foto_aria | replace: '[n]', 1 | escape }}">
                   {%- if video_g.portada.value != blank -%}
-                    <video class="sl-galeria__video" autoplay loop muted playsinline preload="metadata" aria-hidden="true" poster="{{ video_g.portada.value | image_url: width: 900 }}">
+                    {%- comment -%}
+                      Carga rápida: la portada es una imagen de alta prioridad (lo primero que se ve) y el video,
+                      encima, usa mp4 directo y liviano (480p en celular, 720p en escritorio) en vez de HLS.
+                    {%- endcomment -%}
+                    {%- capture fuentes_video -%}
+                      {%- assign mp4_g = '' -%}
+                      {%- for fuente in video_g.video.value.sources -%}{%- if fuente.mime_type == 'video/mp4' and mp4_g == blank -%}{%- assign mp4_g = fuente.url -%}{%- endif -%}{%- endfor -%}
+                      {%- if mp4_g contains 'HD-1080p-2.5Mbps' -%}
+                        <source media="(min-width: 990px)" src="{{ mp4_g | replace: 'HD-1080p-2.5Mbps', 'HD-720p-1.6Mbps' }}" type="video/mp4">
+                        <source src="{{ mp4_g | replace: 'HD-1080p-2.5Mbps', 'SD-480p-0.9Mbps' }}" type="video/mp4">
+                      {%- endif -%}
+                      {%- if mp4_g != blank -%}<source src="{{ mp4_g }}" type="video/mp4">{%- endif -%}
                       {%- for fuente in video_g.video.value.sources -%}{%- if fuente.format == 'm3u8' -%}<source src="{{ fuente.url }}" type="{{ fuente.mime_type }}">{%- endif -%}{%- endfor -%}
-                      {%- for fuente in video_g.video.value.sources -%}{%- if fuente.mime_type == 'video/mp4' -%}<source src="{{ fuente.url }}" type="{{ fuente.mime_type }}">{%- endif -%}{%- endfor -%}
-                    </video>
+                    {%- endcapture -%}
+                    <img class="sl-galeria__video-portada" src="{{ video_g.portada.value | image_url: width: 700 }}" srcset="{{ video_g.portada.value | image_url: width: 450 }} 450w, {{ video_g.portada.value | image_url: width: 700 }} 700w, {{ video_g.portada.value | image_url: width: 1000 }} 1000w" sizes="(min-width: 990px) 540px, calc(100vw - 32px)" alt="" width="{{ video_g.portada.value.width }}" height="{{ video_g.portada.value.height }}" fetchpriority="high">
+                    <video class="sl-galeria__video sl-galeria__video--sobre" autoplay loop muted playsinline preload="auto" aria-hidden="true">{{ fuentes_video }}</video>
                   {%- else -%}
                     {{- video_g.video.value | video_tag: image_size: '900x', autoplay: true, loop: true, muted: true, playsinline: true, preload: 'metadata', class: 'sl-galeria__video', aria-hidden: 'true' -}}
                   {%- endif -%}
@@ -308,9 +320,11 @@
             <div class="sl-zoom__pista" data-sl-zoom-pista tabindex="0">
               {%- if video_g != nil -%}
                 <figure class="sl-zoom__item sl-zoom__item--video" data-sl-zoom-item>
-                  <video class="sl-zoom__video" muted autoplay playsinline loop preload="none" aria-hidden="true"{% if video_g.portada.value != blank %} poster="{{ video_g.portada.value | image_url: width: 1000 }}"{% endif %} data-sl-zoom-video>
-                    {%- for fuente in video_g.video.value.sources -%}{%- if fuente.format == 'm3u8' -%}<source src="{{ fuente.url }}" type="{{ fuente.mime_type }}">{%- endif -%}{%- endfor -%}
+                  <video class="sl-zoom__video" muted playsinline loop preload="none" aria-hidden="true"{% if video_g.portada.value != blank %} poster="{{ video_g.portada.value | image_url: width: 1000 }}"{% endif %} data-sl-zoom-video>
+                    {%- if fuentes_video != blank -%}{{ fuentes_video }}{%- else -%}
                     {%- for fuente in video_g.video.value.sources -%}{%- if fuente.mime_type == 'video/mp4' -%}<source src="{{ fuente.url }}" type="{{ fuente.mime_type }}">{%- endif -%}{%- endfor -%}
+                    {%- for fuente in video_g.video.value.sources -%}{%- if fuente.format == 'm3u8' -%}<source src="{{ fuente.url }}" type="{{ fuente.mime_type }}">{%- endif -%}{%- endfor -%}
+                    {%- endif -%}
                   </video>
                 </figure>
               {%- endif -%}
