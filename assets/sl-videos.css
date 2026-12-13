@@ -25,15 +25,10 @@
 .sl-video-card__marco { background: var(--sl-necesidad, var(--sl-blanco)); }
 .sl-video-card--0 .sl-video-card__marco { background: var(--sl-blanco); }
 .sl-video-card__portada { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.sl-video-card__tipo {
-  position: absolute; top: 10px; left: 10px; z-index: 1; padding: 3px 8px;
-  border: var(--sl-borde); border-radius: 8px; background: var(--sl-blanco); font-size: 11px; font-weight: 800; line-height: 1.3;
-}
 .sl-video-card__play {
   position: relative; z-index: 1; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;
   border: var(--sl-borde); border-radius: 999px; background: var(--sl-blanco);
 }
-.sl-video-card__titulo { font-size: 13px; font-weight: 700; line-height: 1.25; }
 
 @media screen and (min-width: 990px) {
   .sl-videos { padding: 56px 0 48px; }
@@ -66,6 +61,6 @@
 .sl-video-modal__titulo { margin: 0; font-family: var(--sl-font-display); font-size: 18px; font-weight: 700; }
 .sl-video-modal__colab { align-self: flex-start; background: var(--sl-lima); }
 .sl-video-modal__colab[hidden] { display: none; }
-.sl-video-modal__pie .sl-btn--compra { box-shadow: 4px 4px 0 var(--sl-lima); }
+.sl-video-modal__pie .sl-btn--compra { box-shadow: 4px 4px 0 var(--sl-lima); white-space: normal; line-height: 1.25; text-align: center; }
 .sl-videos__aviso { margin: 16px; padding: 12px; border: 2px dashed var(--sl-tinta); border-radius: var(--sl-radio-m); font-size: 13px; }
 

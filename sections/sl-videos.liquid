@@ -9,7 +9,6 @@
   if lista == blank and product == blank
     assign lista = shop.metaobjects.skinland_video.values
   endif
-  assign tipo_piel = product.metafields.custom.tipo_piel.value | first
   assign hay = false
   for v in lista
     if v.permiso_uso.value and v.video.value != blank
@@ -31,11 +30,9 @@
         assign disponible = false
       endunless
     endif
-    assign cta = product.metafields.custom.routine_cta_text.value | default: section.settings.cta_texto_defecto
-  if product.metafields.custom.routine_products.value == blank and product.metafields.custom.routine_cta_text.value == blank
-    assign cta = settings.sl_cta_individual
-  endif
     assign precio_texto = product.selected_or_first_available_variant.price | money_without_trailing_zeros
+    assign nombre_prod = product.metafields.custom.nombre_corto.value | default: product.title | escape
+    assign cta = section.settings.cta_producto | replace: '[producto]', nombre_prod
   endif
 -%}
 
@@ -58,8 +55,6 @@
           {%- assign ciclo = n | modulo: 4 -%}
           {% render 'sl-video-card',
             video: v,
-            posicion: n,
-            tipo_piel: tipo_piel,
             texto_reproducir: section.settings.reproducir_aria,
             clase_color: ciclo
           %}
@@ -154,9 +149,16 @@
     },
     {
       "type": "text",
-      "id": "cta_texto_defecto",
+      "id": "cta_producto",
       "label": "Botón de compra del modal",
-      "info": "Se usa si el producto no tiene routine_cta_text.",
+      "info": "Usa [producto] (nombre corto o título del producto de la página). El precio se agrega solo.",
+      "default": "Agregar [producto] al carrito"
+    },
+    {
+      "type": "text",
+      "id": "cta_texto_defecto",
+      "label": "Texto anterior del botón (sin uso)",
+      "info": "Ya no se usa: el botón muestra el nombre del producto.",
       "default": "Comenzar mi rutina"
     },
     {

@@ -21,7 +21,11 @@
         colab.hidden = boton.dataset.colab !== 'true';
         modal.showModal();
         var video = escena.querySelector('video');
-        if (video) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+        if (video) {
+          video.preload = 'auto';
+          var p = video.play();
+          if (p && p.catch) p.catch(function () {});
+        }
       });
     });
 
@@ -33,6 +37,18 @@
       escena.innerHTML = '';
       if (opener) opener.focus();
     });
+
+    /* Las portadas se piden antes de llegar a la sección (las tarjetas fuera de pantalla en el carrusel horizontal no esperan al scroll lateral). */
+    var imgs = root.querySelectorAll('.sl-video-card__portada[loading="lazy"]');
+    function cargarPortadas() { imgs.forEach(function (img) { img.loading = 'eager'; }); }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entradas) {
+        if (entradas.some(function (e) { return e.isIntersecting; })) { cargarPortadas(); io.disconnect(); }
+      }, { rootMargin: '600px 0px' });
+      io.observe(root);
+    } else {
+      cargarPortadas();
+    }
 
     /* Al agregar al carrito desde el modal, se cierra para dejar ver el carrito lateral. */
     if (typeof subscribe === 'function' && typeof PUB_SUB_EVENTS !== 'undefined') {
