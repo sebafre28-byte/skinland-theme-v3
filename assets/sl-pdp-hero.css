@@ -293,3 +293,8 @@
   .sl-galeria--chips .sl-galeria__chips .sl-para-quien__titulo { margin-bottom: 6px; }
   .sl-solo-escritorio { display: none !important; }
 }
+
+/* Miniatura del video: portada del video con botón de play encima */
+.sl-galeria__mini--video { position: relative; overflow: hidden; }
+.sl-galeria__mini--video img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sl-galeria__mini-play { position: relative; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--sl-tinta); color: var(--sl-lima); }

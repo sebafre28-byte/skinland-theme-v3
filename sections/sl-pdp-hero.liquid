@@ -267,7 +267,8 @@
               {%- if vo == 1 -%}
                 <li>
                   <button type="button" class="sl-galeria__mini sl-galeria__mini--video" data-sl-thumb="0" aria-pressed="true" aria-label="{{ section.settings.foto_aria | replace: '[n]', 1 | escape }}">
-                    {%- render 'sl-icon', name: 'play', size: 22 -%}
+                    {%- if portada_g != blank -%}<img src="{{ portada_g | image_url: width: 160 }}" alt="" width="72" height="72" loading="lazy">{%- endif -%}
+                    <span class="sl-galeria__mini-play">{%- render 'sl-icon', name: 'play', size: 16 -%}</span>
                   </button>
                 </li>
               {%- endif -%}

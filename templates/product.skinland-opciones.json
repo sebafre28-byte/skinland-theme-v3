@@ -33,7 +33,7 @@
         "kit_ver": "Ver qué trae [kit]",
         "kit_boton": "Agregar kit · [precio]",
         "usar_promesa": true,
-        "video_primero": false,
+        "video_primero": true,
         "video_colab": "Colaboración",
         "frases_galeria": true,
         "pack_titulo": "Elige tu opción",
