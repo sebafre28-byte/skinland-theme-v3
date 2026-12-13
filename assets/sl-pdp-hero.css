@@ -313,10 +313,14 @@
 
 /* Video de la galería: portada como imagen debajo (carga primero) y video encima, transparente hasta su primer cuadro */
 .sl-galeria__item--video { position: relative; padding: 0; }
-.sl-galeria__video-portada { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sl-galeria__video-portada,
+.sl-galeria__pista .sl-galeria__item .sl-galeria__video-portada { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; padding: 0; }
 .sl-galeria__item--video .sl-galeria__video--sobre { position: relative; background: transparent; }
 /* El video queda invisible (se ve la portada) hasta que realmente se reproduce: sin saltos ni botón ▶ del navegador */
 .sl-galeria__item--video .sl-galeria__video--sobre { opacity: 0; transition: opacity .25s ease; }
 .sl-galeria__item--video .sl-galeria__video--sobre.is-reproduciendo { opacity: 1; }
 .sl-galeria__video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
 .sl-galeria__video::-webkit-media-controls { display: none !important; }
+/* El ítem del video es cuadrado desde el primer pintado: el video vertical no estira el alto antes de cargar */
+.sl-galeria__pista .sl-galeria__item--video { aspect-ratio: 1 / 1; overflow: hidden; }
+.sl-galeria__pista .sl-galeria__item--video .sl-galeria__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
