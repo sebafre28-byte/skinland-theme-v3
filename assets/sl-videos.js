@@ -76,7 +76,7 @@
         v.setAttribute('playsinline', '');
         v.preload = 'none';
         v.addEventListener('timeupdate', function () {
-          if (v.duration) barras.children[i].firstElementChild.style.width = (v.currentTime / v.duration * 100) + '%';
+          if (i === actual && v.duration) barras.children[i].firstElementChild.style.width = (v.currentTime / v.duration * 100) + '%';
         });
         v.addEventListener('ended', function () {
           if (i < videos.length - 1) ir(i + 1, true);
