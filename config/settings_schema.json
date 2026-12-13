@@ -757,6 +757,19 @@
         "label": "Precio del pack bajo el precio",
         "info": "Usa [monto].",
         "default": "2 por [monto]"
+      },
+      {
+        "type": "text",
+        "id": "sl_campana_pack3_texto",
+        "label": "Texto chico del sticker de pack x3",
+        "default": "Pack x3"
+      },
+      {
+        "type": "text",
+        "id": "sl_campana_pack3_precio",
+        "label": "Precio del pack x3 bajo el precio",
+        "info": "Usa [monto].",
+        "default": "3 por [monto]"
       }
     ]
   },
