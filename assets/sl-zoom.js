@@ -9,11 +9,20 @@
       var items = dlg.querySelectorAll('[data-sl-zoom-item]');
       var contador = dlg.querySelector('[data-sl-zoom-contador]');
       var actual = 0;
+      /* El video (si hay) va primero: suena y se reproduce solo cuando está a la vista; se pausa al salir o cerrar */
+      function videos() {
+        items.forEach(function (it, i) {
+          var v = it.querySelector('[data-sl-zoom-video]');
+          if (!v) return;
+          if (i === actual && dlg.open) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { v.pause(); }
+        });
+      }
 
       function ir(i, suave) {
         actual = Math.max(0, Math.min(items.length - 1, i));
         pista.scrollTo({ left: actual * pista.clientWidth, behavior: suave ? 'smooth' : 'auto' });
         if (contador) contador.textContent = (actual + 1) + ' / ' + items.length;
+        videos();
       }
 
       raiz.querySelectorAll('[data-sl-zoom-abrir]').forEach(function (el) {
@@ -27,7 +36,7 @@
       });
 
       dlg.querySelector('[data-sl-zoom-cerrar]').addEventListener('click', function () { dlg.close(); });
-      dlg.addEventListener('close', function () { document.documentElement.classList.remove('sl-zoom-abierto'); });
+      dlg.addEventListener('close', function () { document.documentElement.classList.remove('sl-zoom-abierto'); videos(); });
       dlg.addEventListener('click', function (e) {
         /* tocar fuera de la foto (fondo difuminado) cierra */
         if (e.target === dlg || e.target === pista || e.target.hasAttribute('data-sl-zoom-item')) dlg.close();
@@ -45,7 +54,7 @@
         t = setTimeout(function () {
           if (!pista.clientWidth) return;
           var i = Math.round(pista.scrollLeft / pista.clientWidth);
-          if (i !== actual) { actual = i; if (contador) contador.textContent = (actual + 1) + ' / ' + items.length; }
+          if (i !== actual) { actual = i; if (contador) contador.textContent = (actual + 1) + ' / ' + items.length; videos(); }
         }, 80);
       }, { passive: true });
     });

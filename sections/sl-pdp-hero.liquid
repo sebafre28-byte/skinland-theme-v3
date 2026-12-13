@@ -214,7 +214,7 @@
             <div class="sl-galeria__pista" data-sl-pista{% if total_g > 1 %} tabindex="0" role="region" aria-roledescription="{{ section.settings.carrusel_rol | escape }}" aria-label="{{ section.settings.galeria_aria | escape }}"{% endif %}>
               {%- if video_g != nil -%}
                 {%- assign portada_g = video_g.portada.value | default: video_g.video.value.preview_image -%}
-                <div class="sl-galeria__item sl-galeria__item--video" data-sl-item role="group" aria-label="{{ section.settings.foto_aria | replace: '[n]', 1 | escape }}">
+                <div class="sl-galeria__item sl-galeria__item--video{% if section.settings.zoom_activo %} sl-galeria__item--zoom{% endif %}" data-sl-item{% if section.settings.zoom_activo %} data-sl-zoom-abrir="0"{% endif %} role="group" aria-label="{{ section.settings.foto_aria | replace: '[n]', 1 | escape }}">
                   {%- if video_g.portada.value != blank -%}
                     <video class="sl-galeria__video" autoplay loop muted playsinline preload="metadata" aria-hidden="true" poster="{{ video_g.portada.value | image_url: width: 900 }}">
                       {%- for fuente in video_g.video.value.sources -%}{%- if fuente.format == 'm3u8' -%}<source src="{{ fuente.url }}" type="{{ fuente.mime_type }}">{%- endif -%}{%- endfor -%}
@@ -230,7 +230,7 @@
               {%- endif -%}
               {%- for imagen in imagenes -%}
                 {%- assign n_g = forloop.index | plus: vo -%}
-                <div class="sl-galeria__item{% if section.settings.zoom_activo %} sl-galeria__item--zoom{% endif %}" data-sl-item{% if section.settings.zoom_activo %} data-sl-zoom-abrir="{{ forloop.index0 }}"{% endif %}{% if total_g > 1 %} role="group" aria-label="{{ section.settings.foto_aria | replace: '[n]', n_g | escape }}"{% endif %}>
+                <div class="sl-galeria__item{% if section.settings.zoom_activo %} sl-galeria__item--zoom{% endif %}" data-sl-item{% if section.settings.zoom_activo %} data-sl-zoom-abrir="{{ forloop.index0 | plus: vo }}"{% endif %}{% if total_g > 1 %} role="group" aria-label="{{ section.settings.foto_aria | replace: '[n]', n_g | escape }}"{% endif %}>
                   <img
                     src="{{ imagen | image_url: width: 900 }}"
                     srcset="{{ imagen | image_url: width: 450 }} 450w, {{ imagen | image_url: width: 700 }} 700w, {{ imagen | image_url: width: 900 }} 900w, {{ imagen | image_url: width: 1200 }} 1200w"
@@ -306,6 +306,14 @@
           <dialog class="sl-zoom sl-scope" data-sl-zoom aria-label="{{ section.settings.galeria_aria | escape }}">
             <button type="button" class="sl-zoom__cerrar" data-sl-zoom-cerrar aria-label="{{ section.settings.zoom_cerrar | escape }}">{% render 'sl-icon', name: 'close', size: 22 %}</button>
             <div class="sl-zoom__pista" data-sl-zoom-pista tabindex="0">
+              {%- if video_g != nil -%}
+                <figure class="sl-zoom__item sl-zoom__item--video" data-sl-zoom-item>
+                  <video class="sl-zoom__video" controls playsinline loop preload="none"{% if video_g.portada.value != blank %} poster="{{ video_g.portada.value | image_url: width: 1000 }}"{% endif %} data-sl-zoom-video>
+                    {%- for fuente in video_g.video.value.sources -%}{%- if fuente.format == 'm3u8' -%}<source src="{{ fuente.url }}" type="{{ fuente.mime_type }}">{%- endif -%}{%- endfor -%}
+                    {%- for fuente in video_g.video.value.sources -%}{%- if fuente.mime_type == 'video/mp4' -%}<source src="{{ fuente.url }}" type="{{ fuente.mime_type }}">{%- endif -%}{%- endfor -%}
+                  </video>
+                </figure>
+              {%- endif -%}
               {%- for imagen in imagenes -%}
                 <figure class="sl-zoom__item" data-sl-zoom-item>
                   <img
@@ -320,10 +328,10 @@
                 </figure>
               {%- endfor -%}
             </div>
-            {%- if imagenes.size > 1 -%}
+            {%- if total_g > 1 -%}
               <button type="button" class="sl-zoom__flecha sl-zoom__flecha--ant" data-sl-zoom-paso="-1" aria-label="{{ section.settings.zoom_anterior | escape }}">{% render 'sl-icon', name: 'arrow', size: 20 %}</button>
               <button type="button" class="sl-zoom__flecha sl-zoom__flecha--sig" data-sl-zoom-paso="1" aria-label="{{ section.settings.zoom_siguiente | escape }}">{% render 'sl-icon', name: 'arrow', size: 20 %}</button>
-              <p class="sl-zoom__contador" data-sl-zoom-contador aria-live="polite">1 / {{ imagenes.size }}</p>
+              <p class="sl-zoom__contador" data-sl-zoom-contador aria-live="polite">1 / {{ total_g }}</p>
             {%- endif -%}
           </dialog>
         {%- endif -%}
