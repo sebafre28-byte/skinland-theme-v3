@@ -70,10 +70,19 @@
 
     <dialog class="sl-video-modal" data-sl-video-modal aria-label="{{ section.settings.titulo | escape }}">
       <div class="sl-video-modal__panel">
-        <button type="button" class="sl-video-modal__cerrar" data-sl-video-close autofocus aria-label="{{ section.settings.cerrar_aria }}">
-          {% render 'sl-icon', name: 'close', size: 22 %}
-        </button>
-        <div class="sl-video-modal__escena" data-sl-video-escena></div>
+        <div class="sl-historias__barras" data-sl-hist-barras aria-hidden="true"></div>
+        <div class="sl-historias__acciones">
+          <button type="button" class="sl-historias__boton" data-sl-hist-sonido aria-pressed="true" aria-label="{{ section.settings.sonido_aria | escape }}">
+            <span class="sl-historias__con-sonido">{% render 'sl-icon', name: 'sonido', size: 20 %}</span>
+            <span class="sl-historias__sin-sonido">{% render 'sl-icon', name: 'silencio', size: 20 %}</span>
+          </button>
+          <button type="button" class="sl-historias__boton" data-sl-video-close aria-label="{{ section.settings.cerrar_aria | escape }}">
+            {% render 'sl-icon', name: 'close', size: 20 %}
+          </button>
+        </div>
+        <div class="sl-historias__pista" data-sl-video-escena></div>
+        <button type="button" class="sl-historias__flecha sl-historias__flecha--ant" data-sl-hist-paso="-1" aria-label="{{ section.settings.anterior_aria | escape }}">{% render 'sl-icon', name: 'arrow', size: 20 %}</button>
+        <button type="button" class="sl-historias__flecha" data-sl-hist-paso="1" aria-label="{{ section.settings.siguiente_aria | escape }}">{% render 'sl-icon', name: 'arrow', size: 20 %}</button>
         <div class="sl-video-modal__pie">
           <span class="sl-chip sl-video-modal__colab" data-sl-video-colab hidden>{{ section.settings.chip_colab }}</span>
           <p class="sl-video-modal__titulo" data-sl-video-titulo></p>
@@ -186,6 +195,24 @@
       "id": "cerrar_aria",
       "label": "Cerrar (accesible)",
       "default": "Cerrar video"
+    },
+    {
+      "type": "text",
+      "id": "sonido_aria",
+      "label": "Sonido (accesible)",
+      "default": "Activar o silenciar el sonido"
+    },
+    {
+      "type": "text",
+      "id": "anterior_aria",
+      "label": "Video anterior (accesible)",
+      "default": "Video anterior"
+    },
+    {
+      "type": "text",
+      "id": "siguiente_aria",
+      "label": "Video siguiente (accesible)",
+      "default": "Video siguiente"
     }
   ]
 }

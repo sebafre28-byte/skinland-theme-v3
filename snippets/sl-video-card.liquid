@@ -46,7 +46,7 @@
     </span>
   </button>
   <template data-sl-video-fuente>
-    <video class="sl-video-modal__video" controls playsinline preload="none"{% if v_portada != blank %} poster="{{ v_portada | image_url: width: 720 }}"{% endif %}>
+    <video class="sl-video-modal__video" playsinline preload="none"{% if v_portada != blank %} poster="{{ v_portada | image_url: width: 720 }}"{% endif %}>
       {%- if mp4_480 != blank -%}<source media="(min-width: 990px)" src="{{ mp4_720 | default: mp4_max }}" type="video/mp4">{%- endif -%}
       {%- if mp4_480 != blank -%}<source src="{{ mp4_480 }}" type="video/mp4">{%- endif -%}
       {%- if mp4_max != blank -%}<source src="{{ mp4_max }}" type="video/mp4">{%- endif -%}
