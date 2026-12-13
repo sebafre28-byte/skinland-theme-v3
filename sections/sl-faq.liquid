@@ -115,7 +115,7 @@
       <div class="sl-faq__lista">
         {%- for item in items -%}
           {%- assign qa = item | split: '####' -%}
-          <details class="sl-faq__item"{% if forloop.first %} open{% endif %}>
+          <details class="sl-faq__item" name="sl-faq-{{ section.id }}"{% if forloop.first %} open{% endif %}>
             <summary class="sl-faq__pregunta">{{ qa[0] | escape }}</summary>
             <p class="sl-faq__respuesta">{{ qa[1] | escape | newline_to_br }}</p>
           </details>
@@ -126,9 +126,7 @@
       {%- endif -%}
     </div>
   </section>
-  {%- if omitidas > 0 -%}
-    <script src="{{ 'sl-faq.js' | asset_url }}" defer="defer"></script>
-  {%- endif -%}
+  <script src="{{ 'sl-faq.js' | asset_url }}" defer="defer"></script>
 {%- endif -%}
 
 {% schema %}
