@@ -1,7 +1,7 @@
 {%- comment -%}
   Tarjeta 9:16 de un metaobjeto skinland_video. Solo muestra la portada: el video se carga al abrir el modal.
   Parámetros: video (metaobjeto), texto_reproducir (usa [titulo]), clase_color (0..3).
-  Fuentes del modal: mp4 480p primero (720p en escritorio), luego el resto de mp4 y HLS como respaldo.
+  Fuentes del modal: mp4 480p primero (720p en escritorio), luego el mp4 original y HLS como respaldo.
 {%- endcomment -%}
 {%- liquid
   assign v_titulo = video.titulo.value
@@ -11,17 +11,23 @@
     assign v_portada = v_video.preview_image
   endif
   assign aria = texto_reproducir | replace: '[titulo]', v_titulo
-  assign mp4_480 = ''
-  assign mp4_720 = ''
+  comment
+    Liquid solo expone la versión más alta del mp4; la de 480p/720p existe en el CDN con el mismo nombre y otra calidad.
+  endcomment
+  assign mp4_max = ''
   for f in v_video.sources
-    if f.mime_type == 'video/mp4'
-      if f.height == 480 and mp4_480 == blank
-        assign mp4_480 = f.url
-      elsif f.height == 720 and mp4_720 == blank
-        assign mp4_720 = f.url
-      endif
+    if f.mime_type == 'video/mp4' and mp4_max == blank
+      assign mp4_max = f.url
     endif
   endfor
+  assign mp4_480 = ''
+  assign mp4_720 = ''
+  if mp4_max contains 'HD-1080p-2.5Mbps'
+    assign mp4_480 = mp4_max | replace: 'HD-1080p-2.5Mbps', 'SD-480p-0.9Mbps'
+    assign mp4_720 = mp4_max | replace: 'HD-1080p-2.5Mbps', 'HD-720p-1.6Mbps'
+  elsif mp4_max contains 'HD-720p-1.6Mbps'
+    assign mp4_480 = mp4_max | replace: 'HD-720p-1.6Mbps', 'SD-480p-0.9Mbps'
+  endif
 -%}
 <li class="sl-video-card sl-video-card--{{ clase_color }}">
   <button
@@ -41,10 +47,9 @@
   </button>
   <template data-sl-video-fuente>
     <video class="sl-video-modal__video" controls playsinline preload="none"{% if v_portada != blank %} poster="{{ v_portada | image_url: width: 720 }}"{% endif %}>
-      {%- if mp4_720 != blank and mp4_480 != blank -%}<source media="(min-width: 990px)" src="{{ mp4_720 }}" type="video/mp4">{%- endif -%}
+      {%- if mp4_480 != blank -%}<source media="(min-width: 990px)" src="{{ mp4_720 | default: mp4_max }}" type="video/mp4">{%- endif -%}
       {%- if mp4_480 != blank -%}<source src="{{ mp4_480 }}" type="video/mp4">{%- endif -%}
-      {%- if mp4_720 != blank -%}<source src="{{ mp4_720 }}" type="video/mp4">{%- endif -%}
-      {%- for f in v_video.sources -%}{%- if f.mime_type == 'video/mp4' and f.height != 480 and f.height != 720 -%}<source src="{{ f.url }}" type="video/mp4">{%- endif -%}{%- endfor -%}
+      {%- if mp4_max != blank -%}<source src="{{ mp4_max }}" type="video/mp4">{%- endif -%}
       {%- for f in v_video.sources -%}{%- if f.format == 'm3u8' -%}<source src="{{ f.url }}" type="{{ f.mime_type }}">{%- endif -%}{%- endfor -%}
     </video>
   </template>
