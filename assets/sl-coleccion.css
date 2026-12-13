@@ -37,7 +37,7 @@
 /* Filtros Skinland: barra fija con Filtrar + conteo + orden; panel como hoja inferior en celular y columna lateral en escritorio */
 .sl-fx[hidden] { display: none; }
 .sl-fx { display: contents; color: var(--sl-tinta); }
-.sl-fx__barra { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: 10px; margin: 0 calc(var(--sl-gutter) * -1) 12px; padding: 10px var(--sl-gutter); background: var(--sl-crema, #fff8ee); border-bottom: var(--sl-borde); }
+.sl-fx__barra { position: sticky; top: 72px; z-index: 4; display: flex; align-items: center; gap: 10px; margin: 0 calc(var(--sl-gutter) * -1) 12px; padding: 10px var(--sl-gutter); background: var(--sl-crema, #fff8ee); border-bottom: var(--sl-borde); }
 .sl-fx__abrir { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: var(--sl-borde); border-radius: 999px; background: var(--sl-lima); box-shadow: 2px 2px 0 var(--sl-tinta); color: var(--sl-tinta); font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
 .sl-fx__badge { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--sl-tinta); color: var(--sl-blanco, #fff); font-size: 12px; }
 .sl-fx__badge[hidden] { display: none; }
@@ -80,7 +80,7 @@
   .sl-fx__orden { flex: 0 0 240px; margin-left: auto; }
     .sl-fx__activos { grid-column: 2; }
   .sl-fx__fondo { display: none !important; }
-  .sl-fx__panel { grid-column: 1; grid-row: 1 / span 4; position: sticky; top: 16px; inset: auto; z-index: 1; max-height: calc(100vh - 32px); border: var(--sl-borde); border-radius: var(--sl-radio-l); transform: none; visibility: visible; transition: none; }
+  .sl-fx__panel { grid-column: 1; grid-row: 1 / span 4; position: sticky; top: 88px; inset: auto; z-index: 1; max-height: calc(100vh - 104px); border: var(--sl-borde); border-radius: var(--sl-radio-l); transform: none; visibility: visible; transition: none; }
   .sl-fx__x { display: none; }
   .sl-fx__ver { display: none; }
   .sl-fx__pie { padding: 10px 18px; }

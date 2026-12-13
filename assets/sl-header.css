@@ -122,3 +122,7 @@
   }
   .sl-header__icon--buscar { display: flex; }
 }
+
+/* Menú fijo arriba al hacer scroll: la cinta de anuncios se va con el scroll y solo queda el header */
+.sl-header-section { position: sticky; top: 0; z-index: 40; }
+.sl-header { border-bottom: 1px solid rgba(23, 38, 31, .12); }

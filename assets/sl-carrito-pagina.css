@@ -42,7 +42,7 @@
   }
   #MainContent:has(> .sl-carrito-seccion--items) > * { grid-column: 1 / -1; }
   #MainContent:has(> .sl-carrito-seccion--items) > .sl-carrito-seccion--items { grid-column: 1; grid-row: 1; }
-  #MainContent:has(> .sl-carrito-seccion--items) > .sl-carrito-seccion--pie { grid-column: 2; grid-row: 1; align-self: start; position: sticky; top: 24px; }
+  #MainContent:has(> .sl-carrito-seccion--items) > .sl-carrito-seccion--pie { grid-column: 2; grid-row: 1; align-self: start; position: sticky; top: 96px; }
   .sl-carrito { max-width: none; padding: 0; }
   .sl-carrito__items { padding-top: 0; }
   .sl-carrito__pie { padding-bottom: 0; }
