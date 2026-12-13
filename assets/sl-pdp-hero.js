@@ -85,3 +85,27 @@
   else init();
   document.addEventListener('shopify:section:load', init);
 })();
+
+/* Video de la galería: se muestra solo cuando de verdad está corriendo (mientras, se ve la portada).
+   Si el navegador bloquea la reproducción automática (p. ej. iPhone en ahorro de batería),
+   arranca con el primer toque en la página. Se pausa fuera de pantalla para no gastar batería. */
+(function () {
+  function iniciar(v) {
+    if (v.dataset.slVideoListo) return;
+    v.dataset.slVideoListo = '1';
+    v.muted = true;
+    v.addEventListener('playing', function () { v.classList.add('is-reproduciendo'); });
+    function intentar() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    function alTocar() { intentar(); ['touchend', 'click', 'keydown'].forEach(function (ev) { document.removeEventListener(ev, alTocar, true); }); }
+    ['touchend', 'click', 'keydown'].forEach(function (ev) { document.addEventListener(ev, alTocar, true); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) intentar(); else v.pause(); });
+      }, { threshold: 0.25 }).observe(v);
+    }
+    intentar();
+  }
+  function init() { document.querySelectorAll('.sl-galeria__video--sobre').forEach(iniciar); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  document.addEventListener('shopify:section:load', init);
+})();
