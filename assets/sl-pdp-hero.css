@@ -288,8 +288,16 @@
 .sl-galeria__cat { flex: none; display: flex; align-items: center; scroll-snap-align: start; }
 .sl-galeria__cat .sl-chip { padding-block: 4px; font-size: 12.5px; }
 @media screen and (max-width: 749px) {
-  .sl-galeria--chips .sl-galeria__minis { display: none; }
-  .sl-galeria--chips .sl-galeria__chips { display: block; margin: 10px 0 0; }
+  /* Primera pantalla más aprovechada: foto algo más baja, miniaturas chicas y sin puntos */
+  .sl-galeria--chips { gap: 8px; }
+  .sl-galeria--chips .sl-galeria__escenario { padding: 10px; }
+  .sl-galeria--chips .sl-galeria__pista .sl-galeria__item { aspect-ratio: 6 / 5; }
+  .sl-galeria--chips .sl-galeria__pista .sl-galeria__item img { aspect-ratio: auto; }
+  .sl-galeria--chips .sl-galeria__puntos { display: none; }
+  .sl-galeria--chips .sl-galeria__mini { width: 46px; height: 46px; padding: 2px; border-radius: 11px; }
+  .sl-galeria--chips .sl-galeria__mini img { border-radius: 8px; }
+  .sl-galeria--chips .sl-galeria__mini-play { width: 22px; height: 22px; }
+  .sl-galeria--chips .sl-galeria__chips { display: block; margin: 4px 0 0; }
   .sl-galeria--chips .sl-galeria__chips .sl-para-quien__titulo { margin-bottom: 6px; }
   .sl-solo-escritorio { display: none !important; }
 }
