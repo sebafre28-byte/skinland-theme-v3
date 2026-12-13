@@ -1,4 +1,4 @@
-/* sl-videos: visor tipo historias. Se desliza entre videos, toque = pausa, barras de avance arriba,
+/* sl-videos: visor tipo historias (Skinland). Se desliza entre videos, toque = pausa, barras de avance arriba,
    pasa solo al siguiente al terminar y deslizar hacia abajo cierra. Las tarjetas solo muestran la portada. */
 (function () {
   function iniciar(root) {
