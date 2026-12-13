@@ -7,7 +7,7 @@
         "imagen_ajuste": "contain",
         "mostrar_migas": false,
         "mostrar_para_quien": true,
-        "texto_para_quien": "Para que tu piel se sienta:",
+        "texto_para_quien": "Con uso constante, tu piel:",
         "texto_pasos": "[pasos] pasos",
         "texto_dura": "dura ~[dias] días",
         "sticker_ahorro": "Ahorras",
@@ -253,6 +253,27 @@
         "agotado_texto": "Agotado",
         "etiqueta_aria": "Comprar"
       }
+    },
+    "videos": {
+      "type": "sl-videos",
+      "settings": {
+        "titulo": "Skinland, en la vida real",
+        "bajada": "Qué trae, cómo se siente y cómo se usa.",
+        "fondo": "lila",
+        "videos": [
+          "skincare-coreano-sin-10-pasos",
+          "mi-pedido-skinland",
+          "una-rutina-pensada-para-su-piel",
+          "una-rutina-simple-pero-completa",
+          "todo-lo-necesario-para-una-rutina-comple"
+        ],
+        "chip_colab": "Colaboración pagada",
+        "cta_texto_defecto": "Comenzar mi rutina",
+        "agotado_texto": "Agotado",
+        "aviso_editor": "Videos ocultos: se muestran los videos con permiso de uso (metaobjeto Skinland · Video). Hoy no hay ninguno cargado.",
+        "reproducir_aria": "Reproducir video: [titulo]",
+        "cerrar_aria": "Cerrar video"
+      }
     }
   },
   "order": [
@@ -262,6 +283,7 @@
     "que_esperar",
     "complementa",
     "resenas",
+    "videos",
     "ingredientes",
     "por_que",
     "faq",
