@@ -215,7 +215,14 @@
               {%- if video_g != nil -%}
                 {%- assign portada_g = video_g.portada.value | default: video_g.video.value.preview_image -%}
                 <div class="sl-galeria__item sl-galeria__item--video" data-sl-item role="group" aria-label="{{ section.settings.foto_aria | replace: '[n]', 1 | escape }}">
-                  {{- video_g.video.value | video_tag: image_size: '900x', autoplay: true, loop: true, muted: true, playsinline: true, preload: 'metadata', class: 'sl-galeria__video', aria-hidden: 'true' -}}
+                  {%- if video_g.portada.value != blank -%}
+                    <video class="sl-galeria__video" autoplay loop muted playsinline preload="metadata" aria-hidden="true" poster="{{ video_g.portada.value | image_url: width: 900 }}">
+                      {%- for fuente in video_g.video.value.sources -%}{%- if fuente.format == 'm3u8' -%}<source src="{{ fuente.url }}" type="{{ fuente.mime_type }}">{%- endif -%}{%- endfor -%}
+                      {%- for fuente in video_g.video.value.sources -%}{%- if fuente.format == 'mp4' and fuente.height <= 720 -%}<source src="{{ fuente.url }}" type="{{ fuente.mime_type }}">{%- endif -%}{%- endfor -%}
+                    </video>
+                  {%- else -%}
+                    {{- video_g.video.value | video_tag: image_size: '900x', autoplay: true, loop: true, muted: true, playsinline: true, preload: 'metadata', class: 'sl-galeria__video', aria-hidden: 'true' -}}
+                  {%- endif -%}
                   {%- if video_g.colaboracion_pagada.value == true -%}
                     <span class="sl-galeria__colab">{{ section.settings.video_colab }}</span>
                   {%- endif -%}
