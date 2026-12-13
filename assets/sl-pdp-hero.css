@@ -272,6 +272,13 @@
 .sl-para-quien__lista::-webkit-scrollbar { display: none; }
 .sl-para-quien__chip { flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 5px; border: 1.5px solid var(--sl-tinta); border-radius: 999px; background: #fff; font-size: 13.5px; font-weight: 600; line-height: 1.2; color: var(--sl-tinta); white-space: nowrap; }
 .sl-icono-piel { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--sl-icono-fondo, var(--sl-menta)); color: var(--sl-tinta); }
+/* Chips compactos arriba, bajo la categoría */
+.sl-para-quien--compacta { margin: 2px 0 12px; }
+.sl-para-quien--compacta .sl-para-quien__titulo { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--sl-tinta-suave, var(--sl-tinta)); }
+.sl-para-quien--compacta .sl-para-quien__lista { gap: 6px; }
+.sl-para-quien--compacta .sl-para-quien__chip { gap: 6px; padding: 3px 11px 3px 3px; border-width: 1px; font-size: 12.5px; }
+.sl-para-quien--compacta .sl-icono-piel { width: 20px; height: 20px; }
+.sl-para-quien--compacta .sl-icono-piel svg { width: 13px; height: 13px; }
 @media screen and (min-width: 990px) {
   .sl-para-quien__lista { margin-right: 0; padding-right: 0; flex-wrap: wrap; overflow: visible; -webkit-mask-image: none; mask-image: none; }
 }

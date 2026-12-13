@@ -297,6 +297,33 @@
             </div>
           {%- endif -%}
 
+          {%- assign chips_arriba = false -%}{%- if section.settings.chips_posicion == 'arriba' -%}{%- assign chips_arriba = true -%}{%- endif -%}
+          {%- capture chips_html -%}
+          {%- if chips_piel != blank -%}
+            <div class="sl-para-quien{% if chips_arriba %} sl-para-quien--compacta{% endif %}">
+              {%- if section.settings.texto_para_quien != blank -%}<p class="sl-para-quien__titulo">{{ section.settings.texto_para_quien }}</p>{%- endif -%}
+              <ul class="sl-para-quien__lista" role="list">
+                {%- for chip in chips_piel limit: 5 -%}
+                  {%- liquid
+                    assign partes = chip | split: '|'
+                    if partes.size > 1
+                      assign chip_icono = partes.first | strip
+                      assign chip_texto = partes.last | strip
+                    else
+                      assign chip_icono = ''
+                      assign chip_texto = chip | strip
+                    endif
+                  -%}
+                  {%- if chip_texto != blank -%}
+                    <li class="sl-para-quien__chip">{% render 'sl-icono-piel', nombre: chip_icono %}<span>{{ chip_texto }}</span></li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+          {%- endcapture -%}
+          {%- if chips_arriba -%}{{ chips_html }}{%- endif -%}
+
           {%- assign promesa = '' -%}
           {%- if section.settings.usar_promesa -%}{%- assign promesa = mf.promesa_anuncio.value | strip -%}{%- endif -%}
           {%- if promesa != blank -%}
@@ -488,28 +515,7 @@
             <p class="sl-promesa">{{ mf.cro_hook.value }}</p>
           {%- endif -%}
 
-          {%- if chips_piel != blank -%}
-            <div class="sl-para-quien">
-              {%- if section.settings.texto_para_quien != blank -%}<p class="sl-para-quien__titulo">{{ section.settings.texto_para_quien }}</p>{%- endif -%}
-              <ul class="sl-para-quien__lista" role="list">
-                {%- for chip in chips_piel limit: 5 -%}
-                  {%- liquid
-                    assign partes = chip | split: '|'
-                    if partes.size > 1
-                      assign chip_icono = partes.first | strip
-                      assign chip_texto = partes.last | strip
-                    else
-                      assign chip_icono = ''
-                      assign chip_texto = chip | strip
-                    endif
-                  -%}
-                  {%- if chip_texto != blank -%}
-                    <li class="sl-para-quien__chip">{% render 'sl-icono-piel', nombre: chip_icono %}<span>{{ chip_texto }}</span></li>
-                  {%- endif -%}
-                {%- endfor -%}
-              </ul>
-            </div>
-          {%- endif -%}
+          {%- unless chips_arriba -%}{{ chips_html }}{%- endunless -%}
 
           {%- if beneficios.size > 0 -%}
             <ol class="sl-beneficios" role="list">
@@ -653,6 +659,7 @@
       "default": true
     },
     { "type": "checkbox", "id": "mostrar_para_quien", "label": "Mostrar chips «Para piel con:»", "default": false },
+    { "type": "select", "id": "chips_posicion", "label": "Ubicación de los chips «Para que tu piel se sienta»", "options": [ { "value": "compra", "label": "Bajo el botón de compra" }, { "value": "arriba", "label": "Arriba, bajo la categoría (compactos)" } ], "default": "compra" },
     { "type": "text", "id": "texto_para_quien", "label": "Para quién es: título de los chips", "info": "Chips del metacampo custom.para_quien_chips (formato «ícono | texto»; íconos: rojeces, granitos, sensible, grasa, seca, poros, manchas, opacidad). Reemplazan al chip de tipo de piel.", "default": "Para piel con:" },
     {
       "type": "text",
