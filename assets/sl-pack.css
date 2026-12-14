@@ -63,3 +63,31 @@
 .sl-pack__op[aria-pressed='true'] .sl-pack__extra + .sl-pack__extra { border-top-color: color-mix(in srgb, var(--sl-blanco) 25%, transparent); }
 .sl-pack__cinta { position: absolute; top: -13px; right: 14px; z-index: 1; padding: 3px 10px; border: 2px solid var(--sl-tinta); border-radius: 8px; background: var(--sl-tinta); color: var(--sl-blanco); font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
 .sl-pack__op:has(.sl-pack__cinta) { margin-top: 6px; }
+
+/* Estilo compacto "Lleva 1 · 2 · 3" (sl-pack-lleva): tarjeta con foto chica, ahorro en chip lima y beneficios en una sola línea */
+.sl-lleva { position: relative; display: block; width: 100%; padding: 0; border: var(--sl-borde); border-radius: 18px; background: var(--sl-blanco); color: var(--sl-tinta); font: inherit; text-align: left; cursor: pointer; }
+.sl-lleva[aria-pressed='true'] { background: var(--sl-necesidad, var(--sl-menta)); box-shadow: 4px 4px 0 var(--sl-tinta); }
+.sl-lleva:disabled { opacity: .55; cursor: not-allowed; }
+.sl-lleva:focus-visible { outline: 3px solid var(--sl-lima); outline-offset: 2px; }
+.sl-lleva:has(.sl-pack__cinta) { margin-top: 6px; }
+.sl-lleva__fila { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 11px 12px; }
+.sl-lleva__mini { position: relative; display: block; width: 52px; height: 52px; border: 1.5px solid var(--sl-tinta); border-radius: 12px; background: var(--sl-blanco); overflow: hidden; }
+.sl-lleva__foto { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sl-lleva__u { position: absolute; top: 50%; left: 50%; width: 36px; height: 36px; object-fit: contain; transform: translate(-50%, -50%); }
+.sl-lleva__mini--2 .sl-lleva__u { width: 32px; height: 32px; }
+.sl-lleva__mini--2 .sl-lleva__u:nth-child(1) { left: 36%; transform: translate(-50%, -50%) rotate(-8deg); }
+.sl-lleva__mini--2 .sl-lleva__u:nth-child(2) { left: 64%; transform: translate(-50%, -50%) rotate(6deg); }
+.sl-lleva__mini--3 .sl-lleva__u { width: 28px; height: 28px; }
+.sl-lleva__mini--3 .sl-lleva__u:nth-child(1) { left: 28%; transform: translate(-50%, -48%) rotate(-10deg); }
+.sl-lleva__mini--3 .sl-lleva__u:nth-child(2) { left: 72%; transform: translate(-50%, -48%) rotate(10deg); }
+.sl-lleva__mini--3 .sl-lleva__u:nth-child(3) { z-index: 1; }
+.sl-lleva__texto { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+.sl-lleva__nombre { font-family: var(--sl-font-display); font-size: 18px; font-weight: 800; letter-spacing: -.01em; line-height: 1.15; }
+.sl-lleva__ahorro { display: inline-block; padding: 1px 8px; border: 2px solid var(--sl-tinta); border-radius: 9px; background: var(--sl-lima); box-shadow: 2px 2px 0 var(--sl-tinta); font-family: var(--sl-font-display); font-size: 13px; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
+.sl-lleva__sub { font-size: 13px; line-height: 1.3; opacity: .85; }
+.sl-lleva__precios { display: flex; flex-direction: column; align-items: flex-end; white-space: nowrap; }
+.sl-lleva__precio { font-family: var(--sl-font-display); font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
+.sl-lleva__chips { display: flex; flex-wrap: nowrap; gap: 4px; padding: 0 10px 11px; overflow: hidden; }
+.sl-lleva__chip { flex: none; display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px 1px 3px; border: 1.5px solid var(--sl-tinta); border-radius: 999px; background: var(--sl-blanco); font-size: 11px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
+.sl-lleva__chip svg { flex: none; }
+.sl-lleva__chip--regalo { background: var(--sl-lima); }

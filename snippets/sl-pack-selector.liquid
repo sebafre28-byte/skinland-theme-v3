@@ -80,6 +80,13 @@
       assign sub_pack = sub_pack | append: ' ' | append: ajustes.pack_envio
     endif
     assign titulo_id = 'sl-pack-titulo-' | append: producto.id
+    comment
+      Estilo compacto "Lleva 1 · 2 · 3" (ajuste pack_lleva): reemplaza las tarjetas de 1 unidad y packs; el kit queda igual.
+    endcomment
+    assign lleva = false
+    if ajustes.pack_lleva and mostrar_pack
+      assign lleva = true
+    endif
 
     comment
       Pack x3: solo si el pack x2 se muestra con stock. Se compara contra la misma base que el x2.
@@ -100,7 +107,7 @@
       Desbloqueos: todo calculado (umbral de envío del tema, ahorro del pack, días de custom.duracion_dias).
     endcomment
     assign desb = false
-    if ajustes.pack_desbloqueos and mostrar_pack and stock_ok == 'true'
+    if ajustes.pack_desbloqueos and mostrar_pack and stock_ok == 'true' and lleva == false
       assign desb = true
     endif
     assign dias = producto.metafields.custom.duracion_dias.value | plus: 0
@@ -116,7 +123,7 @@
     endif
   -%}
   <div
-    class="sl-pack"
+    class="sl-pack{% if lleva %} sl-pack--lleva{% endif %}"
     data-sl-pack
     data-form="{{ form_id }}"
     data-default="{{ ajustes.sl_pack_default | default: '2' }}"
@@ -145,6 +152,28 @@
       </div>
     {%- endif -%}
     <div class="sl-pack__opciones" role="group" aria-labelledby="{{ titulo_id }}">
+      {%- if lleva -%}
+        {%- liquid
+          assign antes1_c = 0
+          if base > precio
+            assign antes1_c = base
+          endif
+          assign ok2 = false
+          if stock_ok == 'true'
+            assign ok2 = true
+          endif
+          assign cinta2 = producto.metafields.custom.pack_x2_cinta.value | default: ajustes.pack_dos_cinta
+          assign pct2 = ahorro_c | times: 100 | divided_by: dos_c | floor
+          assign cinta2 = cinta2 | replace: '[pct]', pct2
+          render 'sl-pack-lleva', producto: producto, ajustes: ajustes, n: 1, precio_c: precio, antes_c: antes1_c, ok: true, cinta: ''
+          render 'sl-pack-lleva', producto: producto, ajustes: ajustes, n: 2, precio_c: pack_c, antes_c: dos_c, ok: ok2, cinta: cinta2
+          if hay3
+            assign pct3 = tres_c | minus: pack3_c | times: 100 | divided_by: tres_c | floor
+            assign cinta3 = ajustes.pack_tres_cinta | replace: '[pct]', pct3
+            render 'sl-pack-lleva', producto: producto, ajustes: ajustes, n: 3, precio_c: pack3_c, antes_c: tres_c, ok: true, cinta: cinta3
+          endif
+        -%}
+      {%- else -%}
       <button type="button" class="sl-pack__op" data-sl-pack-op="1" aria-pressed="true">
         <span class="sl-pack__marca" aria-hidden="true">{% render 'sl-icon', name: 'check', size: 14 %}</span>
         <span class="sl-pack__texto">
@@ -228,6 +257,7 @@
           </span>
         {%- endif -%}
       </button>
+      {%- endif -%}
       {%- endif -%}
       {%- if kit != blank -%}
         <div class="sl-pack__kit">

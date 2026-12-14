@@ -69,7 +69,10 @@
         "ficha_am": "En la mañana",
         "ficha_pm": "En la noche",
         "ficha_ampm": "Mañana y noche",
-        "ficha_dias": "~[dias] días"
+        "ficha_dias": "~[dias] días",
+        "pack_lleva": true,
+        "pack_dos_cinta": "Recomendado",
+        "pack_tres_cinta": "Mejor precio"
       }
     },
     "videos_producto": {

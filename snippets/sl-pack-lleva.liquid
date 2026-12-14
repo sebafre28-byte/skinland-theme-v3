@@ -1,0 +1,72 @@
+{%- comment -%}
+  Opciones "Lleva 1 · Lleva 2 · Lleva 3" del selector de packs (estilo compacto, ajuste pack_lleva del hero).
+  Lo llama sl-pack-selector con los montos ya calculados (centavos). Parámetros:
+  producto, ajustes, n (1, 2 o 3), precio_c (total de la opción), antes_c (n × precio anterior; 0 = sin tachado),
+  ok (false = sin stock para esa cantidad), cinta (texto ya resuelto, opcional).
+  Nada escrito a mano: textos en ajustes, duración en custom.duracion_dias, envío gratis contra el umbral del tema.
+  La foto chica usa custom.foto_x2 / custom.foto_x3 si existen; si no, repite la foto del producto n veces.
+{%- endcomment -%}
+{%- liquid
+  assign n_s = n | append: ''
+  assign precio_t = precio_c | money_without_trailing_zeros
+  assign ahorro_c = 0
+  if antes_c > precio_c
+    assign ahorro_c = antes_c | minus: precio_c
+  endif
+  assign ahorro_t = ahorro_c | money_without_trailing_zeros
+  assign cu_t = precio_c | divided_by: n | money_without_trailing_zeros
+  assign dias = producto.metafields.custom.duracion_dias.value | plus: 0
+  assign meses = dias | times: n | divided_by: 30
+  assign umbral = settings.sl_envio_gratis_umbral | times: 100
+  assign envio = false
+  if umbral > 0 and precio_c >= umbral
+    assign envio = true
+  endif
+  assign regalo = false
+  assign regalo_desde = ajustes.lleva_regalo_desde | default: '3' | plus: 0
+  if ajustes.lleva_regalo and ajustes.lleva_regalo_texto != blank and n >= regalo_desde
+    assign regalo = true
+  endif
+  assign foto = nil
+  if n == 2
+    assign foto = producto.metafields.custom.foto_x2.value
+  elsif n == 3
+    assign foto = producto.metafields.custom.foto_x3.value
+  endif
+-%}
+<button type="button" class="sl-lleva" data-sl-pack-op="{{ n_s }}" aria-pressed="false"{% unless ok %} disabled{% endunless %}>
+  {%- if ok and cinta != blank -%}<span class="sl-pack__cinta">{{ cinta }}</span>{%- endif -%}
+  <span class="sl-lleva__fila">
+    <span class="sl-lleva__mini sl-lleva__mini--{{ n_s }}" aria-hidden="true">
+      {%- if foto != blank -%}
+        {{ foto | image_url: width: 160 | image_tag: width: 56, height: 56, alt: '', loading: 'lazy', class: 'sl-lleva__foto' }}
+      {%- elsif producto.featured_media -%}
+        {%- for i in (1..n) -%}
+          {{ producto.featured_media | image_url: width: 120 | image_tag: width: 40, height: 40, alt: '', loading: 'lazy', class: 'sl-lleva__u' }}
+        {%- endfor -%}
+      {%- endif -%}
+    </span>
+    <span class="sl-lleva__texto">
+      <strong class="sl-lleva__nombre">{{ ajustes.lleva_nombre | replace: '[n]', n_s }}</strong>
+      {%- if ok == false -%}
+        <span class="sl-lleva__sub">{{ ajustes.pack_sin_stock }}</span>
+      {%- else -%}
+        {%- if n > 1 and ahorro_c > 0 -%}<span class="sl-lleva__ahorro">{{ ajustes.perk_ahorro | replace: '[monto]', ahorro_t }}</span>{%- endif -%}
+        <span class="sl-lleva__sub">{% if n == 1 %}{{ ajustes.pack_una_nota }}{% else %}{{ ajustes.lleva_cu | replace: '[precio]', cu_t }}{% endif %}</span>
+      {%- endif -%}
+    </span>
+    <span class="sl-lleva__precios">
+      <span class="sl-lleva__precio">{{ precio_t }}</span>
+      {%- if ok and antes_c > precio_c -%}<s class="sl-pack__tachado">{{ antes_c | money_without_trailing_zeros }}</s>{%- endif -%}
+    </span>
+  </span>
+  {%- if ok -%}
+    {%- if dias > 0 or envio or regalo -%}
+      <span class="sl-lleva__chips">
+        {%- if dias > 0 and meses > 0 -%}<span class="sl-lleva__chip">{% render 'sl-icon', name: 'reloj', size: 13 %}{{ ajustes.lleva_meses | replace: '[meses]', meses }}</span>{%- endif -%}
+        {%- if envio -%}<span class="sl-lleva__chip">{% render 'sl-icon', name: 'truck', size: 13 %}{{ ajustes.lleva_envio }}</span>{%- endif -%}
+        {%- if regalo -%}<span class="sl-lleva__chip sl-lleva__chip--regalo">{% render 'sl-icon', name: 'regalo', size: 13 %}{{ ajustes.lleva_regalo_texto }}</span>{%- endif -%}
+      </span>
+    {%- endif -%}
+  {%- endif -%}
+</button>

@@ -49,8 +49,8 @@
         "pack_tres_cu": "[precio] c/u · el mejor precio por unidad",
         "pack_desbloqueos": true,
         "pack_dos_nota": "Una para ti y otra de repuesto",
-        "pack_dos_cinta": "Envío gratis + [pct]% OFF",
-        "pack_tres_cinta": "Mejor precio · [pct]% OFF",
+        "pack_dos_cinta": "Recomendado",
+        "pack_tres_cinta": "Mejor precio",
         "pack_tres_nota": "El mejor precio por unidad",
         "perk_ahorro": "Ahorra [monto]",
         "perk_unidades": "+ [n] unidades",
@@ -91,7 +91,8 @@
         "ficha_pm": "En la noche",
         "ficha_ampm": "Mañana y noche",
         "ficha_dias": "~[dias] días",
-        "chips_posicion": "galeria"
+        "chips_posicion": "galeria",
+        "pack_lleva": true
       }
     },
     "info": {
