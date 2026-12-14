@@ -162,3 +162,8 @@
 @media screen and (max-width: 749px) {
   .sl-cart__metas { margin: 10px 0 4px; padding: 10px 11px; gap: 8px; }
 }
+
+/* Recomendación destacada arriba del carrusel y línea "incluye" sobre el botón */
+.sl-cart__cross-dest .sl-upsell, .sl-cart__cross-dest .sl-cart__strip { margin-top: 0; }
+.sl-cart__incluye { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 2px 0 6px; font-size: 13px; font-weight: 700; line-height: 1.3; text-align: center; }
+.sl-cart__incluye svg { flex: none; color: #1f6b45; }

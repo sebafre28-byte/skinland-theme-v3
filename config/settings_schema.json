@@ -555,7 +555,21 @@
         "type": "text",
         "id": "sl_cart_pie",
         "label": "Pie de seguridad",
-        "default": "Pago seguro con Mercado Pago, crédito y débito · 100% originales"
+        "default": "Pago seguro con Webpay, Mercado Pago, crédito y débito · 100% originales"
+      },
+      {
+        "type": "text",
+        "id": "sl_cart_incluye_envio",
+        "label": "Línea sobre el botón: envío gratis",
+        "info": "Solo aparece si el total llega al umbral de envío gratis.",
+        "default": "Envío gratis incluido"
+      },
+      {
+        "type": "text",
+        "id": "sl_cart_incluye_ahorro",
+        "label": "Línea sobre el botón: ahorro",
+        "info": "Usa [monto]: suma de los ahorros reales de los productos y descuentos del carrito.",
+        "default": "ahorras [monto]"
       },
       {
         "type": "header",

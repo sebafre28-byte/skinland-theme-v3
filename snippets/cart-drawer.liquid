@@ -108,19 +108,18 @@
           </div>
           <div id="CartDrawer-CartErrors" role="alert"></div>
         </form>
+        {%- render 'sl-carrito', parte: 'extras' -%}
         {%- render 'sl-carrito', parte: 'cruzada' -%}
       </cart-drawer-items>
 
       <div class="drawer__footer">
         <div class="cart-drawer__footer">
-        {%- render 'sl-carrito', parte: 'extras' -%}
-
           <p class="sl-cart__aviso" data-sl-aviso role="status" hidden></p>
 
           {%- render 'sl-carrito', parte: 'resumen' -%}
 
 
-{%- if cart != empty -%}{% render 'sl-cuotas', monto: cart.total_price, clase: 'sl-cuotas--centro' %}{%- endif -%}
+          {%- render 'sl-carrito-incluye' -%}
 
 
         <div class="cart__ctas" {{ block.shopify_attributes }}>
@@ -137,6 +136,7 @@
             {% render 'sl-texto-pagar' %} · {{ cart.total_price | money_without_trailing_zeros }}
           </button>
         </div>
+        {%- if cart != empty -%}{% render 'sl-cuotas', monto: cart.total_price, clase: 'sl-cuotas--centro' %}{%- endif -%}
 
         {%- if settings.sl_cart_pie != blank -%}
           <p class="sl-cart__pie">{{ settings.sl_cart_pie }}</p>

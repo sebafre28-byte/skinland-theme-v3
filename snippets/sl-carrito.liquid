@@ -313,7 +313,17 @@
               endfor
             endfor
           -%}
+          {%- liquid
+            # El sérum del upsell del kit va destacado arriba del carrusel: no se repite en las tarjetas.
+            for item in cart.items
+              assign us_c = item.product.metafields.custom.upsell_serum.value
+              if us_c != blank
+                assign xs_ids = xs_ids | append: us_c.id | append: '|'
+              endif
+            endfor
+          -%}
           {%- assign xs_tarjetas = '' -%}
+          {%- assign xs_todas = '' -%}
           {%- assign xs_strip = '' -%}
           {%- comment -%} La primera recomendación va en una franja fija sobre el total (siempre visible); las demás, en el carrusel bajo los productos. {%- endcomment -%}
             {%- unless mostrar_comp -%}
@@ -394,6 +404,7 @@
                           {%- endif -%}
                         </div>
                       {%- endcapture -%}
+                      {%- assign xs_todas = xs_todas | append: xs_card -%}
                       {%- if xs_n == 1 -%}
                         {%- assign xs_strip = xs_mini -%}
                       {%- else -%}
@@ -404,20 +415,32 @@
                 {%- endfor -%}
               {%- endfor -%}
             {%- endunless -%}
-          {%- if parte == 'cruzada' and xs_tarjetas != blank -%}
-            <div class="sl-cart__cross">
-              <div class="sl-cart__cross-cab">
-                <p class="sl-cart__cross-titulo">{{ settings.sl_cart_cross_titulo_mas }}</p>
-                {%- if settings.sl_cart_cross_bajada != blank -%}<p class="sl-cart__cross-bajada">{{ settings.sl_cart_cross_bajada }}</p>{%- endif -%}
+          {%- if parte == 'cruzada' -%}
+            {%- comment -%} Una sola zona de recomendaciones: arriba la destacada (sérum del kit o, si no hay, la primera recomendación) y debajo el carrusel con el resto, sin repetir. {%- endcomment -%}
+            {%- capture sl_upsell -%}{% render 'sl-upsell-serum', carrito: true, id_unico: 'carrito' %}{%- endcapture -%}
+            {%- if sl_upsell contains 'sl-upsell' -%}
+              {%- assign xs_dest = sl_upsell -%}
+              {%- assign xs_resto = xs_todas -%}
+            {%- else -%}
+              {%- assign xs_dest = xs_strip -%}
+              {%- assign xs_resto = xs_tarjetas -%}
+            {%- endif -%}
+            {%- if xs_dest != blank or xs_resto != blank -%}
+              <div class="sl-cart__cross">
+                <div class="sl-cart__cross-cab">
+                  <p class="sl-cart__cross-titulo">{{ settings.sl_cart_cross_titulo_mas }}</p>
+                  {%- if settings.sl_cart_cross_bajada != blank -%}<p class="sl-cart__cross-bajada">{{ settings.sl_cart_cross_bajada }}</p>{%- endif -%}
+                </div>
+                {%- if xs_dest != blank -%}<div class="sl-cart__cross-dest">{{ xs_dest }}</div>{%- endif -%}
+                {%- if xs_resto != blank -%}
+                  <div class="sl-cart__cross-lista" tabindex="0" role="region" aria-label="{{ settings.sl_cart_cross_titulo_mas | escape }}">{{ xs_resto }}</div>
+                {%- endif -%}
               </div>
-              <div class="sl-cart__cross-lista" tabindex="0" role="region" aria-label="{{ settings.sl_cart_cross_titulo_mas | escape }}">{{ xs_tarjetas }}</div>
-            </div>
+            {%- endif -%}
           {%- endif -%}
         {%- endif -%}
 {%- if parte == 'extras' -%}
         {%- if cart != empty -%}
-          {%- capture sl_upsell -%}{% render 'sl-upsell-serum', carrito: true, id_unico: 'carrito' %}{%- endcapture -%}
-          {%- if sl_upsell contains 'sl-upsell' -%}{{ sl_upsell }}{%- else -%}{{ xs_strip }}{%- endif -%}
 
           {%- if mostrar_comp -%}
             {%- assign comp_precio_t = comp_var.price | money_without_trailing_zeros -%}
