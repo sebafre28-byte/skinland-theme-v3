@@ -1,0 +1,95 @@
+{%- comment -%}
+  Reseñas en carrusel bajo el botón de compra de la ficha (sl-pdp-hero). Una tarjeta por reseña:
+  foto (o iniciales si no hay), nombre, estrellas y comentario. No reemplaza a la sección sl-resenas.
+  Fuente: metaobjeto skinland_resena del producto.
+  - Compras en Skinland: deben pasar sl-resena-valida (permiso de uso, compra verificada…).
+  - Internacionales: solo con el ajuste resenas_mini_int, con nombre, estrellas, texto y link, y siempre rotuladas.
+  Sin reseñas que cumplan, no se muestra nada. Parámetros: producto, ajustes (section.settings).
+{%- endcomment -%}
+{%- liquid
+  assign lista_sk = ''
+  assign lista_int = ''
+  assign n = 0
+  for r in shop.metaobjects.skinland_resena.values
+    if r.producto.value.id == producto.id and n < 8
+      if r.fuente.value == 'Internacional'
+        if ajustes.resenas_mini_int and r.autora.value != blank and r.texto.value != blank and r.link_original.value != blank
+          assign e_i = r.estrellas.value | plus: 0
+          if e_i >= 1 and e_i <= 5
+            assign lista_int = lista_int | append: r.system.handle | append: ','
+            assign n = n | plus: 1
+          endif
+        endif
+      else
+        capture ok
+          render 'sl-resena-valida', resena: r, product: producto
+        endcapture
+        if ok contains '1'
+          assign lista_sk = lista_sk | append: r.system.handle | append: ','
+          assign n = n | plus: 1
+        endif
+      endif
+    endif
+  endfor
+  assign handles = lista_sk | append: lista_int | split: ','
+  assign colores = 'menta,lima,durazno,lila,celeste,rosa' | split: ','
+-%}
+{%- if ajustes.resenas_mini and handles.size > 0 -%}
+  {{ 'sl-resenas-mini.css' | asset_url | stylesheet_tag }}
+  <div class="sl-rmini" data-sl-rmini>
+    <div class="sl-rmini__cab">
+      {%- if ajustes.resenas_mini_titulo != blank -%}<p class="sl-rmini__titulo">{{ ajustes.resenas_mini_titulo }}</p>{%- endif -%}
+      {%- if handles.size > 1 and ajustes.resenas_mini_cuenta != blank -%}
+        <p class="sl-rmini__cuenta" aria-hidden="true" data-sl-rmini-cuenta data-texto="{{ ajustes.resenas_mini_cuenta | escape }}" data-total="{{ handles.size }}">{{ ajustes.resenas_mini_cuenta | replace: '[n]', '1' | replace: '[total]', handles.size }}</p>
+      {%- endif -%}
+    </div>
+    <ul class="sl-rmini__pista" role="list" data-sl-rmini-pista>
+      {%- for h in handles -%}
+        {%- liquid
+          assign r = shop.metaobjects.skinland_resena[h]
+          assign e = r.estrellas.value | default: 0 | plus: 0
+          assign es_int = false
+          if r.fuente.value == 'Internacional'
+            assign es_int = true
+          endif
+          assign partes = r.autora.value | strip | split: ' '
+          assign ini = partes.first | slice: 0
+          if partes.size > 1
+            assign seg = partes[1] | slice: 0
+            assign ini = ini | append: seg
+          endif
+          assign idx = forloop.index0 | modulo: colores.size
+        -%}
+        <li class="sl-rmini__tarjeta">
+          {%- if r.foto.value != blank -%}
+            {{ r.foto.value | image_url: width: 160 | image_tag: class: 'sl-rmini__foto', width: 56, height: 56, loading: 'lazy', alt: r.autora.value }}
+          {%- else -%}
+            <span class="sl-rmini__foto sl-rmini__foto--ini" style="--c: var(--sl-{{ colores[idx] }})" aria-hidden="true">{{ ini | upcase }}</span>
+          {%- endif -%}
+          <div class="sl-rmini__info">
+            <p class="sl-rmini__nombre">{{ r.autora.value | escape }}</p>
+            {%- if e >= 1 and e <= 5 -%}
+              <span class="sl-rmini__estrellas" role="img" aria-label="{{ ajustes.resenas_mini_estrellas | replace: '[n]', e | escape }}">
+                {%- for i in (1..5) -%}<span{% if i > e %} class="sl-rmini__vacia"{% endif %}>★</span>{%- endfor -%}
+              </span>
+            {%- endif -%}
+            {%- if es_int and ajustes.resenas_mini_int_rotulo != blank -%}
+              <a class="sl-rmini__rotulo" href="{{ r.link_original.value }}" target="_blank" rel="nofollow noopener">{{ ajustes.resenas_mini_int_rotulo }}</a>
+            {%- endif -%}
+          </div>
+          <p class="sl-rmini__texto">{{ r.texto.value | escape }}</p>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if handles.size > 1 -%}
+      <div class="sl-rmini__nav">
+        <button type="button" class="sl-rmini__flecha sl-rmini__flecha--ant" data-sl-rmini-paso="-1" aria-label="{{ ajustes.resenas_mini_anterior | escape }}">{% render 'sl-icon', name: 'arrow', size: 18 %}</button>
+        <span class="sl-rmini__puntos" aria-hidden="true">
+          {%- for h in handles -%}<i{% if forloop.first %} class="is-activo"{% endif %}></i>{%- endfor -%}
+        </span>
+        <button type="button" class="sl-rmini__flecha" data-sl-rmini-paso="1" aria-label="{{ ajustes.resenas_mini_siguiente | escape }}">{% render 'sl-icon', name: 'arrow', size: 18 %}</button>
+      </div>
+      <script src="{{ 'sl-resenas-mini.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
+  </div>
+{%- endif -%}

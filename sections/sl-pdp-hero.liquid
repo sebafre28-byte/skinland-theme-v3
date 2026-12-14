@@ -556,6 +556,7 @@
             {%- endform -%}
           </product-form>
           {% render 'sl-confianza', solo_pagos: true %}
+          {% render 'sl-resenas-mini', producto: product, ajustes: section.settings %}
           {%- endcapture -%}
 
           {%- if hay_opciones and section.settings.opciones_arriba -%}
@@ -869,6 +870,15 @@
     { "type": "checkbox", "id": "lleva_regalo", "label": "Lleva: mostrar chip de regalo para la próxima compra", "default": false, "info": "Actívalo solo cuando el cupón exista y se envíe de verdad (Klaviyo + Shopify)." },
     { "type": "text", "id": "lleva_regalo_texto", "label": "Lleva: texto del regalo (va en su propia línea)", "default": "Regalo: $5.000 en tu próxima compra" },
     { "type": "select", "id": "lleva_regalo_desde", "label": "Lleva: chip de regalo desde", "default": "3", "options": [{ "value": "2", "label": "Lleva 2" }, { "value": "3", "label": "Lleva 3" }] },
+    { "type": "header", "content": "Reseñas bajo el botón de compra" },
+    { "type": "checkbox", "id": "resenas_mini", "label": "Mostrar reseñas en carrusel bajo el botón", "default": true, "info": "Usa las reseñas del metaobjeto skinland_resena de este producto (compras en Skinland con permiso de uso). Sin reseñas, no aparece. La sección de reseñas de más abajo se mantiene." },
+    { "type": "text", "id": "resenas_mini_titulo", "label": "Título", "default": "Lo que dicen quienes ya la usan" },
+    { "type": "text", "id": "resenas_mini_cuenta", "label": "Contador", "default": "[n] de [total]" },
+    { "type": "checkbox", "id": "resenas_mini_int", "label": "Incluir reseñas internacionales", "default": false, "info": "Solo las que tienen nombre, estrellas y link a la original. Siempre llevan el rótulo de abajo." },
+    { "type": "text", "id": "resenas_mini_int_rotulo", "label": "Rótulo de reseña internacional", "default": "Reseña internacional · traducida" },
+    { "type": "text", "id": "resenas_mini_estrellas", "label": "Estrellas (lector de pantalla)", "default": "[n] de 5 estrellas" },
+    { "type": "text", "id": "resenas_mini_anterior", "label": "Botón anterior (lector de pantalla)", "default": "Reseña anterior" },
+    { "type": "text", "id": "resenas_mini_siguiente", "label": "Botón siguiente (lector de pantalla)", "default": "Reseña siguiente" },
     { "type": "text", "id": "perk_ahorro", "label": "Packs: etiqueta de ahorro", "info": "Usa [monto].", "default": "Ahorra [monto]" },
     { "type": "text", "id": "perk_unidades", "label": "Packs: fila de unidades", "info": "Usa [n].", "default": "+ [n] unidades" },
     { "type": "text", "id": "perk_meses", "label": "Packs: duración (junto a las unidades)", "info": "Usa [meses]. Se calcula con custom.duracion_dias.", "default": "para [meses] meses" },
