@@ -1,27 +1,23 @@
-/* Reseñas en carrusel bajo el botón de compra (snippet sl-resenas-mini). */
+/* Reseñas en carrusel bajo los medios de pago (snippet sl-resenas-mini). Tarjetas estilo red social. */
 .sl-rmini { display: grid; gap: 10px; margin: 18px 0 4px; min-width: 0; }
-.sl-rmini__cab { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.sl-rmini__titulo { margin: 0; font-family: var(--sl-font-display); font-size: 18px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
-.sl-rmini__cuenta { flex: none; margin: 0; font-size: 13px; font-weight: 700; opacity: .7; }
-.sl-rmini__pista { display: flex; gap: 10px; margin: 0 -2px; padding: 2px 2px 6px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.sl-rmini__titulo { margin: 0; font-family: var(--sl-font-display); font-size: 17px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
+.sl-rmini__pista { display: flex; gap: 10px; margin: 0 -2px; padding: 2px 2px 4px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .sl-rmini__pista::-webkit-scrollbar { display: none; }
-.sl-rmini__tarjeta { flex: 0 0 86%; display: grid; grid-template-columns: 52px minmax(0, 1fr); align-content: start; gap: 10px 12px; padding: 14px; border: var(--sl-borde); border-radius: var(--sl-radio-l); background: var(--sl-blanco); scroll-snap-align: start; min-width: 0; }
-.sl-rmini__tarjeta:only-child { flex-basis: 100%; }
-.sl-rmini__foto { width: 52px; height: 52px; border: var(--sl-borde); border-radius: 50%; object-fit: cover; }
-.sl-rmini__foto--ini { display: grid; place-items: center; background: var(--c, var(--sl-menta)); font-family: var(--sl-font-display); font-size: 17px; font-weight: 800; }
-.sl-rmini__info { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 0; }
-.sl-rmini__nombre { margin: 0; font-size: 15px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
-.sl-rmini__estrellas { font-size: 15px; letter-spacing: 2px; line-height: 1; color: #f0a81c; }
-.sl-rmini__vacia { color: color-mix(in srgb, var(--sl-tinta) 20%, transparent); }
-.sl-rmini__rotulo { align-self: flex-start; font-size: 11px; font-weight: 700; color: inherit; opacity: .7; }
-.sl-rmini__texto { grid-column: 1 / -1; margin: 0; font-size: 14px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-.sl-rmini__nav { display: flex; align-items: center; justify-content: center; gap: 14px; }
-.sl-rmini__flecha { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: var(--sl-borde); border-radius: 50%; background: var(--sl-blanco); color: var(--sl-tinta); cursor: pointer; }
-.sl-rmini__flecha--ant svg { transform: scaleX(-1); }
-.sl-rmini__flecha:disabled { opacity: .35; cursor: default; }
-.sl-rmini__puntos { display: flex; gap: 6px; }
-.sl-rmini__puntos i { width: 8px; height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--sl-tinta) 25%, transparent); transition: width .2s ease; }
-.sl-rmini__puntos i.is-activo { width: 22px; background: var(--sl-tinta); }
+.sl-rmini__tarjeta { flex: 0 0 84%; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px 14px; border: 1px solid #dbdbdb; border-radius: 12px; background: #fff; color: #262626; scroll-snap-align: start; min-width: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.sl-rmini__cab { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.sl-rmini__aro { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5); }
+.sl-rmini__foto { width: 40px; height: 40px; border: 2px solid #fff; border-radius: 50%; object-fit: cover; }
+.sl-rmini__foto--ini { display: grid; place-items: center; background: var(--c, var(--sl-menta)); color: var(--sl-tinta); font-size: 14px; font-weight: 700; }
+.sl-rmini__quien { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.sl-rmini__nombre { font-size: 14px; font-weight: 700; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sl-rmini__sub { font-size: 12px; line-height: 1.3; color: #737373; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sl-rmini__estrellas { font-size: 14px; letter-spacing: 1px; line-height: 1; color: #f5a623; }
+.sl-rmini__vacia { color: #dbdbdb; }
+.sl-rmini__texto { margin: 0; font-size: 14px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.sl-rmini__texto strong { display: block; font-weight: 700; }
+.sl-rmini__puntos { display: flex; justify-content: center; gap: 5px; }
+.sl-rmini__puntos i { width: 6px; height: 6px; border-radius: 50%; background: #c7c7c7; transition: background .2s ease, transform .2s ease; }
+.sl-rmini__puntos i.is-activo { background: #0095f6; transform: scale(1.15); }
 @media screen and (min-width: 750px) {
-  .sl-rmini__tarjeta { flex-basis: 78%; }
+  .sl-rmini__tarjeta { flex-basis: 76%; }
 }
