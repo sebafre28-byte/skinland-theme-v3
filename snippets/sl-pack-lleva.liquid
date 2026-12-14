@@ -27,6 +27,9 @@
   if ajustes.lleva_regalo and ajustes.lleva_regalo_texto != blank and n >= regalo_desde
     assign regalo = true
   endif
+  if producto.metafields.custom.routine_products != blank
+    assign regalo = false
+  endif
   assign foto = nil
   if n == 2
     assign foto = producto.metafields.custom.foto_x2.value

@@ -1,14 +1,21 @@
 {%- comment -%}
   Tarjeta del regalo para la próxima compra dentro de las metas del carrito (sl-carrito, parte envio).
   Cupón único de Klaviyo que se envía por correo después del pedido: el tema solo lo anuncia.
-  Solo con el ajuste sl_regalo_activo y unidades en el carrito. Con el mínimo, dice que se gana;
+  Solo con el ajuste sl_regalo_activo, unidades en el carrito y sin kits ni rutinas (productos con custom.routine_products). Con el mínimo, dice que se gana;
   si faltan, cuántas y una barra por unidades (nunca se marca como ganado antes de tiempo).
 {%- endcomment -%}
 {%- liquid
   assign minimo = settings.sl_regalo_unidades | plus: 0
   assign falta_u = minimo | minus: cart.item_count
+  assign hay_kit = false
+  for item in cart.items
+    if item.product.metafields.custom.routine_products != blank
+      assign hay_kit = true
+      break
+    endif
+  endfor
 -%}
-{%- if settings.sl_regalo_activo and minimo > 0 and cart.item_count > 0 -%}
+{%- if settings.sl_regalo_activo and minimo > 0 and cart.item_count > 0 and hay_kit == false -%}
   {%- if falta_u <= 0 and settings.sl_regalo_texto != blank -%}
     <div class="sl-cart__meta sl-cart__meta--ok">
       <p class="sl-cart__meta-tit">{% render 'sl-icon', name: 'regalo', size: 16 %}<strong>{{ settings.sl_regalo_titulo }}</strong></p>
