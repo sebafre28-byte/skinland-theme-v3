@@ -134,7 +134,7 @@
               disabled
             {% endif %}
           >
-            {{ settings.sl_cart_pagar }} · {{ cart.total_price | money_without_trailing_zeros }}
+            {% render 'sl-texto-pagar' %} · {{ cart.total_price | money_without_trailing_zeros }}
           </button>
         </div>
 

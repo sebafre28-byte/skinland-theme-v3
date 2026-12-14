@@ -506,6 +506,13 @@
       },
       {
         "type": "text",
+        "id": "sl_cart_pagar_gratis",
+        "label": "Botón de pago con envío gratis",
+        "info": "Reemplaza al botón de pago cuando el carrito llega al umbral de envío gratis. Vacío: se usa siempre el botón de pago.",
+        "default": "Pagar con envío gratis"
+      },
+      {
+        "type": "text",
         "id": "sl_cart_pie",
         "label": "Pie de seguridad",
         "default": "Pago seguro con Mercado Pago, crédito y débito · 100% originales"

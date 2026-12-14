@@ -29,7 +29,7 @@
           name="checkout"
           form="cart"
         >
-          {{ settings.sl_cart_pagar }} · {{ cart.total_price | money_without_trailing_zeros }}
+          {% render 'sl-texto-pagar' %} · {{ cart.total_price | money_without_trailing_zeros }}
         </button>
         {% render 'sl-cuotas', monto: cart.total_price, clase: 'sl-cuotas--centro' %}
         {%- if settings.sl_cart_pie != blank -%}

@@ -1,0 +1,12 @@
+{%- comment -%}
+  Texto del botón de pago de los carritos (lateral y página): si el total llega al umbral de envío gratis
+  (el mismo cálculo de la barra de envío de sl-carrito), usa el texto con envío gratis.
+{%- endcomment -%}
+{%- liquid
+  assign umbral = settings.sl_envio_gratis_umbral | times: 100
+  if umbral > 0 and cart.total_price >= umbral and settings.sl_cart_pagar_gratis != blank
+    echo settings.sl_cart_pagar_gratis
+  else
+    echo settings.sl_cart_pagar
+  endif
+-%}
