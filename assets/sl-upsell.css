@@ -9,3 +9,6 @@
 .sl-upsell__bajada { font-size: 11px; line-height: 1.25; opacity: .8; }
 .sl-upsell--ficha .sl-upsell__prod { white-space: normal; }
 .sl-upsell--ficha[hidden] { display: none; }
+.sl-upsell.sl-upsell--menta, .sl-cart__strip.sl-upsell--menta { background: var(--sl-menta); }
+.sl-upsell.sl-upsell--lima, .sl-cart__strip.sl-upsell--lima { background: var(--sl-lima); }
+.sl-upsell.sl-upsell--blanco, .sl-cart__strip.sl-upsell--blanco { background: var(--sl-blanco); }

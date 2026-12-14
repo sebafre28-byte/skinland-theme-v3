@@ -1,16 +1,30 @@
 {%- comment -%}
-  Línea discreta del regalo para la próxima compra (cupón único de Klaviyo, se envía por correo después del pedido).
-  Solo con el ajuste sl_regalo_activo y cuando el carrito tiene unidades: con el mínimo muestra que se gana;
-  con una unidad menos, cuánto falta. El cupón y su envío viven en Klaviyo/Shopify: el tema solo lo anuncia.
+  Fila del regalo para la próxima compra dentro de la tarjeta de metas del carrito (sl-carrito, parte envio).
+  Cupón único de Klaviyo que se envía por correo después del pedido: el tema solo lo anuncia.
+  Solo con el ajuste sl_regalo_activo y unidades en el carrito. Con el mínimo, dice que se gana;
+  si faltan, cuántas y una barra por unidades (nunca se marca como ganado antes de tiempo).
 {%- endcomment -%}
 {%- liquid
   assign minimo = settings.sl_regalo_unidades | plus: 0
-  assign falta = minimo | minus: cart.item_count
+  assign falta_u = minimo | minus: cart.item_count
 -%}
 {%- if settings.sl_regalo_activo and minimo > 0 and cart.item_count > 0 -%}
-  {%- if falta <= 0 and settings.sl_regalo_texto != blank -%}
-    <p class="sl-regalo-linea">{% render 'sl-icon', name: 'regalo', size: 14 %}<span>{{ settings.sl_regalo_texto }}</span></p>
-  {%- elsif falta == 1 and settings.sl_regalo_falta != blank -%}
-    <p class="sl-regalo-linea sl-regalo-linea--falta">{% render 'sl-icon', name: 'regalo', size: 14 %}<span>{{ settings.sl_regalo_falta | replace: '[n]', falta }}</span></p>
+  {%- if falta_u <= 0 and settings.sl_regalo_texto != blank -%}
+    <div class="sl-cart__meta sl-cart__meta--ok">
+      <span class="sl-cart__meta-ic">{% render 'sl-icon', name: 'regalo', size: 18 %}<i class="sl-cart__meta-check">{% render 'sl-icon', name: 'check', size: 10 %}</i></span>
+      <div class="sl-cart__meta-txt"><p><strong>{{ settings.sl_regalo_texto }}</strong></p></div>
+    </div>
+  {%- elsif falta_u > 0 and settings.sl_regalo_falta != blank -%}
+    {%- liquid
+      assign n_b = '<strong>' | append: falta_u | append: '</strong>'
+      assign prog_u = cart.item_count | times: 100 | divided_by: minimo
+    -%}
+    <div class="sl-cart__meta">
+      <span class="sl-cart__meta-ic">{% render 'sl-icon', name: 'regalo', size: 18 %}</span>
+      <div class="sl-cart__meta-txt">
+        <p>{{ settings.sl_regalo_falta | replace: '[n]', n_b }}</p>
+        <div class="sl-cart__barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ prog_u }}"><span style="width: {{ prog_u }}%"></span></div>
+      </div>
+    </div>
   {%- endif -%}
 {%- endif -%}

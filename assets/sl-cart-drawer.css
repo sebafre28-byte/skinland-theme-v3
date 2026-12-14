@@ -148,3 +148,17 @@
 .sl-cart__strip-prod { font-size: 12px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sl-cart__strip-boton .form { margin: 0; }
 .sl-cart__strip-boton .sl-btn, a.sl-cart__strip-boton { min-height: 40px; padding-inline: 14px; font-size: 14px; }
+
+/* Tarjeta de metas: envío gratis + regalo para la próxima compra (arriba de la lista) */
+.sl-cart__metas { display: grid; gap: 10px; margin: 14px 0 4px; padding: 11px 12px; border: var(--sl-borde); border-radius: var(--sl-radio-l); background: var(--sl-blanco); }
+.sl-cart__meta { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px; align-items: center; }
+.sl-cart__meta-ic { position: relative; display: grid; place-items: center; width: 32px; height: 32px; border: var(--sl-borde); border-radius: 50%; background: var(--sl-crema); color: var(--sl-tinta); }
+.sl-cart__meta--ok .sl-cart__meta-ic { background: var(--sl-menta); }
+.sl-cart__meta-check { position: absolute; right: -4px; bottom: -3px; display: grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: var(--sl-tinta); color: var(--sl-blanco); font-style: normal; }
+.sl-cart__meta-txt { display: grid; gap: 5px; }
+.sl-cart__meta-txt p { margin: 0; font-size: 13px; line-height: 1.3; }
+.sl-cart__meta .sl-cart__barra { height: 8px; }
+.sl-cart__meta .sl-cart__barra span { background: var(--sl-lima); border-right: 1.5px solid var(--sl-tinta); }
+@media screen and (max-width: 749px) {
+  .sl-cart__metas { margin: 10px 0 4px; padding: 10px 11px; gap: 8px; }
+}

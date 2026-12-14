@@ -1,6 +1,6 @@
 {%- comment -%}
   Íconos SVG inline del sistema.
-  Parámetros: name (menu, cart, search, play, check, close, shield, truck, card, arrow, chat, gota, persona, hoja, reloj, regalo, capas, mas, sonido, silencio), size (px, opcional).
+  Parámetros: name (menu, cart, search, play, check, close, shield, truck, card, arrow, chat, gota, persona, hoja, reloj, regalo, caja, capas, mas, sonido, silencio), size (px, opcional).
   Decorativos (aria-hidden): el texto accesible va en el elemento que los contiene.
 {%- endcomment -%}
 {%- liquid
@@ -43,6 +43,8 @@
     <svg width="{{ icon_size }}" height="{{ icon_size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
   {%- when 'chat' -%}
     <svg width="{{ icon_size }}" height="{{ icon_size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9h8M8 12h5"/></svg>
+  {%- when 'caja' -%}
+    <svg width="{{ icon_size }}" height="{{ icon_size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5 12 11.5l8.5-4M12 11.5v9M7.8 5.5l8.5 4"/></svg>
   {%- when 'sonido' -%}
     <svg width="{{ icon_size }}" height="{{ icon_size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
   {%- when 'silencio' -%}

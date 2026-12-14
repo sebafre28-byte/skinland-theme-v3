@@ -48,7 +48,7 @@
     {%- endfor -%}
     {%- assign us_kit_var = producto.selected_or_first_available_variant -%}
     {%- assign us_total = us_kit_var.price | plus: us_var.price | money_without_trailing_zeros -%}
-    <div class="sl-upsell sl-upsell--ficha" data-sl-upsell-ficha>
+    <div class="sl-upsell sl-upsell--ficha sl-upsell--{{ settings.sl_upsell_color | default: 'menta' }}" data-sl-upsell-ficha>
       {%- if us_serum.featured_image -%}
         <a class="sl-foto-enlace" href="{{ us_serum.url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="sl-upsell__foto" src="{{ us_serum.featured_image | image_url: width: 120 }}" alt="" width="44" height="44" loading="lazy"></a>
       {%- endif -%}
@@ -81,7 +81,7 @@
     <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'sl-upsell.js' | asset_url }}" defer="defer"></script>
   {%- else -%}
-  <div class="sl-upsell">
+  <div class="sl-upsell sl-upsell--{{ settings.sl_upsell_color | default: 'menta' }}">
     {%- if us_serum.featured_image -%}
       <a class="sl-foto-enlace" href="{{ us_serum.url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="sl-upsell__foto" src="{{ us_serum.featured_image | image_url: width: 120 }}" alt="" width="44" height="44" loading="lazy"></a>
     {%- endif -%}

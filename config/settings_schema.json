@@ -422,6 +422,17 @@
         "default": "Agregar"
       },
       {
+        "type": "select",
+        "id": "sl_upsell_color",
+        "label": "Upsell del sérum: color de la tarjeta",
+        "options": [
+          { "value": "menta", "label": "Menta" },
+          { "value": "lima", "label": "Lima" },
+          { "value": "blanco", "label": "Blanco" }
+        ],
+        "default": "menta"
+      },
+      {
         "type": "text",
         "id": "sl_upsell_titulo",
         "label": "Upsell del sérum: título",
