@@ -37,8 +37,33 @@
     });
   }
 
+  // Foto grande: al elegir Lleva 2 o 3, la primera foto de la galería pasa a la de custom.foto_x2 / foto_x3
+  // (atributos data-sl-foto-2/3 que dibuja el hero). Con Lleva 1 o sin esa foto vuelve la original.
+  var fotoGal = document.querySelector('[data-sl-galeria] img[data-sl-foto-2], [data-sl-galeria] img[data-sl-foto-3]');
+  if (fotoGal) {
+    fotoGal.dataset.slFoto1 = fotoGal.getAttribute('src');
+    fotoGal.dataset.slFoto1Set = fotoGal.getAttribute('srcset') || '';
+  }
+  function fotoPack(op) {
+    if (!fotoGal) return;
+    var n = op === '2' || op === '3' ? op : '1';
+    var src = (n !== '1' && fotoGal.getAttribute('data-sl-foto-' + n)) || fotoGal.dataset.slFoto1;
+    var set = (n !== '1' && fotoGal.getAttribute('data-sl-foto-' + n + '-set')) || fotoGal.dataset.slFoto1Set;
+    if (fotoGal.getAttribute('src') === src) return;
+    fotoGal.removeAttribute('loading');
+    fotoGal.setAttribute('srcset', set);
+    fotoGal.setAttribute('src', src);
+    var item = fotoGal.closest('[data-sl-item]');
+    var pista = fotoGal.closest('[data-sl-pista]');
+    if (item && pista) pista.scrollTo({ left: item.offsetLeft - pista.querySelector('[data-sl-item]').offsetLeft, behavior: 'smooth' });
+  }
+
   botones.forEach(function (b) {
-    b.addEventListener('click', function () { if (!b.disabled) fijar(b.dataset.slPackOp); });
+    b.addEventListener('click', function () {
+      if (b.disabled) return;
+      fijar(b.dataset.slPackOp);
+      fotoPack(raiz.dataset.sel);
+    });
   });
 
   var url = new URLSearchParams(window.location.search).get('pack');

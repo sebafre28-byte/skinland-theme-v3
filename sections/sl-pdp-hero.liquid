@@ -251,6 +251,13 @@
                     width="{{ imagen.width }}"
                     height="{{ imagen.height }}"
                     {% if forloop.first and vo == 0 %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+                    {%- if forloop.first -%}
+                      {%- for n_f in (2..3) -%}
+                        {%- assign k_f = 'foto_x' | append: n_f -%}
+                        {%- assign foto_f = mf[k_f].value -%}
+                        {%- if foto_f != blank %} data-sl-foto-{{ n_f }}="{{ foto_f | image_url: width: 900 }}" data-sl-foto-{{ n_f }}-set="{{ foto_f | image_url: width: 450 }} 450w, {{ foto_f | image_url: width: 700 }} 700w, {{ foto_f | image_url: width: 900 }} 900w, {{ foto_f | image_url: width: 1200 }} 1200w"{% endif -%}
+                      {%- endfor -%}
+                    {%- endif %}
                   >
                   {%- if section.settings.frases_galeria -%}
                     {%- assign frase = mf.frases_galeria.value[forloop.index0] -%}
