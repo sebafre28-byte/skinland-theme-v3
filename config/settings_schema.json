@@ -330,15 +330,21 @@
       },
       {
         "type": "text",
+        "id": "sl_cart_envio_titulo",
+        "label": "Meta de envío: título",
+        "default": "Envío gratis"
+      },
+      {
+        "type": "text",
         "id": "sl_cart_envio_ok",
-        "label": "Envío gratis alcanzado",
-        "default": "Tu envío es gratis"
+        "label": "Meta de envío: texto al llegar",
+        "default": "Ya lo tienes"
       },
       {
         "type": "text",
         "id": "sl_cart_envio_falta",
-        "label": "Falta para envío gratis",
-        "default": "Te faltan [falta] para envío gratis",
+        "label": "Meta de envío: texto cuando falta",
+        "default": "Te faltan [falta]",
         "info": "Usa [falta] donde va el monto."
       },
       {
@@ -426,9 +432,18 @@
         "id": "sl_upsell_color",
         "label": "Upsell del sérum: color de la tarjeta",
         "options": [
-          { "value": "menta", "label": "Menta" },
-          { "value": "lima", "label": "Lima" },
-          { "value": "blanco", "label": "Blanco" }
+          {
+            "value": "menta",
+            "label": "Menta"
+          },
+          {
+            "value": "lima",
+            "label": "Lima"
+          },
+          {
+            "value": "blanco",
+            "label": "Blanco"
+          }
         ],
         "default": "menta"
       },
@@ -533,16 +548,28 @@
       },
       {
         "type": "text",
+        "id": "sl_regalo_titulo",
+        "label": "Regalo: título de la meta",
+        "default": "$5.000 para tu próxima compra"
+      },
+      {
+        "type": "text",
         "id": "sl_regalo_texto",
         "label": "Regalo: texto al llegar al mínimo",
-        "default": "Te enviamos $5.000 para tu próxima compra"
+        "default": "Te lo enviamos por correo"
       },
       {
         "type": "text",
         "id": "sl_regalo_falta",
-        "label": "Regalo: texto cuando falta 1 unidad",
+        "label": "Regalo: texto cuando faltan 2 o más",
         "info": "Usa [n] (unidades que faltan).",
-        "default": "Suma [n] más y te enviamos $5.000 para tu próxima compra"
+        "default": "Suma [n] productos más"
+      },
+      {
+        "type": "text",
+        "id": "sl_regalo_falta_uno",
+        "label": "Regalo: texto cuando falta 1",
+        "default": "Suma 1 producto más"
       },
       {
         "type": "text",
@@ -555,21 +582,7 @@
         "type": "text",
         "id": "sl_cart_pie",
         "label": "Pie de seguridad",
-        "default": "Pago seguro con Webpay, Mercado Pago, crédito y débito · 100% originales"
-      },
-      {
-        "type": "text",
-        "id": "sl_cart_incluye_envio",
-        "label": "Línea sobre el botón: envío gratis",
-        "info": "Solo aparece si el total llega al umbral de envío gratis.",
-        "default": "Envío gratis incluido"
-      },
-      {
-        "type": "text",
-        "id": "sl_cart_incluye_ahorro",
-        "label": "Línea sobre el botón: ahorro",
-        "info": "Usa [monto]: suma de los ahorros reales de los productos y descuentos del carrito.",
-        "default": "ahorras [monto]"
+        "default": "Pago seguro con Webpay, Mercado Pago, crédito y débito"
       },
       {
         "type": "header",

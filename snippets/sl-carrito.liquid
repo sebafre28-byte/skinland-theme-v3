@@ -49,15 +49,13 @@
                     assign falta_b = '<strong>' | append: falta_t | append: '</strong>'
                   -%}
                   <div class="sl-cart__meta{% if falta == 0 %} sl-cart__meta--ok{% endif %}">
-                    <span class="sl-cart__meta-ic">{% render 'sl-icon', name: 'caja', size: 18 %}{% if falta == 0 %}<i class="sl-cart__meta-check">{% render 'sl-icon', name: 'check', size: 10 %}</i>{% endif %}</span>
-                    <div class="sl-cart__meta-txt">
-                      {%- if falta == 0 -%}
-                        <p><strong>{{ settings.sl_cart_envio_ok }}</strong></p>
-                      {%- else -%}
-                        <p>{{ settings.sl_cart_envio_falta | replace: '[falta]', falta_b }}</p>
-                        <div class="sl-cart__barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progreso }}"><span style="width: {{ progreso }}%"></span></div>
-                      {%- endif -%}
-                    </div>
+                    <p class="sl-cart__meta-tit">{% render 'sl-icon', name: 'truck', size: 16 %}<strong>{{ settings.sl_cart_envio_titulo }}</strong></p>
+                    {%- if falta == 0 -%}
+                      <p class="sl-cart__meta-sub">{% render 'sl-icon', name: 'check', size: 12 %}{{ settings.sl_cart_envio_ok }}</p>
+                    {%- else -%}
+                      <p class="sl-cart__meta-sub">{{ settings.sl_cart_envio_falta | replace: '[falta]', falta_b }}</p>
+                      <div class="sl-cart__barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progreso }}"><span style="width: {{ progreso }}%"></span></div>
+                    {%- endif -%}
                   </div>
                 {%- endif -%}
                 {{- sl_meta_regalo -}}
