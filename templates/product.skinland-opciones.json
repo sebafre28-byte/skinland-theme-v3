@@ -92,7 +92,8 @@
         "ficha_ampm": "Mañana y noche",
         "ficha_dias": "~[dias] días",
         "chips_posicion": "galeria",
-        "pack_lleva": true
+        "pack_lleva": true,
+        "lleva_regalo": true
       }
     },
     "info": {

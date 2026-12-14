@@ -71,6 +71,7 @@
         "ficha_ampm": "Mañana y noche",
         "ficha_dias": "~[dias] días",
         "pack_lleva": true,
+        "lleva_regalo": true,
         "pack_dos_cinta": "Recomendado",
         "pack_tres_cinta": "Mejor precio"
       }
