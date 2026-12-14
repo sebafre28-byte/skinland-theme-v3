@@ -557,14 +557,14 @@
         "id": "sl_pack_boton",
         "label": "Botón con pack x2 elegido",
         "info": "Usa [precio] (total del pack). Se usa en la ficha, la barra fija y el cierre.",
-        "default": "Agregar pack x2 · [precio]"
+        "default": "Agregar 2 al carrito · [precio]"
       },
       {
         "type": "text",
         "id": "sl_pack3_boton",
         "label": "Botón con pack x3 elegido",
         "info": "Usa [precio] (total del pack). Se usa en la ficha, la barra fija y el cierre.",
-        "default": "Agregar pack x3 · [precio]"
+        "default": "Agregar 3 al carrito · [precio]"
       },
       {
         "type": "text",
