@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -6,6 +15,8 @@
         "imagen_ajuste": "contain",
         "mostrar_migas": false,
         "mostrar_para_quien": true,
+        "chips_posicion": "galeria",
+        "titulo_beneficios": "Por qué te va a gustar",
         "texto_para_quien": "Con uso constante, tu piel:",
         "texto_pasos": "[pasos] pasos",
         "texto_dura": "dura ~[dias] días",
@@ -44,6 +55,7 @@
         "pack_chip": "Mejor precio",
         "pack_cu": "[precio] c/u · una para ti y otra de repuesto",
         "pack_envio": "· envío gratis",
+        "pack_sticker": "Ahorra [ahorro]",
         "pack_sin_stock": "Sin stock para pack",
         "pack_tres": "Pack x3",
         "pack_tres_cu": "[precio] c/u · el mejor precio por unidad",
@@ -52,6 +64,23 @@
         "pack_dos_cinta": "Recomendado · [pct]% OFF",
         "pack_tres_cinta": "Mejor precio · [pct]% OFF",
         "pack_tres_nota": "El mejor precio por unidad",
+        "pack_lleva": true,
+        "lleva_nombre": "Lleva [n]",
+        "lleva_cu": "[precio] c/u",
+        "lleva_meses": "Rinde ~[meses] meses",
+        "lleva_mes": "Rinde ~[meses] mes",
+        "lleva_envio": "Envío gratis",
+        "lleva_regalo": true,
+        "lleva_regalo_texto": "Regalo: $5.000 en tu próxima compra",
+        "lleva_regalo_desde": "3",
+        "resenas_mini": false,
+        "resenas_mini_titulo": "Lo que dicen quienes ya la usan",
+        "resenas_mini_cuenta": "[n] de [total]",
+        "resenas_mini_int": false,
+        "resenas_mini_int_rotulo": "Reseña internacional · traducida",
+        "resenas_mini_estrellas": "[n] de 5 estrellas",
+        "resenas_mini_anterior": "Reseña anterior",
+        "resenas_mini_siguiente": "Reseña siguiente",
         "perk_ahorro": "Ahorra [monto]",
         "perk_unidades": "+ [n] unidades",
         "perk_meses": "para [meses] meses",
@@ -75,6 +104,10 @@
         "migas_aria": "Ruta",
         "migas_inicio": "Inicio",
         "foto_aria": "Ver foto [n]",
+        "zoom_activo": true,
+        "zoom_cerrar": "Cerrar",
+        "zoom_anterior": "Foto anterior",
+        "zoom_siguiente": "Foto siguiente",
         "galeria_aria": "Fotos del producto",
         "carrusel_rol": "carrusel",
         "mostrar_puntos": true,
@@ -90,10 +123,7 @@
         "ficha_am": "En la mañana",
         "ficha_pm": "En la noche",
         "ficha_ampm": "Mañana y noche",
-        "ficha_dias": "~[dias] días",
-        "chips_posicion": "galeria",
-        "pack_lleva": true,
-        "lleva_regalo": true
+        "ficha_dias": "~[dias] días"
       }
     },
     "info": {
@@ -182,6 +212,31 @@
         "aviso_editor": "Reseñas ocultas: se muestran con reseñas manuales válidas de este producto (metaobjeto Skinland · Reseña) o con una app de reseñas y su bloque agregado aquí."
       }
     },
+    "videos": {
+      "type": "sl-videos",
+      "settings": {
+        "titulo": "Skinland, en la vida real",
+        "bajada": "Qué trae, cómo se siente y cómo se usa.",
+        "fondo": "lila",
+        "videos": [
+          "skincare-coreano-sin-10-pasos",
+          "mi-pedido-skinland",
+          "una-rutina-pensada-para-su-piel",
+          "una-rutina-simple-pero-completa",
+          "todo-lo-necesario-para-una-rutina-comple"
+        ],
+        "chip_colab": "Colaboración pagada",
+        "cta_producto": "Agregar [producto] al carrito",
+        "cta_texto_defecto": "Comenzar mi rutina",
+        "agotado_texto": "Agotado",
+        "aviso_editor": "Videos ocultos: se muestran los videos con permiso de uso (metaobjeto Skinland · Video). Hoy no hay ninguno cargado.",
+        "reproducir_aria": "Reproducir video: [titulo]",
+        "cerrar_aria": "Cerrar video",
+        "sonido_aria": "Activar o silenciar el sonido",
+        "anterior_aria": "Video anterior",
+        "siguiente_aria": "Video siguiente"
+      }
+    },
     "ingredientes": {
       "type": "sl-ingredientes",
       "settings": {
@@ -253,27 +308,6 @@
         "cta_texto_defecto": "Comenzar mi rutina",
         "agotado_texto": "Agotado",
         "etiqueta_aria": "Comprar"
-      }
-    },
-    "videos": {
-      "type": "sl-videos",
-      "settings": {
-        "titulo": "Skinland, en la vida real",
-        "bajada": "Qué trae, cómo se siente y cómo se usa.",
-        "fondo": "lila",
-        "videos": [
-          "skincare-coreano-sin-10-pasos",
-          "mi-pedido-skinland",
-          "una-rutina-pensada-para-su-piel",
-          "una-rutina-simple-pero-completa",
-          "todo-lo-necesario-para-una-rutina-comple"
-        ],
-        "chip_colab": "Colaboración pagada",
-        "cta_texto_defecto": "Comenzar mi rutina",
-        "agotado_texto": "Agotado",
-        "aviso_editor": "Videos ocultos: se muestran los videos con permiso de uso (metaobjeto Skinland · Video). Hoy no hay ninguno cargado.",
-        "reproducir_aria": "Reproducir video: [titulo]",
-        "cerrar_aria": "Cerrar video"
       }
     }
   },
