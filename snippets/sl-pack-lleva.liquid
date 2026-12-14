@@ -61,12 +61,20 @@
     </span>
   </span>
   {%- if ok -%}
-    {%- if dias > 0 or envio or regalo -%}
+    {%- liquid
+      assign hay_dur = false
+      if dias > 0 and meses > 0
+        assign hay_dur = true
+      endif
+    -%}
+    {%- if hay_dur or envio -%}
       <span class="sl-lleva__chips">
-        {%- if dias > 0 and meses > 0 -%}<span class="sl-lleva__chip">{% render 'sl-icon', name: 'reloj', size: 13 %}{% if meses == 1 %}{{ ajustes.lleva_mes | replace: '[meses]', meses }}{% else %}{{ ajustes.lleva_meses | replace: '[meses]', meses }}{% endif %}</span>{%- endif -%}
+        {%- if hay_dur -%}<span class="sl-lleva__chip">{% render 'sl-icon', name: 'reloj', size: 13 %}{% if meses == 1 %}{{ ajustes.lleva_mes | replace: '[meses]', meses }}{% else %}{{ ajustes.lleva_meses | replace: '[meses]', meses }}{% endif %}</span>{%- endif -%}
         {%- if envio -%}<span class="sl-lleva__chip">{% render 'sl-icon', name: 'truck', size: 13 %}{{ ajustes.lleva_envio }}</span>{%- endif -%}
-        {%- if regalo -%}<span class="sl-lleva__chip sl-lleva__chip--regalo">{% render 'sl-icon', name: 'regalo', size: 13 %}{{ ajustes.lleva_regalo_texto }}</span>{%- endif -%}
       </span>
+    {%- endif -%}
+    {%- if regalo -%}
+      <span class="sl-lleva__regalo">{% render 'sl-icon', name: 'regalo', size: 14 %}<span>{{ ajustes.lleva_regalo_texto }}</span></span>
     {%- endif -%}
   {%- endif -%}
 </button>
