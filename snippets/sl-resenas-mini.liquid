@@ -4,9 +4,8 @@
   Fuentes, en este orden:
   1. Compras en Skinland (metaobjeto skinland_resena, fuente Skinland): deben pasar sl-resena-valida.
   2. Con el ajuste resenas_mini_int: reseñas de otras tiendas en los metacampos custom.resena_1 … custom.resena_6
-     (Nombre|País|estrellas|Título|Texto|Tienda / nota|Fecha), con foto en custom.resena_N_foto,
-     y metaobjetos fuente Internacional con nombre, texto y link.
-  Cada tarjeta muestra foto (o iniciales), nombre, estrellas y texto; sin tienda ni país, a pedido de Sebastián (14-dic-2026).
+     (Nombre|País|estrellas|Título|Texto|Tienda / nota|Fecha) y metaobjetos fuente Internacional con texto y link.
+     Foto opcional en custom.resena_N_foto. Las tarjetas no muestran tienda ni país (pedido del dueño, 14-dic-2026).
   Parámetros: producto, ajustes (section.settings).
 {%- endcomment -%}
 {%- liquid
@@ -143,7 +142,6 @@
             </span>
             <span class="sl-rmini__quien">
               <span class="sl-rmini__nombre">{{ nombre | escape }}</span>
-              {%- endif -%}
             </span>
           </div>
           <span class="sl-rmini__estrellas" role="img" aria-label="{{ ajustes.resenas_mini_estrellas | replace: '[n]', e | escape }}">
