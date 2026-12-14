@@ -1,0 +1,94 @@
+{%- comment -%}
+  Franja de metas del carrito (lateral y página): muestra solo la próxima meta que falta.
+  1) Envío gratis contra el umbral del tema. 2) Cumplido el envío, el regalo para la próxima compra
+  (cupón de Klaviyo que se envía por correo; el tema solo lo anuncia): solo con sl_regalo_activo,
+  sin kits ni rutinas en el carrito (productos con custom.routine_products).
+  data-sl-metas = "envío regalo" (1 cumplido, 0 falta, - no aplica): lo lee sl-celebra.js para la animación.
+  Parámetro: umbral (centavos).
+{%- endcomment -%}
+{%- liquid
+  assign envio_ok = '-'
+  assign falta = 0
+  if umbral > 0
+    assign envio_ok = '1'
+    if cart.total_price < umbral
+      assign envio_ok = '0'
+      assign falta = umbral | minus: cart.total_price
+    endif
+  endif
+
+  assign hay_kit = false
+  for item in cart.items
+    if item.product.metafields.custom.routine_products != blank
+      assign hay_kit = true
+      break
+    endif
+  endfor
+  assign minimo = settings.sl_regalo_unidades | plus: 0
+  assign regalo_ok = '-'
+  assign falta_u = minimo | minus: cart.item_count
+  if settings.sl_regalo_activo and minimo > 0 and hay_kit == false
+    assign regalo_ok = '1'
+    if falta_u > 0
+      assign regalo_ok = '0'
+    endif
+  endif
+
+  assign txt_envio = ''
+  if envio_ok == '1'
+    assign txt_envio = '<strong>' | append: settings.sl_cart_envio_ok | append: '</strong>'
+  endif
+  assign txt_regalo = ''
+  if regalo_ok == '1'
+    assign txt_regalo = settings.sl_regalo_texto
+  elsif regalo_ok == '0'
+    assign txt_regalo = settings.sl_regalo_falta
+    if falta_u == 1 and settings.sl_regalo_falta_uno != blank
+      assign txt_regalo = settings.sl_regalo_falta_uno
+    endif
+    if txt_regalo contains '[n] ' and txt_regalo contains ' más'
+      assign n_b = '<strong>' | append: falta_u | append: ' '
+      assign txt_regalo = txt_regalo | replace: '[n] ', n_b | replace_first: ' más', ' más</strong>'
+    else
+      assign txt_regalo = txt_regalo | replace: '[n]', falta_u
+    endif
+  endif
+-%}
+{%- if envio_ok != '-' or regalo_ok != '-' -%}
+  {%- liquid
+    assign listo = false
+    if envio_ok != '0' and regalo_ok != '0'
+      assign listo = true
+    endif
+  -%}
+  <div class="sl-cart__metas{% if listo %} sl-cart__metas--ok{% endif %}" data-sl-metas="{{ envio_ok }} {{ regalo_ok }}"{% if settings.sl_cart_celebrar %} data-sl-celebrar{% endif %}>
+    {%- if envio_ok == '0' -%}
+      {%- liquid
+        assign progreso = cart.total_price | times: 100 | divided_by: umbral
+        assign falta_t = falta | money_without_trailing_zeros
+        assign falta_b = '<strong>' | append: falta_t | append: '</strong>'
+      -%}
+      <p class="sl-cart__metas-txt">{% render 'sl-icon', name: 'truck', size: 16 %}<span>{{ settings.sl_cart_envio_falta | replace: '[falta]', falta_b }}</span></p>
+      <div class="sl-cart__barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progreso }}"><span style="width: {{ progreso }}%"></span></div>
+    {%- else -%}
+      {%- liquid
+        assign partes = txt_envio
+        if txt_regalo != blank
+          if partes != blank
+            assign partes = partes | append: ' · '
+          endif
+          assign partes = partes | append: txt_regalo
+        endif
+      -%}
+      <p class="sl-cart__metas-txt">
+        {%- if envio_ok == '1' or regalo_ok == '1' -%}{% render 'sl-icon', name: 'check', size: 14 %}{%- else -%}{% render 'sl-icon', name: 'regalo', size: 16 %}{%- endif -%}
+        <span>{{ partes }}</span>
+      </p>
+      {%- if regalo_ok == '0' -%}
+        {%- assign prog_u = cart.item_count | times: 100 | divided_by: minimo -%}
+        <div class="sl-cart__barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ prog_u }}"><span style="width: {{ prog_u }}%"></span></div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+  {%- if settings.sl_cart_celebrar -%}<script src="{{ 'sl-celebra.js' | asset_url }}" defer="defer"></script>{%- endif -%}
+{%- endif -%}

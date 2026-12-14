@@ -186,7 +186,7 @@ body {
 .sl-enlace-prod { color: inherit; font-weight: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 .sl-enlace-prod:hover { text-decoration-thickness: 2px; }
 
-/* Regalo para la próxima compra en el carrito (snippet sl-carrito-regalo): una línea chica, sin caja */
+/* Regalo para la próxima compra: estilos antiguos (hoy el carrito usa sl-carrito-metas) */
 .sl-regalo-linea { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 6px 0 8px; font-size: 13px; font-weight: 700; line-height: 1.3; color: var(--sl-tinta, #17261F); text-align: center; }
 .sl-regalo-linea svg { flex: none; }
 .sl-regalo-linea--falta { font-weight: 600; opacity: .85; }

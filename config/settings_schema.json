@@ -330,21 +330,15 @@
       },
       {
         "type": "text",
-        "id": "sl_cart_envio_titulo",
-        "label": "Meta de envío: título",
+        "id": "sl_cart_envio_ok",
+        "label": "Metas: envío gratis alcanzado",
         "default": "Envío gratis"
       },
       {
         "type": "text",
-        "id": "sl_cart_envio_ok",
-        "label": "Meta de envío: texto al llegar",
-        "default": "Ya lo tienes"
-      },
-      {
-        "type": "text",
         "id": "sl_cart_envio_falta",
-        "label": "Meta de envío: texto cuando falta",
-        "default": "Te faltan [falta]",
+        "label": "Metas: falta para envío gratis",
+        "default": "Te faltan [falta] para envío gratis",
         "info": "Usa [falta] donde va el monto."
       },
       {
@@ -535,7 +529,7 @@
         "id": "sl_regalo_activo",
         "label": "Carrito: anunciar regalo para la próxima compra",
         "default": false,
-        "info": "Actívalo solo cuando el cupón de Klaviyo y su flujo estén encendidos. Muestra una línea chica sobre el botón de pago."
+        "info": "Actívalo solo cuando el cupón de Klaviyo y su flujo estén encendidos. No se muestra si el carrito tiene un kit o rutina."
       },
       {
         "type": "range",
@@ -548,28 +542,30 @@
       },
       {
         "type": "text",
-        "id": "sl_regalo_titulo",
-        "label": "Regalo: título de la meta",
-        "default": "$5.000 para tu próxima compra"
-      },
-      {
-        "type": "text",
         "id": "sl_regalo_texto",
         "label": "Regalo: texto al llegar al mínimo",
-        "default": "Te lo enviamos por correo"
+        "default": "te regalamos $5.000 para tu próxima compra"
       },
       {
         "type": "text",
         "id": "sl_regalo_falta",
         "label": "Regalo: texto cuando faltan 2 o más",
         "info": "Usa [n] (unidades que faltan).",
-        "default": "Suma [n] productos más"
+        "default": "Suma [n] productos más y te regalamos $5.000"
       },
       {
         "type": "text",
         "id": "sl_regalo_falta_uno",
         "label": "Regalo: texto cuando falta 1",
-        "default": "Suma 1 producto más"
+        "default": "Suma [n] producto más y te regalamos $5.000",
+        "info": "Usa [n]."
+      },
+      {
+        "type": "checkbox",
+        "id": "sl_cart_celebrar",
+        "label": "Metas: animación de celebración al cumplir una meta",
+        "default": true,
+        "info": "Confeti breve sobre la franja de metas. No se muestra si el teléfono tiene reducir movimiento."
       },
       {
         "type": "text",

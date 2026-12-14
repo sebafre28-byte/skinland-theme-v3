@@ -30,37 +30,7 @@
 {%- case parte -%}
 {%- when 'envio' -%}
           {%- if cart != empty -%}
-            {%- liquid
-              assign falta = 0
-              if umbral > 0 and cart.total_price < umbral
-                assign falta = umbral | minus: cart.total_price
-              endif
-            -%}
-            {%- capture sl_meta_regalo -%}{%- render 'sl-carrito-regalo' -%}{%- endcapture -%}{%- assign sl_meta_regalo = sl_meta_regalo | strip -%}
-            {%- if umbral > 0 or sl_meta_regalo != blank -%}
-              <div class="sl-cart__metas">
-                {%- if umbral > 0 -%}
-                  {%- liquid
-                    assign progreso = 100
-                    if falta > 0
-                      assign progreso = cart.total_price | times: 100 | divided_by: umbral
-                    endif
-                    assign falta_t = falta | money_without_trailing_zeros
-                    assign falta_b = '<strong>' | append: falta_t | append: '</strong>'
-                  -%}
-                  <div class="sl-cart__meta{% if falta == 0 %} sl-cart__meta--ok{% endif %}">
-                    <p class="sl-cart__meta-tit">{% render 'sl-icon', name: 'truck', size: 16 %}<strong>{{ settings.sl_cart_envio_titulo }}</strong></p>
-                    {%- if falta == 0 -%}
-                      <p class="sl-cart__meta-sub">{% render 'sl-icon', name: 'check', size: 12 %}{{ settings.sl_cart_envio_ok }}</p>
-                    {%- else -%}
-                      <p class="sl-cart__meta-sub">{{ settings.sl_cart_envio_falta | replace: '[falta]', falta_b }}</p>
-                      <div class="sl-cart__barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progreso }}"><span style="width: {{ progreso }}%"></span></div>
-                    {%- endif -%}
-                  </div>
-                {%- endif -%}
-                {{- sl_meta_regalo -}}
-              </div>
-            {%- endif -%}
+            {%- render 'sl-carrito-metas', umbral: umbral -%}
             {%- if settings.sl_entrega_carrito -%}{% render 'sl-entrega' %}{%- endif -%}
           {%- endif -%}
 {%- when 'lineas' -%}
