@@ -34,10 +34,6 @@
     endif
   endif
 
-  assign txt_envio = ''
-  if envio_ok == '1'
-    assign txt_envio = '<strong>' | append: settings.sl_cart_envio_ok | append: '</strong>'
-  endif
   assign txt_regalo = ''
   if regalo_ok == '1'
     assign txt_regalo = settings.sl_regalo_texto
@@ -62,33 +58,34 @@
     endif
   -%}
   <div class="sl-cart__metas{% if listo %} sl-cart__metas--ok{% endif %}" data-sl-metas="{{ envio_ok }} {{ regalo_ok }}"{% if settings.sl_cart_celebrar %} data-sl-celebrar{% endif %}>
-    {%- if envio_ok == '0' -%}
-      {%- liquid
-        assign progreso = cart.total_price | times: 100 | divided_by: umbral
-        assign falta_t = falta | money_without_trailing_zeros
-        assign falta_b = '<strong>' | append: falta_t | append: '</strong>'
-      -%}
-      <p class="sl-cart__metas-txt">{% render 'sl-icon', name: 'truck', size: 16 %}<span>{{ settings.sl_cart_envio_falta | replace: '[falta]', falta_b }}</span></p>
-      <div class="sl-cart__barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progreso }}"><span style="width: {{ progreso }}%"></span></div>
-    {%- else -%}
-      {%- liquid
-        assign partes = txt_envio
-        if txt_regalo != blank
-          if partes != blank
-            assign partes = partes | append: ' · '
-          endif
-          assign partes = partes | append: txt_regalo
-        endif
-      -%}
-      <p class="sl-cart__metas-txt">
-        {%- if envio_ok == '1' or regalo_ok == '1' -%}{% render 'sl-icon', name: 'check', size: 14 %}{%- else -%}{% render 'sl-icon', name: 'regalo', size: 16 %}{%- endif -%}
-        <span>{{ partes }}</span>
-      </p>
-      {%- if regalo_ok == '0' -%}
-        {%- assign prog_u = cart.item_count | times: 100 | divided_by: minimo -%}
-        <div class="sl-cart__barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ prog_u }}"><span style="width: {{ prog_u }}%"></span></div>
+    <div class="sl-cart__metas-ics" aria-hidden="true">
+      {%- if envio_ok != '-' -%}
+        <span class="sl-cart__mic{% if envio_ok == '1' %} sl-cart__mic--ok{% endif %}">{% render 'sl-icon', name: 'truck', size: 16 %}{% if envio_ok == '1' %}<i>{% render 'sl-icon', name: 'check', size: 9 %}</i>{% endif %}</span>
       {%- endif -%}
-    {%- endif -%}
+      {%- if regalo_ok != '-' -%}
+        <span class="sl-cart__mic{% if regalo_ok == '1' %} sl-cart__mic--ok{% endif %}">{% render 'sl-icon', name: 'regalo', size: 16 %}{% if regalo_ok == '1' %}<i>{% render 'sl-icon', name: 'check', size: 9 %}</i>{% endif %}</span>
+      {%- endif -%}
+    </div>
+    <div class="sl-cart__metas-cuerpo">
+      {%- if envio_ok == '0' -%}
+        {%- liquid
+          assign progreso = cart.total_price | times: 100 | divided_by: umbral
+          assign falta_t = falta | money_without_trailing_zeros
+          assign falta_b = '<strong>' | append: falta_t | append: '</strong>'
+        -%}
+        <p class="sl-cart__metas-txt">{{ settings.sl_cart_envio_falta | replace: '[falta]', falta_b }}</p>
+        <div class="sl-cart__barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progreso }}"><span style="width: {{ progreso }}%"></span></div>
+      {%- else -%}
+        <p class="sl-cart__metas-txt">
+          {%- if envio_ok == '1' -%}<strong class="sl-cart__metas-si">{{ settings.sl_cart_envio_ok }}</strong>{%- endif -%}
+          {%- if txt_regalo != blank -%}<span{% if regalo_ok == '1' %} class="sl-cart__metas-si"{% endif %}>{{ txt_regalo }}</span>{%- endif -%}
+        </p>
+        {%- if regalo_ok == '0' -%}
+          {%- assign prog_u = cart.item_count | times: 100 | divided_by: minimo -%}
+          <div class="sl-cart__barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ prog_u }}"><span style="width: {{ prog_u }}%"></span></div>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
   </div>
   {%- if settings.sl_cart_celebrar -%}<script src="{{ 'sl-celebra.js' | asset_url }}" defer="defer"></script>{%- endif -%}
 {%- endif -%}

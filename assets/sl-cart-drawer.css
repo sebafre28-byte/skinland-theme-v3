@@ -150,19 +150,26 @@
 .sl-cart__strip-boton .sl-btn, a.sl-cart__strip-boton { min-height: 40px; padding-inline: 14px; font-size: 14px; }
 
 /* Franja de metas: solo la próxima meta que falta (envío gratis, después el regalo) */
-.sl-cart__metas { position: relative; display: grid; gap: 6px; margin: 12px 0 2px; padding: 9px 12px 10px; border: var(--sl-borde); border-radius: 14px; background: var(--sl-blanco); }
+.sl-cart__metas { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; margin: 12px 0 2px; padding: 9px 12px 10px; border: var(--sl-borde); border-radius: 14px; background: var(--sl-blanco); }
 .sl-cart cart-drawer-items .sl-cart__metas { margin: 0 -20px 2px; padding: 9px 20px 10px; border-width: 0 0 2px; border-radius: 0; }
 .sl-cart__metas--ok { background: var(--sl-menta); }
-.sl-cart__metas-txt { display: flex; align-items: flex-start; gap: 7px; margin: 0; font-size: 13px; line-height: 1.3; }
-.sl-cart__metas-txt svg { flex: none; margin-top: 1px; }
+.sl-cart__metas-ics { display: flex; gap: 4px; }
+.sl-cart__mic { position: relative; display: grid; place-items: center; width: 30px; height: 30px; border: 2px dashed color-mix(in srgb, var(--sl-tinta) 45%, transparent); border-radius: 50%; background: var(--sl-blanco); color: color-mix(in srgb, var(--sl-tinta) 60%, transparent); }
+.sl-cart__mic--ok { border: var(--sl-borde); border-style: solid; background: var(--sl-menta); color: var(--sl-tinta); }
+.sl-cart__metas--ok .sl-cart__mic--ok { background: var(--sl-blanco); }
+.sl-cart__mic i { position: absolute; right: -4px; bottom: -3px; display: grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; background: var(--sl-tinta); color: var(--sl-blanco); }
+.sl-cart__metas-cuerpo { display: grid; gap: 6px; }
+.sl-cart__metas-txt { margin: 0; font-size: 13px; line-height: 1.3; }
+.sl-cart__metas-txt > .sl-cart__metas-si, .sl-cart__metas-txt > span { display: block; }
+.sl-cart__metas-si { font-weight: 800; }
 .sl-cart__metas .sl-cart__barra { height: 6px; border-width: 1.5px; }
 .sl-cart__metas .sl-cart__barra span { background: var(--sl-lima); }
-.sl-cart__metas--fiesta { animation: sl-metas-pulso .6s ease; }
-@keyframes sl-metas-pulso { 40% { transform: scale(1.02); } }
+.sl-cart__metas--fiesta .sl-cart__mic--ok { animation: sl-metas-pulso .9s ease 2; }
+@keyframes sl-metas-pulso { 40% { transform: scale(1.25) rotate(-8deg); } }
 .sl-confeti { position: fixed; z-index: 1001; pointer-events: none; overflow: hidden; }
-.sl-confeti i { position: absolute; top: -12px; width: 8px; height: 12px; border-radius: 2px; animation: sl-confeti-cae var(--d, 1.4s) cubic-bezier(.25,.6,.5,1) forwards; }
-@keyframes sl-confeti-cae { to { transform: translate(var(--x, 0), var(--y, 260px)) rotate(var(--r, 360deg)); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .sl-cart__metas--fiesta { animation: none; } .sl-confeti { display: none; } }
+.sl-confeti i { position: absolute; top: -12px; width: 8px; height: 12px; border-radius: 2px; animation: sl-confeti-cae var(--d, 3s) cubic-bezier(.2,.55,.45,1) forwards; }
+@keyframes sl-confeti-cae { 0% { opacity: 1; } 75% { opacity: 1; } 100% { transform: translate(var(--x, 0), var(--y, 260px)) rotate(var(--r, 360deg)); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sl-cart__metas--fiesta .sl-cart__mic--ok { animation: none; } .sl-confeti { display: none; } }
 .sl-cart__metas ~ .drawer__contents { margin-top: 2px; }
 
 /* Más para tu rutina más arriba en el teléfono: filas y espacios más compactos */

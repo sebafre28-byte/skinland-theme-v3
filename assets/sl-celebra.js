@@ -19,20 +19,20 @@
     const capa = document.createElement('div');
     capa.className = 'sl-confeti';
     capa.setAttribute('aria-hidden', 'true');
-    const alto = Math.min(320, window.innerHeight - caja.top);
+    const alto = Math.max(200, window.innerHeight - caja.top);
     capa.style.cssText = `left:${caja.left}px;top:${caja.top}px;width:${caja.width}px;height:${alto}px`;
     const estilo = getComputedStyle(document.documentElement);
-    for (let i = 0; i < 42; i++) {
+    for (let i = 0; i < 80; i++) {
       const p = document.createElement('i');
       const color = estilo.getPropertyValue(COLORES[i % COLORES.length]).trim() || '#dcf56c';
       p.style.cssText = `left:${Math.random() * 100}%;background:${color};` +
-        `--x:${Math.round((Math.random() - 0.5) * 80)}px;--y:${Math.round(alto * (0.6 + Math.random() * 0.4))}px;` +
-        `--r:${Math.round((Math.random() - 0.5) * 900)}deg;--d:${(1 + Math.random() * 0.7).toFixed(2)}s;` +
-        `animation-delay:${Math.round(Math.random() * 180)}ms;${i % 3 ? '' : 'width:6px;height:6px;border-radius:50%;'}`;
+        `--x:${Math.round((Math.random() - 0.5) * 140)}px;--y:${Math.round(alto * (0.6 + Math.random() * 0.4))}px;` +
+        `--r:${Math.round((Math.random() - 0.5) * 1440)}deg;--d:${(2.4 + Math.random() * 1.4).toFixed(2)}s;` +
+        `animation-delay:${Math.round(Math.random() * 900)}ms;${i % 3 ? '' : 'width:6px;height:6px;border-radius:50%;'}`;
       capa.appendChild(p);
     }
     document.body.appendChild(capa);
-    setTimeout(() => capa.remove(), 2200);
+    setTimeout(() => capa.remove(), 5200);
   };
 
   const revisar = () => {

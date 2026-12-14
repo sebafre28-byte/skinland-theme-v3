@@ -332,7 +332,7 @@
         "type": "text",
         "id": "sl_cart_envio_ok",
         "label": "Metas: envío gratis alcanzado",
-        "default": "Envío gratis"
+        "default": "¡Ya tienes envío gratis!"
       },
       {
         "type": "text",
@@ -544,7 +544,7 @@
         "type": "text",
         "id": "sl_regalo_texto",
         "label": "Regalo: texto al llegar al mínimo",
-        "default": "te regalamos $5.000 para tu próxima compra"
+        "default": "¡Y te regalamos $5.000 para tu próxima compra!"
       },
       {
         "type": "text",
