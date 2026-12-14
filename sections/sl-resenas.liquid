@@ -82,7 +82,7 @@
   comment
     Reseñas de otras tiendas guardadas en los metacampos custom.resena_1 … custom.resena_6
     (Nombre|País|estrellas|Título|Texto|Tienda / nota|Fecha), con foto opcional en custom.resena_N_foto.
-    Solo las de 4 o 5 estrellas. Van al final de la lista.
+    Solo las de 4 o 5 estrellas y con nombre (se omiten las anónimas, como "Usuario …"). Van al principio de la lista.
   endcomment
   assign lista_mf = ''
   for i in (1..6)
@@ -90,7 +90,11 @@
     assign crudo = product.metafields.custom[clave].value
     if crudo != blank and n_lista < 60
       assign f = crudo | split: '|'
-      if f.size >= 5 and f[0] != blank and f[4] != blank
+      assign anonima = false
+      if f[0] contains 'Usuario' or f[0] contains 'Anónim'
+        assign anonima = true
+      endif
+      if f.size >= 5 and f[0] != blank and f[4] != blank and anonima == false
         if f[2] contains '⭐'
           assign sin = f[2] | remove: '⭐'
           assign e_m = f[2].size | minus: sin.size
@@ -109,6 +113,14 @@
     endif
   endfor
   assign lista_mf = lista_mf | split: ','
+  comment
+    Orden de la lista de abajo: compras en Skinland, luego las de los metacampos (con título), luego las internacionales.
+  endcomment
+  assign orden = lista_sk
+  for i in lista_mf
+    assign orden = orden | append: 'mf-' | append: i | append: ','
+  endfor
+  assign orden = orden | append: lista_int | split: ','
 
   assign modo = 'ninguno'
   if origen == 'app' and hay_app
@@ -244,8 +256,46 @@
               </div>
 
               <ul class="sl-resenas__lista" role="list" data-lista>
-                {%- for h in handles -%}
-                  {%- if h == blank -%}{%- continue -%}{%- endif -%}
+                {%- for t in orden -%}
+                  {%- if t == blank -%}{%- continue -%}{%- endif -%}
+                  {%- assign t_ini = t | slice: 0, 3 -%}
+                  {%- if t_ini == 'mf-' -%}
+                  {%- assign i = t | remove_first: 'mf-' -%}
+                  {%- liquid
+                    assign clave = 'resena_' | append: i
+                    assign f = product.metafields.custom[clave].value | split: '|'
+                    if f[2] contains '⭐'
+                      assign sin = f[2] | remove: '⭐'
+                      assign e = f[2].size | minus: sin.size
+                    else
+                      assign e = f[2] | split: '/' | first | plus: 0 | floor
+                    endif
+                    assign clave_foto = clave | append: '_foto'
+                    assign foto_mf = product.metafields.custom[clave_foto].value
+                    assign autora_mf = f[0] | strip
+                    assign foto_alt = section.settings.foto_alt | replace: '[autora]', autora_mf | escape
+                    assign pos = forloop.index
+                    assign oculto = false
+                    if pos > section.settings.maximo_movil
+                      assign oculto = true
+                    endif
+                  -%}
+                  <li class="sl-resena" data-piel="" data-foto="{% if foto_mf != blank %}1{% endif %}" data-fecha="0" data-nota="{{ e }}"{% if oculto %} hidden{% endif %}>
+                    <div class="sl-resena__cuerpo">
+                      <div class="sl-resena__principal">
+                        <span class="sl-resena__estrellas" role="img" aria-label="{{ section.settings.estrellas_aria | replace: '[n]', e }}">
+                          {%- for s in (1..5) -%}{% if s <= e %}★{% else %}☆{% endif %}{%- endfor -%}
+                        </span>
+                        <p class="sl-resena__texto">{%- if f[3] != blank -%}<b>{{ f[3] | strip | escape }}</b><br>{%- endif -%}{{ f[4] | strip | escape }}</p>
+                      </div>
+                      {%- if foto_mf != blank -%}
+                        {{ foto_mf | image_url: width: 300 | image_tag: class: 'sl-resena__foto', width: 150, height: 150, loading: 'lazy', alt: foto_alt }}
+                      {%- endif -%}
+                    </div>
+                    <p class="sl-resena__quien"><b>{{ autora_mf | escape }}</b></p>
+                  </li>
+                  {%- else -%}
+                  {%- assign h = t -%}
                   {%- liquid
                     assign r = shop.metaobjects.skinland_resena[h]
                     assign es_int = false
@@ -272,7 +322,8 @@
                     endif
                     assign foto_alt = section.settings.foto_alt | replace: '[autora]', r.autora.value | escape
                     assign oculto = false
-                    if forloop.index > section.settings.maximo_movil
+                    assign pos = forloop.index
+                    if pos > section.settings.maximo_movil
                       assign oculto = true
                     endif
                   -%}
@@ -306,41 +357,7 @@
                       <a class="sl-resena__fuente" href="{{ r.link_original.value }}" target="_blank" rel="nofollow noopener">{{ section.settings.texto_traducida }}</a>
                     {%- endif -%}
                   </li>
-                {%- endfor -%}
-                {%- for i in lista_mf -%}
-                  {%- liquid
-                    assign clave = 'resena_' | append: i
-                    assign f = product.metafields.custom[clave].value | split: '|'
-                    if f[2] contains '⭐'
-                      assign sin = f[2] | remove: '⭐'
-                      assign e = f[2].size | minus: sin.size
-                    else
-                      assign e = f[2] | split: '/' | first | plus: 0 | floor
-                    endif
-                    assign clave_foto = clave | append: '_foto'
-                    assign foto_mf = product.metafields.custom[clave_foto].value
-                    assign autora_mf = f[0] | strip
-                    assign foto_alt = section.settings.foto_alt | replace: '[autora]', autora_mf | escape
-                    assign pos = handles.size | plus: forloop.index
-                    assign oculto = false
-                    if pos > section.settings.maximo_movil
-                      assign oculto = true
-                    endif
-                  -%}
-                  <li class="sl-resena" data-piel="" data-foto="{% if foto_mf != blank %}1{% endif %}" data-fecha="0" data-nota="{{ e }}"{% if oculto %} hidden{% endif %}>
-                    <div class="sl-resena__cuerpo">
-                      <div class="sl-resena__principal">
-                        <span class="sl-resena__estrellas" role="img" aria-label="{{ section.settings.estrellas_aria | replace: '[n]', e }}">
-                          {%- for s in (1..5) -%}{% if s <= e %}★{% else %}☆{% endif %}{%- endfor -%}
-                        </span>
-                        <p class="sl-resena__texto">{%- if f[3] != blank -%}<b>{{ f[3] | strip | escape }}</b><br>{%- endif -%}{{ f[4] | strip | escape }}</p>
-                      </div>
-                      {%- if foto_mf != blank -%}
-                        {{ foto_mf | image_url: width: 300 | image_tag: class: 'sl-resena__foto', width: 150, height: 150, loading: 'lazy', alt: foto_alt }}
-                      {%- endif -%}
-                    </div>
-                    <p class="sl-resena__quien"><b>{{ autora_mf | escape }}</b></p>
-                  </li>
+                  {%- endif -%}
                 {%- endfor -%}
               </ul>
               {%- if n_lista > section.settings.maximo_movil -%}

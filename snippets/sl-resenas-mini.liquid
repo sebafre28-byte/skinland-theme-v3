@@ -5,7 +5,7 @@
   1. Compras en Skinland (metaobjeto skinland_resena, fuente Skinland): deben pasar sl-resena-valida.
   2. Con el ajuste resenas_mini_int: reseñas de otras tiendas en los metacampos custom.resena_1 … custom.resena_6
      (Nombre|País|estrellas|Título|Texto|Tienda / nota|Fecha) y metaobjetos fuente Internacional con texto y link.
-     Foto opcional en custom.resena_N_foto. Las tarjetas no muestran tienda ni país (pedido del dueño, 14-dic-2026).
+     Foto opcional en custom.resena_N_foto. Se omiten las anónimas ("Usuario …"). Las tarjetas no muestran tienda ni país (pedido del dueño, 14-dic-2026).
   Parámetros: producto, ajustes (section.settings).
 {%- endcomment -%}
 {%- liquid
@@ -31,7 +31,11 @@
       assign crudo = producto.metafields.custom[clave].value
       if crudo != blank and n < 8
         assign f = crudo | split: '|'
-        if f.size >= 5 and f[0] != blank and f[4] != blank
+        assign anonima = false
+        if f[0] contains 'Usuario' or f[0] contains 'Anónim'
+          assign anonima = true
+        endif
+        if f.size >= 5 and f[0] != blank and f[4] != blank and anonima == false
           if f[2] contains '⭐'
             assign sin = f[2] | remove: '⭐'
             assign e_m = f[2].size | minus: sin.size
