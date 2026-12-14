@@ -37,7 +37,11 @@
 
   const revisar = () => {
     const franja = document.querySelector('[data-sl-metas]');
-    if (!franja) return;
+    if (!franja) {
+      // Carrito vacío: nada cumplido todavía, así el primer producto que da envío gratis también celebra.
+      if (document.querySelector('cart-drawer.is-empty, cart-drawer-items.is-empty')) ultimo = '0 0';
+      return;
+    }
     const ahora = franja.dataset.slMetas;
     if (ahora === ultimo) return;
     const antes = ultimo === null ? leer() : ultimo;
