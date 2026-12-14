@@ -121,6 +121,7 @@
 
 
 {%- if cart != empty -%}{% render 'sl-cuotas', monto: cart.total_price, clase: 'sl-cuotas--centro' %}{%- endif -%}
+{%- render 'sl-carrito-regalo' -%}
 
 
         <div class="cart__ctas" {{ block.shopify_attributes }}>

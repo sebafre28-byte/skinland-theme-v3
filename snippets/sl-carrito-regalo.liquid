@@ -1,0 +1,16 @@
+{%- comment -%}
+  Línea discreta del regalo para la próxima compra (cupón único de Klaviyo, se envía por correo después del pedido).
+  Solo con el ajuste sl_regalo_activo y cuando el carrito tiene unidades: con el mínimo muestra que se gana;
+  con una unidad menos, cuánto falta. El cupón y su envío viven en Klaviyo/Shopify: el tema solo lo anuncia.
+{%- endcomment -%}
+{%- liquid
+  assign minimo = settings.sl_regalo_unidades | plus: 0
+  assign falta = minimo | minus: cart.item_count
+-%}
+{%- if settings.sl_regalo_activo and minimo > 0 and cart.item_count > 0 -%}
+  {%- if falta <= 0 and settings.sl_regalo_texto != blank -%}
+    <p class="sl-regalo-linea">{% render 'sl-icon', name: 'regalo', size: 14 %}<span>{{ settings.sl_regalo_texto }}</span></p>
+  {%- elsif falta == 1 and settings.sl_regalo_falta != blank -%}
+    <p class="sl-regalo-linea sl-regalo-linea--falta">{% render 'sl-icon', name: 'regalo', size: 14 %}<span>{{ settings.sl_regalo_falta | replace: '[n]', falta }}</span></p>
+  {%- endif -%}
+{%- endif -%}

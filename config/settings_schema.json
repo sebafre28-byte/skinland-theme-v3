@@ -505,6 +505,35 @@
         "default": "Ir a pagar"
       },
       {
+        "type": "checkbox",
+        "id": "sl_regalo_activo",
+        "label": "Carrito: anunciar regalo para la próxima compra",
+        "default": false,
+        "info": "Actívalo solo cuando el cupón de Klaviyo y su flujo estén encendidos. Muestra una línea chica sobre el botón de pago."
+      },
+      {
+        "type": "range",
+        "id": "sl_regalo_unidades",
+        "label": "Regalo: unidades mínimas en el carrito",
+        "min": 2,
+        "max": 6,
+        "step": 1,
+        "default": 3
+      },
+      {
+        "type": "text",
+        "id": "sl_regalo_texto",
+        "label": "Regalo: texto al llegar al mínimo",
+        "default": "Te enviamos $5.000 para tu próxima compra"
+      },
+      {
+        "type": "text",
+        "id": "sl_regalo_falta",
+        "label": "Regalo: texto cuando falta 1 unidad",
+        "info": "Usa [n] (unidades que faltan).",
+        "default": "Suma [n] más y te enviamos $5.000 para tu próxima compra"
+      },
+      {
         "type": "text",
         "id": "sl_cart_pagar_gratis",
         "label": "Botón de pago con envío gratis",
