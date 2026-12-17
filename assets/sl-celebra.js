@@ -52,15 +52,33 @@
     const b = ahora.split(' ');
     const gano = b.some((v, i) => v === '1' && a[i] === '0');
     if (!gano) return;
+    lanzar(Date.now());
+  };
+
+  // Al agregar con el formulario de producto, Dawn pinta el carrito dos veces (respuesta del agregar y
+  // recarga del carrito), y el lateral entra con animación. Por eso se busca la franja vigente en cada
+  // cuadro y se lanza cuando está visible y quieta (máx. 2,5 s).
+  let previa = '';
+  const lanzar = (inicio) => {
+    const franja = document.querySelector('[data-sl-metas]');
+    const caja = franja && franja.getBoundingClientRect();
+    const visible = caja && caja.width && caja.left >= -1 && caja.right <= window.innerWidth + 1;
+    const pos = visible ? `${Math.round(caja.left)} ${Math.round(caja.top)}` : '';
+    if (!visible || pos !== previa) {
+      previa = pos;
+      if (Date.now() - inicio < 2500) requestAnimationFrame(() => lanzar(inicio));
+      return;
+    }
+    previa = '';
     franja.classList.add('sl-cart__metas--fiesta');
-    // El carrito lateral se abre con animación: espera a que la franja esté en su lugar.
-    setTimeout(() => confeti(franja), 350);
+    confeti(franja);
   };
 
   let pendiente = 0;
+  // Se agrupa sin reiniciar la espera, para que una app que mueve el DOM seguido no la posponga siempre.
   new MutationObserver(() => {
-    clearTimeout(pendiente);
-    pendiente = setTimeout(revisar, 60);
+    if (pendiente) return;
+    pendiente = setTimeout(() => { pendiente = 0; revisar(); }, 60);
   }).observe(document.body, { childList: true, subtree: true });
   revisar();
 })();
